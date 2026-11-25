@@ -1,0 +1,4 @@
+id,triggers_vi,triggers_en,draw,placement,avoid
+design-drawing,bản vẽ; thiết kế; mặt bằng,drawing; design; floor plan,"Line drawing that draws itself, then dissolves into the real photo.","Full frame ≤ 3 s or upper half over footage.","Thin leader lines, rulers, sheet frames."
+process-steps,quy trình; các bước; giai đoạn,process; steps; stage,"Path joining 3–5 simple icons that light up on the spoken step.","Middle or lower band over footage.","More than 5 steps."
+progress-timeline,tiến độ; mốc; hoàn thành,progress; timeline; milestone,"Progress bar or timeline with a marker; numbers only when real.","Lower or upper band, 2–3 s.","Invented percentages or dates."

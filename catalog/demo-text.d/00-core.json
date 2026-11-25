@@ -1,0 +1,185 @@
+{
+ "_doc": "Bảng chữ mẫu theo ngôn ngữ cho demo thành phần (RULES #7, #8). Một khóa = một chuỗi (hoặc danh sách) cho mỗi ngôn ngữ. catalog/components.json tham chiếu bằng \"$<khóa>\" (vd. \"$hook.l1\"); scripts/demo.py --lang en|vi thay vào trước khi dựng. demo_assets.py đọc brand.* và scene.* để vẽ logo, brand.json và nhãn cảnh mẫu. Trang tài liệu đọc file này để hiện plan đúng ngôn ngữ. Thêm khóa mới: thêm vào CẢ HAI ngôn ngữ.",
+ "langs": [
+  "vi",
+  "en"
+ ],
+ "vi": {
+  "hook.l1": "MỞ ĐẦU",
+  "hook.l2": "*THẬT ẤN TƯỢNG*",
+  "hook.sub": "DÒNG PHỤ MẪU",
+  "title.text": "MỞ ĐẦU",
+  "title.sub": "PHẦN GIỚI THIỆU",
+  "checklist.title": "DANH SÁCH MẪU",
+  "checklist.1": "Lên kế hoạch",
+  "checklist.2": "Thực hiện",
+  "checklist.3": "Kiểm tra lại",
+  "callout.text": "VẬT MẪU",
+  "callout.sub": "CHÚ THÍCH",
+  "stat.label": "SỐ LIỆU MẪU",
+  "tags.1": "ĐÚNG HẠN",
+  "tags.2": "RÕ RÀNG",
+  "tags.3": "TẬN TÂM",
+  "lower.name": "Họ Và Tên",
+  "lower.role": "Chức danh mẫu",
+  "word.1": "CHẤT LƯỢNG",
+  "word.1sub": "trong từng chi tiết",
+  "word.2": "TẬN TÂM",
+  "word.2sub": "trong từng việc nhỏ",
+  "frame.series": "KAVIO — CHUỖI VIDEO",
+  "frame.item": "TẬP 01",
+  "level.title": "CĂN CHỈNH",
+  "level.sub": "DÒNG PHỤ MẪU",
+  "dim.label": "CHIỀU RỘNG",
+  "endcard.cta": "LIÊN HỆ NGAY",
+  "compare.l1": "MỘT ĐOẠN",
+  "compare.l2": "*BA PHONG CÁCH*",
+  "compare.title": "TIÊU ĐỀ MẪU",
+  "landscape.title": "KHỔ NGANG",
+  "landscape.sub": "BỐ CỤC MẪU",
+  "speech.s1": [
+   "Đây là phụ đề",
+   "mẫu theo cụm nghĩa,",
+   "*dễ đọc*",
+   "trên mọi cảnh."
+  ],
+  "speech.s2": [
+   "Một câu mẫu",
+   "*ngắn gọn*",
+   "cho mọi phong cách."
+  ],
+  "speech.s3": [
+   "Khung ngang",
+   "dùng cho video dài,",
+   "*bố cục lại*",
+   "theo chiều rộng."
+  ],
+  "style.chac-chan": "CHẮC CHẮN",
+  "style.nang-luong": "NĂNG LƯỢNG",
+  "style.sang-trong": "SANG TRỌNG",
+  "style.ban-ve": "BẢN VẼ",
+  "scene.a": "CẢNH A",
+  "scene.b": "CẢNH B",
+  "scene.c": "CẢNH C",
+  "scene.o": "VẬT THỂ",
+  "scene.m": "CHUYỂN ĐỘNG",
+  "brand.name": "Kavio",
+  "brand.wordmark": [
+   "KAV",
+   "IO"
+  ],
+  "brand.company": "KAVIO|KAVIO STUDIO",
+  "brand.address": "Số 21 Đường Kavio",
+  "brand.phone": "0900 000 000",
+  "brand.email": "lienhe@vidu.vn",
+  "brand.cta": "LIÊN HỆ NGAY",
+  "brand.contactLabels": [
+   "ĐỊA CHỈ",
+   "HOTLINE",
+   "EMAIL"
+  ],
+  "hero.l1": "XÂY CHẮC",
+  "hero.l2": "*BỀN LÂU*",
+  "hero.title": "CÔNG TRƯỜNG",
+  "hero.sub": "PHẦN MỘT",
+  "hero.s1": [
+   "Mỗi công trình",
+   "là một câu chuyện,",
+   "*từng cảnh một,*",
+   "theo nhịp lời dẫn."
+  ],
+  "hero.s2": [
+   "Phụ đề theo nghĩa,",
+   "*chuyển động có chủ đích.*"
+  ]
+ },
+ "en": {
+  "hook.l1": "OPEN",
+  "hook.l2": "*WITH IMPACT*",
+  "hook.sub": "SAMPLE SUBLINE",
+  "title.text": "OPENING",
+  "title.sub": "INTRODUCTION",
+  "checklist.title": "SAMPLE CHECKLIST",
+  "checklist.1": "Plan the work",
+  "checklist.2": "Do the work",
+  "checklist.3": "Check it twice",
+  "callout.text": "SAMPLE ITEM",
+  "callout.sub": "CALLOUT",
+  "stat.label": "SAMPLE FIGURE",
+  "tags.1": "ON TIME",
+  "tags.2": "CLEAR",
+  "tags.3": "CAREFUL",
+  "lower.name": "Full Name",
+  "lower.role": "Sample Job Title",
+  "word.1": "QUALITY",
+  "word.1sub": "in every detail",
+  "word.2": "CARE",
+  "word.2sub": "in every small task",
+  "frame.series": "KAVIO — VIDEO SERIES",
+  "frame.item": "EPISODE 01",
+  "level.title": "LEVEL CHECK",
+  "level.sub": "SAMPLE SUBLINE",
+  "dim.label": "WIDTH",
+  "endcard.cta": "CONTACT US",
+  "compare.l1": "ONE CLIP",
+  "compare.l2": "*THREE STYLES*",
+  "compare.title": "SAMPLE TITLE",
+  "landscape.title": "LANDSCAPE",
+  "landscape.sub": "SAMPLE LAYOUT",
+  "speech.s1": [
+   "Sample captions",
+   "grouped by meaning,",
+   "*easy to read*",
+   "on any shot."
+  ],
+  "speech.s2": [
+   "One sample line,",
+   "*short and clear,*",
+   "in every style."
+  ],
+  "speech.s3": [
+   "The wide frame",
+   "for long-form video,",
+   "*recomposed*",
+   "for the width."
+  ],
+  "style.chac-chan": "SOLID",
+  "style.nang-luong": "ENERGY",
+  "style.sang-trong": "LUXE",
+  "style.ban-ve": "BLUEPRINT",
+  "scene.a": "SCENE A",
+  "scene.b": "SCENE B",
+  "scene.c": "SCENE C",
+  "scene.o": "OBJECT",
+  "scene.m": "MOTION",
+  "brand.name": "Kavio",
+  "brand.wordmark": [
+   "KAV",
+   "IO"
+  ],
+  "brand.company": "KAVIO|KAVIO STUDIO",
+  "brand.address": "21 Kavio Street",
+  "brand.phone": "0900 000 000",
+  "brand.email": "hello@example.com",
+  "brand.cta": "CONTACT US",
+  "brand.contactLabels": [
+   "ADDRESS",
+   "PHONE",
+   "EMAIL"
+  ],
+  "hero.l1": "BUILT",
+  "hero.l2": "*TO LAST*",
+  "hero.title": "ON SITE",
+  "hero.sub": "PART ONE",
+  "hero.s1": [
+   "Every site",
+   "tells a story,",
+   "*shot by shot,*",
+   "cut to the voice."
+  ],
+  "hero.s2": [
+   "Captions by meaning,",
+   "*motion with purpose.*"
+  ]
+ }
+}

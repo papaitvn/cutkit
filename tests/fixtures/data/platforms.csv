@@ -1,0 +1,7 @@
+id,name,name_vi,keywords,keywords_vi,aspect,resolution,max_duration_s,ideal_duration_s,safe_zone,caption_notes,loudness_target,notes,sources,confidence
+tiktok,TikTok,TikTok,tiktok;short vertical;fyp,tiktok;video ngắn dọc,9:16,1080x1920,600,21-34,text y 168-1330; keep right 120 px clear,captions above y 1330,-14 LUFS,first 2 s decide retention,https://example.org/fixture,medium
+reels,Instagram Reels,Instagram Reels,reels;instagram;vertical,reels;instagram,9:16,1080x1920,180,15-30,avoid bottom 20%,captions above UI,-14 LUFS,,https://example.org/fixture,medium
+shorts,YouTube Shorts,YouTube Shorts,shorts;youtube shorts,shorts;youtube ngắn,9:16,1080x1920,180,30-60,avoid bottom 15%,,-14 LUFS,,https://example.org/fixture,medium
+youtube,YouTube long-form,YouTube video dài,youtube;long form;horizontal,youtube;video dài;khổ ngang,16:9,1920x1080,43200,120-480,title safe 90%,bottom captions 80-120 px from edge,-14 LUFS,chapters help,https://example.org/fixture,high
+facebook,Facebook feed,Facebook bảng tin,facebook;feed,facebook;bảng tin,9:16;1:1;16:9,1080x1920,14400,30-60,keep text central,most watch muted: captions required,-14 LUFS,,https://example.org/fixture,medium
+website-hero,Website hero video,Video đầu trang web,website;hero;background loop,video nền trang web,16:9,1920x1080,30,10-20,,no captions; silent loop,none,,https://example.org/fixture,low

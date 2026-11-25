@@ -1,0 +1,59 @@
+# --- user data: never commit (RULES DAT-02) ---
+/work/
+/brands/*
+!/brands/_demo/
+!/brands/_demo-*/
+# client folders that live outside cutkit in the original workspace
+tam/
+xuat/
+nguon/
+motionlib/
+
+# --- secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- environments and dependencies ---
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# --- vendored third-party repos (cloned by scripts/setup.sh) ---
+/vendor/
+
+# --- build and render outputs ---
+/catalog/.build/
+/dist/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+out/
+render/
+.hyperframes/
+
+# --- large media: shipped as GitHub Release assets (setup.sh --with-media) ---
+/catalog/demos/
+/catalog/hero/
+/catalog/industries/
+/demo-assets/*.mp4
+/demo-assets/stock/*.mp4
+
+# client-specific test harness (references private client assets)
+/tests/make_dc_test_plan.py
+
+# --- reference videos the user likes (learn_ref.py) – media stays local, never committed ---
+/refs/
+# mã trang web chỉ để trên máy, không vào kho nào (chủ dự án 2026-11-27)
+/site/
+
+# licence server signing keys (pro/server) – never commit
+/pro/server/.secrets/
+/pro/server/.data/

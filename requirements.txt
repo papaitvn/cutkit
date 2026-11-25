@@ -1,0 +1,5 @@
+# Python dependencies for cutkit scripts (installed into .venv by scripts/setup.sh)
+pillow>=10.0
+numpy>=1.26
+pypdf>=4.0          # brand.py import --pdf (brand guideline text, colours, font names)
+mcp>=2.3            # `cutkit mcp` uses the official SDK when present (else a built-in stdio server)

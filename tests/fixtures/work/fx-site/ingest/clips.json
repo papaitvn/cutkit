@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "source": "/fixture",
+  "format": "1080x1920",
+  "clips": [
+    {
+      "id": "C01_drone",
+      "path": "/fixture/C01_drone.mp4",
+      "w": 1080,
+      "h": 1920,
+      "displayW": 1080,
+      "displayH": 1920,
+      "orientation": "portrait",
+      "fps": 30.0,
+      "duration": 8.0,
+      "hasAudio": false,
+      "desc": "toàn cảnh công trình từ trên cao bằng drone lúc sáng sớm",
+      "speech": false,
+      "thumbs": [
+        "thumbs/C01_drone_1.jpg",
+        "thumbs/C01_drone_2.jpg",
+        "thumbs/C01_drone_3.jpg"
+      ]
+    },
+    {
+      "id": "C02_engineer",
+      "path": "/fixture/C02_engineer.mp4",
+      "w": 1080,
+      "h": 1920,
+      "displayW": 1080,
+      "displayH": 1920,
+      "orientation": "portrait",
+      "fps": 30.0,
+      "duration": 6.0,
+      "hasAudio": false,
+      "desc": "kỹ sư đội mũ bảo hộ kiểm tra cốt thép sàn trước khi đổ",
+      "speech": false,
+      "thumbs": [
+        "thumbs/C02_engineer_1.jpg",
+        "thumbs/C02_engineer_2.jpg",
+        "thumbs/C02_engineer_3.jpg"
+      ]
+    },
+    {
+      "id": "C03_rebar",
+      "path": "/fixture/C03_rebar.mp4",
+      "w": 1080,
+      "h": 1920,
+      "displayW": 1080,
+      "displayH": 1920,
+      "orientation": "portrait",
+      "fps": 30.0,
+      "duration": 4.0,
+      "hasAudio": false,
+      "desc": "cận cảnh lưới thép buộc dây, chuẩn bị",
+      "speech": false,
+      "thumbs": [
+        "thumbs/C03_rebar_1.jpg",
+        "thumbs/C03_rebar_2.jpg",
+        "thumbs/C03_rebar_3.jpg"
+      ]
+    },
+    {
+      "id": "C04_truck",
+      "path": "/fixture/C04_truck.mp4",
+      "w": 1080,
+      "h": 1920,
+      "displayW": 1080,
+      "displayH": 1920,
+      "orientation": "portrait",
+      "fps": 30.0,
+      "duration": 5.0,
+      "hasAudio": false,
+      "desc": "xe bồn bê tông đến công trường, phiếu giao hàng",
+      "speech": false,
+      "thumbs": [
+        "thumbs/C04_truck_1.jpg",
+        "thumbs/C04_truck_2.jpg",
+        "thumbs/C04_truck_3.jpg"
+      ]
+    },
+    {
+      "id": "C05_pump",
+      "path": "/fixture/C05_pump.mp4",
+      "w": 1080,
+      "h": 1920,
+      "displayW": 1080,
+      "displayH": 1920,
+      "orientation": "portrait",
+      "fps": 30.0,
+      "duration": 7.0,
+      "hasAudio": false,
+      "desc": "bơm cần đổ bê tông lên sàn, thi công chính",
+      "speech": false,
+      "thumbs": [
+        "thumbs/C05_pump_1.jpg",
+        "thumbs/C05_pump_2.jpg",
+        "thumbs/C05_pump_3.jpg"
+      ]
+    },
+    {
+      "id": "C06_vibrate",
+      "path": "/fixture/C06_vibrate.mp4",
+      "w": 1080,
+      "h": 1920,
+      "displayW": 1080,
+      "displayH": 1920,
+      "orientation": "portrait",
+      "fps": 30.0,
+      "duration": 5.0,
+      "hasAudio": false,
+      "desc": "công nhân đầm bê tông cho đặc chắc",
+      "speech": false,
+      "thumbs": [
+        "thumbs/C06_vibrate_1.jpg",
+        "thumbs/C06_vibrate_2.jpg",
+        "thumbs/C06_vibrate_3.jpg"
+      ]
+    },
+    {
+      "id": "C07_trowel",
+      "path": "/fixture/C07_trowel.mp4",
+      "w": 1080,
+      "h": 1920,
+      "displayW": 1080,
+      "displayH": 1920,
+      "orientation": "portrait",
+      "fps": 30.0,
+      "duration": 6.0,
+      "hasAudio": false,
+      "desc": "cán phẳng hoàn thiện bề mặt sàn bê tông",
+      "speech": false,
+      "thumbs": [
+        "thumbs/C07_trowel_1.jpg",
+        "thumbs/C07_trowel_2.jpg",
+        "thumbs/C07_trowel_3.jpg"
+      ]
+    },
+    {
+      "id": "C08_level",
+      "path": "/fixture/C08_level.mp4",
+      "w": 1080,
+      "h": 1920,
+      "displayW": 1080,
+      "displayH": 1920,
+      "orientation": "portrait",
+      "fps": 30.0,
+      "duration": 4.0,
+      "hasAudio": false,
+      "desc": "đo cao độ bằng máy thủy bình, kiểm tra",
+      "speech": false,
+      "thumbs": [
+        "thumbs/C08_level_1.jpg",
+        "thumbs/C08_level_2.jpg",
+        "thumbs/C08_level_3.jpg"
+      ]
+    },
+    {
+      "id": "C09_finished",
+      "path": "/fixture/C09_finished.mp4",
+      "w": 1080,
+      "h": 1920,
+      "displayW": 1080,
+      "displayH": 1920,
+      "orientation": "portrait",
+      "fps": 30.0,
+      "duration": 6.0,
+      "hasAudio": false,
+      "desc": "sàn bê tông hoàn thiện phẳng mịn lúc hoàng hôn, toàn cảnh kết quả",
+      "speech": false,
+      "thumbs": [
+        "thumbs/C09_finished_1.jpg",
+        "thumbs/C09_finished_2.jpg",
+        "thumbs/C09_finished_3.jpg"
+      ]
+    },
+    {
+      "id": "C10_manager",
+      "path": "/fixture/C10_manager.mp4",
+      "w": 1080,
+      "h": 1920,
+      "displayW": 1080,
+      "displayH": 1920,
+      "orientation": "portrait",
+      "fps": 30.0,
+      "duration": 9.0,
+      "hasAudio": true,
+      "desc": "quản lý công trình nói trước camera về chất lượng",
+      "speech": true,
+      "thumbs": [
+        "thumbs/C10_manager_1.jpg",
+        "thumbs/C10_manager_2.jpg",
+        "thumbs/C10_manager_3.jpg"
+      ],
+      "transcriptText": "Chúng tôi luôn kiểm tra từng chuyến xe bê tông"
+    },
+    {
+      "id": "C11_logo",
+      "path": "/fixture/C11_logo.mp4",
+      "w": 1080,
+      "h": 1920,
+      "displayW": 1080,
+      "displayH": 1920,
+      "orientation": "portrait",
+      "fps": 30.0,
+      "duration": 4.0,
+      "hasAudio": false,
+      "desc": "logo công ty trên cổng công trường",
+      "speech": false,
+      "thumbs": [
+        "thumbs/C11_logo_1.jpg",
+        "thumbs/C11_logo_2.jpg",
+        "thumbs/C11_logo_3.jpg"
+      ]
+    },
+    {
+      "id": "C12_nodesc",
+      "path": "/fixture/C12_nodesc.mp4",
+      "w": 1080,
+      "h": 1920,
+      "displayW": 1080,
+      "displayH": 1920,
+      "orientation": "portrait",
+      "fps": 30.0,
+      "duration": 5.0,
+      "hasAudio": false,
+      "desc": "",
+      "speech": false,
+      "thumbs": [
+        "thumbs/C12_nodesc_1.jpg",
+        "thumbs/C12_nodesc_2.jpg",
+        "thumbs/C12_nodesc_3.jpg"
+      ]
+    }
+  ]
+}

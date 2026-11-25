@@ -1,0 +1,5 @@
+Be Vietnam Pro (BeVietnamPro-Black.ttf, BeVietnamPro-ExtraBold.ttf, BeVietnamPro-Medium.ttf)
+Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+Full text: https://openfontlicense.org/open-font-license-official-text/

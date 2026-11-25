@@ -1,0 +1,226 @@
+{
+ "_note": "Cảnh quay có giấy phép cho video so sánh ở trang chủ (scripts/hero_compare.py). Tải từ Wikimedia Commons 2026-11-16. Không phải tư liệu khách hàng.",
+ "clips": [
+  {
+   "file": "site-wide.mp4",
+   "title": "Vue des travaux de La Part-Dieu en novembre 2018.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Vue_des_travaux_de_La_Part-Dieu_en_novembre_2018.webm",
+   "author": "Benoît Prieur",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "used": "0.3–4.3 s of the original, re-encoded 1080p30; cropped to 9:16 by scripts/hero_compare.py",
+   "desc": {
+    "en": "Wide view of the La Part-Dieu works, Lyon",
+    "vi": "Toàn cảnh công trường La Part-Dieu, Lyon"
+   }
+  },
+  {
+   "file": "welding.mp4",
+   "title": "Welding a water supply pipe.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Welding_a_water_supply_pipe.webm",
+   "author": "Роман Рябенко",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "used": "2.0–6.0 s of the original, re-encoded 1080p30; cropped to 9:16 by scripts/hero_compare.py",
+   "desc": {
+    "en": "Workers welding a water supply pipe (top-down)",
+    "vi": "Công nhân hàn ống cấp nước (nhìn từ trên)"
+   }
+  },
+  {
+   "file": "trench.mp4",
+   "title": "Baustelle an Kreuzung Südring-Eppenreuther Straße 20211010 002.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Baustelle_an_Kreuzung_S%C3%BCdring-Eppenreuther_Stra%C3%9Fe_20211010_002.webm",
+   "author": "PantheraLeo1359531",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "used": "0.4–4.4 s of the original, re-encoded 1080p30; cropped to 9:16 by scripts/hero_compare.py",
+   "desc": {
+    "en": "Utility trench at a road intersection, Hof",
+    "vi": "Rãnh kỹ thuật ở ngã tư đường, Hof"
+   }
+  },
+  {
+   "file": "scaffold.mp4",
+   "title": "Baugerüst am Haus Theresienstein 20250817 C1609.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Bauger%C3%BCst_am_Haus_Theresienstein_20250817_C1609.webm",
+   "author": "PantheraLeo1359531",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "used": "7.6–11.6 s of the original, re-encoded 1080p30; cropped to 9:16 by scripts/hero_compare.py",
+   "desc": {
+    "en": "Scaffolding at full height",
+    "vi": "Giàn giáo ở độ cao tối đa"
+   }
+  },
+  {
+   "file": "pipes.mp4",
+   "title": "1050 Wien, U4 Station Pilgramgasse Baustelle Wienfluss-Kanal Bagger 03 2023-10-05.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:1050_Wien,_U4_Station_Pilgramgasse_Baustelle_Wienfluss-Kanal_Bagger_03_2023-10-05.webm",
+   "author": "Hangman'sDeath",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "used": "40.0–47.6 s of the original, re-encoded 1080p30; cropped to 9:16 by scripts/hero_compare.py",
+   "desc": {
+    "en": "Pipes over the excavation at U4 Pilgramgasse, Vienna",
+    "vi": "Đường ống trên hố đào ga U4 Pilgramgasse, Vienna"
+   }
+  },
+  {
+   "file": "realestate/tower-facade.mp4",
+   "title": "Torre Insignia desde el aire.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Torre_Insignia_desde_el_aire.webm",
+   "author": "ProtoplasmaKid",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "used": "36.3–41.3 s of the original, re-encoded H.264 30 fps 1080x1920 (scaled from 1215x2160), no audio; not used in the current real-estate industry sample (v3 opens on the hallway, not a brand-first exterior); kept as spare footage",
+   "desc": {
+    "en": "Glass tower facade, drone rising (exterior)",
+    "vi": "Mặt kính tòa tháp, flycam bay lên (ngoại thất)"
+   }
+  },
+  {
+   "file": "realestate/hallway.mp4",
+   "title": "UE4Arch.com - Viennese apartment.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:UE4Arch.com_-_Viennese_apartment.webm",
+   "author": "UE4Arch.com",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "used": "66.5–72.5 s of the original, re-encoded H.264 30 fps 1920x1080, no audio; used in the real-estate industry sample (catalog/industries/)",
+   "desc": {
+    "en": "Walk from the hallway into the living-dining room (3D render)",
+    "vi": "Đi từ hành lang vào phòng khách–ăn (ảnh dựng 3D)"
+   }
+  },
+  {
+   "file": "realestate/dining.mp4",
+   "title": "UE4Arch.com - Viennese apartment.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:UE4Arch.com_-_Viennese_apartment.webm",
+   "author": "UE4Arch.com",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "used": "4.7–9.2 s of the original, re-encoded H.264 30 fps 1920x1080, no audio; used in the real-estate industry sample (catalog/industries/)",
+   "desc": {
+    "en": "White dining table before bright windows (3D render)",
+    "vi": "Bàn ăn trắng trước cửa sổ sáng (ảnh dựng 3D)"
+   }
+  },
+  {
+   "file": "realestate/living.mp4",
+   "title": "UE4Arch.com - Viennese apartment.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:UE4Arch.com_-_Viennese_apartment.webm",
+   "author": "UE4Arch.com",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "used": "28.0–32.5 s of the original, re-encoded H.264 30 fps 1920x1080, no audio; used in the real-estate industry sample (catalog/industries/)",
+   "desc": {
+    "en": "Grey sofa living room (3D render)",
+    "vi": "Phòng khách sofa xám (ảnh dựng 3D)"
+   }
+  },
+  {
+   "file": "realestate/bedroom.mp4",
+   "title": "UE4Arch.com - Viennese apartment.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:UE4Arch.com_-_Viennese_apartment.webm",
+   "author": "UE4Arch.com",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "used": "38.0–42.5 s of the original, re-encoded H.264 30 fps 1920x1080, no audio; used in the real-estate industry sample (catalog/industries/)",
+   "desc": {
+    "en": "Bedroom, herringbone wood floor (3D render)",
+    "vi": "Phòng ngủ sàn gỗ xương cá (ảnh dựng 3D)"
+   }
+  },
+  {
+   "file": "realestate/skyline.mp4",
+   "title": "Timelapse of high-rise buildings in Tokyo.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Timelapse_of_high-rise_buildings_in_Tokyo.webm",
+   "author": "The Nature Box",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "used": "4.0–11.0 s of the original, re-encoded H.264 30 fps 1920x1080, no audio; used in the real-estate industry sample (catalog/industries/)",
+   "desc": {
+    "en": "High-rise skyline at dusk, lights coming on (time-lapse)",
+    "vi": "Toàn cảnh nhà cao tầng lúc chiều tối, đèn lên (time-lapse)"
+   }
+  },
+  {
+   "file": "sales/cupcakes-cherry.mp4",
+   "title": "Butter Cream Bakery & Diner - February 2024 - Sarah Stierch.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Butter_Cream_Bakery_%26_Diner_-_February_2024_-_Sarah_Stierch.webm",
+   "author": "Sarah Stierch (Missvain)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "used": "1.8–4.3 s of the original, re-encoded H.264 30 fps 1080x1920, no audio; used in the sales industry sample (catalog/industries/)",
+   "desc": {
+    "en": "Display case: chocolate cupcakes with cherries (vertical)",
+    "vi": "Tủ bánh: cupcake sô-cô-la phủ anh đào (quay dọc)"
+   }
+  },
+  {
+   "file": "sales/cupcakes-redvelvet.mp4",
+   "title": "Butter Cream Bakery & Diner - February 2024 - Sarah Stierch.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Butter_Cream_Bakery_%26_Diner_-_February_2024_-_Sarah_Stierch.webm",
+   "author": "Sarah Stierch (Missvain)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "used": "5.3–7.7 s of the original, re-encoded H.264 30 fps 1080x1920, no audio; used in the sales industry sample (catalog/industries/)",
+   "desc": {
+    "en": "Display case: red velvet cupcakes (vertical)",
+    "vi": "Tủ bánh: cupcake red velvet (quay dọc)"
+   }
+  },
+  {
+   "file": "sales/cupcakes-carrot.mp4",
+   "title": "Butter Cream Bakery & Diner - February 2024 - Sarah Stierch.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Butter_Cream_Bakery_%26_Diner_-_February_2024_-_Sarah_Stierch.webm",
+   "author": "Sarah Stierch (Missvain)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "used": "7.9–10.4 s of the original, re-encoded H.264 30 fps 1080x1920, no audio; used in the sales industry sample (catalog/industries/)",
+   "desc": {
+    "en": "Display case: carrot cupcakes with cream-cheese frosting (vertical)",
+    "vi": "Tủ bánh: cupcake cà rốt phủ kem (quay dọc)"
+   }
+  },
+  {
+   "file": "sales/candy-shelves.mp4",
+   "title": "Salt water taffy machine, Savannah.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Salt_water_taffy_machine,_Savannah.webm",
+   "author": "Seasider53",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "used": "17.0–21.6 s of the original (1080p transcode), re-encoded H.264 30 fps 1080x1920, no audio; used in the sales industry sample (catalog/industries/)",
+   "desc": {
+    "en": "Candy shop pan: shelves of sweets, ending on bins of taffy (vertical)",
+    "vi": "Lia qua cửa hàng kẹo: kệ bánh kẹo, dừng ở các khay kẹo dẻo (quay dọc)"
+   }
+  },
+  {
+   "file": "sales/fruit-stall.mp4",
+   "title": "Exhibición de frutas en puesto de venta en el Mercado N°1 de Tocache, Perú (2025).webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Exhibici%C3%B3n_de_frutas_en_puesto_de_venta_en_el_Mercado_N%C2%B01_de_Tocache,_Per%C3%BA_(2025).webm",
+   "author": "Anthu0811",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "used": "0.0–8.6 s of the original, re-encoded H.264 30 fps 1920x1080, no audio; used in the sales industry sample (catalog/industries/)",
+   "desc": {
+    "en": "Fruit stall pan: bananas, oranges, papayas, pineapples on turquoise shelves",
+    "vi": "Lia qua sạp trái cây: chuối, cam, đu đủ, dứa trên kệ xanh ngọc"
+   }
+  },
+  {
+   "file": "sales/produce-aisle.mp4",
+   "title": "Supermarket Grocery Products (13083756734).webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Supermarket_Grocery_Products_(13083756734).webm",
+   "author": "U.S. Department of Agriculture (USDAgov)",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "used": "11.5–20.0 s of the original, re-encoded H.264 30 fps 1920x1080, no audio; not used in the current sales industry sample (v3 script names one find, not a catalogue); kept as spare footage",
+   "desc": {
+    "en": "Produce aisle: Brussels sprouts and courgettes on display (rack focus)",
+    "vi": "Quầy rau củ: cải Brussels và bí ngòi bày kệ (chuyển nét)"
+   }
+  }
+ ]
+}

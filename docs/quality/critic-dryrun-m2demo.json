@@ -1,0 +1,15 @@
+{"scores": {"structure": 2, "relevance": 2, "style": 2, "pacing": 3},
+ "findings": [
+  {"t": 0.0, "part": "structure", "severity": "must-fix", "problem": "Khung mở đầu chỉ có chữ «A» mờ khổng lồ trên nền lưới tối kèm nhãn «CẢNH A», không có hình mạnh nào.", "fix": "Mở bằng chính khối hộp đang chuyển động và cho chữ móc câu hiện ngay từ khung đầu."},
+  {"t": 1.0, "part": "relevance", "severity": "must-fix", "problem": "Lời nói «một khối hộp đi qua từng cảnh» nhưng ở cảnh A, B, C không thấy khối hộp nào.", "fix": "Đặt khối hộp vào mọi cảnh A/B/C."},
+  {"t": 0.0, "part": "anti-pattern", "severity": "must-fix", "problem": "Nhãn «CẢNH A / B / C» và chữ cái nền trông như khung giữ chỗ của bản nháp.", "fix": "Bỏ nhãn cảnh và chữ giữ chỗ."},
+  {"t": 28.6, "part": "structure", "severity": "must-fix", "problem": "Khung kết có số hotline giả «0900 000 000» và nhãn «EMAIL» trống.", "fix": "Điền liên hệ thật hoặc bỏ dòng trống."},
+  {"t": 18.7, "part": "pacing", "severity": "should-fix", "problem": "Cảnh B chỉ có nền sọc nâu, không có chữ hay vật thể.", "fix": "Đặt vật thể hoặc thẻ chữ khớp lời."},
+  {"t": 15.3, "part": "style", "severity": "should-fix", "problem": "Thẻ «VẬT THỂ» phông có chân trên nền kem khác hẳn các thẻ khác – ba bốn họ thẻ lẫn lộn.", "fix": "Thống nhất một họ thẻ."},
+  {"t": 11.9, "part": "style", "severity": "should-fix", "problem": "Số «128» màu đen trên hình tròn xanh đậm khó đọc; nền giấy sáng lạc tông.", "fix": "Số trắng hoặc hình tròn sáng hơn."},
+  {"t": 5.1, "part": "structure", "severity": "should-fix", "problem": "Ý «khối hộp đi qua từng cảnh» lặp ở 0–3 s, 5.1 s, 15.3 s và 22.1 s.", "fix": "Mỗi thẻ một ý riêng."},
+  {"t": 22.1, "part": "relevance", "severity": "note", "problem": "Thẻ «Từng cảnh / mỗi ngày» ghép hai cụm rời rạc.", "fix": "Dùng cụm trọn ý theo lời."},
+  {"t": 28.6, "part": "relevance", "severity": "note", "problem": "Khung kết ghi «KAVIO STUDIO», lời chỉ nói «Kavio».", "fix": "Kiểm tên thương hiệu."},
+  {"t": 3.0, "part": "style", "severity": "note", "problem": "Lúc chuyển cảnh A→B còn sót mảng xanh mờ ở mép trái.", "fix": "Cho chuyển cảnh phủ kín."}],
+ "verdict": "fix",
+ "_dry_run": "2026-11-19 – independent sub-session (fresh context, Read on this pack only) on the kit demo film _demo-m2-library; recorded for WP5 acceptance"}

@@ -1,0 +1,252 @@
+{
+ "_doc": "Nhóm lựa chọn hiệu ứng cho bước «mẫu trước» (STO-05) – scripts/preview.py options chọn các nhóm hợp với TỪNG video theo `when` (đặc điểm của video: stills = có ảnh tĩnh, footage = có cảnh quay, speech = có người nói trong cảnh, voice = có lời dẫn, numbers = kịch bản có con số, location = kịch bản nhắc địa điểm/tuyến đường) và dựng clip xem trước cho từng lựa chọn từ chính tư liệu của video. `preview` (STO-06 – mọi lựa chọn hiện ra đều có clip xem trước): still = dựng bằng still_fx từ ảnh của video; plan = một đoạn 4–6 giây của chính plan.json đi qua đúng phép biến đổi mà bản dựng dùng (scripts/choices_apply.py); music = một đoạn lời đọc 8 giây trộn từng kiểu nhạc; footage = cảnh có người nói. Có plan.json thì nhóm không đổi được gì trong plan đó bị ẩn. `consumer`: bước nào đọc lựa chọn này khi dựng bản đầy đủ.",
+ "groups": [
+  {
+   "id": "subjectPop",
+   "label": "Nổi người khỏi nền (2.5D)",
+   "help": "Tách người khỏi nền, người trôi nhanh hơn nền để ảnh có chiều sâu.",
+   "when": [
+    "stills"
+   ],
+   "default": "off",
+   "preview": "still",
+   "consumer": "cut.py",
+   "options": [
+    {
+     "id": "off",
+     "label": "Tắt"
+    },
+    {
+     "id": "soft",
+     "label": "Nhẹ"
+    },
+    {
+     "id": "on",
+     "label": "Bật"
+    }
+   ]
+  },
+  {
+   "id": "photoLayout",
+   "label": "Bố cục ảnh",
+   "help": "Cách đặt ảnh trong khung dọc.",
+   "when": [
+    "stills"
+   ],
+   "default": "cover",
+   "preview": "still",
+   "consumer": "cut.py (photo_fx: panel mọi cảnh ảnh, stack cứ 3 cảnh ảnh một lần; shots[].still ghi đè)",
+   "options": [
+    {
+     "id": "cover",
+     "label": "Kín khung, máy lia qua ảnh"
+    },
+    {
+     "id": "stack",
+     "label": "Ghép 2–3 ảnh trong một khung"
+    },
+    {
+     "id": "panel",
+     "label": "Ảnh ở trên, khối màu thương hiệu ở dưới"
+    }
+   ]
+  },
+  {
+   "id": "photoLight",
+   "label": "Ánh sáng trên ảnh",
+   "help": "Điểm nhấn ánh sáng khi ảnh xuất hiện.",
+   "when": [
+    "stills"
+   ],
+   "default": "sweep",
+   "preview": "still",
+   "consumer": "cut.py (photo_fx: xen kẽ các cảnh ảnh; shots[].still ghi đè)",
+   "options": [
+    {
+     "id": "sweep",
+     "label": "Vệt sáng quét qua"
+    },
+    {
+     "id": "sparks",
+     "label": "Tia lửa / kim tuyến"
+    },
+    {
+     "id": "none",
+     "label": "Không thêm"
+    }
+   ]
+  },
+  {
+   "id": "speakerPunch",
+   "label": "Phóng vào người nói",
+   "help": "Cắt phóng gần vào người đang nói ở câu quan trọng.",
+   "when": [
+    "speech"
+   ],
+   "default": "on",
+   "preview": "footage",
+   "consumer": "choices_apply (bỏ move punch ở cảnh người nói)",
+   "options": [
+    {
+     "id": "on",
+     "label": "Bật"
+    },
+    {
+     "id": "off",
+     "label": "Tắt"
+    }
+   ]
+  },
+  {
+   "id": "textCards",
+   "label": "Chữ nhấn",
+   "help": "Thẻ chữ lớn hiện lên khi lời đọc nói tới từ khóa (vd «Đưa vào vận hành»).",
+   "when": [
+    "voice"
+   ],
+   "default": "cinema",
+   "preview": "plan",
+   "consumer": "choices_apply → overlay ck-type sau phần mở đầu (props.look)",
+   "options": [
+    {
+     "id": "cinema",
+     "label": "Điện ảnh – chữ có chân, vạch vàng"
+    },
+    {
+     "id": "block",
+     "label": "Khối màu – chữ đậm trên khối màu thương hiệu"
+    },
+    {
+     "id": "news",
+     "label": "Bản tin – nhãn màu, chữ đậm, gạch dưới"
+    }
+   ]
+  },
+  {
+   "id": "captions",
+   "label": "Phụ đề",
+   "help": "Kiểu chữ phụ đề chạy theo lời đọc.",
+   "when": [
+    "voice",
+    "speech"
+   ],
+   "default": "band",
+   "preview": "plan",
+   "consumer": "choices_apply → look.captionFont / captionGroups",
+   "options": [
+    {
+     "id": "band",
+     "label": "Dải nền, từ khóa tô màu"
+    },
+    {
+     "id": "bold",
+     "label": "Chữ lớn in hoa"
+    },
+    {
+     "id": "off",
+     "label": "Không phụ đề"
+    }
+   ]
+  },
+  {
+   "id": "statStyle",
+   "label": "Cách hiện con số",
+   "help": "Con số trong lời dẫn hiện trên màn hình thế nào.",
+   "when": [
+    "numbers"
+   ],
+   "default": "count",
+   "preview": "plan",
+   "consumer": "choices_apply → overlay stat (count / ck-type số lớn / bỏ)",
+   "options": [
+    {
+     "id": "count",
+     "label": "Số chạy đếm lên"
+    },
+    {
+     "id": "big",
+     "label": "Số thật to, hiện ngay"
+    },
+    {
+     "id": "none",
+     "label": "Không hiện số"
+    }
+   ]
+  },
+  {
+   "id": "locationStyle",
+   "label": "Cách chỉ địa điểm",
+   "help": "Địa điểm, tuyến đường trong lời dẫn hiện thế nào.",
+   "when": [
+    "location"
+   ],
+   "default": "route",
+   "preview": "plan",
+   "consumer": "choices_apply → overlay route-line / pin / ck-tag (sau phần mở đầu)",
+   "options": [
+    {
+     "id": "route",
+     "label": "Sơ đồ tuyến tự vẽ"
+    },
+    {
+     "id": "pin",
+     "label": "Ghim trên ảnh/bản đồ"
+    },
+    {
+     "id": "tag",
+     "label": "Nhãn địa điểm"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Nhạc nền",
+   "help": "Kiểu nhạc dưới giọng đọc.",
+   "when": [
+    "any"
+   ],
+   "default": "cinematic",
+   "preview": "music",
+   "consumer": "choices_apply → audio.music (scripts/music.py tạo nhạc theo kiểu)",
+   "options": [
+    {
+     "id": "cinematic",
+     "label": "Điện ảnh, có cao trào"
+    },
+    {
+     "id": "gentle",
+     "label": "Nhẹ nhàng (piano, dây)"
+    },
+    {
+     "id": "off",
+     "label": "Không nhạc"
+    }
+   ]
+  },
+  {
+   "id": "energy",
+   "label": "Mức hiệu ứng",
+   "help": "Số lượng và độ mạnh của chuyển cảnh, chữ động.",
+   "when": [
+    "any"
+   ],
+   "default": "medium",
+   "preview": "plan",
+   "consumer": "choices_apply → chuyển cảnh, máy quay, nhịp chữ (sau phần mở đầu)",
+   "options": [
+    {
+     "id": "medium",
+     "label": "Vừa, mạnh ở điểm nhấn (như đề xuất)"
+    },
+    {
+     "id": "rich",
+     "label": "Dày hơn, nhiều chuyển cảnh mạnh"
+    },
+    {
+     "id": "calm",
+     "label": "Chậm rãi, chuyển cảnh mềm"
+    }
+   ]
+  }
+ ]
+}

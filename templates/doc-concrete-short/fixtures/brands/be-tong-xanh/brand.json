@@ -1,0 +1,13 @@
+{
+  "name": "Bê Tông Xanh (fixture)",
+  "colors": { "primary": "#14a394", "secondary": "#f2c14e", "ink": "#ffffff", "paper": "#e9f0f2", "dark": "#0d1a20", "textDark": "#13222b" },
+  "fonts": { "display": "fonts/BeVietnamPro-Black.ttf", "displayBold": "fonts/BeVietnamPro-ExtraBold.ttf", "body": "fonts/BeVietnamPro-Medium.ttf" },
+  "logo": "logo.png",
+  "contact": {
+    "company": "CÔNG TY MẪU BÊ TÔNG XANH (DỮ LIỆU KIỂM THỬ)",
+    "address": "Địa chỉ mẫu – chỉ dùng để kiểm thử mẫu dựng",
+    "phone": "0900 000 000",
+    "email": "test@example.com"
+  },
+  "cta": "LIÊN HỆ TƯ VẤN"
+}

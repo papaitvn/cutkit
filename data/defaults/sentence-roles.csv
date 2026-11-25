@@ -1,0 +1,14 @@
+role,name_vi,recognise_vi,recognise_en,max_words_on_screen,hold_s,safe_zone,caption_while_shown,cards,notes,sources,confidence
+hook,Câu mở,,,8,2.5-3.5,y 420–1330,hide,,"Hiện trong 3 s đầu; một hai dòng, một từ nhấn.",Cutkit generic default,low
+locate,Định vị (dự án / nơi / ngày),,,6,2-3,y 600–1200,hide,,Tên đúng chính tả như đề bài.,Cutkit generic default,low
+chapter,Chương / đổi phần,,,4,1.5-2.5,y 600–1200,hide,,Đi cùng chuyển cảnh phủ.,Cutkit generic default,low
+term,Thuật ngữ / hạng mục,,,3,1.8-3,y 600–1200,hide,,Một từ / cụm ngắn + dòng phụ.,Cutkit generic default,low
+label,Nhãn theo cảnh,,,5,1.8-2.8,y 1000–1330,keep,,Không đánh số trơn (VIS-09).,Cutkit generic default,low
+list,Danh sách,,,5 per item,3-6,y 420–1330,hide,,Ý hiện đúng lúc được nói.,Cutkit generic default,low
+stat,Số liệu thật,,,3 + unit,2-3,y 600–1200,hide,,Chỉ số có thật (DAT-01).,Cutkit generic default,low
+quote,Câu cam kết / tuyên bố,,,14,3.5-6,y 420–1330,hide,,Một câu mỗi phim.,Cutkit generic default,low
+proof,Bằng chứng,,,10,2.5-4,y 600–1330,hide,,Chỉ khi có nguồn.,Cutkit generic default,low
+person,Người (tên thật),,,6,2.5-3.5,y 1000–1330,keep,,Không bịa tên / chức danh.,Cutkit generic default,low
+payoff,Chữ chốt,,,2,2-3,y 600–1100,hide,,Tối đa 2 lần mỗi phim.,Cutkit generic default,low
+cta,Kêu gọi / khung kết,,,6,2.5-4,y 420–1330,hide,,Liên hệ tự lấy từ thương hiệu.,Cutkit generic default,low
+brand,Logo góc,,,0,film,top-right / top-left,keep,,Không trùng logo in sẵn trong ảnh.,Cutkit generic default,low

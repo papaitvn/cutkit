@@ -1,0 +1,43 @@
+{
+  "name": "Tiệm Lollo",
+  "_note": "Thương hiệu HƯ CẤU cho demo (catalog, video theo ngành) – tên tự đặt, mọi thông tin là giả; không dùng cho video thật (DAT-04).",
+  "colors": {
+    "primary": "#d10f5a",
+    "secondary": "#ffd23f",
+    "ink": "#ffffff",
+    "paper": "#fff4e6",
+    "dark": "#1c0b33",
+    "textDark": "#1c0b33"
+  },
+  "fonts": {
+    "display": "fonts/Anton-Regular.ttf",
+    "displayBold": "fonts/Anton-Regular.ttf",
+    "body": "fonts/Inter[opsz,wght].ttf",
+    "bodyBold": "fonts/Inter[opsz,wght].ttf"
+  },
+  "logo": "logo.png",
+  "logoMark": "logo-mark.png",
+  "logos": {
+    "onDark": "logo-on-dark.png"
+  },
+  "contact": {
+    "company": "TIỆM LOLLO|BÁNH KẸO & TẠP HÓA",
+    "address": "Số 8 Đường Lollo",
+    "phone": "0900 000 000",
+    "email": "lienhe@vidu.vn"
+  },
+  "contactLabels": [
+    "ĐỊA CHỈ",
+    "HOTLINE",
+    "EMAIL"
+  ],
+  "cta": "GHÉ TIỆM NGAY",
+  "tagline": "Hàng mới mỗi tuần",
+  "industries": [
+    "sales",
+    "retail",
+    "promo"
+  ],
+  "style": "promo-retail-offer",
+  "typography": "anton-inter-impact"
+}

@@ -1,0 +1,13 @@
+#!/bin/sh
+# cutkit – launcher for the engine command (works without `pip install`). Sets CUTKIT_APP (the app root every engine
+# module reads – see engine/cutkit/app.py), then runs the compiled binary when this is an installed bundle
+# (<app>/runtime/cutkit), else the source tree with the kit's .venv.
+# Usage: bin/cutkit <lệnh> …   ·   bin/cutkit mcp   (stdio MCP server)   ·   bin/cutkit step <bước> …
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+export CUTKIT_APP="${CUTKIT_APP:-$DIR}"
+# an installed bundle: fixed paths written by install.sh (workspace, packs, Node, ffmpeg, the Chrome to render with)
+[ -f "$CUTKIT_APP/cutkit.env" ] && . "$CUTKIT_APP/cutkit.env"
+[ -x "$CUTKIT_APP/runtime/cutkit" ] && exec "$CUTKIT_APP/runtime/cutkit" "$@"
+PY="$CUTKIT_APP/.venv/bin/python"
+[ -x "$PY" ] || PY="$(command -v python3)"
+exec "$PY" -I -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from cutkit.cli import main; sys.exit(main(sys.argv[1:]))' "$CUTKIT_APP/engine" "$@"

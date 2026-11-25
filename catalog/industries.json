@@ -1,0 +1,141 @@
+{
+  "_doc": "Industry presets (DRAFT – awaiting sign-off). Each industry lists recipes; a recipe = a video type from data/video-types.csv + template (+ mode) + story structure + hooks + components. Agents: pick the industry from the brief, then the recipe by format (short 9:16 / long 16:9), and pass the template/mode to brainstorm.py. Fields left out fall back to the video-types.csv row. `style` (data/styles.csv id) and `brand` (sample brand brands/_demo-<industry>) make the look follow the industry (VIS-08) – never a previous client's template defaults. `preview` only drives the docs site (`sample` = a full industry sample made with Cutkit, catalog/industries/<sample>__<en|vi>.mp4; else a component `demo` or template `example`) (neutral demos, never client footage – DAT-02).",
+  "industries": [
+    {
+      "id": "sales",
+      "name": { "en": "Sales & e-commerce", "vi": "Bán hàng & thương mại điện tử" },
+      "blurb": { "en": "Sell the product in the first second: the item in use, the price or offer on screen, one clear call to buy.", "vi": "Bán ngay từ giây đầu: sản phẩm đang được dùng, giá hoặc ưu đãi trên màn hình, một lời kêu gọi mua rõ ràng." },
+      "recipes": [
+        { "type": "retail-store-short", "script_style": "talk-to-one-friend", "style": "promo-retail-offer", "brand": "_demo-sales", "hooks": ["offer-first", "product-in-action"], "components": [], "preview": { "sample": "sales__retail-store-short" } },
+        { "type": "livestream-clip-short", "script_style": "talk-to-one-friend", "components": [], "preview": {} },
+        { "type": "product-demo-short", "script_style": "challenge-test", "template": "doc-concrete-short", "mode": "nang-luong", "components": ["punch", "callout", "captions", "endcard"], "preview": { "demo": "punch" } }
+      ]
+    },
+    {
+      "id": "ads",
+      "name": { "en": "Advertising & promotions", "vi": "Quảng cáo & khuyến mãi" },
+      "blurb": { "en": "Short, loud and measurable: offer up front, product in action, deadline, logo at the end.", "vi": "Ngắn, rõ, đo được: ưu đãi đặt đầu, sản phẩm đang hoạt động, hạn chót, logo ở cuối." },
+      "recipes": [
+        { "type": "promo-sale-short", "script_style": "offer-straight", "components": [], "preview": {} },
+        { "type": "promo-ad-landscape", "script_style": "story-with-turn", "template": "brand-film-wide", "components": ["bf-brandcard", "bf-stat", "bf-dissolve", "bf-captions"], "preview": { "demo": "bf-brandcard" } },
+        { "type": "seasonal-greeting-short", "script_style": "text-only-music", "components": [], "preview": {} }
+      ]
+    },
+    {
+      "id": "real-estate",
+      "name": { "en": "Real estate", "vi": "Bất động sản" },
+      "blurb": { "en": "Slow, bright and spacious: location first, a walk through the rooms, the view, then the contact.", "vi": "Chậm, sáng, thoáng: vị trí trước, đi qua từng không gian, góc view đẹp, rồi thông tin liên hệ." },
+      "recipes": [
+        { "type": "real-estate-walkthrough-short", "script_style": "property-advisor-vo", "style": "real-estate-premium", "brand": "_demo-realestate", "components": ["captions"], "preview": { "sample": "real-estate__real-estate-walkthrough-short" } },
+        { "type": "real-estate-walkthrough-long", "script_style": "guided-tour-host", "template": "brand-film-wide", "components": ["bf-place", "bf-chapter", "bf-camera", "bf-brandcard"], "preview": { "example": "brand-film-wide" } },
+        { "type": "interior-reveal-short", "script_style": "before-after", "components": [], "preview": {} }
+      ]
+    },
+    {
+      "id": "review",
+      "name": { "en": "Product reviews", "vi": "Review sản phẩm" },
+      "blurb": { "en": "Honest and specific: first look, what it does well, what it doesn't, a verdict. Numbers only when measured.", "vi": "Thật và cụ thể: mở hộp, điểm mạnh, điểm yếu, kết luận. Chỉ đưa số khi đã đo thật." },
+      "recipes": [
+        { "type": "product-comparison-short", "script_style": "honest-review", "hooks": ["unboxing-first-look", "choice-hook"], "components": [], "preview": {} },
+        { "type": "product-demo-long", "script_style": "honest-review", "story": "comparison-old-vs-new", "components": [], "preview": {} },
+        { "type": "product-showcase-macro", "script_style": "sensory-asmr", "components": [], "preview": {} }
+      ]
+    },
+    {
+      "id": "construction",
+      "name": { "en": "Construction", "vi": "Xây dựng & công trình" },
+      "blurb": { "en": "Prove capability with real work: scale, process, milestones and the finished result.", "vi": "Chứng minh năng lực bằng công việc thật: quy mô, quy trình, cột mốc và kết quả hoàn thiện." },
+      "recipes": [
+        { "type": "construction-milestone-short", "script_style": "story-with-turn", "template": "doc-concrete-short", "mode": "nang-luong", "components": ["hook", "stat", "captions", "endcard"], "preview": { "demo": "hook" } },
+        { "type": "construction-handover-long", "script_style": "story-with-turn", "template": "brand-film-wide", "components": ["bf-chapter", "bf-stat", "bf-interview", "bf-brandcard"], "preview": { "demo": "bf-chapter" } },
+        { "type": "construction-timelapse-short", "script_style": "text-only-music", "components": [], "preview": {} }
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "name": { "en": "Manufacturing & factories", "vi": "Sản xuất & nhà máy" },
+      "blurb": { "en": "Show the line, the people and the checks: process steps, capacity, quality.", "vi": "Cho thấy dây chuyền, con người và khâu kiểm tra: từng bước, công suất, chất lượng." },
+      "recipes": [
+        { "type": "production-process-short", "script_style": "sensory-asmr", "components": [], "preview": {} },
+        { "type": "factory-tour-long", "script_style": "guided-tour-host", "template": "brand-film-wide", "components": ["bf-place", "bf-camera", "bf-stat", "bf-hiddencut"], "preview": { "demo": "bf-place" } }
+      ]
+    },
+    {
+      "id": "corporate",
+      "name": { "en": "Corporate & brand", "vi": "Doanh nghiệp & thương hiệu" },
+      "blurb": { "en": "Calm and credible: who you are, what you have done, the people behind it.", "vi": "Điềm tĩnh, đáng tin: bạn là ai, đã làm được gì, con người phía sau." },
+      "recipes": [
+        { "type": "company-profile-long", "script_style": "story-with-turn", "template": "brand-film-wide", "components": ["bf-brandcard", "bf-chapter", "bf-quote", "bf-stat"], "preview": { "example": "brand-film-wide" } },
+        { "type": "company-profile-short", "script_style": "story-with-turn", "template": "doc-concrete-short", "mode": "chac-chan", "components": ["hook", "stat", "lower", "endcard"], "preview": { "demo": "hook" } },
+        { "type": "leadership-message", "script_style": "expert-explainer", "template": "brand-film-wide", "components": ["bf-interview", "bf-captions", "bf-quote"], "preview": { "demo": "bf-interview" } }
+      ]
+    },
+    {
+      "id": "recruitment",
+      "name": { "en": "Recruitment & employer brand", "vi": "Tuyển dụng & văn hóa" },
+      "blurb": { "en": "Real people, real days: the job, the team, the growth, how to apply.", "vi": "Người thật, ngày làm việc thật: công việc, đồng đội, cơ hội phát triển, cách ứng tuyển." },
+      "recipes": [
+        { "type": "recruitment-short", "script_style": "day-in-the-life", "components": [], "preview": {} },
+        { "type": "day-in-the-life-short", "script_style": "day-in-the-life", "template": "doc-concrete-short", "mode": "nang-luong", "components": ["title", "lower", "captions", "endcard"], "preview": { "demo": "title" } },
+        { "type": "employer-brand-long", "script_style": "customer-voice", "template": "brand-film-wide", "components": ["bf-interview", "bf-chapter", "bf-quote", "bf-brandcard"], "preview": { "demo": "bf-quote" } }
+      ]
+    },
+    {
+      "id": "events",
+      "name": { "en": "Events", "vi": "Sự kiện" },
+      "blurb": { "en": "Energy and scale: the peak moment first, the crowd, the highlights, the date of the next one.", "vi": "Năng lượng và quy mô: khoảnh khắc đỉnh trước, khán giả, điểm nhấn, hẹn lần sau." },
+      "recipes": [
+        { "type": "event-recap-short", "script_style": "text-only-music", "components": [], "preview": {} },
+        { "type": "event-invitation-teaser", "script_style": "text-only-music", "components": [], "preview": {} },
+        { "type": "ceremony-signing-short", "script_style": "news-first", "template": "doc-concrete-short", "mode": "chac-chan", "components": ["title", "lower", "captions", "endcard"], "preview": { "demo": "title" } }
+      ]
+    },
+    {
+      "id": "fnb",
+      "name": { "en": "Food & beverage", "vi": "Ẩm thực & đồ uống" },
+      "blurb": { "en": "Close-ups, texture and sound: the dish, how it's made, the place, the address.", "vi": "Cận cảnh, chất liệu, âm thanh: món ăn, cách làm, không gian quán, địa chỉ." },
+      "recipes": [
+        { "type": "fnb-menu-short", "script_style": "sensory-asmr", "components": [], "preview": {} },
+        { "type": "fnb-venue-long", "script_style": "behind-the-scenes", "template": "brand-film-wide", "components": ["bf-place", "bf-camera", "bf-dissolve", "bf-brandcard"], "preview": { "demo": "bf-dissolve" } }
+      ]
+    },
+    {
+      "id": "hospitality",
+      "name": { "en": "Hotels & travel", "vi": "Khách sạn & du lịch" },
+      "blurb": { "en": "Make them want to be there: arrival, the room, the view, the experience, the booking.", "vi": "Khiến người xem muốn có mặt: lúc đến, phòng nghỉ, góc view, trải nghiệm, đặt phòng." },
+      "recipes": [
+        { "type": "hospitality-short", "script_style": "pov-first-person", "components": [], "preview": {} },
+        { "type": "hospitality-long", "script_style": "guided-tour-host", "template": "brand-film-wide", "components": ["bf-place", "bf-camera", "bf-quote", "bf-brandcard"], "preview": { "demo": "bf-camera" } }
+      ]
+    },
+    {
+      "id": "education",
+      "name": { "en": "Education & training", "vi": "Giáo dục & đào tạo" },
+      "blurb": { "en": "One idea at a time: the question, the steps, the takeaway, where to learn more.", "vi": "Mỗi lúc một ý: câu hỏi, các bước, điều rút ra, nơi học thêm." },
+      "recipes": [
+        { "type": "explainer-short", "script_style": "expert-explainer", "components": [], "preview": {} },
+        { "type": "education-course-promo-short", "script_style": "customer-voice", "components": [], "preview": {} },
+        { "type": "education-lesson-long", "script_style": "expert-explainer", "components": [], "preview": {} }
+      ]
+    },
+    {
+      "id": "health-beauty",
+      "name": { "en": "Health & beauty", "vi": "Sức khỏe & làm đẹp" },
+      "blurb": { "en": "Clean and reassuring: the space, the treatment, the expert, a real customer's words. No made-up results.", "vi": "Sạch sẽ, an tâm: không gian, liệu trình, chuyên gia, lời khách thật. Không bịa kết quả." },
+      "recipes": [
+        { "type": "clinic-spa-short", "script_style": "myth-bust", "components": [], "preview": {} },
+        { "type": "testimonial-short", "script_style": "customer-voice", "template": "doc-concrete-short", "mode": "chac-chan", "components": ["word", "lower", "endcard"], "preview": { "demo": "word" } }
+      ]
+    },
+    {
+      "id": "experts",
+      "name": { "en": "Experts & creators", "vi": "Chuyên gia & người sáng tạo" },
+      "blurb": { "en": "A person talking to camera, cut tight: one tip per video, punchy captions, a reason to follow.", "vi": "Người nói trước camera, cắt gọn: mỗi video một mẹo, phụ đề nổi bật, lý do để theo dõi." },
+      "recipes": [
+        { "type": "talking-head-tips-short", "script_style": "expert-explainer", "components": [], "preview": {} },
+        { "type": "faq-short", "script_style": "expert-explainer", "template": "doc-concrete-short", "mode": "chac-chan", "components": ["word", "captions", "lower", "endcard"], "preview": { "demo": "word" } },
+        { "type": "talking-head-long", "script_style": "listicle", "template": "brand-film-wide", "components": ["bf-interview", "bf-chapter", "bf-captions"], "preview": { "demo": "bf-captions" } }
+      ]
+    }
+  ]
+}

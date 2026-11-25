@@ -1,0 +1,31 @@
+{
+  "name": "Kavio",
+  "_note": "FICTIONAL brand for demos (catalog, industry videos) – invented name, every detail is fake; never use it in a real video (DAT-04).",
+  "colors": {
+    "primary": "#3a5a78",
+    "secondary": "#64748b",
+    "ink": "#ffffff",
+    "paper": "#f5f5f3",
+    "dark": "#14181d",
+    "textDark": "#1c2228"
+  },
+  "fonts": {
+    "display": "fonts/BeVietnamPro-Black.ttf",
+    "displayBold": "fonts/BeVietnamPro-ExtraBold.ttf",
+    "body": "fonts/BeVietnamPro-Medium.ttf"
+  },
+  "logo": "logo.en.png",
+  "logoMark": "logo-mark.png",
+  "contact": {
+    "company": "KAVIO|KAVIO STUDIO",
+    "address": "21 Kavio Street",
+    "phone": "0900 000 000",
+    "email": "hello@example.com"
+  },
+  "contactLabels": [
+    "ADDRESS",
+    "PHONE",
+    "EMAIL"
+  ],
+  "cta": "CONTACT US"
+}

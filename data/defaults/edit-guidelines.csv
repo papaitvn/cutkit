@@ -1,0 +1,15 @@
+id,area,scope,do,dont,severity,check,sources,confidence
+first-3s-value,structure,all,"Đưa giá trị (câu mở, hình mạnh nhất) vào 3 giây đầu; lời bắt đầu trước 0,8 s.","Mở bằng logo, lời chào, tên thương hiệu.",high,edit_check VIS-11; script_check SCR-02,"TikTok Creative Codes (value in first seconds, 9:16, safe zone); refs 16/16 with speech start ≤ 0.82 s",high
+vertical-9x16,framing,all,"Khung 1080×1920, cảnh phủ kín khung, tâm khung vào chủ thể.",Ảnh nhỏ giữa nền mờ cả phim.,high,review.py blurred-fill,"TikTok Creative Codes (value in first seconds, 9:16, safe zone)",high
+captions-on,captions,all,"Bật phụ đề cụm theo nghĩa (người xem tắt tiếng), trừ đoạn có thẻ nói đúng chữ đó.",Phụ đề và thẻ cùng nói một chữ; phụ đề nhỏ là nơi duy nhất mang thông tin.,high,edit_check,"TikTok Creative Codes (value in first seconds, 9:16, safe zone); refs: sparse text loses muted viewers (3/3 household)",high
+safe-zone,text,all,"Chữ trong y 168–1330, cách mép trái / phải ≥ 100 px.","Chữ dưới thanh tác vụ, sát cột nút bên phải.",high,validate VIS-06,"TikTok Creative Codes (value in first seconds, 9:16, safe zone)",high
+one-idea-per-card,text,all,Một ý mỗi thẻ; thẻ hiện đúng lúc ý được nói.,Thẻ đặt đều theo đồng hồ; một câu dài chia nhiều thẻ.,medium,Duyệt,"plan WP8 defaults (platform guidance + editors' guides, 2026-11-18)",medium
+specific-cta,structure,all,"Kết bằng một lời kêu gọi cụ thể (làm gì, ở đâu) + liên hệ thật.",«Liên hệ ngay» trơn; kết không có bước tiếp.,high,script_check SCR-06,YouTube Shorts ABCD; refs: 11/22 no closing graphic,high
+contrast-4-5,text,all,"Tương phản chữ / nền ≥ 4,5:1 đo trên khung; thiếu thì có nền đỡ.",Chữ nhạt trên nền nhạt.,high,qa.py contrast,WCAG; refs 1/4 beauty,high
+no-invented-facts,dat01,all,"Mọi số, tên, năm trên màn hình có trong lời đọc / đề bài / thương hiệu / dự án.","Bịa năm, %, số tầng, tên người.",critical,edit_check DAT-01,RULES DAT-01,high
+cover-transitions-at-sections,transitions,all,Chuyển cảnh phủ chỉ ở chỗ đổi phần; trong một phần cắt thẳng.,Chuyển cảnh ở mọi cú cắt; whoosh mọi cú cắt.,medium,edit_check VIS-10,refs: hard cuts 19/22,medium
+visible-change-10s,pacing,all,"Một thay đổi nhìn thấy (cắt, thẻ, chuyển động máy) ít nhất mỗi 10 s.",Cảnh đứng 10 s không đổi gì.,high,edit_check VIS-10,refs: long holds called out as weakness in 14 industries,high
+printed-bands-out,framing,all,Cắt dải chữ / logo / liên hệ in sẵn khỏi ảnh trước khi dựng.,Để hai lớp logo hoặc chữ in sẵn sau thẻ.,high,Duyệt + ingest --still-crop-bottom,owner feedback (compose trial),high
+plain-numbering,text,all,Số thứ tự kèm danh từ («Bước 1»).,"«01», «1/3» trơn.",medium,edit_check VIS-09,RULES VIS-09,high
+end-card-hold,structure,all,"Khung kết giữ ≥ 1,5 s (đủ đọc tên + địa chỉ).","Khung kết 1,4 s.",medium,edit_check reading time,refs 1/4 F&B,medium
+motion-graphics,visuals,all,"Tự vẽ hình minh hoạ động (compose/mg/*.html, {""comp"": ""mg""}) ở câu nói tới thứ cảnh quay không cho thấy – theo ngân sách và bảng dấu hiệu của hệ dựng.","Không vẽ gì khi lời nói về bản vẽ / quy trình / tiến độ; hoặc vẽ quá ngân sách, vẽ thứ cảnh quay đã cho thấy.",high,edit_check VIS-12,"Owner request 2026-11-18",medium

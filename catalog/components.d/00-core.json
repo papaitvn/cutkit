@@ -1,0 +1,923 @@
+{
+  "_doc": "Danh mục thành phần cutkit. scripts/demo.py dựng mỗi thành phần × engine/style × ngôn ngữ thành catalog/demos/<key>__<engine>[-<style>]__<en|vi>.mp4 (+ .jpg). Mọi chữ mẫu là token \"$<khóa>\" tra trong catalog/demo-text.json (một bảng theo ngôn ngữ, RULES #8). Nền, chữ, logo đều là MẪU trung tính (RULES #7) – không bao giờ cắt từ video khách. Thành phần mới: thêm một mục ở đây + khóa chữ cho CẢ en và vi trong demo-text.json, rồi chạy demo.py --only <key>.",
+  "_fragment": "fragment = phần plan.json tối thiểu (giây tuyệt đối, px trên khung 1080x1920 trừ khi format ngang). Shot src dạng '@a' → demo-assets/a_v.mp4 (dọc) hoặc a_h.mp4 (ngang): a CẢNH A xanh lạnh, b CẢNH B cát ấm, c CẢNH C xanh rêu, o VẬT THỂ (khối hộp, tọa độ ở demo-assets/objects.json), m CHUYỂN ĐỘNG (khối hộp chạy ngang qua lại – cho dừng hình). 'speech': mã câu mẫu trong 'samples' → words + captionGroups giả lập (demo không có tiếng). overrides.<engine> ghi đè (gộp sâu) lên fragment cho engine đó; poster = giây lấy ảnh đại diện.",
+  "samples": {
+    "s1": {
+      "start": 0.35,
+      "groups": "$speech.s1"
+    },
+    "s2": {
+      "start": 0.3,
+      "groups": "$speech.s2"
+    },
+    "s3": {
+      "start": 0.3,
+      "groups": "$speech.s3"
+    },
+    "ck1": {
+      "start": 0.3,
+      "groups": "$speech.ck1"
+    }
+  },
+  "components": [
+    {
+      "key": "hook",
+      "name": "Câu mở đầu",
+      "group": "Chữ",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "3 giây đầu video: một câu hỏi/khẳng định lớn để giữ người xem.",
+      "say": "Mở đầu bằng câu \"ĐỔ BÊ TÔNG ĐÚNG KỸ THUẬT\" thật lớn, chữ nhấn màu thương hiệu.",
+      "notes": "Remotion: chữ làm cửa sổ nhìn xuyên vào cảnh rồi 'nổ' chiếm khung (cần ≥56 khung trước lúc nổ). *…* = chữ nhấn.",
+      "poster": 2.4,
+      "fragment": {
+        "duration": 5.0,
+        "shots": [
+          {
+            "id": "a1",
+            "src": "@a",
+            "start": 0,
+            "dur": 5.0,
+            "move": "in"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "hook",
+            "start": 0,
+            "dur": 4.0,
+            "props": {
+              "lines": [
+                "$hook.l1",
+                "$hook.l2"
+              ],
+              "sub": "$hook.sub"
+            }
+          }
+        ]
+      },
+      "overrides": {
+        "remotion": {
+          "poster": 1.6
+        }
+      }
+    },
+    {
+      "key": "title",
+      "name": "Tiêu đề phần",
+      "group": "Chữ",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Mở một phần/chương mới (01, 02…) trong video có nhiều ý.",
+      "say": "Mỗi phần có tiêu đề đánh số, ví dụ \"01 CHUẨN BỊ\".",
+      "notes": "Remotion: tiêu đề lớn giữa khung rồi thu nhỏ bay lên góc trái thành nhãn tới hết phần (≥70 khung, ≤3 từ).",
+      "poster": 0.9,
+      "fragment": {
+        "duration": 4.0,
+        "shots": [
+          {
+            "id": "c1",
+            "src": "@c",
+            "start": 0,
+            "dur": 4.0,
+            "move": "in"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "title",
+            "start": 0.2,
+            "dur": 3.6,
+            "props": {
+              "num": "01",
+              "text": "$title.text",
+              "sub": "$title.sub"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "captions",
+      "name": "Phụ đề",
+      "group": "Chữ",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Mọi video có lời: phụ đề ngắt theo cụm nghĩa, 2–4 chữ một cụm.",
+      "say": "Thêm phụ đề theo cụm nghĩa, nhấn màu chữ \"dễ đọc\".",
+      "notes": "Cụm do người/agent viết (captions.py --phrases), bộ dựng không tự chia lại. Cụm có emph → màu chính. Demo: lời giả lập, không có tiếng.",
+      "poster": 2.3,
+      "fragment": {
+        "duration": 5.0,
+        "speech": "s1",
+        "shots": [
+          {
+            "id": "c1",
+            "src": "@c",
+            "start": 0,
+            "dur": 5.0,
+            "move": "in"
+          }
+        ],
+        "overlays": []
+      }
+    },
+    {
+      "key": "checklist",
+      "name": "Danh sách ý",
+      "group": "Thông tin",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Liệt kê 2–4 bước/ý, mỗi ý hiện đúng lúc được nói tới.",
+      "say": "Hiện danh sách 3 bước, mỗi bước hiện khi giọng đọc nhắc tới.",
+      "notes": "Remotion: từng mục hiện ở góc dưới trái, mục sau thay mục trước, không vẽ tiêu đề.",
+      "poster": 3.0,
+      "fragment": {
+        "duration": 4.0,
+        "shots": [
+          {
+            "id": "a1",
+            "src": "@a",
+            "start": 0,
+            "dur": 4.0,
+            "move": "in"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "checklist",
+            "start": 0.3,
+            "dur": 3.6,
+            "props": {
+              "items": [
+                {
+                  "text": "$checklist.1",
+                  "at": 0.5
+                },
+                {
+                  "text": "$checklist.2",
+                  "at": 1.6
+                },
+                {
+                  "text": "$checklist.3",
+                  "at": 2.7
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "overrides": {}
+    },
+    {
+      "key": "callout",
+      "name": "Chú thích vật thể",
+      "group": "Chỉ dẫn",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Gọi tên một vật cụ thể đang thấy trong cảnh.",
+      "say": "Chú thích \"CỐT THÉP – ĐÃ KIỂM TRA\" ngay cạnh cốt thép trong cảnh.",
+      "notes": "Tọa độ target/anchor lấy từ ảnh lưới (ingest.py --grid). Remotion: chỉ chữ, không đường chỉ dẫn.",
+      "poster": 2.2,
+      "fragment": {
+        "duration": 3.5,
+        "shots": [
+          {
+            "id": "o1",
+            "src": "@o",
+            "start": 0,
+            "dur": 3.5,
+            "move": "still"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "callout",
+            "start": 0.3,
+            "dur": 3.0,
+            "props": {
+              "text": "$callout.text",
+              "sub": "$callout.sub",
+              "idx": "A.01",
+              "target": [
+                600,
+                800
+              ],
+              "anchor": [
+                640,
+                470
+              ],
+              "side": "right"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "stat",
+      "name": "Số liệu",
+      "group": "Thông tin",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Một con số THẬT do khách cung cấp (diện tích, năm, số công trình…).",
+      "say": "Hiện số 120 m² thật lớn khi nói tới diện tích.",
+      "notes": "Chỉ số thật – không bịa. Remotion: số đứng yên (không đếm). Demo dùng số mẫu.",
+      "poster": 2.5,
+      "fragment": {
+        "duration": 3.5,
+        "shots": [
+          {
+            "id": "c1",
+            "src": "@c",
+            "start": 0,
+            "dur": 3.5,
+            "move": "in"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "stat",
+            "start": 0.3,
+            "dur": 3.0,
+            "props": {
+              "value": 120,
+              "unit": "m²",
+              "label": "$stat.label"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "tags",
+      "name": "Chồng nhãn",
+      "group": "Thông tin",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Nhấn 2–3 từ khóa ngắn chồng lên nhau theo lời nói.",
+      "say": "Chồng 3 nhãn \"ĐÚNG HẠN / RÕ RÀNG / TẬN TÂM\" lần lượt theo lời.",
+      "notes": "Mỗi nhãn hiện ở mốc 'at', xếp dọc từ 'top', tắt cùng lúc.",
+      "poster": 2.6,
+      "fragment": {
+        "duration": 3.5,
+        "shots": [
+          {
+            "id": "c1",
+            "src": "@c",
+            "start": 0,
+            "dur": 3.5,
+            "move": "in"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "tags",
+            "start": 0.3,
+            "dur": 3.0,
+            "props": {
+              "items": [
+                {
+                  "text": "$tags.1",
+                  "at": 0.4
+                },
+                {
+                  "text": "$tags.2",
+                  "at": 1.1
+                },
+                {
+                  "text": "$tags.3",
+                  "at": 1.8
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "lower",
+      "name": "Tên người nói",
+      "group": "Thông tin",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Giới thiệu người đang nói trước camera (tên + chức danh thật).",
+      "say": "Ghi tên và chức danh của anh kỹ sư ở góc dưới khi anh ấy nói.",
+      "notes": "Không bịa tên/chức danh. Góc dưới trái, trên vùng phụ đề.",
+      "poster": 2.0,
+      "fragment": {
+        "duration": 3.5,
+        "shots": [
+          {
+            "id": "a1",
+            "src": "@a",
+            "start": 0,
+            "dur": 3.5,
+            "move": "in"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "lower",
+            "start": 0.3,
+            "dur": 3.0,
+            "props": {
+              "name": "$lower.name",
+              "role": "$lower.role"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "word",
+      "name": "Khẩu hiệu",
+      "group": "Chữ",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Câu chốt/khẩu hiệu gần cuối video, 1–2 vế lớn giữa khung.",
+      "say": "Chốt bằng khẩu hiệu hai vế \"CHẤT LƯỢNG / TẬN TÂM\".",
+      "notes": "Mỗi dòng hiện ở 'at', 'sub' màu thương hiệu.",
+      "poster": 3.0,
+      "fragment": {
+        "duration": 4.0,
+        "shots": [
+          {
+            "id": "c1",
+            "src": "@c",
+            "start": 0,
+            "dur": 4.0,
+            "move": "in"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "word",
+            "start": 0.2,
+            "dur": 3.7,
+            "props": {
+              "lines": [
+                {
+                  "text": "$word.1",
+                  "sub": "$word.1sub",
+                  "at": 0.4
+                },
+                {
+                  "text": "$word.2",
+                  "sub": "$word.2sub",
+                  "at": 2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "endcard",
+      "name": "Khung kết",
+      "group": "Nhận diện",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Cuối video: logo, lời kêu gọi, hotline, địa chỉ, email (lấy từ brand.json).",
+      "say": "Kết bằng khung logo và \"GỌI NGAY\" kèm số điện thoại.",
+      "notes": "Remotion: tường tối, đèn rọi lắc rồi mở sáng toàn tường (≥2,5 s sáng đủ). Demo dùng liên hệ giả.",
+      "poster": 5.4,
+      "fragment": {
+        "duration": 6.2,
+        "shots": [
+          {
+            "id": "a1",
+            "src": "@a",
+            "start": 0,
+            "dur": 1.2,
+            "move": "in"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "endcard",
+            "start": 1.2,
+            "dur": 5.0,
+            "props": {
+              "cta": "$endcard.cta",
+              "transitionIn": "dip"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "punch",
+      "name": "Giật zoom",
+      "group": "Chuyển động máy",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Nhấn mạnh một chi tiết: nhảy cắt phóng to theo nhịp.",
+      "say": "Ở cảnh khối hộp, giật zoom 2 lần vào khối theo nhịp nhạc.",
+      "notes": "move \"punch\". Remotion: nhảy cắt 1→1.5→2.25 tại punchAt (mặc định 1/3, 2/3), tâm = focus.",
+      "poster": 2.8,
+      "fragment": {
+        "duration": 3.6,
+        "shots": [
+          {
+            "id": "o1",
+            "src": "@o",
+            "start": 0,
+            "dur": 3.6,
+            "move": "punch",
+            "focus": [
+              540,
+              900
+            ]
+          }
+        ],
+        "overlays": []
+      },
+      "overrides": {}
+    },
+    {
+      "key": "freeze",
+      "name": "Dừng hình",
+      "group": "Chuyển động máy",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Dừng hình một khoảnh khắc (≥1,5 s) để nhấn, có chớp màn trập.",
+      "say": "Dừng hình ở khoảnh khắc khối hộp, chớp nhẹ rồi chạy tiếp.",
+      "notes": "Chỉ Remotion (≥45 khung). Demo: khối hộp chạy ngang (cảnh m) dừng hình giữa đường chạy.",
+      "poster": 1.9,
+      "fragment": {
+        "duration": 4.6,
+        "shots": [
+          {
+            "id": "m1",
+            "src": "@m",
+            "start": 0,
+            "dur": 4.6,
+            "move": "still"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "freeze",
+            "start": 1.8,
+            "dur": 1.6,
+            "props": {
+              "shot": "m1",
+              "flash": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "whip",
+      "name": "Lia máy",
+      "group": "Chuyển cảnh",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Chuyển cảnh nhanh, có năng lượng, giữa hai cảnh cùng chủ đề.",
+      "say": "Chuyển từ cảnh A sang cảnh B bằng cú lia máy.",
+      "notes": "transitionIn \"whip\". Remotion: lia máy phanh gấp (cảnh trước ≥20 khung, cảnh đáp ≥40 khung).",
+      "poster": 2.0,
+      "fragment": {
+        "duration": 4.0,
+        "shots": [
+          {
+            "id": "a1",
+            "src": "@a",
+            "start": 0,
+            "dur": 2.0,
+            "move": "in"
+          },
+          {
+            "id": "b1",
+            "src": "@b",
+            "start": 2.0,
+            "dur": 2.0,
+            "move": "in",
+            "transitionIn": "whip"
+          }
+        ],
+        "overlays": []
+      },
+      "overrides": {
+        "remotion": {
+          "poster": 2.2
+        }
+      }
+    },
+    {
+      "key": "leak",
+      "name": "Loé sáng",
+      "group": "Chuyển cảnh",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Chuyển cảnh ấm, cảm xúc (tối đa 2 hiệu ứng ánh sáng mỗi phim).",
+      "say": "Chuyển sang cảnh B bằng vệt loé sáng cam.",
+      "notes": "transitionIn \"leak\". Remotion: loé sáng cam, cắt ở đỉnh.",
+      "poster": 2.0,
+      "fragment": {
+        "duration": 4.0,
+        "shots": [
+          {
+            "id": "a1",
+            "src": "@a",
+            "start": 0,
+            "dur": 2.0,
+            "move": "in"
+          },
+          {
+            "id": "b1",
+            "src": "@b",
+            "start": 2.0,
+            "dur": 2.0,
+            "move": "in",
+            "transitionIn": "leak"
+          }
+        ],
+        "overlays": []
+      },
+      "overrides": {
+        "remotion": {
+          "poster": 1.93
+        }
+      }
+    },
+    {
+      "key": "wipe",
+      "name": "Quét mở",
+      "group": "Chuyển cảnh",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Chuyển phần rõ ràng: cảnh mới quét mở từ trái sang.",
+      "say": "Chuyển sang phần 2 bằng hiệu ứng quét.",
+      "notes": "transitionIn \"wipe\": cảnh mới bắt đầu sớm 0,5 s và quét mở xong đúng 'start' (src phải dư 0,5 s).",
+      "poster": 1.75,
+      "fragment": {
+        "duration": 4.0,
+        "shots": [
+          {
+            "id": "a1",
+            "src": "@a",
+            "start": 0,
+            "dur": 2.0,
+            "move": "in"
+          },
+          {
+            "id": "b1",
+            "src": "@b",
+            "start": 2.0,
+            "dur": 2.0,
+            "move": "in",
+            "transitionIn": "wipe"
+          }
+        ],
+        "overlays": []
+      },
+      "overrides": {
+        "remotion": {
+          "poster": 1.65
+        }
+      }
+    },
+    {
+      "key": "flash",
+      "name": "Chớp trắng",
+      "group": "Chuyển cảnh",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Cú chuyển mạnh, đập vào nhịp (dùng tiết kiệm).",
+      "say": "Chớp trắng khi chuyển sang cảnh B.",
+      "notes": "transitionIn \"flash\". Remotion: loé trắng ấm 10 khung (tính vào giới hạn 3 cú đập toàn khung).",
+      "poster": 2.0,
+      "fragment": {
+        "duration": 4.0,
+        "shots": [
+          {
+            "id": "a1",
+            "src": "@a",
+            "start": 0,
+            "dur": 2.0,
+            "move": "in"
+          },
+          {
+            "id": "b1",
+            "src": "@b",
+            "start": 2.0,
+            "dur": 2.0,
+            "move": "in",
+            "transitionIn": "flash"
+          }
+        ],
+        "overlays": []
+      },
+      "overrides": {
+        "remotion": {
+          "poster": 2.0
+        }
+      }
+    },
+    {
+      "key": "blur",
+      "name": "Tan qua nhoè",
+      "group": "Chuyển cảnh",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Chuyển cảnh êm, sang trọng.",
+      "say": "Chuyển cảnh mềm bằng nhoè mờ.",
+      "notes": "transitionIn \"blur\". Remotion: tan qua nhoè 10 khung.",
+      "poster": 2.0,
+      "fragment": {
+        "duration": 4.0,
+        "shots": [
+          {
+            "id": "a1",
+            "src": "@a",
+            "start": 0,
+            "dur": 2.0,
+            "move": "in"
+          },
+          {
+            "id": "b1",
+            "src": "@b",
+            "start": 2.0,
+            "dur": 2.0,
+            "move": "in",
+            "transitionIn": "blur"
+          }
+        ],
+        "overlays": []
+      },
+      "overrides": {
+        "remotion": {
+          "poster": 2.2
+        }
+      }
+    },
+    {
+      "key": "dip",
+      "name": "Về đen",
+      "group": "Chuyển cảnh",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Ngắt giữa hai phần/ý lớn, tạo khoảng nghỉ.",
+      "say": "Giữa hai phần thì tối nhanh về đen rồi mở lại.",
+      "notes": "transitionIn \"dip\". Remotion: về đen 6+8 khung.",
+      "poster": 1.95,
+      "fragment": {
+        "duration": 4.0,
+        "shots": [
+          {
+            "id": "a1",
+            "src": "@a",
+            "start": 0,
+            "dur": 2.0,
+            "move": "in"
+          },
+          {
+            "id": "b1",
+            "src": "@b",
+            "start": 2.0,
+            "dur": 2.0,
+            "move": "in",
+            "transitionIn": "dip"
+          }
+        ],
+        "overlays": []
+      },
+      "overrides": {
+        "remotion": {
+          "poster": 2.17
+        }
+      }
+    },
+    {
+      "key": "punchcut",
+      "name": "Cắt giật vào",
+      "group": "Chuyển cảnh",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Cắt thẳng nhưng có lực: cảnh mới giật từ to về chuẩn.",
+      "say": "Cắt sang cảnh B có giật nhẹ.",
+      "notes": "transitionIn \"punch\". Remotion: cắt vào 1.08→1 trong 8 khung.",
+      "poster": 2.1,
+      "fragment": {
+        "duration": 4.0,
+        "shots": [
+          {
+            "id": "a1",
+            "src": "@a",
+            "start": 0,
+            "dur": 2.0,
+            "move": "in"
+          },
+          {
+            "id": "b1",
+            "src": "@b",
+            "start": 2.0,
+            "dur": 2.0,
+            "move": "still",
+            "transitionIn": "punch"
+          }
+        ],
+        "overlays": []
+      }
+    },
+    {
+      "key": "in",
+      "name": "Đẩy máy vào",
+      "group": "Chuyển động máy",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Mặc định cho hầu hết cảnh: máy từ từ tiến vào chủ thể.",
+      "say": "Cảnh khối hộp cho máy từ từ đẩy vào.",
+      "notes": "move \"in\" (\"auto\" = in). Remotion: biên độ moveAmount (mặc định nhỏ, kiểu tài liệu).06, năng lượng 1.02→1.12, sang trọng 1→1.04 êm.",
+      "poster": 3.5,
+      "fragment": {
+        "duration": 4.0,
+        "shots": [
+          {
+            "id": "o1",
+            "src": "@o",
+            "start": 0,
+            "dur": 4.0,
+            "move": "in",
+            "focus": [
+              540,
+              900
+            ]
+          }
+        ],
+        "overlays": []
+      }
+    },
+    {
+      "key": "out",
+      "name": "Lùi máy ra",
+      "group": "Chuyển động máy",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Mở rộng bối cảnh: từ chi tiết lùi ra toàn cảnh.",
+      "say": "Cảnh cuối cho máy lùi ra để thấy toàn cảnh.",
+      "notes": "move \"out\" – ngược của in.",
+      "poster": 0.5,
+      "fragment": {
+        "duration": 4.0,
+        "shots": [
+          {
+            "id": "o1",
+            "src": "@o",
+            "start": 0,
+            "dur": 4.0,
+            "move": "out",
+            "focus": [
+              540,
+              900
+            ]
+          }
+        ],
+        "overlays": []
+      }
+    },
+    {
+      "key": "landscape",
+      "name": "Khổ ngang",
+      "group": "Phong cách",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "use": "Video dài ngang 1920x1080 (YouTube, màn hình): cùng plan, bố cục lại theo chiều rộng.",
+      "say": "Làm thêm bản ngang 16:9 cho YouTube.",
+      "notes": "format 1920x1080. Remotion bố cục lại thật.",
+      "poster": 3.6,
+      "fragment": {
+        "format": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 30
+        },
+        "duration": 5.0,
+        "speech": "s3",
+        "shots": [
+          {
+            "id": "a1",
+            "src": "@a",
+            "start": 0,
+            "dur": 2.5,
+            "move": "in"
+          },
+          {
+            "id": "o1",
+            "src": "@o",
+            "start": 2.5,
+            "dur": 2.5,
+            "move": "in",
+            "transitionIn": "dip"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "title",
+            "start": 0.1,
+            "dur": 2.4,
+            "props": {
+              "num": "01",
+              "text": "$landscape.title",
+              "sub": "$landscape.sub"
+            }
+          },
+          {
+            "type": "callout",
+            "start": 2.8,
+            "dur": 2.0,
+            "props": {
+              "text": "$callout.text",
+              "sub": "$callout.sub",
+              "idx": "A.01",
+              "target": [
+                1010,
+                470
+              ],
+              "anchor": [
+                1300,
+                300
+              ],
+              "side": "right"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "notDemoed": [
+    {
+      "key": "still",
+      "why": "move \"still\" = cảnh đứng yên, không có chuyển động riêng để xem; cảnh nền trong mọi demo khác đã thể hiện."
+    }
+  ]
+}

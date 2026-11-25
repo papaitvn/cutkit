@@ -1,0 +1,38 @@
+{
+  "name": "Aurelle Residences",
+  "_note": "Thương hiệu HƯ CẤU cho demo (catalog, video theo ngành) – tên tự đặt, mọi thông tin là giả; không dùng cho video thật (DAT-04).",
+  "colors": {
+    "primary": "#7a5b3a",
+    "secondary": "#a89279",
+    "ink": "#fbf8f2",
+    "paper": "#f3eee6",
+    "dark": "#1d1c1a",
+    "textDark": "#24211d"
+  },
+  "fonts": {
+    "display": "fonts/CormorantGaramond[wght].ttf",
+    "displayBold": "fonts/CormorantGaramond[wght].ttf",
+    "body": "fonts/Montserrat[wght].ttf",
+    "bodyBold": "fonts/Montserrat[wght].ttf"
+  },
+  "logo": "logo.png",
+  "logoMark": "logo-mark.png",
+  "contact": {
+    "company": "AURELLE RESIDENCES|BỘ SƯU TẬP CĂN HỘ",
+    "address": "Số 12 Đường Linden",
+    "phone": "0900 000 000",
+    "email": "lienhe@vidu.vn"
+  },
+  "contactLabels": [
+    "ĐỊA CHỈ",
+    "HOTLINE",
+    "EMAIL"
+  ],
+  "cta": "ĐẶT LỊCH THAM QUAN",
+  "tagline": "Không gian sống tinh tế",
+  "industries": [
+    "real-estate"
+  ],
+  "style": "real-estate-premium",
+  "typography": "cormorant-montserrat"
+}

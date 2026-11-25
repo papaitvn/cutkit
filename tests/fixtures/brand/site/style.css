@@ -1,0 +1,6 @@
+/* FICTIONAL sample brand (Cutkit tests) */
+:root { --brand-primary: #1f6f5c; --brand-accent: #e0a526; --text-color: #1b2421; --bg-light: #f6f4ef; }
+body { font-family: "Be Vietnam Pro", Arial, sans-serif; color: var(--text-color); background: #f6f4ef; }
+h1, h2 { font-family: 'Be Vietnam Pro', sans-serif; color: #1b2421; }
+.btn { background-color: #e0a526; color: #1b2421; border: 1px solid rgba(0, 0, 0, 0.1); }
+footer { background: #10201b; color: #ffffff; }

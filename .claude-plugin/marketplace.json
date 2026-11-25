@@ -1,0 +1,31 @@
+{
+  "name": "cutkit",
+  "owner": {
+    "name": "papaitvn"
+  },
+  "metadata": {
+    "description": "Cutkit – Vietnamese-first video editing toolkit for Claude Code",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "cutkit",
+      "source": "./",
+      "description": "Turn a folder of footage into a finished short (9:16) or long (16:9) video with voice-over, captions, motion, transitions and music, following a brand and a template.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Cutkit maintainers"
+      },
+      "keywords": [
+        "video",
+        "editing",
+        "remotion",
+        "hyperframes",
+        "captions",
+        "vietnamese"
+      ],
+      "category": "media",
+      "strict": false
+    }
+  ]
+}

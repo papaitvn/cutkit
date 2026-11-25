@@ -1,0 +1,43 @@
+{
+  "name": "Lollo Mart",
+  "_note": "FICTIONAL brand for demos (catalog, industry videos) – invented name, every detail is fake; never use it in a real video (DAT-04).",
+  "colors": {
+    "primary": "#d10f5a",
+    "secondary": "#ffd23f",
+    "ink": "#ffffff",
+    "paper": "#fff4e6",
+    "dark": "#1c0b33",
+    "textDark": "#1c0b33"
+  },
+  "fonts": {
+    "display": "fonts/Anton-Regular.ttf",
+    "displayBold": "fonts/Anton-Regular.ttf",
+    "body": "fonts/Inter[opsz,wght].ttf",
+    "bodyBold": "fonts/Inter[opsz,wght].ttf"
+  },
+  "logo": "logo.en.png",
+  "logoMark": "logo-mark.png",
+  "logos": {
+    "onDark": "logo-on-dark.en.png"
+  },
+  "contact": {
+    "company": "LOLLO MART|SWEETS & GROCERY",
+    "address": "8 Lollo Street",
+    "phone": "0900 000 000",
+    "email": "hello@example.com"
+  },
+  "contactLabels": [
+    "ADDRESS",
+    "PHONE",
+    "EMAIL"
+  ],
+  "cta": "VISIT THE SHOP",
+  "tagline": "New in every week",
+  "industries": [
+    "sales",
+    "retail",
+    "promo"
+  ],
+  "style": "promo-retail-offer",
+  "typography": "anton-inter-impact"
+}

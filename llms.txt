@@ -1,0 +1,56 @@
+# Cutkit
+
+> Agent toolkit that turns a folder of footage plus one sentence into a finished Vietnamese/English video (9:16 short or 16:9 film) with voice-over, captions, motion, transitions and music. Works in Claude Code, Codex and Antigravity. Start with AGENTS.md.
+
+## Agent docs
+- [AGENTS.md](AGENTS.md): agent contract – paths, env vars, command list, load limits, privacy
+- [SKILL.md](SKILL.md): the skill entry point (Vietnamese) – call `cutkit_next` (MCP) or `bin/cutkit next` and follow it
+- [docs/workflow-reference.md](docs/workflow-reference.md): the full step-by-step workflow (Vietnamese), for reference
+- [RULES.md](RULES.md): mandatory rulebook built from user reviews; read before every video
+- [RULES-CHANGELOG.md](RULES-CHANGELOG.md): history of rule changes
+
+## Scripting
+- [docs/scripting/GUIDE.md](docs/scripting/GUIDE.md): how an agent writes a Cutkit script – pick style → 3 hooks → beat sheet → write for the ear → read-aloud/time → script check (VI/EN good/bad examples)
+- [docs/scripting/RESEARCH.md](docs/scripting/RESEARCH.md): research behind the script rules (TikTok, Meta, YouTube ABCD, craft, Vietnamese conventions) with sources and evidence grading
+- [docs/scripting/EXAMPLES.md](docs/scripting/EXAMPLES.md): old vs new scripts for the retail and real-estate samples
+- [docs/scripting/REFERENCES.md](docs/scripting/REFERENCES.md): learn from reference videos the user likes (SCR-07) – add → analyze → notes → save; copyright rule (patterns only, media stays local)
+- [docs/scripting/real-estate-references.md](docs/scripting/real-estate-references.md): findings from 8 real-estate references + the Cutkit real-estate short recipe (script beats + editing spec)
+- [scripts/learn_ref.py](scripts/learn_ref.py): reference-video learner (yt-dlp/local file, ElevenLabs STT, scene cuts, contact sheets, audio facts)
+- [data/reference-patterns.csv](data/reference-patterns.csv): learned, paraphrased reference patterns (KB domain `refs`)
+- [scripts/script_check.py](scripts/script_check.py): script checker (SCR-02/03/05/06/07), also run by validate.py
+- [data/script-styles.csv](data/script-styles.csv), [data/script-cliches.csv](data/script-cliches.csv): narration modes and banned phrases
+
+## Voice-over
+- [scripts/voice.py](scripts/voice.py): ElevenLabs eleven_v3 narration – ONE continuous take in the script style's delivery (VO-05; storytelling by default), word times from with-timestamps, `--only sN` re-reads one bad line and splices it into the take, `--audition` (2 sentences × 3 voices), `--mode lines` only when really needed
+- [scripts/words.py](scripts/words.py): places takes on the timeline, derives per-line times from words (onsets refined on the audio) → timeline.json (`audioVoice` → plan.audio.voice)
+
+## Schemas
+- [PLAN_SCHEMA.md](PLAN_SCHEMA.md): plan.json, brand.json (v2), project.json, timeline.json contract; Brand → Project → Video inheritance
+- [data/SCHEMA.md](data/SCHEMA.md): knowledge-base CSV columns
+- [data/SOURCES.md](data/SOURCES.md): sources and licences for every knowledge-base row
+
+## Brand → Project → Video
+- [scripts/brand.py](scripts/brand.py): client brand – Q&A (`new`), import from logo/website/PDF (`import`, draft + sources), `check` (VIS-07 contrast, Vietnamese glyphs, logo), `card`, `approve`, `list`
+- [scripts/project.py](scripts/project.py): projects (`new`, `add-video`, `show`, `list`) and the brand → project → video resolver used by brainstorm/validate/render/voice
+
+## Templates
+- [templates/doc-concrete-short/TEMPLATE.md](templates/doc-concrete-short/TEMPLATE.md): default; Remotion cinematic documentary, 9:16 and 16:9
+- [templates/brand-film-wide/TEMPLATE.md](templates/brand-film-wide/TEMPLATE.md): Remotion long 16:9 brand film
+
+## Effect director (Remotion drafts)
+- [scripts/director.py](scripts/director.py): effect director for Remotion drafts (doc-concrete-short) – per-beat transition / camera / text from Cutkit's own vocabulary
+- [looks/README.md](looks/README.md): **looks – the creative core for vertical films (LOOK-01…05)**: what an industry look is, film.json (a film = a chain of full-frame scenes), how to write a scene, the `CK.*` kit
+- [scripts/look.py](scripts/look.py): pick a look for a brief (+ 2 clearly different ones, with poster sheets), list / show a look's scenes, build posters, check a look's contract
+- [scripts/film_check.py](scripts/film_check.py): checks a look-hf plan's film.json (coverage, scene variety, designed opening, DAT-01 numbers, captions); run by validate.py
+- [templates/look-hf/build.py](templates/look-hf/build.py): assembles film.json + a look into a HyperFrames project (one sub-composition per scene)
+- [data/industries-tiktok.json](data/industries-tiktok.json): TikTok Ads industry taxonomy (21 top-level, 237 second-level) – the one industry key
+- [data/defaults/](data/defaults/): public generic knowledge used when the private `pro/` folder is absent (edit systems, sentence roles, edit guidelines – read by learn_ref.py and the knowledge resolver)
+- [docs/open-split.md](docs/open-split.md): open-core boundary – what goes public, what stays private, what blocks publication
+
+## Optional
+- [README.md](README.md): human install instructions
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): third-party licences
+- docs/quality/REVIEW.md – look review before delivery (QA-02): scripts/review.py metrics vs reference videos + the 9-question visual check
+- scripts/preview.py – samples first (STO-05): 5–10 s voice + look samples → previews/options.json → choices.json (render gate)
+- scripts/choices_apply.py – STO-06: user effect choices → plan transform shared by previews and the full build (plan.applied.json)
+- scripts/music.py – music bed by mood (cinematic | gentle) via ElevenLabs Music

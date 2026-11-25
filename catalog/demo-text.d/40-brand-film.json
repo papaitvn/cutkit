@@ -1,0 +1,28 @@
+{
+  "vi": {
+    "bf.chapter.kicker": "CHƯƠNG HAI",
+    "bf.chapter.title": "CON NGƯỜI",
+    "bf.org": "Kavio",
+    "bf.quote.text": "Mỗi công trình|là một câu chuyện thật.",
+    "bf.quote.by": "Tên Người Nói",
+    "bf.quote.role": "Câu trích mẫu",
+    "bf.stat.context": "diện tích mẫu – thay bằng số liệu thật của khách",
+    "bf.stat.source": "Nguồn: số liệu mẫu",
+    "bf.place.region": "Auvergne-Rhône-Alpes · Pháp",
+    "bf.place.coords": "45,76° B · 4,86° Đ",
+    "bf.brand.tagline": "Dựng từ cảnh quay thật"
+  },
+  "en": {
+    "bf.chapter.kicker": "CHAPTER TWO",
+    "bf.chapter.title": "PEOPLE",
+    "bf.org": "Kavio",
+    "bf.quote.text": "Every site tells a story,|one real shot at a time.",
+    "bf.quote.by": "Speaker Name",
+    "bf.quote.role": "Sample quote",
+    "bf.stat.context": "sample area – replace with the client's real figure",
+    "bf.stat.source": "Source: sample data",
+    "bf.place.region": "Auvergne-Rhône-Alpes · France",
+    "bf.place.coords": "45.76° N · 4.86° E",
+    "bf.brand.tagline": "Built from real footage"
+  }
+}

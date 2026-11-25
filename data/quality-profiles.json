@@ -1,0 +1,119 @@
+{
+ "_doc": "Ngưỡng duyệt hình ảnh (scripts/review.py, QA-02) lập từ video tham chiếu. Không chứa tên/đường dẫn tư liệu khách – chỉ số đo.",
+ "profiles": {
+  "vertical-short": {
+   "note": "8 video tham chiếu bất động sản người dùng chọn (đo lại 2026-11-20; bản dựng tay cũ không còn file)",
+   "n": 8,
+   "orientation": "vertical",
+   "refs": [
+    {
+     "mush": 0.25,
+     "detail": 0.708,
+     "mush_time": 0.174,
+     "motion": 9.62,
+     "changes10": 7.5,
+     "static_max": 4.0,
+     "hook_changes": 4,
+     "hook_motion": 34.57,
+     "first_sound": 0.0,
+     "duration": 94.71
+    },
+    {
+     "mush": 0.236,
+     "detail": 0.729,
+     "mush_time": 0.07,
+     "motion": 13.67,
+     "changes10": 7.12,
+     "static_max": 2.9,
+     "hook_changes": 3,
+     "hook_motion": 21.53,
+     "first_sound": 0.15,
+     "duration": 71.63
+    },
+    {
+     "mush": 0.16,
+     "detail": 0.792,
+     "mush_time": 0.012,
+     "motion": 16.98,
+     "changes10": 6.55,
+     "static_max": 4.0,
+     "hook_changes": 2,
+     "hook_motion": 22.27,
+     "first_sound": 0.05,
+     "duration": 42.73
+    },
+    {
+     "mush": 0.09,
+     "detail": 0.854,
+     "mush_time": 0.014,
+     "motion": 17.27,
+     "changes10": 6.48,
+     "static_max": 4.4,
+     "hook_changes": 2,
+     "hook_motion": 24.5,
+     "first_sound": 0.0,
+     "duration": 69.45
+    },
+    {
+     "mush": 0.056,
+     "detail": 0.889,
+     "mush_time": 0.015,
+     "motion": 14.97,
+     "changes10": 3.46,
+     "static_max": 32.5,
+     "hook_changes": 0,
+     "hook_motion": 11.78,
+     "first_sound": 0.1,
+     "duration": 239.95
+    },
+    {
+     "mush": 0.188,
+     "detail": 0.785,
+     "mush_time": 0.004,
+     "motion": 17.37,
+     "changes10": 5.84,
+     "static_max": 4.2,
+     "hook_changes": 4,
+     "hook_motion": 26.43,
+     "first_sound": 0.05,
+     "duration": 59.89
+    },
+    {
+     "mush": 0.132,
+     "detail": 0.806,
+     "mush_time": 0.045,
+     "motion": 16.91,
+     "changes10": 7.77,
+     "static_max": 8.1,
+     "hook_changes": 2,
+     "hook_motion": 13.42,
+     "first_sound": 0.05,
+     "duration": 121.02
+    },
+    {
+     "mush": 0.229,
+     "detail": 0.583,
+     "mush_time": 0.044,
+     "motion": 6.51,
+     "changes10": 6.32,
+     "static_max": 4.7,
+     "hook_changes": 3,
+     "hook_motion": 11.43,
+     "first_sound": 0.0,
+     "duration": 91.74
+    }
+   ],
+   "threshold": {
+    "mush": 0.254,
+    "detail": 0.651,
+    "mush_time": 0.056,
+    "motion": 11.392,
+    "changes10": 5.58,
+    "static_max": 10.0,
+    "hook_changes": 1.8,
+    "hook_motion": 11.709,
+    "first_sound": 0.5
+   }
+  }
+ }
+}

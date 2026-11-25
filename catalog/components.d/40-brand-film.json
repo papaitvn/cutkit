@@ -1,0 +1,727 @@
+{
+  "group": "brand-film-wide",
+  "source": "brand-film-wide (cutkit)",
+  "_doc": "Thành phần của mẫu Remotion templates/brand-film-wide (phim dài ngang 16:9, tài liệu biên tập). Mỗi thành phần có `template` → demo.py dựng bằng templates/brand-film-wide/render.mjs. Cảnh demo: demo-assets/stock (Wikimedia Commons, xem LICENSES.md). `en` = chữ tiếng Anh của tên/công dụng.",
+  "components": [
+    {
+      "key": "bf-chapter",
+      "name": "Thẻ chương (phim dài)",
+      "group": "Chữ",
+      "template": "brand-film-wide",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "origin": "brand-film-wide (cutkit) · thẻ chương thu về làm nhãn góc",
+      "license": "cutkit nội bộ; cảnh demo: demo-assets/stock (Wikimedia Commons CC0 / CC BY 4.0)",
+      "styles": [
+        "editorial-documentary",
+        "cinematic"
+      ],
+      "video_types": [
+        "company-profile-long",
+        "brand-film",
+        "year-in-review-long",
+        "construction-progress-long",
+        "construction-handover-long",
+        "case-study-long",
+        "employer-brand-long",
+        "event-recap-long",
+        "factory-tour-long"
+      ],
+      "use": "Mở mỗi chương của phim dài ngang: số chương lớn + tên chương trên cảnh quay, rồi thu về góc trái làm nhãn tới hết chương.",
+      "say": "Mở chương 2 \"CON NGƯỜI\" bằng số 02 thật lớn rồi để nhãn nhỏ ở góc.",
+      "notes": "plan: overlay `chapter` {num, kicker, title, hold?}; dur = cả chương (nhãn góc tới hết dur/chương sau/khung kết). Tên chương ≤4 từ. Cũng đọc `title` của v1.1.",
+      "en": {
+        "name": "Chapter card (long-form)",
+        "use": "Opens each chapter of a wide long-form film: a big chapter number + title over footage, then demoted to a top-left label for the rest of the chapter.",
+        "say": "Open chapter 2 \"PEOPLE\" with a huge 02, then keep a small label in the corner.",
+        "notes": "plan: overlay `chapter` {num, kicker, title, hold?}; dur = the whole chapter (corner label until the end of dur / next chapter / brand card). Titles ≤4 words. Also reads v1.1 `title`."
+      },
+      "poster": 2.0,
+      "fragment": {
+        "format": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 30
+        },
+        "duration": 7.0,
+        "shots": [
+          {
+            "id": "p1",
+            "src": "../../../demo-assets/stock/pipes.mp4",
+            "start": 0,
+            "dur": 7.0,
+            "move": "in",
+            "transitionIn": "cut",
+            "srcIn": 0.0,
+            "rate": 0.8
+          }
+        ],
+        "overlays": [
+          {
+            "type": "chapter",
+            "start": 0.3,
+            "dur": 6.7,
+            "props": {
+              "num": "02",
+              "kicker": "$bf.chapter.kicker",
+              "title": "$bf.chapter.title"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "bf-interview",
+      "name": "Tên người phỏng vấn",
+      "group": "Thông tin",
+      "template": "brand-film-wide",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "origin": "brand-film-wide (cutkit) · cách vào chữ: mặt nạ quét mềm + giãn chữ thu lại (đường cong PRO của doc-concrete-short)",
+      "license": "cutkit nội bộ; cảnh demo: demo-assets/stock (Wikimedia Commons CC0 / CC BY 4.0)",
+      "styles": [
+        "editorial-documentary",
+        "cinematic"
+      ],
+      "video_types": [
+        "company-profile-long",
+        "brand-film",
+        "year-in-review-long",
+        "construction-progress-long",
+        "construction-handover-long",
+        "case-study-long",
+        "employer-brand-long",
+        "event-recap-long",
+        "factory-tour-long"
+      ],
+      "use": "Giới thiệu người đang nói trong phim tài liệu: tên + chức danh + đơn vị, góc dưới trái, chữ in thẳng lên hình.",
+      "say": "Ghi tên, chức danh và công ty của anh kỹ sư khi anh ấy bắt đầu nói.",
+      "notes": "plan: overlay `interview` {name, role?, org?} (cũng nhận `lower`). Không bịa tên/chức danh. ≥2,5 s. Không nền, không gạch.",
+      "en": {
+        "name": "Interview lower third",
+        "use": "Introduces the person speaking in a documentary: name + role + organisation, lower left, type printed straight on the picture.",
+        "say": "Put the engineer's name, role and company on screen when he starts talking.",
+        "notes": "plan: overlay `interview` {name, role?, org?} (also accepts `lower`). Never invent names/titles. ≥2.5 s. No plate, no bar."
+      },
+      "poster": 2.5,
+      "fragment": {
+        "format": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 30
+        },
+        "duration": 5.0,
+        "shots": [
+          {
+            "id": "w1",
+            "src": "../../../demo-assets/stock/welding.mp4",
+            "start": 0,
+            "dur": 5.0,
+            "move": "in",
+            "transitionIn": "cut",
+            "srcIn": 0.5,
+            "rate": 0.6,
+            "zoom": 1.3,
+            "focus": [
+              1060,
+              720
+            ]
+          }
+        ],
+        "overlays": [
+          {
+            "type": "interview",
+            "start": 0.4,
+            "dur": 4.4,
+            "props": {
+              "name": "$lower.name",
+              "role": "$lower.role",
+              "org": "$bf.org"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "bf-quote",
+      "name": "Câu trích lớn",
+      "group": "Chữ",
+      "template": "brand-film-wide",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "origin": "brand-film-wide (cutkit) · ngữ pháp 'câu trích' của phim tài liệu; mặt nạ quét mềm thay cho chữ mờ-trồi (RULES #3)",
+      "license": "cutkit nội bộ; cảnh demo: demo-assets/stock (Wikimedia Commons CC0 / CC BY 4.0)",
+      "styles": [
+        "editorial-documentary",
+        "cinematic"
+      ],
+      "video_types": [
+        "company-profile-long",
+        "brand-film",
+        "year-in-review-long",
+        "construction-progress-long",
+        "construction-handover-long",
+        "case-study-long",
+        "employer-brand-long",
+        "event-recap-long",
+        "factory-tour-long"
+      ],
+      "use": "Một câu nói đáng nhớ (thật, có người nói) chiếm khung: cảnh lùi lại (tối + mềm), câu chữ hiện theo từng dòng, tên người nói cuối cùng.",
+      "say": "Cho câu \"Chúng tôi xây để ở lâu\" của giám đốc hiện to giữa phim.",
+      "notes": "plan: overlay `quote` {text ('|' = xuống dòng), by?, role?}. Chỉ trích lời thật. Thời lượng ≈ 1,2 s + số chữ/2,6.",
+      "en": {
+        "name": "Pull quote",
+        "use": "A memorable (real, attributed) line takes the frame: the picture steps back (dim + soft), the words print line by line, attribution last.",
+        "say": "Show the director's line \"We build to last\" big in the middle of the film.",
+        "notes": "plan: overlay `quote` {text ('|' = line break), by?, role?}. Quote real words only. Duration ≈ 1.2 s + words/2.6."
+      },
+      "poster": 4.2,
+      "fragment": {
+        "format": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 30
+        },
+        "duration": 6.0,
+        "shots": [
+          {
+            "id": "s1",
+            "src": "../../../demo-assets/stock/site-wide.mp4",
+            "start": 0,
+            "dur": 6.0,
+            "move": "in",
+            "transitionIn": "cut",
+            "srcIn": 0.0,
+            "rate": 0.6,
+            "zoom": 1.15
+          }
+        ],
+        "overlays": [
+          {
+            "type": "quote",
+            "start": 0.3,
+            "dur": 5.7,
+            "props": {
+              "text": "$bf.quote.text",
+              "by": "$bf.quote.by",
+              "role": "$bf.quote.role"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "bf-stat",
+      "name": "Khoảnh khắc số liệu",
+      "group": "Thông tin",
+      "template": "brand-film-wide",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "origin": "brand-film-wide (cutkit) · khe chữ số (slot) kiểu tạp chí; luật 'chỉ số thật' của doc-concrete-short",
+      "license": "cutkit nội bộ; cảnh demo: demo-assets/stock (Wikimedia Commons CC0 / CC BY 4.0)",
+      "styles": [
+        "editorial-documentary",
+        "cinematic"
+      ],
+      "video_types": [
+        "company-profile-long",
+        "brand-film",
+        "year-in-review-long",
+        "construction-progress-long",
+        "construction-handover-long",
+        "case-study-long",
+        "employer-brand-long",
+        "event-recap-long",
+        "factory-tour-long"
+      ],
+      "use": "Một con số THẬT được nhấn: cảnh tối lại, từng chữ số trượt vào khe, đơn vị màu thương hiệu, nhãn + ngữ cảnh + nguồn.",
+      "say": "Nhấn \"25 năm\" kinh nghiệm khi lời dẫn nói tới.",
+      "notes": "plan: overlay `stat` {value, unit?, label?, context?, source?, side: left|right}. Không đếm số – chỉ hiện giá trị thật. Demo dùng số MẪU.",
+      "en": {
+        "name": "Stat moment",
+        "use": "One REAL number gets its moment: the picture dims, each digit slides into its slot, unit in brand colour, label + context + source.",
+        "say": "Land \"25 years\" of experience as the narration says it.",
+        "notes": "plan: overlay `stat` {value, unit?, label?, context?, source?, side: left|right}. No count-up – only the true value ever shows. The demo uses a SAMPLE number."
+      },
+      "poster": 3.0,
+      "fragment": {
+        "format": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 30
+        },
+        "duration": 5.0,
+        "shots": [
+          {
+            "id": "t1",
+            "src": "../../../demo-assets/stock/trench.mp4",
+            "start": 0,
+            "dur": 5.0,
+            "move": "drift",
+            "transitionIn": "cut",
+            "srcIn": 0.0,
+            "rate": 0.75,
+            "driftDir": "right"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "stat",
+            "start": 0.3,
+            "dur": 4.6,
+            "props": {
+              "value": 120,
+              "unit": "m²",
+              "label": "$stat.label",
+              "context": "$bf.stat.context",
+              "source": "$bf.stat.source"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "bf-place",
+      "name": "Địa danh (chữ, không bản đồ)",
+      "group": "Chỉ dẫn",
+      "template": "brand-film-wide",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "origin": "brand-film-wide (cutkit) · thay cho bản đồ (RULES: không bịa, không phong cách bản vẽ)",
+      "license": "cutkit nội bộ; cảnh demo: demo-assets/stock (Wikimedia Commons CC0 / CC BY 4.0)",
+      "styles": [
+        "editorial-documentary",
+        "cinematic"
+      ],
+      "video_types": [
+        "company-profile-long",
+        "brand-film",
+        "year-in-review-long",
+        "construction-progress-long",
+        "construction-handover-long",
+        "case-study-long",
+        "employer-brand-long",
+        "event-recap-long",
+        "factory-tour-long"
+      ],
+      "use": "Cho biết cảnh đang ở đâu: tên nơi chốn lớn, vùng/quốc gia màu thương hiệu, toạ độ gõ từng ký tự. Không bản đồ giả, không ghim.",
+      "say": "Ghi \"ĐÀ NẴNG – VIỆT NAM\" khi chuyển sang công trình ở Đà Nẵng.",
+      "notes": "plan: overlay `place` {name, region?, coords?, note?, pos: bl|tl|tr|br}. Toạ độ chỉ khi biết thật. Demo: nơi quay thật của clip (Lyon).",
+      "en": {
+        "name": "Place callout (type, no map)",
+        "use": "Says where we are: a big place name, region/country in brand colour, coordinates typed one character at a time. No fake map, no pin.",
+        "say": "Put \"DA NANG – VIETNAM\" on screen when the film moves to the Da Nang site.",
+        "notes": "plan: overlay `place` {name, region?, coords?, note?, pos: bl|tl|tr|br}. Coordinates only when actually known. Demo: the clip's real location (Lyon)."
+      },
+      "poster": 3.2,
+      "fragment": {
+        "format": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 30
+        },
+        "duration": 5.0,
+        "shots": [
+          {
+            "id": "l1",
+            "src": "../../../demo-assets/stock/site-wide.mp4",
+            "start": 0,
+            "dur": 5.0,
+            "move": "drift",
+            "transitionIn": "cut",
+            "srcIn": 0.0,
+            "rate": 0.75,
+            "driftDir": "left"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "place",
+            "start": 0.4,
+            "dur": 4.5,
+            "props": {
+              "name": "Lyon",
+              "region": "$bf.place.region",
+              "coords": "$bf.place.coords",
+              "pos": "bl"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "bf-brandcard",
+      "name": "Khung kết thương hiệu (giấy)",
+      "group": "Nhận diện",
+      "template": "brand-film-wide",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "origin": "brand-film-wide (cutkit) · chữ giãn rộng rồi thu lại",
+      "license": "cutkit nội bộ; cảnh demo: demo-assets/stock (Wikimedia Commons CC0 / CC BY 4.0)",
+      "styles": [
+        "editorial-documentary",
+        "cinematic"
+      ],
+      "video_types": [
+        "company-profile-long",
+        "brand-film",
+        "year-in-review-long",
+        "construction-progress-long",
+        "construction-handover-long",
+        "case-study-long",
+        "employer-brand-long",
+        "event-recap-long",
+        "factory-tour-long"
+      ],
+      "use": "Kết phim dài: cảnh hoà vào nền giấy màu thương hiệu, logo đúng màu, khẩu hiệu giãn chữ thu lại, kêu gọi + liên hệ.",
+      "say": "Kết bằng logo, câu khẩu hiệu và số hotline trên nền sáng.",
+      "notes": "plan: overlay `brandcard` {tagline?, cta?, contact: true} (cũng nhận `endcard`). Liên hệ lấy từ brand.contact. Cảnh cuối nên chạy thêm ≥0,8 s dưới khung kết. ≥4 s.",
+      "en": {
+        "name": "Closing brand card (paper)",
+        "use": "Ends a long-form film: the footage dissolves into the brand's paper colour, full-colour logo, tagline with a tracking settle, CTA + contact.",
+        "say": "End with the logo, the tagline and the hotline on a light page.",
+        "notes": "plan: overlay `brandcard` {tagline?, cta?, contact: true} (also accepts `endcard`). Contact from brand.contact. Let the last shot run ≥0.8 s under the card. ≥4 s."
+      },
+      "poster": 5.6,
+      "fragment": {
+        "format": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 30
+        },
+        "duration": 6.5,
+        "shots": [
+          {
+            "id": "e1",
+            "src": "../../../demo-assets/stock/scaffold.mp4",
+            "start": 0,
+            "dur": 2.4,
+            "move": "out",
+            "transitionIn": "cut",
+            "srcIn": 0.0,
+            "rate": 0.7
+          }
+        ],
+        "overlays": [
+          {
+            "type": "brandcard",
+            "start": 1.0,
+            "dur": 5.5,
+            "props": {
+              "tagline": "$bf.brand.tagline",
+              "cta": "$brand.cta"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "bf-captions",
+      "name": "Phụ đề phim dài ngang",
+      "group": "Chữ",
+      "template": "brand-film-wide",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "origin": "brand-film-wide (cutkit) · phụ đề theo cụm nghĩa của doc-concrete-short",
+      "license": "cutkit nội bộ; cảnh demo: demo-assets/stock (Wikimedia Commons CC0 / CC BY 4.0)",
+      "styles": [
+        "editorial-documentary",
+        "cinematic"
+      ],
+      "video_types": [
+        "company-profile-long",
+        "brand-film",
+        "year-in-review-long",
+        "construction-progress-long",
+        "construction-handover-long",
+        "case-study-long",
+        "employer-brand-long",
+        "event-recap-long",
+        "factory-tour-long"
+      ],
+      "use": "Phụ đề kiểu phim cho video dài 16:9: cụm 4–6 chữ theo nghĩa, giữa đáy khung, đổi nhẹ, không nảy.",
+      "say": "Thêm phụ đề tiếng Việt cho lời dẫn của phim giới thiệu công ty.",
+      "notes": "plan: captionGroups (đã ngắt theo nghĩa, '|' = xuống dòng); emph → màu chính. Ẩn dưới khung kết.",
+      "en": {
+        "name": "Long-form wide subtitles",
+        "use": "Film-style subtitles for 16:9 long-form: 4–6 word meaning groups, bottom centre, soft change, no bounce.",
+        "say": "Add Vietnamese subtitles to the company film's narration.",
+        "notes": "plan: captionGroups (already split by meaning, '|' = line break); emph → primary colour. Hidden under the brand card."
+      },
+      "poster": 2.6,
+      "fragment": {
+        "format": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 30
+        },
+        "duration": 5.0,
+        "speech": "s3",
+        "shots": [
+          {
+            "id": "c1",
+            "src": "../../../demo-assets/stock/pipes.mp4",
+            "start": 0,
+            "dur": 5.0,
+            "move": "in",
+            "transitionIn": "cut",
+            "srcIn": 1.0,
+            "rate": 0.8
+          }
+        ],
+        "overlays": []
+      }
+    },
+    {
+      "key": "bf-camera",
+      "name": "Máy quay chậm (trôi, nâng, đẩy)",
+      "group": "Chuyển động máy",
+      "template": "brand-film-wide",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "origin": "brand-film-wide (cutkit) · máy nâng kiểu cần cẩu ở biên độ phim tài liệu",
+      "license": "cutkit nội bộ; cảnh demo: demo-assets/stock (Wikimedia Commons CC0 / CC BY 4.0)",
+      "styles": [
+        "editorial-documentary",
+        "cinematic"
+      ],
+      "video_types": [
+        "company-profile-long",
+        "brand-film",
+        "year-in-review-long",
+        "construction-progress-long",
+        "construction-handover-long",
+        "case-study-long",
+        "employer-brand-long",
+        "event-recap-long",
+        "factory-tour-long"
+      ],
+      "use": "Ngôn ngữ máy quay của phim thương hiệu: mỗi cảnh một chuyển động chậm – trôi ngang, nâng như cần cẩu, đẩy vào/lùi ra.",
+      "say": "Cho các cảnh tĩnh của nhà máy có chuyển động máy chậm, sang trọng.",
+      "notes": "plan: shot.move = drift (driftDir left|right) | rise | in | out | still | auto; moveAmount (drift 2,5 % rộng, rise 3 % cao, in/out 4 %). Không rung, không giật.",
+      "en": {
+        "name": "Slow camera (drift, rise, push)",
+        "use": "The brand-film camera language: one slow move per shot – lateral drift, crane-like rise, push in / pull out.",
+        "say": "Give the static factory shots a slow, premium camera move.",
+        "notes": "plan: shot.move = drift (driftDir left|right) | rise | in | out | still | auto; moveAmount (drift 2.5 % width, rise 3 % height, in/out 4 %). No shake, no punch."
+      },
+      "poster": 3.6,
+      "fragment": {
+        "format": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 30
+        },
+        "duration": 7.5,
+        "shots": [
+          {
+            "id": "m1",
+            "src": "../../../demo-assets/stock/site-wide.mp4",
+            "start": 0,
+            "dur": 2.5,
+            "move": "drift",
+            "transitionIn": "cut",
+            "srcIn": 0.0,
+            "rate": 0.75,
+            "driftDir": "right"
+          },
+          {
+            "id": "m2",
+            "src": "../../../demo-assets/stock/scaffold.mp4",
+            "start": 2.5,
+            "dur": 2.5,
+            "move": "rise",
+            "transitionIn": "dissolve",
+            "srcIn": 0.0,
+            "rate": 0.7
+          },
+          {
+            "id": "m3",
+            "src": "../../../demo-assets/stock/welding.mp4",
+            "start": 5.0,
+            "dur": 2.5,
+            "move": "in",
+            "transitionIn": "dissolve",
+            "srcIn": 0.5,
+            "rate": 0.7
+          }
+        ],
+        "overlays": []
+      }
+    },
+    {
+      "key": "bf-dissolve",
+      "name": "Hoà tan & dip đen",
+      "group": "Chuyển cảnh",
+      "template": "brand-film-wide",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "origin": "brand-film-wide (cutkit) · ngữ pháp dựng phim kinh điển (hoà tan / dip)",
+      "license": "cutkit nội bộ; cảnh demo: demo-assets/stock (Wikimedia Commons CC0 / CC BY 4.0)",
+      "styles": [
+        "editorial-documentary",
+        "cinematic"
+      ],
+      "video_types": [
+        "company-profile-long",
+        "brand-film",
+        "year-in-review-long",
+        "construction-progress-long",
+        "construction-handover-long",
+        "case-study-long",
+        "employer-brand-long",
+        "event-recap-long",
+        "factory-tour-long"
+      ],
+      "use": "Chuyển cảnh của phim tài liệu: hoà tan chéo 20 khung giữa hai cảnh cùng ý; dip đen chậm (10+2+14 khung) để ngắt nhịp giữa hai chương.",
+      "say": "Nối hai cảnh công trường bằng hoà tan, rồi về đen trước chương mới.",
+      "notes": "plan: shot.transitionIn = dissolve (cảnh trước phải dư 0,67 s × rate) | dip. wipe/blur/leak của mẫu khác → dissolve.",
+      "en": {
+        "name": "Dissolve & dip to black",
+        "use": "Documentary transitions: a 20-frame cross-dissolve between shots of one idea; a slow dip to black (10+2+14 frames) to breathe between chapters.",
+        "say": "Join two site shots with a dissolve, then dip to black before the new chapter.",
+        "notes": "plan: shot.transitionIn = dissolve (the previous shot needs 0.67 s × rate spare) | dip. wipe/blur/leak from other templates → dissolve."
+      },
+      "poster": 2.45,
+      "fragment": {
+        "format": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 30
+        },
+        "duration": 6.6,
+        "shots": [
+          {
+            "id": "d1",
+            "src": "../../../demo-assets/stock/trench.mp4",
+            "start": 0,
+            "dur": 2.2,
+            "move": "drift",
+            "transitionIn": "cut",
+            "srcIn": 0.0,
+            "rate": 0.75,
+            "driftDir": "left"
+          },
+          {
+            "id": "d2",
+            "src": "../../../demo-assets/stock/welding.mp4",
+            "start": 2.2,
+            "dur": 2.2,
+            "move": "in",
+            "transitionIn": "dissolve",
+            "srcIn": 0.4,
+            "rate": 0.75
+          },
+          {
+            "id": "d3",
+            "src": "../../../demo-assets/stock/scaffold.mp4",
+            "start": 4.4,
+            "dur": 2.2,
+            "move": "rise",
+            "transitionIn": "dip",
+            "srcIn": 0.0,
+            "rate": 0.75
+          }
+        ],
+        "overlays": []
+      }
+    },
+    {
+      "key": "bf-hiddencut",
+      "name": "Cắt giấu sau tiền cảnh",
+      "group": "Chuyển cảnh",
+      "template": "brand-film-wide",
+      "engines": {
+        "remotion": [
+          null
+        ]
+      },
+      "origin": "brand-film-wide (cutkit) · cắt giấu sau vật che",
+      "license": "cutkit nội bộ; cảnh demo: demo-assets/stock (Wikimedia Commons CC0 / CC BY 4.0)",
+      "styles": [
+        "editorial-documentary",
+        "cinematic"
+      ],
+      "video_types": [
+        "company-profile-long",
+        "brand-film",
+        "year-in-review-long",
+        "construction-progress-long",
+        "construction-handover-long",
+        "case-study-long",
+        "employer-brand-long",
+        "event-recap-long",
+        "factory-tour-long"
+      ],
+      "use": "Một tiền cảnh tối, mờ nét lướt sát ống kính; cú cắt nằm đúng khung nó che kín màn hình – người xem tưởng vẫn là một cú máy.",
+      "say": "Chuyển từ toàn cảnh công trường sang cận cảnh đường ống mà không thấy vết cắt.",
+      "notes": "plan: shot.transitionIn = occlude (14 khung, cắt ở khung 7). Hai cảnh hai bên được đẩy ±28 px như bị gió cuốn. Tối đa vài lần mỗi phim.",
+      "en": {
+        "name": "Hidden cut (foreground wipe)",
+        "use": "A dark, out-of-focus foreground sweeps past the lens; the cut lands on the one frame it covers the screen – it reads as one continuous take.",
+        "say": "Go from the site wide shot to the pipe close-up without a visible cut.",
+        "notes": "plan: shot.transitionIn = occlude (14 frames, cut on frame 7). Both shots get the ±28 px 'one take' shove. Only a few per film."
+      },
+      "poster": 2.2,
+      "fragment": {
+        "format": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 30
+        },
+        "duration": 4.6,
+        "shots": [
+          {
+            "id": "h1",
+            "src": "../../../demo-assets/stock/site-wide.mp4",
+            "start": 0,
+            "dur": 2.3,
+            "move": "drift",
+            "transitionIn": "cut",
+            "srcIn": 0.5,
+            "rate": 0.75,
+            "driftDir": "right"
+          },
+          {
+            "id": "h2",
+            "src": "../../../demo-assets/stock/pipes.mp4",
+            "start": 2.3,
+            "dur": 2.3,
+            "move": "in",
+            "transitionIn": "occlude",
+            "srcIn": 0.5,
+            "rate": 0.75
+          }
+        ],
+        "overlays": []
+      }
+    }
+  ]
+}

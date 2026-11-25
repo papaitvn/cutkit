@@ -1,0 +1,27 @@
+{
+  "_note": "tọa độ khối hộp trong o_v.mp4 / o_h.mp4 (px khung)",
+  "v": {
+    "cx": 540,
+    "floor": 1152,
+    "top": 646,
+    "size": 326,
+    "left": 214,
+    "right": 866,
+    "target": [
+      540,
+      891
+    ]
+  },
+  "h": {
+    "cx": 960,
+    "floor": 756,
+    "top": 371,
+    "size": 248,
+    "left": 712,
+    "right": 1208,
+    "target": [
+      960,
+      557
+    ]
+  }
+}

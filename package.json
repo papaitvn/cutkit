@@ -1,0 +1,8 @@
+{
+  "name": "cutkit",
+  "private": true,
+  "description": "cutkit – bộ công cụ dựng video nội bộ (HyperFrames được ghim phiên bản để render lặp lại được)",
+  "dependencies": {
+    "hyperframes": "0.9.6"
+  }
+}

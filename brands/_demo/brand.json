@@ -1,0 +1,31 @@
+{
+  "name": "Kavio",
+  "_note": "Thương hiệu HƯ CẤU cho demo (catalog, video theo ngành) – tên tự đặt, mọi thông tin là giả; không dùng cho video thật (DAT-04).",
+  "colors": {
+    "primary": "#3a5a78",
+    "secondary": "#64748b",
+    "ink": "#ffffff",
+    "paper": "#f5f5f3",
+    "dark": "#14181d",
+    "textDark": "#1c2228"
+  },
+  "fonts": {
+    "display": "fonts/BeVietnamPro-Black.ttf",
+    "displayBold": "fonts/BeVietnamPro-ExtraBold.ttf",
+    "body": "fonts/BeVietnamPro-Medium.ttf"
+  },
+  "logo": "logo.png",
+  "logoMark": "logo-mark.png",
+  "contact": {
+    "company": "KAVIO|KAVIO STUDIO",
+    "address": "Số 21 Đường Kavio",
+    "phone": "0900 000 000",
+    "email": "lienhe@vidu.vn"
+  },
+  "contactLabels": [
+    "ĐỊA CHỈ",
+    "HOTLINE",
+    "EMAIL"
+  ],
+  "cta": "LIÊN HỆ NGAY"
+}

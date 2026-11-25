@@ -1,0 +1,1406 @@
+{
+ "_about": "TikTok Ads industry taxonomy (TikTok Creative Center › Top Ads filter, collected 2026-11-18). Names, slugs and TikTok ids only. Cutkit keys edit systems, catalogue industry_fit, reference style cards and preference memory on these slugs: '<top>' or '<top>/<second>'. 'catalog_ids' maps the 14 draft ids of catalog/industries.json onto this tree (one taxonomy).",
+ "source": "TikTok Creative Center › Top Ads, industry filter (ids as in the filter's URL parameter)",
+ "collected": "2026-11-18",
+ "industries": [
+  {
+   "slug": "apparel-and-accessories",
+   "name": "Apparel & Accessories",
+   "id": "22000000000",
+   "url_id": "22",
+   "children": [
+    {
+     "slug": "bags",
+     "name": "Bags",
+     "id": "22102000000"
+    },
+    {
+     "slug": "clothing-accessories",
+     "name": "Clothing Accessories",
+     "id": "22101000000"
+    },
+    {
+     "slug": "high-end-jewelry",
+     "name": "High-end Jewelry",
+     "id": "22107000000"
+    },
+    {
+     "slug": "mens-clothing",
+     "name": "Men's Clothing",
+     "id": "22108000000"
+    },
+    {
+     "slug": "mens-shoes",
+     "name": "Men's Shoes",
+     "id": "22109000000"
+    },
+    {
+     "slug": "ordinary-jewelry",
+     "name": "Ordinary Jewelry",
+     "id": "22106000000"
+    },
+    {
+     "slug": "other-apparel-and-accessories",
+     "name": "Other Apparel & Accessories",
+     "id": "22999000000"
+    },
+    {
+     "slug": "traditional-and-ceremonial-clothing",
+     "name": "Traditional & Ceremonial Clothing",
+     "id": "22112000000"
+    },
+    {
+     "slug": "watches",
+     "name": "Watches",
+     "id": "22105000000"
+    },
+    {
+     "slug": "wearable-tech-devices",
+     "name": "Wearable Tech Devices",
+     "id": "22113000000"
+    },
+    {
+     "slug": "womens-clothing",
+     "name": "Women's Clothing",
+     "id": "22110000000"
+    },
+    {
+     "slug": "womens-shoes",
+     "name": "Women's Shoes",
+     "id": "22111000000"
+    }
+   ]
+  },
+  {
+   "slug": "appliances",
+   "name": "Appliances",
+   "id": "16000000000",
+   "url_id": "16",
+   "children": [
+    {
+     "slug": "digital-devices",
+     "name": "Digital Devices",
+     "id": "16105000000"
+    },
+    {
+     "slug": "home-appliances",
+     "name": "Home Appliances",
+     "id": "16104000000"
+    },
+    {
+     "slug": "kitchen-and-bathroom-appliances",
+     "name": "Kitchen & Bathroom Appliances",
+     "id": "16101000000"
+    },
+    {
+     "slug": "large-appliances",
+     "name": "Large Appliances",
+     "id": "16102000000"
+    },
+    {
+     "slug": "other-appliances",
+     "name": "Other Appliances",
+     "id": "16999000000"
+    },
+    {
+     "slug": "personal-care-appliances",
+     "name": "Personal Care Appliances",
+     "id": "16100000000"
+    }
+   ]
+  },
+  {
+   "slug": "apps",
+   "name": "Apps",
+   "id": "20000000000",
+   "url_id": "20",
+   "children": [
+    {
+     "slug": "audio-and-video-players",
+     "name": "Audio & Video Players",
+     "id": "20101000000"
+    },
+    {
+     "slug": "business-and-productivity",
+     "name": "Business & Productivity",
+     "id": "20110000000"
+    },
+    {
+     "slug": "education",
+     "name": "Education",
+     "id": "20104000000"
+    },
+    {
+     "slug": "financial-services",
+     "name": "Financial Services",
+     "id": "20106000000"
+    },
+    {
+     "slug": "health-and-fitness",
+     "name": "Health & Fitness",
+     "id": "20109000000"
+    },
+    {
+     "slug": "life-and-leisure",
+     "name": "Life & Leisure",
+     "id": "20107000000"
+    },
+    {
+     "slug": "news-and-reading",
+     "name": "News & Reading",
+     "id": "20102000000"
+    },
+    {
+     "slug": "online-shopping",
+     "name": "Online Shopping",
+     "id": "20105000000"
+    },
+    {
+     "slug": "other-apps",
+     "name": "Other Apps",
+     "id": "20999000000"
+    },
+    {
+     "slug": "parenting",
+     "name": "Parenting",
+     "id": "20111000000"
+    },
+    {
+     "slug": "photography",
+     "name": "Photography",
+     "id": "20103000000"
+    },
+    {
+     "slug": "social",
+     "name": "Social",
+     "id": "20100000000"
+    },
+    {
+     "slug": "travel",
+     "name": "Travel",
+     "id": "20108000000"
+    },
+    {
+     "slug": "utilities",
+     "name": "Utilities",
+     "id": "20112000000"
+    }
+   ]
+  },
+  {
+   "slug": "baby-kids-and-maternity",
+   "name": "Baby, Kids & Maternity",
+   "id": "12000000000",
+   "url_id": "12",
+   "children": [
+    {
+     "slug": "baby-bedding",
+     "name": "Baby Bedding",
+     "id": "12104000000"
+    },
+    {
+     "slug": "baby-feeding-supplies",
+     "name": "Baby Feeding Supplies",
+     "id": "12108000000"
+    },
+    {
+     "slug": "baby-food",
+     "name": "Baby Food",
+     "id": "12100000000"
+    },
+    {
+     "slug": "baby-formula",
+     "name": "Baby Formula",
+     "id": "12102000000"
+    },
+    {
+     "slug": "baby-hygiene-products",
+     "name": "Baby Hygiene Products",
+     "id": "12110000000"
+    },
+    {
+     "slug": "baby-shoes",
+     "name": "Baby Shoes",
+     "id": "12105000000"
+    },
+    {
+     "slug": "child-car-seats",
+     "name": "Child Car Seats",
+     "id": "12107000000"
+    },
+    {
+     "slug": "childrens-apparel",
+     "name": "Children's Apparel",
+     "id": "12109000000"
+    },
+    {
+     "slug": "diapers-and-baby-wipes",
+     "name": "Diapers & Baby Wipes",
+     "id": "12103000000"
+    },
+    {
+     "slug": "other-baby-kids-and-maternity",
+     "name": "Other Baby, Kids & Maternity",
+     "id": "12999000000"
+    },
+    {
+     "slug": "strollers-and-cribs",
+     "name": "Strollers & Cribs",
+     "id": "12101000000"
+    },
+    {
+     "slug": "toys-for-kids",
+     "name": "Toys for Kids",
+     "id": "12106000000"
+    }
+   ]
+  },
+  {
+   "slug": "beauty-and-personal-care",
+   "name": "Beauty & Personal Care",
+   "id": "14000000000",
+   "url_id": "14",
+   "children": [
+    {
+     "slug": "aesthetic-medicine",
+     "name": "Aesthetic Medicine",
+     "id": "14105000000"
+    },
+    {
+     "slug": "cosmetics",
+     "name": "Cosmetics",
+     "id": "14104000000"
+    },
+    {
+     "slug": "feminine-care",
+     "name": "Feminine Care",
+     "id": "14107000000"
+    },
+    {
+     "slug": "fragrances-and-perfumes",
+     "name": "Fragrances & Perfumes",
+     "id": "14106000000"
+    },
+    {
+     "slug": "haircare",
+     "name": "Haircare",
+     "id": "14101000000"
+    },
+    {
+     "slug": "oral-care",
+     "name": "Oral Care",
+     "id": "14100000000"
+    },
+    {
+     "slug": "other-beauty-and-personal-care",
+     "name": "Other Beauty & Personal Care",
+     "id": "14999000000"
+    },
+    {
+     "slug": "skincare",
+     "name": "Skincare",
+     "id": "14103000000"
+    },
+    {
+     "slug": "wig-and-hair-styling",
+     "name": "Wig & Hair Styling",
+     "id": "14102000000"
+    }
+   ]
+  },
+  {
+   "slug": "business-services",
+   "name": "Business Services",
+   "id": "24000000000",
+   "url_id": "24",
+   "children": [
+    {
+     "slug": "agriculture-forestry-animal-husbandry-and-fishing",
+     "name": "Agriculture, Forestry, Animal Husbandry & Fishing",
+     "id": "24108000000"
+    },
+    {
+     "slug": "auction-services",
+     "name": "Auction Services",
+     "id": "24118000000"
+    },
+    {
+     "slug": "chemical-materials",
+     "name": "Chemical Materials",
+     "id": "24105000000"
+    },
+    {
+     "slug": "constructional-engineering",
+     "name": "Constructional Engineering",
+     "id": "24103000000"
+    },
+    {
+     "slug": "electronics-and-electrical",
+     "name": "Electronics & Electrical",
+     "id": "24104000000"
+    },
+    {
+     "slug": "energy-conservation-and-environmental-protection",
+     "name": "Energy Conservation & Environmental Protection",
+     "id": "24109000000"
+    },
+    {
+     "slug": "exhibition-services",
+     "name": "Exhibition Services",
+     "id": "24114000000"
+    },
+    {
+     "slug": "franchising",
+     "name": "Franchising",
+     "id": "24107000000"
+    },
+    {
+     "slug": "individual-entrepreneurship",
+     "name": "Individual Entrepreneurship",
+     "id": "24120000000"
+    },
+    {
+     "slug": "investment-planning-and-management",
+     "name": "Investment Planning & Management",
+     "id": "24119000000"
+    },
+    {
+     "slug": "it-services",
+     "name": "IT Services",
+     "id": "24116000000"
+    },
+    {
+     "slug": "legal-services",
+     "name": "Legal Services",
+     "id": "24117000000"
+    },
+    {
+     "slug": "logistics",
+     "name": "Logistics",
+     "id": "24111000000"
+    },
+    {
+     "slug": "machinery-and-equipment",
+     "name": "Machinery & Equipment",
+     "id": "24106000000"
+    },
+    {
+     "slug": "marketing-and-advertising",
+     "name": "Marketing & Advertising",
+     "id": "24112000000"
+    },
+    {
+     "slug": "office-equipment-and-supplies",
+     "name": "Office Equipment & Supplies",
+     "id": "24101000000"
+    },
+    {
+     "slug": "other-business-services",
+     "name": "Other Business Services",
+     "id": "24999000000"
+    },
+    {
+     "slug": "professional-consultation",
+     "name": "Professional Consultation",
+     "id": "24113000000"
+    },
+    {
+     "slug": "real-estate-and-home-rentals",
+     "name": "Real Estate & Home Rentals",
+     "id": "24100000000"
+    },
+    {
+     "slug": "recruitment-and-job-searching",
+     "name": "Recruitment & Job Searching",
+     "id": "24102000000"
+    },
+    {
+     "slug": "safety-and-security",
+     "name": "Safety & Security",
+     "id": "24110000000"
+    },
+    {
+     "slug": "service-outsourcing",
+     "name": "Service Outsourcing",
+     "id": "24115000000"
+    }
+   ]
+  },
+  {
+   "slug": "e-commerce-non-app",
+   "name": "E-Commerce (Non-app)",
+   "id": "30000000000",
+   "url_id": "30",
+   "children": [
+    {
+     "slug": "big-box-retailers",
+     "name": "Big Box Retailers",
+     "id": "30100000000"
+    },
+    {
+     "slug": "large-e-commerce-platforms",
+     "name": "Large E-commerce Platforms",
+     "id": "30102000000"
+    },
+    {
+     "slug": "small-and-medium-sized-e-commerce-platforms",
+     "name": "Small & Medium-sized E-commerce Platforms",
+     "id": "30101000000"
+    }
+   ]
+  },
+  {
+   "slug": "education",
+   "name": "Education",
+   "id": "10000000000",
+   "url_id": "10",
+   "children": [
+    {
+     "slug": "early-childhood-and-preschool-education",
+     "name": "Early Childhood & Preschool Education",
+     "id": "10100000000"
+    },
+    {
+     "slug": "higher-education",
+     "name": "Higher Education",
+     "id": "10102000000"
+    },
+    {
+     "slug": "language-training",
+     "name": "Language Training",
+     "id": "10105000000"
+    },
+    {
+     "slug": "non-academic-training-hobbies",
+     "name": "Non-academic Training (Hobbies)",
+     "id": "10106000000"
+    },
+    {
+     "slug": "other-education",
+     "name": "Other Education",
+     "id": "10999000000"
+    },
+    {
+     "slug": "overseas-education",
+     "name": "Overseas Education",
+     "id": "10103000000"
+    },
+    {
+     "slug": "primary-and-secondary-education-and-k-12",
+     "name": "Primary & Secondary Education & K-12",
+     "id": "10101000000"
+    },
+    {
+     "slug": "vocational-training",
+     "name": "Vocational Training",
+     "id": "10104000000"
+    }
+   ]
+  },
+  {
+   "slug": "financial-services",
+   "name": "Financial Services",
+   "id": "13000000000",
+   "url_id": "13",
+   "children": [
+    {
+     "slug": "commercial-banks",
+     "name": "Commercial Banks",
+     "id": "13100000000"
+    },
+    {
+     "slug": "credit-bureaus",
+     "name": "Credit Bureaus",
+     "id": "13108000000"
+    },
+    {
+     "slug": "credit-cards",
+     "name": "Credit Cards",
+     "id": "13117000000"
+    },
+    {
+     "slug": "crowd-funding",
+     "name": "Crowd Funding",
+     "id": "13115000000"
+    },
+    {
+     "slug": "cryptocurrencies",
+     "name": "Cryptocurrencies",
+     "id": "13116000000"
+    },
+    {
+     "slug": "foreign-exchange-transactions",
+     "name": "Foreign Exchange Transactions",
+     "id": "13112000000"
+    },
+    {
+     "slug": "funds",
+     "name": "Funds",
+     "id": "13107000000"
+    },
+    {
+     "slug": "guarantees",
+     "name": "Guarantees",
+     "id": "13104000000"
+    },
+    {
+     "slug": "insurance",
+     "name": "Insurance",
+     "id": "13102000000"
+    },
+    {
+     "slug": "investment-advisory",
+     "name": "Investment Advisory",
+     "id": "13110000000"
+    },
+    {
+     "slug": "loan-services",
+     "name": "Loan Services",
+     "id": "13111000000"
+    },
+    {
+     "slug": "microfinance-companies",
+     "name": "Microfinance Companies",
+     "id": "13109000000"
+    },
+    {
+     "slug": "other-financial-services",
+     "name": "Other Financial Services",
+     "id": "13999000000"
+    },
+    {
+     "slug": "pawn-shops",
+     "name": "Pawn Shops",
+     "id": "13105000000"
+    },
+    {
+     "slug": "precious-metals",
+     "name": "Precious Metals",
+     "id": "13113000000"
+    },
+    {
+     "slug": "securities",
+     "name": "Securities",
+     "id": "13101000000"
+    },
+    {
+     "slug": "third-party-payments",
+     "name": "Third-Party Payments",
+     "id": "13114000000"
+    },
+    {
+     "slug": "trusts",
+     "name": "Trusts",
+     "id": "13103000000"
+    }
+   ]
+  },
+  {
+   "slug": "food-and-beverage",
+   "name": "Food & Beverage",
+   "id": "27000000000",
+   "url_id": "27",
+   "children": [
+    {
+     "slug": "alcoholic-beverages",
+     "name": "Alcoholic Beverages",
+     "id": "27103000000"
+    },
+    {
+     "slug": "cooking-and-recipes",
+     "name": "Cooking & Recipes",
+     "id": "27104000000"
+    },
+    {
+     "slug": "cuisine",
+     "name": "Cuisine",
+     "id": "27100000000"
+    },
+    {
+     "slug": "food-and-fresh-produce",
+     "name": "Food & Fresh Produce",
+     "id": "27101000000"
+    },
+    {
+     "slug": "non-alcoholic-beverages",
+     "name": "Non-alcoholic Beverages",
+     "id": "27102000000"
+    },
+    {
+     "slug": "other-food-and-beverage",
+     "name": "Other Food & Beverage",
+     "id": "27999000000"
+    }
+   ]
+  },
+  {
+   "slug": "games",
+   "name": "Games",
+   "id": "25000000000",
+   "url_id": "25",
+   "children": [
+    {
+     "slug": "action",
+     "name": "Action",
+     "id": "25301000000"
+    },
+    {
+     "slug": "casino",
+     "name": "Casino",
+     "id": "25302000000"
+    },
+    {
+     "slug": "hyper-casual",
+     "name": "Hyper-Casual",
+     "id": "25300000000"
+    },
+    {
+     "slug": "kids",
+     "name": "Kids",
+     "id": "25313000000"
+    },
+    {
+     "slug": "match",
+     "name": "Match",
+     "id": "25303000000"
+    },
+    {
+     "slug": "other",
+     "name": "Other",
+     "id": "25999000000"
+    },
+    {
+     "slug": "party",
+     "name": "Party",
+     "id": "25311000000"
+    },
+    {
+     "slug": "puzzle",
+     "name": "Puzzle",
+     "id": "25304000000"
+    },
+    {
+     "slug": "racing",
+     "name": "Racing",
+     "id": "25305000000"
+    },
+    {
+     "slug": "rpg",
+     "name": "RPG",
+     "id": "25306000000"
+    },
+    {
+     "slug": "shooting",
+     "name": "Shooting",
+     "id": "25307000000"
+    },
+    {
+     "slug": "simulation",
+     "name": "Simulation",
+     "id": "25308000000"
+    },
+    {
+     "slug": "sports",
+     "name": "Sports",
+     "id": "25309000000"
+    },
+    {
+     "slug": "strategy",
+     "name": "Strategy",
+     "id": "25310000000"
+    },
+    {
+     "slug": "tabletop",
+     "name": "Tabletop",
+     "id": "25312000000"
+    }
+   ]
+  },
+  {
+   "slug": "health",
+   "name": "Health",
+   "id": "29000000000",
+   "url_id": "29",
+   "children": [
+    {
+     "slug": "dietary-supplements",
+     "name": "Dietary Supplements",
+     "id": "29102000000"
+    },
+    {
+     "slug": "medical-information",
+     "name": "Medical Information",
+     "id": "29101000000"
+    },
+    {
+     "slug": "medical-services",
+     "name": "Medical Services",
+     "id": "29100000000"
+    },
+    {
+     "slug": "medicine",
+     "name": "Medicine",
+     "id": "29103000000"
+    },
+    {
+     "slug": "other-health",
+     "name": "Other Health",
+     "id": "29999000000"
+    }
+   ]
+  },
+  {
+   "slug": "home-improvement",
+   "name": "Home Improvement",
+   "id": "21000000000",
+   "url_id": "21",
+   "children": [
+    {
+     "slug": "construction-materials-and-lighting",
+     "name": "Construction Materials & Lighting",
+     "id": "21102000000"
+    },
+    {
+     "slug": "furniture",
+     "name": "Furniture",
+     "id": "21101000000"
+    },
+    {
+     "slug": "hardware-and-electrical",
+     "name": "Hardware & Electrical",
+     "id": "21103000000"
+    },
+    {
+     "slug": "home-decor",
+     "name": "Home Decor",
+     "id": "21104000000"
+    },
+    {
+     "slug": "interior-design-and-decorating-services",
+     "name": "Interior Design & Decorating Services",
+     "id": "21100000000"
+    },
+    {
+     "slug": "other-home-improvement",
+     "name": "Other Home Improvement",
+     "id": "21999000000"
+    },
+    {
+     "slug": "power-strips-and-socket",
+     "name": "Power Strips & Socket",
+     "id": "21105000000"
+    }
+   ]
+  },
+  {
+   "slug": "household-products",
+   "name": "Household Products",
+   "id": "18000000000",
+   "url_id": "18",
+   "children": [
+    {
+     "slug": "cleaning-appliances",
+     "name": "Cleaning Appliances",
+     "id": "18106000000"
+    },
+    {
+     "slug": "cleaning-supplies",
+     "name": "Cleaning Supplies",
+     "id": "18110000000"
+    },
+    {
+     "slug": "coffee-accessories",
+     "name": "Coffee Accessories",
+     "id": "18104000000"
+    },
+    {
+     "slug": "daily-essentials",
+     "name": "Daily Essentials",
+     "id": "18101000000"
+    },
+    {
+     "slug": "glasses-and-drinkware",
+     "name": "Glasses & Drinkware",
+     "id": "18102000000"
+    },
+    {
+     "slug": "kitchen-accessories",
+     "name": "Kitchen Accessories",
+     "id": "18105000000"
+    },
+    {
+     "slug": "laundry",
+     "name": "Laundry",
+     "id": "18108000000"
+    },
+    {
+     "slug": "leather-care",
+     "name": "Leather Care",
+     "id": "18109000000"
+    },
+    {
+     "slug": "other-household-products",
+     "name": "Other Household Products",
+     "id": "18999000000"
+    },
+    {
+     "slug": "pest-control",
+     "name": "Pest Control",
+     "id": "18112000000"
+    },
+    {
+     "slug": "storage-products",
+     "name": "Storage Products",
+     "id": "18100000000"
+    },
+    {
+     "slug": "tea-sets",
+     "name": "Tea Sets",
+     "id": "18103000000"
+    },
+    {
+     "slug": "tissues-and-wet-wipes",
+     "name": "Tissues & Wet Wipes",
+     "id": "18107000000"
+    },
+    {
+     "slug": "toys",
+     "name": "Toys",
+     "id": "18111000000"
+    }
+   ]
+  },
+  {
+   "slug": "life-services",
+   "name": "Life Services",
+   "id": "26000000000",
+   "url_id": "26",
+   "children": [
+    {
+     "slug": "beauty-and-personal-care",
+     "name": "Beauty & Personal Care",
+     "id": "26114000000"
+    },
+    {
+     "slug": "consumer-services",
+     "name": "Consumer Services",
+     "id": "26112000000"
+    },
+    {
+     "slug": "dating-and-matchmaking-services",
+     "name": "Dating & Matchmaking Services",
+     "id": "26102000000"
+    },
+    {
+     "slug": "exercise-and-fitness",
+     "name": "Exercise & Fitness",
+     "id": "26113000000"
+    },
+    {
+     "slug": "gardening",
+     "name": "Gardening",
+     "id": "26108000000"
+    },
+    {
+     "slug": "gifts-and-flowers",
+     "name": "Gifts & Flowers",
+     "id": "26104000000"
+    },
+    {
+     "slug": "housekeeping",
+     "name": "Housekeeping",
+     "id": "26105000000"
+    },
+    {
+     "slug": "internet-services",
+     "name": "Internet Services",
+     "id": "26111000000"
+    },
+    {
+     "slug": "other-life-services",
+     "name": "Other Life Services",
+     "id": "26999000000"
+    },
+    {
+     "slug": "photography",
+     "name": "Photography",
+     "id": "26101000000"
+    },
+    {
+     "slug": "shopping-services",
+     "name": "Shopping Services",
+     "id": "26106000000"
+    },
+    {
+     "slug": "used-good-sales-platforms",
+     "name": "Used Good Sales Platforms",
+     "id": "26107000000"
+    },
+    {
+     "slug": "utilities-payments",
+     "name": "Utilities Payments",
+     "id": "26109000000"
+    },
+    {
+     "slug": "wedding-celebrations",
+     "name": "Wedding Celebrations",
+     "id": "26103000000"
+    },
+    {
+     "slug": "wedding-photography",
+     "name": "Wedding Photography",
+     "id": "26100000000"
+    }
+   ]
+  },
+  {
+   "slug": "news-and-entertainment",
+   "name": "News & Entertainment",
+   "id": "23000000000",
+   "url_id": "23",
+   "children": [
+    {
+     "slug": "anime",
+     "name": "Anime",
+     "id": "23113000000"
+    },
+    {
+     "slug": "astrology",
+     "name": "Astrology",
+     "id": "23114000000"
+    },
+    {
+     "slug": "beauty-and-personal-care",
+     "name": "Beauty & Personal Care",
+     "id": "23122000000"
+    },
+    {
+     "slug": "business-and-economy",
+     "name": "Business & Economy",
+     "id": "23102000000"
+    },
+    {
+     "slug": "car-information",
+     "name": "Car Information",
+     "id": "23126000000"
+    },
+    {
+     "slug": "celebrities-and-gossip",
+     "name": "Celebrities & Gossip",
+     "id": "23108000000"
+    },
+    {
+     "slug": "charity-and-public-welfare",
+     "name": "Charity & Public Welfare",
+     "id": "23105000000"
+    },
+    {
+     "slug": "collectables-and-antiques",
+     "name": "Collectables & Antiques",
+     "id": "23111000000"
+    },
+    {
+     "slug": "culture-and-art",
+     "name": "Culture & Art",
+     "id": "23116000000"
+    },
+    {
+     "slug": "culture-and-history",
+     "name": "Culture & History",
+     "id": "23104000000"
+    },
+    {
+     "slug": "e-commerce-information",
+     "name": "E-commerce Information",
+     "id": "23128000000"
+    },
+    {
+     "slug": "environmental-protection",
+     "name": "Environmental Protection",
+     "id": "23107000000"
+    },
+    {
+     "slug": "food-and-cooking",
+     "name": "Food & Cooking",
+     "id": "23124000000"
+    },
+    {
+     "slug": "games-and-utility-software",
+     "name": "Games & Utility Software",
+     "id": "23125000000"
+    },
+    {
+     "slug": "general-information",
+     "name": "General Information",
+     "id": "23127000000"
+    },
+    {
+     "slug": "humor",
+     "name": "Humor",
+     "id": "23115000000"
+    },
+    {
+     "slug": "law",
+     "name": "Law",
+     "id": "23106000000"
+    },
+    {
+     "slug": "lifestyle-news",
+     "name": "Lifestyle News",
+     "id": "23109000000"
+    },
+    {
+     "slug": "live-events",
+     "name": "Live Events",
+     "id": "23110000000"
+    },
+    {
+     "slug": "military",
+     "name": "Military",
+     "id": "23100000000"
+    },
+    {
+     "slug": "movies",
+     "name": "Movies",
+     "id": "23119000000"
+    },
+    {
+     "slug": "other-news-and-entertainment",
+     "name": "Other News & Entertainment",
+     "id": "23999000000"
+    },
+    {
+     "slug": "pet-information",
+     "name": "Pet Information",
+     "id": "23129000000"
+    },
+    {
+     "slug": "politics",
+     "name": "Politics",
+     "id": "23101000000"
+    },
+    {
+     "slug": "reading",
+     "name": "Reading",
+     "id": "23118000000"
+    },
+    {
+     "slug": "real-estate-information",
+     "name": "Real Estate Information",
+     "id": "23130000000"
+    },
+    {
+     "slug": "relationship-information",
+     "name": "Relationship Information",
+     "id": "23131000000"
+    },
+    {
+     "slug": "science-and-technology",
+     "name": "Science & Technology",
+     "id": "23103000000"
+    },
+    {
+     "slug": "social-media-account-promotion",
+     "name": "Social Media Account Promotion",
+     "id": "23134000000"
+    },
+    {
+     "slug": "sports-and-fitness",
+     "name": "Sports & Fitness",
+     "id": "23123000000"
+    },
+    {
+     "slug": "streaming-site",
+     "name": "Streaming Site",
+     "id": "23132000000"
+    },
+    {
+     "slug": "tourist-information",
+     "name": "Tourist Information",
+     "id": "23133000000"
+    },
+    {
+     "slug": "tv-drama-and-series",
+     "name": "TV Drama & Series",
+     "id": "23112000000"
+    },
+    {
+     "slug": "tv-variety-shows",
+     "name": "TV Variety Shows",
+     "id": "23117000000"
+    }
+   ]
+  },
+  {
+   "slug": "pets",
+   "name": "Pets",
+   "id": "19000000000",
+   "url_id": "19",
+   "children": [
+    {
+     "slug": "other-pets",
+     "name": "Other Pets",
+     "id": "19999000000"
+    },
+    {
+     "slug": "pet-grooming",
+     "name": "Pet Grooming",
+     "id": "19103000000"
+    },
+    {
+     "slug": "pet-healthcare",
+     "name": "Pet Healthcare",
+     "id": "19101000000"
+    },
+    {
+     "slug": "pet-household-products",
+     "name": "Pet Household Products",
+     "id": "19102000000"
+    },
+    {
+     "slug": "pet-toys",
+     "name": "Pet Toys",
+     "id": "19105000000"
+    },
+    {
+     "slug": "pet-travel-accessories",
+     "name": "Pet Travel Accessories",
+     "id": "19106000000"
+    },
+    {
+     "slug": "pet-treats",
+     "name": "Pet Treats",
+     "id": "19104000000"
+    },
+    {
+     "slug": "petfood",
+     "name": "Petfood",
+     "id": "19100000000"
+    }
+   ]
+  },
+  {
+   "slug": "sports-and-outdoor",
+   "name": "Sports & Outdoor",
+   "id": "28000000000",
+   "url_id": "28",
+   "children": [
+    {
+     "slug": "outdoor-equipment",
+     "name": "Outdoor Equipment",
+     "id": "28100000000"
+    },
+    {
+     "slug": "sports-and-equipment",
+     "name": "Sports & Equipment",
+     "id": "28101000000"
+    }
+   ]
+  },
+  {
+   "slug": "tech-and-electronics",
+   "name": "Tech & Electronics",
+   "id": "15000000000",
+   "url_id": "15",
+   "children": [
+    {
+     "slug": "cell-phones",
+     "name": "Cell Phones",
+     "id": "15100000000"
+    },
+    {
+     "slug": "computer-accessories",
+     "name": "Computer Accessories",
+     "id": "15105000000"
+    },
+    {
+     "slug": "computer-repair",
+     "name": "Computer Repair",
+     "id": "15103000000"
+    },
+    {
+     "slug": "computers",
+     "name": "Computers",
+     "id": "15101000000"
+    },
+    {
+     "slug": "computers-components",
+     "name": "Computers Components",
+     "id": "15102000000"
+    },
+    {
+     "slug": "gaming-devices",
+     "name": "Gaming Devices",
+     "id": "15104000000"
+    },
+    {
+     "slug": "network-products",
+     "name": "Network Products",
+     "id": "15106000000"
+    },
+    {
+     "slug": "office-equipment",
+     "name": "Office Equipment",
+     "id": "15107000000"
+    },
+    {
+     "slug": "other-tech-and-electronics",
+     "name": "Other Tech & Electronics",
+     "id": "15999000000"
+    }
+   ]
+  },
+  {
+   "slug": "travel",
+   "name": "Travel",
+   "id": "17000000000",
+   "url_id": "17",
+   "children": [
+    {
+     "slug": "hotels-and-accommodation",
+     "name": "Hotels & Accommodation",
+     "id": "17103000000"
+    },
+    {
+     "slug": "other-travel",
+     "name": "Other Travel",
+     "id": "17999000000"
+    },
+    {
+     "slug": "tours-and-attractions",
+     "name": "Tours & Attractions",
+     "id": "17105000000"
+    },
+    {
+     "slug": "travel-agencies-and-services",
+     "name": "Travel Agencies & Services",
+     "id": "17106000000"
+    }
+   ]
+  },
+  {
+   "slug": "vehicle-and-transportation",
+   "name": "Vehicle & Transportation",
+   "id": "11000000000",
+   "url_id": "11",
+   "children": [
+    {
+     "slug": "accessories-for-2-3-wheeled-vehicles",
+     "name": "Accessories for 2/3-Wheeled Vehicles",
+     "id": "11111000000"
+    },
+    {
+     "slug": "airplanes",
+     "name": "Airplanes",
+     "id": "11110000000"
+    },
+    {
+     "slug": "auto-accessories",
+     "name": "Auto Accessories",
+     "id": "11101000000"
+    },
+    {
+     "slug": "auto-parts",
+     "name": "Auto Parts",
+     "id": "11103000000"
+    },
+    {
+     "slug": "auto-services",
+     "name": "Auto Services",
+     "id": "11102000000"
+    },
+    {
+     "slug": "automobiles",
+     "name": "Automobiles",
+     "id": "11100000000"
+    },
+    {
+     "slug": "bicycles",
+     "name": "Bicycles",
+     "id": "11107000000"
+    },
+    {
+     "slug": "car-dealerships",
+     "name": "Car Dealerships",
+     "id": "11112000000"
+    },
+    {
+     "slug": "car-rentals",
+     "name": "Car Rentals",
+     "id": "11104000000"
+    },
+    {
+     "slug": "electric-scooters",
+     "name": "Electric Scooters",
+     "id": "11108000000"
+    },
+    {
+     "slug": "motorcycles",
+     "name": "Motorcycles",
+     "id": "11106000000"
+    },
+    {
+     "slug": "other-vehicle-and-transportation",
+     "name": "Other Vehicle & Transportation",
+     "id": "11999000000"
+    },
+    {
+     "slug": "used-cars",
+     "name": "Used Cars",
+     "id": "11105000000"
+    },
+    {
+     "slug": "water-vehicles",
+     "name": "Water Vehicles",
+     "id": "11109000000"
+    }
+   ]
+  }
+ ],
+ "catalog_ids": {
+  "sales": [
+   "e-commerce-non-app"
+  ],
+  "ads": [
+   "e-commerce-non-app"
+  ],
+  "real-estate": [
+   "business-services/real-estate-and-home-rentals"
+  ],
+  "review": [
+   "e-commerce-non-app"
+  ],
+  "construction": [
+   "business-services/constructional-engineering",
+   "home-improvement"
+  ],
+  "manufacturing": [
+   "business-services"
+  ],
+  "corporate": [
+   "business-services"
+  ],
+  "recruitment": [
+   "business-services/recruitment-and-job-searching"
+  ],
+  "events": [
+   "business-services"
+  ],
+  "fnb": [
+   "food-and-beverage"
+  ],
+  "hospitality": [
+   "travel"
+  ],
+  "education": [
+   "education"
+  ],
+  "health-beauty": [
+   "beauty-and-personal-care",
+   "health"
+  ],
+  "experts": [
+   "business-services"
+  ]
+ }
+}

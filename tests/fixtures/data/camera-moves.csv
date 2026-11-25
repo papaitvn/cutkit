@@ -1,0 +1,6 @@
+id,name,name_vi,keywords,keywords_vi,type,effect,speed,when,avoid,cutkit,sources,confidence
+slow-push-in,Slow push-in,Đẩy máy vào chậm,push in;zoom in;focus;default;detail,đẩy máy vào;tiến vào;chi tiết,digital,draws attention to the subject,scale 1.00→1.06 over shot,"most shots, details and people",every shot in a fast edit,in,https://example.org/fixture,high
+pull-out,Pull-out reveal,Lùi máy ra,pull out;zoom out;reveal;context;wide;result,lùi máy ra;toàn cảnh;mở bối cảnh;kết quả,digital,reveals context and scale,scale 1.06→1.00 over shot,wide establishing and finished results,close-ups,out,https://example.org/fixture,high
+static,Static hold,Đứng yên,static;locked;hold;calm,đứng yên;giữ khung,none,lets the action speak,—,shots that already move,,still,https://example.org/fixture,medium
+punch-in,Punch-in,Giật zoom,punch;jump zoom;emphasis;energy,giật zoom;nhấn mạnh,digital,hits a beat or key word,1.0→1.5 in 1 frame,"energetic edits, key words",calm documentaries; every shot,punch,https://example.org/fixture,medium
+orbit,Orbit,Bay vòng,orbit;drone;arc,bay vòng;drone,physical,3D reveal,—,drone shots (must be filmed),,none,https://example.org/fixture,medium

@@ -1,0 +1,2 @@
+id,video_types,industries,per_30s,hold_s,full_frame_per_15s,why,sources,confidence
+default,*,*,0-2,2-4,1,"Generic default: draw an illustration only where the narration names something the footage does not show.",public default,low
