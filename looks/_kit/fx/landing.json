@@ -1,0 +1,60 @@
+{
+ "_doc": "Đề xuất cho looks/_kit/fx.json (fx-library-plan bước 2.2 – hiệu ứng ĐẶT XUỐNG). Mã: looks/_kit/fx/landing.js (CK.land, CK.landings, CK.landEnergy, CK.applyLanding, CK.landPin). Cảnh gọi thẳng: CK.land(s, phần tử, \"<id>\", {at, …}). Film gọi tên: \"fx\": {\"land\": \"<id>\"} trên cảnh → bộ dựng đưa biến fxLand → CK.scene gọi CK.applyLanding(s, fxLand) SAU fn(s) (như applyTextFx) – đích: [data-land] của cảnh, không có thì «tấm ảnh» không phủ khung (với nem-anh / ghim / truot-vao). energy là mức MẶC ĐỊNH; tuỳ chọn rung (dong-dau shake) hay phanh (truot-vao brake) nâng lên 3 – CK.landEnergy(id, tuỳ chọn) trả mức thật để film_check chặn. group: accent (nhãn / tem / thẻ) hay photo (tấm ảnh) – để site chia cột.",
+ "land": [
+  {
+   "id": "dong-dau",
+   "kind": "land",
+   "group": "accent",
+   "name_vi": "Đóng dấu",
+   "desc_vi": "Con dấu / tem từ trên không ép xuống, xoắn về góc nghỉ, mực đậm hẳn đúng lúc chạm rồi lún một nhịp nhỏ – không nảy, không rung.",
+   "energy": 2,
+   "says_vi": ["đóng dấu", "đập tem", "con dấu đập xuống", "tem đóng lên ảnh", "stamp"],
+   "en_name": "Stamp",
+   "en_desc": "A stamp or seal presses down from above, twists to its resting angle, the ink darkens on contact and it sinks once – no bounce, no shake."
+  },
+  {
+   "id": "dan-nhan",
+   "kind": "land",
+   "group": "accent",
+   "name_vi": "Dán nhãn / thẻ treo",
+   "desc_vi": "Nhãn dán áp xuống từ một góc rồi nằm phẳng; hoặc (treo) thẻ hạ xuống trên dây và đung đưa tắt dần về yên.",
+   "energy": 1,
+   "says_vi": ["dán nhãn", "dán sticker", "dán tem lên", "thẻ treo", "thẻ giá treo đung đưa", "sticker"],
+   "en_name": "Sticker / hang tag",
+   "en_desc": "A sticker presses on from one corner and lies flat; or (hang) a tag lowers on its string and swings to rest like a damped pendulum."
+  },
+  {
+   "id": "ghim",
+   "kind": "land",
+   "group": "accent",
+   "name_vi": "Ghim lên",
+   "desc_vi": "Một cây ghim (màu nhấn của phong cách) ấn xuống tấm ảnh / thẻ, bóng tụ lại đúng lúc chạm, tấm ảnh khẽ nhún một lần. Có kiểu ghim bản đồ rơi đúng một điểm.",
+   "energy": 2,
+   "says_vi": ["ghim ảnh", "ghim lên bảng", "đóng ghim", "cắm ghim bản đồ", "pin"],
+   "en_name": "Pin",
+   "en_desc": "A pin in the style's accent colour presses onto a photo or card, its shadow tightening on contact, and the card nudges once. A map-marker form drops onto an exact spot."
+  },
+  {
+   "id": "nem-anh",
+   "kind": "land",
+   "group": "photo",
+   "name_vi": "Ném ảnh lên bàn",
+   "desc_vi": "Tấm ảnh bay vào từ một phía, xoay và nằm xuống hơi nghiêng; bóng đổ từ xa sát lại lúc chạm mặt. Nhiều tấm thì chia như chia bài, luân phiên hai bên.",
+   "energy": 2,
+   "says_vi": ["ném ảnh lên bàn", "ảnh bay vào", "thả ảnh xuống", "rải ảnh", "chia ảnh như chia bài", "photo toss"],
+   "en_name": "Photo toss",
+   "en_desc": "A print flies in from one side, turns and settles at a slight tilt, its shadow closing in as it lands. Several prints are dealt like cards, alternating sides."
+  },
+  {
+   "id": "truot-vao",
+   "kind": "land",
+   "group": "accent",
+   "name_vi": "Trượt vào",
+   "desc_vi": "Khối (thẻ, dải chữ, ô ảnh) trượt vào từ ngoài mép khung và dừng hẳn – không mờ. Có thể nghiêng lúc đến; kiểu «phanh» chạy quá đích vài px rồi lùi về (mạnh).",
+   "energy": 1,
+   "says_vi": ["trượt vào", "lướt vào từ bên", "kéo vào từ mép", "thẻ chạy vào", "slide in"],
+   "en_name": "Slide in",
+   "en_desc": "A block – card, text strip or photo – slides in from beyond the frame edge and stops dead, no fade. Optional tilt on arrival; the «brake» form overshoots a few pixels and backs up (strong)."
+  }
+ ]
+}

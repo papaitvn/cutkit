@@ -1,0 +1,918 @@
+{
+ "_doc": "Thư viện HIỆU ỨNG CÓ TÊN dùng được ở mọi phong cách (hiệu ứng tự lấy màu, phông của phong cách). Người dùng gọi tên hiệu ứng, trợ lý ghi vào film.json trên cảnh: chữ → \"fx\": {\"text\": \"<id>\"}; chuyển cảnh → \"in\": \"<id>\"; dấu nhấn trên từ *nhấn* → \"fx\": {\"accent\": \"<id>\"}; ảnh vào → \"fx\": {\"photo\": \"<id>\"}; đặt xuống (tem, nhãn, tấm ảnh) → \"fx\": {\"land\": \"<id>\"} hoặc {\"land\": {\"id\": \"<id>\", tuỳ chọn…}}; kiểu cảnh → đổi \"scene\". Loại «data» (CK.chart.*), «opener» (CK.xuyenChu – mở phim) và «endcard» (CK.khoaLogo – khung kết) là khối dựng cho phong cách (callable: false – chưa gọi theo cảnh được). cuon-tu / go-sua cần từ thay thế: \"fx\": {\"text\": \"cuon-tu\", \"alt\": \"tốt|hời\"} → biến fxAlt. Mã: kit.js + looks/_kit/fx/*.js (nạp sau kit.js, trước look.js). Cảnh tự diễn hoạt ảnh / chữ nhấn của nó thì cảnh thắng (film_check báo «bị bỏ qua»). energy: 1 nhẹ · 2 vừa · 3 mạnh – mạnh hơn năng lượng của phong cách thì film_check cảnh báo «không hợp phong cách» (vẫn dựng); đặt xuống có tuỳ chọn rung (dong-dau shake) / phanh (truot-vao brake) = 3. Chữ tiếng Anh: site/src/i18n/looks-i18n.json › fx.",
+ "text": [
+  {
+   "id": "troi",
+   "kind": "text",
+   "name_vi": "Trồi lên từng dòng",
+   "desc_vi": "Mỗi dòng trượt lên từ sau một mép vô hình, chậm và êm.",
+   "energy": 1,
+   "says_vi": [
+    "chữ trồi lên",
+    "chữ trượt lên",
+    "hiện từng dòng"
+   ]
+  },
+  {
+   "id": "troi-tu",
+   "kind": "text",
+   "name_vi": "Trồi lên từng chữ",
+   "desc_vi": "Từng chữ một trượt lên nối nhau – nhịp nhanh hơn «từng dòng».",
+   "energy": 2,
+   "says_vi": [
+    "từng chữ trồi lên",
+    "chữ chạy ra từng từ"
+   ]
+  },
+  {
+   "id": "quet",
+   "kind": "text",
+   "name_vi": "Quét mở từ trái",
+   "desc_vi": "Dòng chữ lộ dần từ trái sang phải như kéo một tấm che.",
+   "energy": 1,
+   "says_vi": [
+    "chữ quét ra",
+    "chữ mở từ trái sang"
+   ]
+  },
+  {
+   "id": "hien",
+   "kind": "text",
+   "name_vi": "Hiện tại chỗ",
+   "desc_vi": "Chữ hiện dần ngay tại chỗ, không di chuyển – kín đáo nhất.",
+   "energy": 1,
+   "says_vi": [
+    "chữ hiện nhẹ",
+    "chữ mờ dần ra"
+   ]
+  },
+  {
+   "id": "gian",
+   "kind": "text",
+   "name_vi": "Giãn rồi khép",
+   "desc_vi": "Chữ hiện ra hơi giãn ngang rồi khép về đúng cỡ – trang trọng.",
+   "energy": 1,
+   "says_vi": [
+    "chữ giãn ra rồi khép lại"
+   ]
+  },
+  {
+   "id": "go",
+   "kind": "text",
+   "name_vi": "Gõ từng chữ",
+   "desc_vi": "Từng ký tự hiện ra như đang gõ máy.",
+   "energy": 2,
+   "says_vi": [
+    "gõ chữ",
+    "đánh máy",
+    "typewriter"
+   ]
+  },
+  {
+   "id": "roi",
+   "kind": "text",
+   "name_vi": "Rơi xuống từng nấc",
+   "desc_vi": "Mỗi dòng rơi xuống theo 4 nấc giật, kiểu stop-motion.",
+   "energy": 2,
+   "says_vi": [
+    "chữ rơi xuống",
+    "chữ rớt xuống từng nấc"
+   ]
+  },
+  {
+   "id": "khoi",
+   "kind": "text",
+   "name_vi": "Khối màu quét",
+   "desc_vi": "Một khối màu nhấn quét qua dòng, chữ lộ ra phía sau khối.",
+   "energy": 2,
+   "says_vi": [
+    "khối màu quét qua chữ",
+    "block reveal"
+   ]
+  },
+  {
+   "id": "lat",
+   "kind": "text",
+   "name_vi": "Lật từng dòng",
+   "desc_vi": "Mỗi dòng lật lên như bảng lật ở sân bay.",
+   "energy": 2,
+   "says_vi": [
+    "chữ lật lên",
+    "bảng lật"
+   ]
+  },
+  {
+   "id": "song",
+   "kind": "text",
+   "name_vi": "Sóng từng chữ cái",
+   "desc_vi": "Từng chữ cái nhô lên nối nhau thành một làn sóng.",
+   "energy": 2,
+   "says_vi": [
+    "chữ gợn sóng",
+    "từng chữ cái nhô lên"
+   ]
+  },
+  {
+   "id": "giai-ma",
+   "kind": "text",
+   "name_vi": "Giải mã chữ",
+   "desc_vi": "Chữ cái nhảy loạn rồi «giải mã» dần về đúng chữ – hợp công nghệ, số liệu.",
+   "energy": 2,
+   "says_vi": [
+    "chữ giải mã",
+    "chữ nhảy loạn rồi hiện",
+    "scramble",
+    "decode"
+   ]
+  },
+  {
+   "id": "bat",
+   "kind": "text",
+   "name_vi": "Bật nảy từng chữ",
+   "desc_vi": "Từng chữ bật ra có nảy – vui, trẻ.",
+   "energy": 3,
+   "says_vi": [
+    "chữ nảy",
+    "chữ bật ra",
+    "pop"
+   ]
+  },
+  {
+   "id": "dap",
+   "kind": "text",
+   "name_vi": "Đập xuống",
+   "desc_vi": "Mỗi dòng từ rất to đập xuống đúng cỡ, có rung nhẹ – nhấn mạnh.",
+   "energy": 3,
+   "says_vi": [
+    "chữ đập xuống",
+    "chữ dộng vào",
+    "slam"
+   ]
+  },
+  {
+   "id": "so-le",
+   "kind": "text",
+   "name_vi": "So le hai phía",
+   "desc_vi": "Từng dòng lao ra từ sau mép, dòng từ trái dòng từ phải xen kẽ, vượt nhẹ rồi về đúng chỗ – không mờ.",
+   "energy": 2,
+   "says_vi": [
+    "chữ so le hai bên",
+    "dòng trái dòng phải",
+    "chữ lao ra từ hai bên",
+    "chữ chạy vào xen kẽ"
+   ]
+  },
+  {
+   "id": "chay-ngang",
+   "kind": "text",
+   "name_vi": "Chữ chạy ngang",
+   "desc_vi": "Mỗi dòng thành một dải lặp lại chính nó, lao vào rồi phanh dần, dừng lại đúng chỗ với cụm chữ trọn vẹn; các bản lặp hai bên nhạt thành vệt – dòng xen kẽ chiều.",
+   "energy": 2,
+   "says_vi": [
+    "chữ chạy ngang",
+    "băng chữ chạy",
+    "dải chữ chạy",
+    "chữ chạy như bảng tin"
+   ]
+  },
+  {
+   "id": "in-xuong",
+   "kind": "text",
+   "name_vi": "In xuống",
+   "desc_vi": "Từng dòng hiện ngay tại chỗ như được ấn con dấu in: to hơn một chút rồi co về đúng cỡ, không nảy, không trượt.",
+   "energy": 1,
+   "says_vi": [
+    "chữ in xuống",
+    "chữ ấn xuống",
+    "chữ như in",
+    "chữ hiện như đóng in"
+   ]
+  },
+  {
+   "id": "khoi-hop",
+   "kind": "text",
+   "name_vi": "Khối quét mở hộp",
+   "desc_vi": "Một khối màu nhấn quét qua từng dòng, chữ được cắt mở ngay sau khối, rồi khối rút đi về phía bên kia.",
+   "energy": 2,
+   "says_vi": [
+    "khối màu quét mở chữ",
+    "khối màu mở hộp",
+    "quét màu lộ chữ",
+    "tấm màu kéo qua chữ"
+   ]
+  },
+  {
+   "id": "viet-tay",
+   "kind": "text",
+   "name_vi": "Viết tay",
+   "desc_vi": "Từng dòng lộ dần từ trái sang như ngòi bút đi qua, dòng dài viết lâu hơn, dòng này xong mới tới dòng sau.",
+   "energy": 1,
+   "says_vi": [
+    "chữ viết tay",
+    "chữ như đang viết",
+    "viết từng dòng",
+    "chữ hiện như bút viết"
+   ]
+  },
+  {
+   "id": "mo-giua",
+   "kind": "text",
+   "name_vi": "Mở từ giữa",
+   "desc_vi": "Từng dòng mở ra từ chính giữa, chữ lớn dần cùng nhịp và nảy nhẹ; hai vạch màu nhấn bật ra hai mép dòng rồi thu lại.",
+   "energy": 2,
+   "says_vi": [
+    "chữ mở từ giữa",
+    "chữ bung ra hai bên",
+    "dòng chữ mở ra từ tâm",
+    "hai vạch tách ra hiện chữ"
+   ],
+   "base": "viết mới từ mô tả (ý «mở từ tâm» của CK.wipe center-x)"
+  },
+  {
+   "id": "tu-dau",
+   "kind": "text",
+   "name_vi": "Từ đầu phóng to",
+   "desc_vi": "Từ đầu tiên hiện thật to giữa khung một nhịp, rồi thu về đúng chỗ trong câu trong khi các từ còn lại đẩy vào từ bên phải – mở màn mạnh.",
+   "energy": 3,
+   "says_vi": [
+    "từ đầu to giữa màn hình",
+    "chữ đầu phóng to rồi thu về",
+    "mở bằng một chữ thật to",
+    "nhấn mạnh chữ đầu tiên"
+   ],
+   "base": "viết mới từ mô tả; cảnh nhiều khối chữ: chỉ khối đầu phóng to, các khối sau chỉ đẩy từ vào"
+  },
+  {
+   "id": "thu-nhan",
+   "kind": "text",
+   "name_vi": "Thu về làm nhãn",
+   "desc_vi": "Nhãn của cảnh hiện to như một tiêu đề giữa khung, đứng một nhịp rồi thu nhỏ bay về góc nhãn; nội dung chính của cảnh hiện ra sau đó.",
+   "energy": 1,
+   "says_vi": [
+    "tiêu đề thu về góc",
+    "chữ to rồi thu thành nhãn",
+    "tiêu đề bay lên góc trên",
+    "giới thiệu phần rồi thu nhỏ lại"
+   ],
+   "base": "viết mới từ mô tả; ô nhãn = biến kicker của cảnh (không có thì khối chữ đầu tiên tự thu về chỗ của nó)"
+  },
+  {
+   "id": "cuon-tu",
+   "kind": "text",
+   "name_vi": "Cuộn đổi từ",
+   "desc_vi": "Câu đứng yên, một ô từ cuộn dọc qua vài từ thay thế rồi dừng ở từ nhấn của câu, đúng màu nhấn; ô tự co giãn theo từng từ. Từ thay thế ghi trong biến fxAlt («tốt|hời»).",
+   "energy": 2,
+   "says_vi": [
+    "chữ cuộn đổi từ",
+    "từ nhảy qua nhiều chữ rồi dừng",
+    "đổi từ liên tục",
+    "chữ quay như máy đánh bạc"
+   ],
+   "needs": "fxAlt (2–4 từ, «|»); không có → chữ trồi lên từng dòng",
+   "base": "viết mới từ mô tả"
+  },
+  {
+   "id": "go-sua",
+   "kind": "text",
+   "name_vi": "Gõ sai rồi sửa",
+   "desc_vi": "Câu được gõ từng chữ; tới từ nhấn thì gõ một chữ nhạt hơn, con trỏ nháy, xoá đi rồi gõ nhanh chữ mạnh hơn. Chữ gõ trước ghi trong biến fxAlt.",
+   "energy": 2,
+   "says_vi": [
+    "gõ sai rồi sửa",
+    "gõ rồi xoá đổi chữ",
+    "chữ gõ lại cho mạnh hơn",
+    "đánh máy sửa từ"
+   ],
+   "needs": "fxAlt (chữ gõ trước); không có → đúng như «go»",
+   "base": "viết mới từ mô tả; mở rộng «go» của kit (CK.type giữ nguyên)"
+  },
+  {
+   "id": "cuon-so",
+   "kind": "text",
+   "name_vi": "Số cuộn",
+   "desc_vi": "Mỗi chữ số là một dải 0–9 cuộn tới số đích như công tơ mét, các cột lệch nhịp; dấu chấm, dấu phẩy kiểu Việt («1.250», «4,8») đứng yên. Mọi số trong chữ chính của cảnh cuộn, phần chữ còn lại trồi lên.",
+   "energy": 2,
+   "says_vi": [
+    "số cuộn",
+    "số quay như đồng hồ",
+    "số chạy kiểu công tơ mét",
+    "con số cuộn từng chữ số"
+   ],
+   "api": "chữ chính: \"fx\": {\"text\": \"cuon-so\"} · phần tử số của cảnh: CK.cuonSo(s.tl, el, giá trị, t) thay cho CK.countTo · khối số: CK.data[\"cuon-so\"](s, host, {el | x, y, w, size, value, t})",
+   "base": "viết mới từ mô tả, đọc số bằng CK.parseNum (không phải một số – «24/7», «8:30» – thì giữ nguyên)"
+  }
+ ],
+ "transition": [
+  {
+   "id": "cut",
+   "kind": "transition",
+   "name_vi": "Cắt thẳng",
+   "desc_vi": "Đổi cảnh tức thì.",
+   "energy": 1,
+   "says_vi": [
+    "cắt thẳng",
+    "không chuyển cảnh"
+   ],
+   "pre": 0
+  },
+  {
+   "id": "dissolve",
+   "kind": "transition",
+   "name_vi": "Hoà tan",
+   "desc_vi": "Cảnh mới hiện dần đè lên cảnh cũ.",
+   "energy": 1,
+   "says_vi": [
+    "hoà tan",
+    "mờ chồng sang cảnh sau"
+   ],
+   "pre": 0.6
+  },
+  {
+   "id": "wipe-up",
+   "kind": "transition",
+   "name_vi": "Kéo lên",
+   "desc_vi": "Cảnh mới mở từ dưới lên.",
+   "energy": 1,
+   "says_vi": [
+    "quét từ dưới lên"
+   ],
+   "pre": 0.7
+  },
+  {
+   "id": "wipe-down",
+   "kind": "transition",
+   "name_vi": "Kéo xuống",
+   "desc_vi": "Cảnh mới mở từ trên xuống.",
+   "energy": 1,
+   "says_vi": [
+    "quét từ trên xuống"
+   ],
+   "pre": 0.7
+  },
+  {
+   "id": "wipe-left",
+   "kind": "transition",
+   "name_vi": "Kéo sang trái",
+   "desc_vi": "Cảnh mới mở từ phải sang trái.",
+   "energy": 2,
+   "says_vi": [
+    "quét sang trái"
+   ],
+   "pre": 0.6
+  },
+  {
+   "id": "wipe-right",
+   "kind": "transition",
+   "name_vi": "Kéo sang phải",
+   "desc_vi": "Cảnh mới mở từ trái sang phải.",
+   "energy": 2,
+   "says_vi": [
+    "quét sang phải"
+   ],
+   "pre": 0.6
+  },
+  {
+   "id": "wipe-center-x",
+   "kind": "transition",
+   "name_vi": "Mở rèm",
+   "desc_vi": "Cảnh mới mở từ giữa ra hai bên.",
+   "energy": 1,
+   "says_vi": [
+    "mở từ giữa ra hai bên"
+   ],
+   "pre": 0.8
+  },
+  {
+   "id": "wipe-center-y",
+   "kind": "transition",
+   "name_vi": "Mở ngang",
+   "desc_vi": "Cảnh mới mở từ giữa ra trên và dưới.",
+   "energy": 1,
+   "says_vi": [
+    "mở từ giữa ra trên dưới"
+   ],
+   "pre": 0.8
+  },
+  {
+   "id": "iris",
+   "kind": "transition",
+   "name_vi": "Mở tròn",
+   "desc_vi": "Cảnh mới mở ra từ một vòng tròn giữa khung.",
+   "energy": 2,
+   "says_vi": [
+    "mở hình tròn"
+   ],
+   "pre": 0.7
+  },
+  {
+   "id": "slide-up",
+   "kind": "transition",
+   "name_vi": "Trượt lên",
+   "desc_vi": "Cảnh mới trượt từ dưới lên che cảnh cũ.",
+   "energy": 2,
+   "says_vi": [
+    "trượt lên"
+   ],
+   "pre": 0.5
+  },
+  {
+   "id": "slide-left",
+   "kind": "transition",
+   "name_vi": "Trượt ngang",
+   "desc_vi": "Cảnh mới trượt từ phải sang che cảnh cũ.",
+   "energy": 2,
+   "says_vi": [
+    "trượt sang trái"
+   ],
+   "pre": 0.5
+  },
+  {
+   "id": "zoom",
+   "kind": "transition",
+   "name_vi": "Phóng vào",
+   "desc_vi": "Cảnh mới từ to thu về đúng cỡ.",
+   "energy": 3,
+   "says_vi": [
+    "phóng vào"
+   ],
+   "pre": 0.4
+  },
+  {
+   "id": "flash",
+   "kind": "transition",
+   "name_vi": "Chớp sáng",
+   "desc_vi": "Một chớp trắng ở đường cắt.",
+   "energy": 3,
+   "says_vi": [
+    "chớp sáng"
+   ],
+   "pre": 0.1
+  },
+  {
+   "id": "dai-mau",
+   "kind": "transition",
+   "name_vi": "Dải màu quét",
+   "desc_vi": "Một tấm màu nhấn có mép màu mực quét từ trái phủ kín khung; cảnh mới bật ra dưới nó và lộ dần sau lưng tấm khi tấm đi tiếp sang phải.",
+   "energy": 2,
+   "says_vi": [
+    "dải màu quét qua",
+    "tấm màu quét ngang",
+    "quét màu chuyển cảnh",
+    "che màu rồi mở"
+   ],
+   "pre": 0.6
+  },
+  {
+   "id": "khep-cua",
+   "kind": "transition",
+   "name_vi": "Khép cửa",
+   "desc_vi": "Hai cánh màu nhấn có nẹp màu mực khép lại ở giữa khung, cảnh đổi sau cánh cửa, rồi hai cánh mở ra hai bên.",
+   "energy": 2,
+   "says_vi": [
+    "khép cửa",
+    "đóng cửa rồi mở",
+    "hai cánh cửa",
+    "cửa khép mở"
+   ],
+   "pre": 0.6
+  },
+  {
+   "id": "la-sach",
+   "kind": "transition",
+   "name_vi": "Lá sách",
+   "desc_vi": "Tám lá ngang màu nhấn lật từ cạnh về phẳng nối nhau từ trên xuống như cửa lá sách đóng lại, cảnh đổi sau lá, rồi các lá lật tiếp và biến mất.",
+   "energy": 2,
+   "says_vi": [
+    "lá sách",
+    "cửa chớp",
+    "lật từng lá",
+    "rèm lá lật"
+   ],
+   "pre": 0.8
+  },
+  {
+   "id": "quet-thanh",
+   "kind": "transition",
+   "name_vi": "Quét có thanh dẫn",
+   "desc_vi": "Cảnh mới mở từ dưới lên, một thanh màu nhấn có vạch mực chạy ngay trên mép đang mở.",
+   "energy": 1,
+   "says_vi": [
+    "quét có thanh",
+    "thanh màu kéo lên",
+    "kéo lên có thanh dẫn",
+    "thanh quét mở cảnh"
+   ],
+   "pre": 0.6
+  },
+  {
+   "id": "xuyen-chu",
+   "kind": "transition",
+   "name_vi": "Xuyên qua chữ",
+   "desc_vi": "Một chữ to, đậm là cửa sổ nhìn vào cảnh mới; khung lao thẳng vào một nét của chữ cho tới khi cảnh mới phủ kín khung. Từ quá dài thì chỉ dùng chữ cái đầu; không có chữ thì mở tròn.",
+   "energy": 3,
+   "pre": 1.3,
+   "says_vi": [
+    "xuyên qua chữ",
+    "lao vào chữ",
+    "chữ làm cửa sổ",
+    "zoom xuyên chữ",
+    "mở bằng chữ to"
+   ],
+   "api": "film.json \"in\": \"xuyen-chu\" (+ \"pre\": 1.1–1.6; chữ: biến xcWord / word của cảnh mới, không có thì một từ ngắn của tiêu đề, rồi tên thương hiệu) · cảnh mở phim: CK.xuyenChu(s, {word, t, dur: 1.5, hold})",
+   "base": "mới – viết từ mô tả (clipPath SVG chữ + điểm sâu nhất trong nét đo trên canvas)"
+  }
+ ],
+ "accent": [
+  {
+   "id": "but-da",
+   "kind": "accent",
+   "name_vi": "Bút dạ quang",
+   "desc_vi": "Một vệt màu nhấn quét trái sang phải sau từ *nhấn*, đúng lúc từ đó được đọc – chữ trên vệt đổi màu cho dễ đọc.",
+   "energy": 1,
+   "says_vi": [
+    "tô dạ quang từ khoá",
+    "bút dạ quang",
+    "tô nổi chữ nhấn",
+    "highlight từ"
+   ]
+  },
+  {
+   "id": "gach-chan",
+   "kind": "accent",
+   "name_vi": "Gạch chân",
+   "desc_vi": "Một nét bút tay tự vẽ dưới từ *nhấn*, cuối nét hất lên như nhấc ngòi.",
+   "energy": 1,
+   "says_vi": [
+    "gạch chân từ khoá",
+    "gạch dưới chữ",
+    "kẻ chân chữ nhấn",
+    "underline"
+   ]
+  },
+  {
+   "id": "khoanh",
+   "kind": "accent",
+   "name_vi": "Khoanh tròn",
+   "desc_vi": "Một vòng tay hơi nghiêng, hơn một vòng, tự vẽ quanh từ *nhấn*.",
+   "energy": 2,
+   "says_vi": [
+    "khoanh tròn từ",
+    "khoanh chữ nhấn",
+    "vòng tròn quanh chữ",
+    "circle"
+   ]
+  },
+  {
+   "id": "gach-sua",
+   "kind": "accent",
+   "name_vi": "Gạch bỏ",
+   "desc_vi": "Một nét gạch ngang tự vẽ qua từ *nhấn* rồi từ đó nhạt đi – cho chữ cũ, giá cũ, điều sai được sửa.",
+   "energy": 1,
+   "says_vi": [
+    "gạch bỏ chữ",
+    "gạch ngang từ",
+    "gạch giá cũ",
+    "strike"
+   ]
+  },
+  {
+   "id": "mui-ten",
+   "kind": "accent",
+   "name_vi": "Mũi tên chỉ vào",
+   "desc_vi": "Một mũi tên vẽ tay tự vẽ từ chỗ trống bên cạnh, chỉ thẳng vào từ *nhấn*.",
+   "energy": 2,
+   "says_vi": [
+    "mũi tên chỉ vào chữ",
+    "vẽ mũi tên",
+    "chỉ vào từ khoá",
+    "arrow"
+   ]
+  }
+ ],
+ "photo": [
+  {
+   "id": "che-mo",
+   "kind": "photo",
+   "name_vi": "Khối che rồi mở",
+   "desc_vi": "Một tấm màu nhấn phủ qua ô ảnh rồi rút đi, ảnh lộ ra sau tấm. Ảnh nằm dưới chữ thì tấm che thành một dải dày quét qua – ảnh chưa bao giờ biến mất dưới chữ.",
+   "energy": 1,
+   "says_vi": [
+    "khối màu che rồi mở ảnh",
+    "tấm màu quét lộ ảnh",
+    "mở ảnh bằng khối màu",
+    "che rồi mở"
+   ]
+  },
+  {
+   "id": "sang-len",
+   "kind": "photo",
+   "name_vi": "Ảnh chờ rồi sáng",
+   "desc_vi": "Ảnh có mặt từ đầu cảnh dưới một lớp tối, nhạt màu; tới lúc được nhắc thì «bật đèn» – sáng lên, đủ màu, một vệt sáng mềm lướt qua.",
+   "energy": 1,
+   "says_vi": [
+    "ảnh sáng lên",
+    "bật sáng ảnh",
+    "ảnh từ tối thành sáng",
+    "ảnh sáng lên đúng lúc nhắc"
+   ]
+  },
+  {
+   "id": "mo-tron",
+   "kind": "photo",
+   "name_vi": "Mở tròn",
+   "desc_vi": "Ảnh mở ra bằng một vòng tròn nở từ tâm khung (mặt người, chi tiết đắt), vành màu nhấn bám mép rồi tan.",
+   "energy": 1,
+   "says_vi": [
+    "mở ảnh hình tròn",
+    "vòng tròn mở ảnh",
+    "ảnh nở từ giữa",
+    "iris"
+   ]
+  },
+  {
+   "id": "anh-luot",
+   "kind": "photo",
+   "name_vi": "Ảnh lướt vào",
+   "desc_vi": "Cửa sổ ảnh mở từ một phía, ảnh bên trong lướt theo chậm hơn khung (thị sai nhẹ) rồi dừng êm; một thanh màu nhấn mảnh dẫn mép.",
+   "energy": 1,
+   "says_vi": [
+    "ảnh trượt vào",
+    "ảnh lướt vào",
+    "ảnh trượt có chiều sâu",
+    "parallax"
+   ]
+  },
+  {
+   "id": "truoc-sau",
+   "kind": "photo",
+   "name_vi": "Trước / sau",
+   "desc_vi": "Ảnh «trước» (mặc định chính ảnh đó, xám tối) phủ ô; một đường nối màu nhấn có nút kéo trượt vào và dừng ở giữa – nửa trước, nửa sau.",
+   "energy": 1,
+   "says_vi": [
+    "so sánh trước sau",
+    "thanh kéo trước sau",
+    "trước và sau",
+    "before after"
+   ]
+  },
+  {
+   "id": "xep-chong",
+   "kind": "photo",
+   "name_vi": "Xếp chồng rồi xoè",
+   "desc_vi": "3–9 ảnh rơi lần lượt xuống một chồng, mỗi lần chạm cả chồng lún xuống một nhịp; rồi chia về đúng ô của cảnh (hoặc xoè quạt khi các ô chồng lên nhau) và một tấm được kéo ra trước, các tấm khác tối đi.",
+   "energy": 2,
+   "says_vi": [
+    "xếp chồng ảnh",
+    "ảnh rơi thành chồng rồi xoè",
+    "chia bài ảnh",
+    "xoè ảnh",
+    "chồng ảnh"
+   ],
+   "api": "film.json \"fx\": {\"photo\": \"xep-chong\"} (áp một lần cho cả nhóm ô ảnh của cảnh) hoặc {\"id\": \"xep-chong\", \"mode\": \"grid|fan\", \"pick\": 0, \"gap\": 0.25} · cảnh gọi thẳng: CK.xepChong(s, ô[], {t, mode, pick, size, press})",
+   "base": "mới – viết từ mô tả (cùng luật «cảnh thắng» với CK.applyPhotoFx)"
+  },
+  {
+   "id": "nhay-gan",
+   "kind": "photo",
+   "name_vi": "Nhảy gần ba nấc",
+   "desc_vi": "Ảnh nhảy gần ba nấc về đúng tâm khung (1 → 1,35 → 1,8), mỗi nấc một nhịp, không trượt – giữa các nấc trôi rất chậm. Có thể chớp sáng mỗi nấc.",
+   "energy": 3,
+   "says_vi": [
+    "nhảy gần ba nấc",
+    "zoom giật ba nấc",
+    "cắt gần dần",
+    "phóng ảnh theo nhịp",
+    "punch in ba lần"
+   ],
+   "api": "film.json \"fx\": {\"photo\": \"nhay-gan\"} hoặc {\"id\": \"nhay-gan\", \"beats\": \"0.2;0.9;1.6\", \"levels\": \"1;1.35;1.8\", \"flash\": true}",
+   "base": "mới – viết từ mô tả (tween scale trên ảnh trong ô, tâm = data-fx / data-fy)"
+  }
+ ],
+ "land": [
+  {
+   "id": "dong-dau",
+   "kind": "land",
+   "name_vi": "Đóng dấu",
+   "desc_vi": "Con dấu / tem từ trên không ép xuống, xoắn về góc nghỉ, mực đậm hẳn đúng lúc chạm rồi lún một nhịp nhỏ – không nảy, không rung.",
+   "energy": 2,
+   "says_vi": [
+    "đóng dấu",
+    "đập tem",
+    "con dấu đập xuống",
+    "tem đóng lên ảnh",
+    "stamp"
+   ],
+   "group": "accent"
+  },
+  {
+   "id": "dan-nhan",
+   "kind": "land",
+   "name_vi": "Dán nhãn / thẻ treo",
+   "desc_vi": "Nhãn dán áp xuống từ một góc rồi nằm phẳng; hoặc (treo) thẻ hạ xuống trên dây và đung đưa tắt dần về yên.",
+   "energy": 1,
+   "says_vi": [
+    "dán nhãn",
+    "dán sticker",
+    "dán tem lên",
+    "thẻ treo",
+    "thẻ giá treo đung đưa",
+    "sticker"
+   ],
+   "group": "accent"
+  },
+  {
+   "id": "ghim",
+   "kind": "land",
+   "name_vi": "Ghim lên",
+   "desc_vi": "Một cây ghim (màu nhấn của phong cách) ấn xuống tấm ảnh / thẻ, bóng tụ lại đúng lúc chạm, tấm ảnh khẽ nhún một lần. Có kiểu ghim bản đồ rơi đúng một điểm.",
+   "energy": 2,
+   "says_vi": [
+    "ghim ảnh",
+    "ghim lên bảng",
+    "đóng ghim",
+    "cắm ghim bản đồ",
+    "pin"
+   ],
+   "group": "accent"
+  },
+  {
+   "id": "nem-anh",
+   "kind": "land",
+   "name_vi": "Ném ảnh lên bàn",
+   "desc_vi": "Tấm ảnh bay vào từ một phía, xoay và nằm xuống hơi nghiêng; bóng đổ từ xa sát lại lúc chạm mặt. Nhiều tấm thì chia như chia bài, luân phiên hai bên.",
+   "energy": 2,
+   "says_vi": [
+    "ném ảnh lên bàn",
+    "ảnh bay vào",
+    "thả ảnh xuống",
+    "rải ảnh",
+    "chia ảnh như chia bài",
+    "photo toss"
+   ],
+   "group": "photo"
+  },
+  {
+   "id": "truot-vao",
+   "kind": "land",
+   "name_vi": "Trượt vào",
+   "desc_vi": "Khối (thẻ, dải chữ, ô ảnh) trượt vào từ ngoài mép khung và dừng hẳn – không mờ. Có thể nghiêng lúc đến; kiểu «phanh» chạy quá đích vài px rồi lùi về (mạnh).",
+   "energy": 1,
+   "says_vi": [
+    "trượt vào",
+    "lướt vào từ bên",
+    "kéo vào từ mép",
+    "thẻ chạy vào",
+    "slide in"
+   ],
+   "group": "accent"
+  }
+ ],
+ "data": [
+  {
+   "id": "dem",
+   "kind": "data",
+   "name_vi": "Đếm số",
+   "desc_vi": "Con số chạy từ 0 (hoặc từ một số khác) tới giá trị; khung cuối là đúng chuỗi người viết, tiền tố / hậu tố đứng yên và nhỏ hơn.",
+   "energy": 1,
+   "says_vi": [
+    "số chạy lên",
+    "đếm số",
+    "số nhảy từ 0",
+    "con số tăng dần"
+   ],
+   "callable": false,
+   "api": "CK.chart.count(s, el, giá trị, t, {dur, ease, from, split, fix}) · CK.data.dem(s, host, {el | x,y,w,h,size, value, t, dur})",
+   "base": "so-lieu SL.val + SL.count (đã thành CK.parseNum / CK.countTo ở bước 1)"
+  },
+  {
+   "id": "vong",
+   "kind": "data",
+   "name_vi": "Vòng lấp đầy",
+   "desc_vi": "Vòng tròn (hoặc cung đồng hồ) tô dần tới đúng tỉ lệ, một dấu tròn chạy ở đầu cung, con số giữa vòng đếm cùng nhịp.",
+   "energy": 1,
+   "says_vi": [
+    "vòng phần trăm",
+    "biểu đồ tròn chạy",
+    "vòng tròn lấp đầy",
+    "đồng hồ đo"
+   ],
+   "callable": false,
+   "api": "CK.chart.ring(s, host, {value, max, x, y, size, thick, arc, cap, marker, num, label, t, dur, ease, fg, accent})",
+   "base": "so-lieu vong.html (thuộc tính stroke-dashoffset) + dấu đầu cung của net-so so.html"
+  },
+  {
+   "id": "cot",
+   "kind": "data",
+   "name_vi": "Cột mọc",
+   "desc_vi": "Các cột mọc lên từ đường đáy, con số đi trên đỉnh từng cột và đếm cùng nhịp; cột nổi bật (mặc định cột cao nhất) mang màu nhấn và vào trễ một nhịp.",
+   "energy": 1,
+   "says_vi": [
+    "biểu đồ cột",
+    "cột mọc lên",
+    "so sánh bằng cột"
+   ],
+   "callable": false,
+   "api": "CK.chart.cols(s, host, {series, x, y, w, h, hl, t, dur, stagger, ease, labels, fg, accent})",
+   "base": "so-lieu cot.html"
+  },
+  {
+   "id": "duong",
+   "kind": "data",
+   "name_vi": "Đường vẽ dần",
+   "desc_vi": "Đường tự vẽ qua các mốc, một chấm sáng chạy ở đầu nét, vùng dưới đường lộ theo, chấm mốc hiện khi đi qua, con số lớn đọc đúng giá trị tại đầu đường.",
+   "energy": 1,
+   "says_vi": [
+    "biểu đồ đường",
+    "đường tăng trưởng",
+    "đường vẽ ra",
+    "xu hướng"
+   ],
+   "callable": false,
+   "api": "CK.chart.line(s, host, {series, x, y, w, h, stroke, area, tip, dots, values, labels, num, zero, t, dur, ease, fg, accent})",
+   "base": "so-lieu duong.html (SL.track) – viết lại không onUpdate: đoạn thẳng tuyến tính, mốc thời gian từ nghịch đảo của ease"
+  },
+  {
+   "id": "moc",
+   "kind": "data",
+   "name_vi": "Trục mốc",
+   "desc_vi": "Một trục (dọc hoặc ngang) nối các mốc: đoạn tới mốc kế mọc ngay trước khi mốc được nói tới, nút tô màu nhấn, năm / tên mốc quét ra, lời trồi lên.",
+   "energy": 1,
+   "says_vi": [
+    "dòng thời gian",
+    "các mốc",
+    "hành trình",
+    "lộ trình từng bước"
+   ],
+   "callable": false,
+   "api": "CK.chart.moc(s, host, {items, times | t + gap, axis, x, y, w, h, node, headSize, textSize, fg, accent})",
+   "base": "phong-kham cac-buoc.html (thời lượng đoạn từ khoảng cách hai mốc)"
+  },
+  {
+   "id": "o-dem",
+   "kind": "data",
+   "name_vi": "Ô sáng dần",
+   "desc_vi": "Một lưới N ô, k ô sáng lần lượt («7 trên 10»), con số đếm tuyến tính cùng nhịp nên ô và số luôn khớp; có thể tắt dần từ cuối.",
+   "energy": 1,
+   "says_vi": [
+    "7 trên 10",
+    "ô sáng dần",
+    "biểu đồ ô",
+    "tỉ lệ bằng ô"
+   ],
+   "callable": false,
+   "api": "CK.chart.units(s, host, {value, total, x, y, w, h, cols, shape, gap, ratio, num, t, dur, drain, fg, accent})",
+   "base": "so-lieu o-dem.html (+ drain của pixel PX.drain)"
+  },
+  {
+   "id": "thanh",
+   "kind": "data",
+   "name_vi": "Thanh theo giá trị",
+   "desc_vi": "Các thanh ngang dài đúng theo giá trị (xếp lớn trước), con số đi ở mũi thanh và đếm cùng nhịp; thanh lớn nhất màu nhấn, có thể bật nhãn «dẫn đầu».",
+   "energy": 1,
+   "says_vi": [
+    "xếp hạng",
+    "thanh so sánh",
+    "biểu đồ thanh ngang",
+    "đua số"
+   ],
+   "callable": false,
+   "api": "CK.chart.bars(s, host, {series, max, sort, x, y, w, h, race, lead, t, dur, stagger, ease, fg, accent})",
+   "base": "xep-hang dua-so.html (onUpdate width / left → scaleX + xPercent) + so-lieu doi-so.html"
+  }
+ ],
+ "endcard": [
+  {
+   "id": "khoa-logo",
+   "kind": "endcard",
+   "name_vi": "Khoá logo",
+   "desc_vi": "Một vòng lớn màu nhấn thu về dấu logo, phanh lại có vượt nhẹ; dấu dịch sang trái trong lúc từng chữ của tên thương hiệu trượt ra từ sau dấu. Không có logo thì dấu là chữ cái đầu của tên trong đĩa màu nhấn.",
+   "energy": 2,
+   "says_vi": [
+    "khoá logo",
+    "logo thu vào rồi hiện tên",
+    "vòng tròn thu về logo",
+    "logo chốt cuối phim"
+   ],
+   "api": "cảnh kết gọi CK.khoaLogo(s, host, {logo, name, sub, at, x, y, size}) → giây xong; logo từ biến logo / window.CK_BRAND.logo, tên từ biến brand / CK_BRAND.name · chưa có móc film.json (cảnh kết của phong cách tự vẽ logo / tên; chồng thêm khung khoá sẽ trùng) – khối dựng cho phong cách",
+   "base": "mới – viết từ mô tả (vòng trơn --ck-accent, không phát sáng)",
+   "callable": false
+  }
+ ],
+ "opener": [
+  {
+   "id": "mo-xuyen-chu",
+   "kind": "opener",
+   "name_vi": "Mở phim xuyên qua chữ",
+   "desc_vi": "Mở đầu phim: một chữ to, đậm là cửa sổ nhìn vào cảnh đầu; khung lao vào một nét chữ cho tới khi cảnh phủ kín khung (cùng cách vẽ với chuyển cảnh «xuyen-chu», nhưng không cần cảnh trước).",
+   "energy": 3,
+   "says_vi": [
+    "mở phim xuyên qua chữ",
+    "mở đầu lao vào chữ",
+    "mở phim bằng chữ to"
+   ],
+   "callable": false,
+   "api": "cảnh mở phim gọi CK.xuyenChu(s, {word, t, dur: 1.5, hold}) → giây xong · chưa có móc film.json (cảnh đầu không có \"in\") – khối dựng cho phong cách",
+   "base": "mới – cùng mã với chuyển cảnh xuyen-chu (looks/_kit/fx/new-scene.js)"
+  }
+ ]
+}

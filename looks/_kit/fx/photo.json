@@ -1,0 +1,55 @@
+{
+ "_doc": "Đề xuất mục fx.json › photo (bước 2.4). Gọi: film.json \"fx\": {\"photo\": \"<id>\"} → CK.applyPhotoFx(s, id) sau khi cảnh dựng xong (ô .ck-photo mà cảnh tự diễn hoạt thì cảnh thắng). Mã: looks/_kit/fx/photo.js.",
+ "photo": [
+  {
+   "id": "che-mo",
+   "kind": "photo",
+   "name_vi": "Khối che rồi mở",
+   "desc_vi": "Một tấm màu nhấn phủ qua ô ảnh rồi rút đi, ảnh lộ ra sau tấm. Ảnh nằm dưới chữ thì tấm che thành một dải dày quét qua – ảnh chưa bao giờ biến mất dưới chữ.",
+   "energy": 1,
+   "says_vi": ["khối màu che rồi mở ảnh", "tấm màu quét lộ ảnh", "mở ảnh bằng khối màu", "che rồi mở"],
+   "en_name": "Cover reveal",
+   "en_desc": "An accent block sweeps over the photo and pulls away to reveal it; over text it becomes a thick band wiping across."
+  },
+  {
+   "id": "sang-len",
+   "kind": "photo",
+   "name_vi": "Ảnh chờ rồi sáng",
+   "desc_vi": "Ảnh có mặt từ đầu cảnh dưới một lớp tối, nhạt màu; tới lúc được nhắc thì «bật đèn» – sáng lên, đủ màu, một vệt sáng mềm lướt qua.",
+   "energy": 1,
+   "says_vi": ["ảnh sáng lên", "bật sáng ảnh", "ảnh từ tối thành sáng", "ảnh sáng lên đúng lúc nhắc"],
+   "en_name": "Lights up",
+   "en_desc": "The photo waits dimmed and desaturated, then lights up on its cue with a soft light sweep."
+  },
+  {
+   "id": "mo-tron",
+   "kind": "photo",
+   "name_vi": "Mở tròn",
+   "desc_vi": "Ảnh mở ra bằng một vòng tròn nở từ tâm khung (mặt người, chi tiết đắt), vành màu nhấn bám mép rồi tan.",
+   "energy": 1,
+   "says_vi": ["mở ảnh hình tròn", "vòng tròn mở ảnh", "ảnh nở từ giữa", "iris"],
+   "en_name": "Iris open",
+   "en_desc": "The photo opens in a circle growing from its focus point, an accent rim riding the edge."
+  },
+  {
+   "id": "anh-luot",
+   "kind": "photo",
+   "name_vi": "Ảnh lướt vào",
+   "desc_vi": "Cửa sổ ảnh mở từ một phía, ảnh bên trong lướt theo chậm hơn khung (thị sai nhẹ) rồi dừng êm; một thanh màu nhấn mảnh dẫn mép.",
+   "energy": 1,
+   "says_vi": ["ảnh trượt vào", "ảnh lướt vào", "ảnh trượt có chiều sâu", "parallax"],
+   "en_name": "Parallax slide",
+   "en_desc": "The photo window opens from one side while the picture glides in slower than the frame, led by a thin accent edge."
+  },
+  {
+   "id": "truoc-sau",
+   "kind": "photo",
+   "name_vi": "Trước / sau",
+   "desc_vi": "Ảnh «trước» (mặc định chính ảnh đó, xám tối) phủ ô; một đường nối màu nhấn có nút kéo trượt vào và dừng ở giữa – nửa trước, nửa sau.",
+   "energy": 1,
+   "says_vi": ["so sánh trước sau", "thanh kéo trước sau", "trước và sau", "before after"],
+   "en_name": "Before / after",
+   "en_desc": "A 'before' version covers the photo; an accent seam with a handle slides in and rests midway."
+  }
+ ]
+}

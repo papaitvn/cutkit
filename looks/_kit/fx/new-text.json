@@ -1,0 +1,74 @@
+{
+ "_doc": "Đề xuất cho looks/_kit/fx.json › text (nhóm «new-text», fx-library-plan bước 2.7 – 6 hiệu ứng VIẾT MỚI từ mô tả trong pro/notes/fx-candidates.md, không dùng mã kho lưu trữ). Mã: looks/_kit/fx/new-text.js (nạp sau kit.js). Dùng trong film.json: \"fx\": {\"text\": \"<id>\"} trên mọi cảnh dựng chữ bằng CK.text. cuon-tu / go-sua cần BIẾN CẢNH fxAlt (nhiều từ ngăn bằng «|»): hiện nay ghi \"vars\": {\"fxAlt\": \"tốt|hời\"} (bộ dựng cảnh báo biến lạ nhưng vẫn truyền; CK.fxVar đọc từ data-variable-values của host); đề xuất cho bộ dựng: \"fx\": {\"text\": \"cuon-tu\", \"alt\": \"tốt|hời\"} → biến fxAlt (như fxWords). Hàm cho phong cách mới gọi thẳng: CK.moGiua(tl, units, t, o) · CK.tuDau(tl, units-theo-từ, t, o) · CK.thuNhan(tl, phần-tử-nhãn, t, o) · CK.cuonTu(tl, el, chữ, từ-thay-thế, t, o) · CK.goSua(tl, el, chữ, A, t, o) · CK.cuonSo(tl, el, giá-trị, t, o) · CK.data[\"cuon-so\"](s, host, {el | x,y,w,size, value, t}) · CK.fxVar(el, tên-biến).",
+ "text": [
+  {
+   "id": "mo-giua",
+   "kind": "text",
+   "name_vi": "Mở từ giữa",
+   "desc_vi": "Từng dòng mở ra từ chính giữa, chữ lớn dần cùng nhịp và nảy nhẹ; hai vạch màu nhấn bật ra hai mép dòng rồi thu lại.",
+   "en_name": "Centre open",
+   "en_desc": "Each line opens out from its centre, the text growing with a slight spring; two plain accent bars spring apart to the line's edges, then retract.",
+   "energy": 2,
+   "says_vi": ["chữ mở từ giữa", "chữ bung ra hai bên", "dòng chữ mở ra từ tâm", "hai vạch tách ra hiện chữ"],
+   "base": "viết mới từ mô tả (ý «mở từ tâm» của CK.wipe center-x)"
+  },
+  {
+   "id": "tu-dau",
+   "kind": "text",
+   "name_vi": "Từ đầu phóng to",
+   "desc_vi": "Từ đầu tiên hiện thật to giữa khung một nhịp, rồi thu về đúng chỗ trong câu trong khi các từ còn lại đẩy vào từ bên phải – mở màn mạnh.",
+   "en_name": "Lead-word zoom",
+   "en_desc": "The first word holds huge at the centre for a beat, then shrinks into its place in the line while the remaining words push in from the right – a strong opener.",
+   "energy": 3,
+   "says_vi": ["từ đầu to giữa màn hình", "chữ đầu phóng to rồi thu về", "mở bằng một chữ thật to", "nhấn mạnh chữ đầu tiên"],
+   "base": "viết mới từ mô tả; cảnh nhiều khối chữ: chỉ khối đầu phóng to, các khối sau chỉ đẩy từ vào"
+  },
+  {
+   "id": "thu-nhan",
+   "kind": "text",
+   "name_vi": "Thu về làm nhãn",
+   "desc_vi": "Nhãn của cảnh hiện to như một tiêu đề giữa khung, đứng một nhịp rồi thu nhỏ bay về góc nhãn; nội dung chính của cảnh hiện ra sau đó.",
+   "en_name": "Title to label",
+   "en_desc": "The scene's label first shows big like a title mid-frame, holds a beat, then shrinks and flies to its label corner; the main content appears after it lands.",
+   "energy": 1,
+   "says_vi": ["tiêu đề thu về góc", "chữ to rồi thu thành nhãn", "tiêu đề bay lên góc trên", "giới thiệu phần rồi thu nhỏ lại"],
+   "base": "viết mới từ mô tả; ô nhãn = biến kicker của cảnh (không có thì khối chữ đầu tiên tự thu về chỗ của nó)"
+  },
+  {
+   "id": "cuon-tu",
+   "kind": "text",
+   "name_vi": "Cuộn đổi từ",
+   "desc_vi": "Câu đứng yên, một ô từ cuộn dọc qua vài từ thay thế rồi dừng ở từ nhấn của câu, đúng màu nhấn; ô tự co giãn theo từng từ. Từ thay thế ghi trong biến fxAlt («tốt|hời»).",
+   "en_name": "Word roll",
+   "en_desc": "The sentence stays still while one word slot rolls through a few alternatives and lands on the sentence's emphasised word in the accent colour; the slot resizes to each word. Alternatives come from the scene variable fxAlt (\"good|cheap\").",
+   "energy": 2,
+   "says_vi": ["chữ cuộn đổi từ", "từ nhảy qua nhiều chữ rồi dừng", "đổi từ liên tục", "chữ quay như máy đánh bạc"],
+   "needs": "fxAlt (2–4 từ, «|»); không có → chữ trồi lên từng dòng",
+   "base": "viết mới từ mô tả"
+  },
+  {
+   "id": "go-sua",
+   "kind": "text",
+   "name_vi": "Gõ sai rồi sửa",
+   "desc_vi": "Câu được gõ từng chữ; tới từ nhấn thì gõ một chữ nhạt hơn, con trỏ nháy, xoá đi rồi gõ nhanh chữ mạnh hơn. Chữ gõ trước ghi trong biến fxAlt.",
+   "en_name": "Type and correct",
+   "en_desc": "The line is typed out; at the emphasised word a weaker word is typed first, the cursor blinks, it is deleted and the stronger word is typed in fast. The first word comes from the scene variable fxAlt.",
+   "energy": 2,
+   "says_vi": ["gõ sai rồi sửa", "gõ rồi xoá đổi chữ", "chữ gõ lại cho mạnh hơn", "đánh máy sửa từ"],
+   "needs": "fxAlt (chữ gõ trước); không có → đúng như «go»",
+   "base": "viết mới từ mô tả; mở rộng «go» của kit (CK.type giữ nguyên)"
+  },
+  {
+   "id": "cuon-so",
+   "kind": "text",
+   "name_vi": "Số cuộn",
+   "desc_vi": "Mỗi chữ số là một dải 0–9 cuộn tới số đích như công tơ mét, các cột lệch nhịp; dấu chấm, dấu phẩy kiểu Việt («1.250», «4,8») đứng yên. Mọi số trong chữ chính của cảnh cuộn, phần chữ còn lại trồi lên.",
+   "en_name": "Odometer",
+   "en_desc": "Each digit is a 0–9 strip rolling to its target like an odometer, columns staggered; Vietnamese separators (\"1.250\", \"4,8\") stay fixed. Every number in the scene's main text rolls, the rest of the text rises in.",
+   "energy": 2,
+   "says_vi": ["số cuộn", "số quay như đồng hồ", "số chạy kiểu công tơ mét", "con số cuộn từng chữ số"],
+   "api": "chữ chính: \"fx\": {\"text\": \"cuon-so\"} · phần tử số của cảnh: CK.cuonSo(s.tl, el, giá trị, t) thay cho CK.countTo · khối số: CK.data[\"cuon-so\"](s, host, {el | x, y, w, size, value, t})",
+   "base": "viết mới từ mô tả, đọc số bằng CK.parseNum (không phải một số – «24/7», «8:30» – thì giữ nguyên)"
+  }
+ ]
+}

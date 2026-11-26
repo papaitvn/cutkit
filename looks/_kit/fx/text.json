@@ -1,0 +1,80 @@
+{
+ "_doc": "Đề xuất cho looks/_kit/fx.json › text (nhóm «text», fx-library-plan bước 2 mục 6). Mã: looks/_kit/fx/text.js (nạp sau kit.js). Dùng trong film.json: \"fx\": {\"text\": \"<id>\"} trên mọi cảnh dựng chữ bằng CK.text. Ngoài ra (không phải hiệu ứng chữ có tên, cho phong cách mới gọi thẳng): CK.soLe, CK.chayNgang, CK.inXuong, CK.khoiHop (hộp bất kỳ), CK.vietTay, CK.slamOpts (đập xuống có from / dur / ease / origin / stagger / rot → to / shake: false | true | \"last\" – CK.slam giữ nguyên).",
+ "text": [
+  {
+   "id": "so-le",
+   "kind": "text",
+   "name_vi": "So le hai phía",
+   "desc_vi": "Từng dòng lao ra từ sau mép, dòng từ trái dòng từ phải xen kẽ, vượt nhẹ rồi về đúng chỗ – không mờ.",
+   "en_name": "Alternating sides",
+   "en_desc": "Each line shoots out from behind its mask, alternating left and right, overshoots a touch and settles – no fade.",
+   "energy": 2,
+   "says_vi": [
+    "chữ so le hai bên",
+    "dòng trái dòng phải",
+    "chữ lao ra từ hai bên",
+    "chữ chạy vào xen kẽ"
+   ]
+  },
+  {
+   "id": "chay-ngang",
+   "kind": "text",
+   "name_vi": "Chữ chạy ngang",
+   "desc_vi": "Mỗi dòng thành một dải lặp lại chính nó, lao vào rồi phanh dần, dừng lại đúng chỗ với cụm chữ trọn vẹn; các bản lặp hai bên nhạt thành vệt – dòng xen kẽ chiều.",
+   "en_name": "Running band",
+   "en_desc": "Each line becomes a band repeating itself; it runs in, brakes and stops with the phrase whole in its place, while the repeats on either side fade to a faint trail – alternate lines run in opposite directions.",
+   "energy": 2,
+   "says_vi": [
+    "chữ chạy ngang",
+    "băng chữ chạy",
+    "dải chữ chạy",
+    "chữ chạy như bảng tin"
+   ]
+  },
+  {
+   "id": "in-xuong",
+   "kind": "text",
+   "name_vi": "In xuống",
+   "desc_vi": "Từng dòng hiện ngay tại chỗ như được ấn con dấu in: to hơn một chút rồi co về đúng cỡ, không nảy, không trượt.",
+   "en_name": "Press print",
+   "en_desc": "Each line appears in place as if pressed by a print block: a touch large, then settling to size – no bounce, no slide.",
+   "energy": 1,
+   "says_vi": [
+    "chữ in xuống",
+    "chữ ấn xuống",
+    "chữ như in",
+    "chữ hiện như đóng in"
+   ]
+  },
+  {
+   "id": "khoi-hop",
+   "kind": "text",
+   "name_vi": "Khối quét mở hộp",
+   "desc_vi": "Một khối màu nhấn quét qua từng dòng, chữ được cắt mở ngay sau khối, rồi khối rút đi về phía bên kia.",
+   "en_name": "Block reveal",
+   "en_desc": "An accent-coloured block sweeps across each line, the text is clipped open right behind it, then the block retracts to the far side.",
+   "energy": 2,
+   "says_vi": [
+    "khối màu quét mở chữ",
+    "khối màu mở hộp",
+    "quét màu lộ chữ",
+    "tấm màu kéo qua chữ"
+   ]
+  },
+  {
+   "id": "viet-tay",
+   "kind": "text",
+   "name_vi": "Viết tay",
+   "desc_vi": "Từng dòng lộ dần từ trái sang như ngòi bút đi qua, dòng dài viết lâu hơn, dòng này xong mới tới dòng sau.",
+   "en_name": "Handwriting",
+   "en_desc": "Each line is uncovered left to right as if a pen were passing, longer lines take longer, one line after another.",
+   "energy": 1,
+   "says_vi": [
+    "chữ viết tay",
+    "chữ như đang viết",
+    "viết từng dòng",
+    "chữ hiện như bút viết"
+   ]
+  }
+ ]
+}

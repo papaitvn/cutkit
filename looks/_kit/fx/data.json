@@ -1,0 +1,89 @@
+{
+ "_doc": "Đề xuất mục fx.json cho nhóm «data» (fx-library-plan bước 2 mục 5). Mã: looks/_kit/fx/data.js → CK.chart.* + sổ tên CK.data[id](s, host, o). Khối dựng cho phong cách trước; người dùng gọi tên sau (chưa có móc film.json cho kind \"data\"). Màu chỉ từ --ck-* (currentColor / o.fg, o.accent), cỡ từ tham số, số viết kiểu Việt giữ nguyên («1.250» · «4,8» · «2,1 triệu»), 2–8 mốc.",
+ "data": [
+  {
+   "id": "dem",
+   "name_vi": "Đếm số",
+   "desc_vi": "Con số chạy từ 0 (hoặc từ một số khác) tới giá trị; khung cuối là đúng chuỗi người viết, tiền tố / hậu tố đứng yên và nhỏ hơn.",
+   "energy": 1,
+   "kind": "data",
+   "says_vi": ["số chạy lên", "đếm số", "số nhảy từ 0", "con số tăng dần"],
+   "api": "CK.chart.count(s, el, giá trị, t, {dur, ease, from, split, fix}) · CK.data.dem(s, host, {el | x,y,w,h,size, value, t, dur})",
+   "base": "so-lieu SL.val + SL.count (đã thành CK.parseNum / CK.countTo ở bước 1)",
+   "en_name": "Count-up",
+   "en_desc": "The number runs up from zero to its value; the last frame shows exactly what was written, with any prefix or suffix held still and smaller."
+  },
+  {
+   "id": "vong",
+   "name_vi": "Vòng lấp đầy",
+   "desc_vi": "Vòng tròn (hoặc cung đồng hồ) tô dần tới đúng tỉ lệ, một dấu tròn chạy ở đầu cung, con số giữa vòng đếm cùng nhịp.",
+   "energy": 1,
+   "kind": "data",
+   "says_vi": ["vòng phần trăm", "biểu đồ tròn chạy", "vòng tròn lấp đầy", "đồng hồ đo"],
+   "api": "CK.chart.ring(s, host, {value, max, x, y, size, thick, arc, cap, marker, num, label, t, dur, ease, fg, accent})",
+   "base": "so-lieu vong.html (thuộc tính stroke-dashoffset) + dấu đầu cung của net-so so.html",
+   "en_name": "Filling ring",
+   "en_desc": "A ring (or gauge arc) fills to the exact share with a dot riding its end, while the number in the middle counts in step."
+  },
+  {
+   "id": "cot",
+   "name_vi": "Cột mọc",
+   "desc_vi": "Các cột mọc lên từ đường đáy, con số đi trên đỉnh từng cột và đếm cùng nhịp; cột nổi bật (mặc định cột cao nhất) mang màu nhấn và vào trễ một nhịp.",
+   "energy": 1,
+   "kind": "data",
+   "says_vi": ["biểu đồ cột", "cột mọc lên", "so sánh bằng cột"],
+   "api": "CK.chart.cols(s, host, {series, x, y, w, h, hl, t, dur, stagger, ease, labels, fg, accent})",
+   "base": "so-lieu cot.html",
+   "en_name": "Growing columns",
+   "en_desc": "Columns rise from the baseline with their values riding the tops and counting in step; the highlighted column (the tallest by default) takes the accent and lands a beat later."
+  },
+  {
+   "id": "duong",
+   "name_vi": "Đường vẽ dần",
+   "desc_vi": "Đường tự vẽ qua các mốc, một chấm sáng chạy ở đầu nét, vùng dưới đường lộ theo, chấm mốc hiện khi đi qua, con số lớn đọc đúng giá trị tại đầu đường.",
+   "energy": 1,
+   "kind": "data",
+   "says_vi": ["biểu đồ đường", "đường tăng trưởng", "đường vẽ ra", "xu hướng"],
+   "api": "CK.chart.line(s, host, {series, x, y, w, h, stroke, area, tip, dots, values, labels, num, zero, t, dur, ease, fg, accent})",
+   "base": "so-lieu duong.html (SL.track) – viết lại không onUpdate: đoạn thẳng tuyến tính, mốc thời gian từ nghịch đảo của ease",
+   "en_name": "Line that draws",
+   "en_desc": "A line draws itself through the points with a bright dot riding its tip, the area beneath revealed behind it, point dots appearing as they are passed, and the big number reading the value at the tip."
+  },
+  {
+   "id": "moc",
+   "name_vi": "Trục mốc",
+   "desc_vi": "Một trục (dọc hoặc ngang) nối các mốc: đoạn tới mốc kế mọc ngay trước khi mốc được nói tới, nút tô màu nhấn, năm / tên mốc quét ra, lời trồi lên.",
+   "energy": 1,
+   "kind": "data",
+   "says_vi": ["dòng thời gian", "các mốc", "hành trình", "lộ trình từng bước"],
+   "api": "CK.chart.moc(s, host, {items, times | t + gap, axis, x, y, w, h, node, headSize, textSize, fg, accent})",
+   "base": "phong-kham cac-buoc.html (thời lượng đoạn từ khoảng cách hai mốc)",
+   "en_name": "Milestones",
+   "en_desc": "A spine (vertical or horizontal) links the milestones: each segment grows just before its milestone is spoken, the node fills with the accent, the year wipes in and the line rises."
+  },
+  {
+   "id": "o-dem",
+   "name_vi": "Ô sáng dần",
+   "desc_vi": "Một lưới N ô, k ô sáng lần lượt («7 trên 10»), con số đếm tuyến tính cùng nhịp nên ô và số luôn khớp; có thể tắt dần từ cuối.",
+   "energy": 1,
+   "kind": "data",
+   "says_vi": ["7 trên 10", "ô sáng dần", "biểu đồ ô", "tỉ lệ bằng ô"],
+   "api": "CK.chart.units(s, host, {value, total, x, y, w, h, cols, shape, gap, ratio, num, t, dur, drain, fg, accent})",
+   "base": "so-lieu o-dem.html (+ drain của pixel PX.drain)",
+   "en_name": "Units lighting up",
+   "en_desc": "A grid of N units where k light up one after another («7 out of 10»), with the number counting linearly in step; can drain from the end."
+  },
+  {
+   "id": "thanh",
+   "name_vi": "Thanh theo giá trị",
+   "desc_vi": "Các thanh ngang dài đúng theo giá trị (xếp lớn trước), con số đi ở mũi thanh và đếm cùng nhịp; thanh lớn nhất màu nhấn, có thể bật nhãn «dẫn đầu».",
+   "energy": 1,
+   "kind": "data",
+   "says_vi": ["xếp hạng", "thanh so sánh", "biểu đồ thanh ngang", "đua số"],
+   "api": "CK.chart.bars(s, host, {series, max, sort, x, y, w, h, race, lead, t, dur, stagger, ease, fg, accent})",
+   "base": "xep-hang dua-so.html (onUpdate width / left → scaleX + xPercent) + so-lieu doi-so.html",
+   "en_name": "Value bars",
+   "en_desc": "Horizontal bars as long as their values (largest first), each value riding the bar tip and counting in step; the largest takes the accent and can pop a «leader» tag."
+  }
+ ]
+}

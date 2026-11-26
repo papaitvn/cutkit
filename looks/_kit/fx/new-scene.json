@@ -1,0 +1,58 @@
+{
+ "_doc": "Đề xuất fx.json cho 4 hiệu ứng MỚI của nhóm «new-scene» (fx-library-plan bước 2.7). Viết sạch từ mô tả trong pro/notes/fx-candidates.md – không có mã của kho lưu trữ. Mã: looks/_kit/fx/new-scene.js (nạp sau kit.js và photo.js). xuyen-chu là chuyển cảnh (\"in\": \"xuyen-chu\" + pre ≈ 1,3) và CK.xuyenChu cho cảnh mở phim; khoa-logo là bước diễn của khung kết (cảnh gọi CK.khoaLogo – chưa có móc film.json, kind \"endcard\" là đề xuất); xep-chong và nhay-gan là hiệu ứng ảnh (\"fx\": {\"photo\": \"<id>\"}). Mức năng lượng là mặc định; nhay-gan và xuyen-chu = 3 (film_check chặn ở phong cách êm).",
+ "transition": [
+  {
+   "id": "xuyen-chu",
+   "kind": "transition",
+   "name_vi": "Xuyên qua chữ",
+   "desc_vi": "Một chữ to, đậm là cửa sổ nhìn vào cảnh mới; khung lao thẳng vào một nét của chữ cho tới khi cảnh mới phủ kín khung. Từ quá dài thì chỉ dùng chữ cái đầu; không có chữ thì mở tròn.",
+   "energy": 3,
+   "pre": 1.3,
+   "says_vi": ["xuyên qua chữ", "lao vào chữ", "chữ làm cửa sổ", "zoom xuyên chữ", "mở bằng chữ to"],
+   "api": "film.json \"in\": \"xuyen-chu\" (+ \"pre\": 1.1–1.6; chữ: biến xcWord / word của cảnh mới, không có thì một từ ngắn của tiêu đề, rồi tên thương hiệu) · cảnh mở phim: CK.xuyenChu(s, {word, t, dur: 1.5, hold})",
+   "base": "mới – viết từ mô tả (clipPath SVG chữ + điểm sâu nhất trong nét đo trên canvas)",
+   "en_name": "Through the word",
+   "en_desc": "A giant heavy word is a window onto the next scene; the camera dives into one stroke of a letter until the new scene fills the frame. Long words fall back to their first letter."
+  }
+ ],
+ "photo": [
+  {
+   "id": "xep-chong",
+   "kind": "photo",
+   "name_vi": "Xếp chồng rồi xoè",
+   "desc_vi": "3–9 ảnh rơi lần lượt xuống một chồng, mỗi lần chạm cả chồng lún xuống một nhịp; rồi chia về đúng ô của cảnh (hoặc xoè quạt khi các ô chồng lên nhau) và một tấm được kéo ra trước, các tấm khác tối đi.",
+   "energy": 2,
+   "says_vi": ["xếp chồng ảnh", "ảnh rơi thành chồng rồi xoè", "chia bài ảnh", "xoè ảnh", "chồng ảnh"],
+   "api": "film.json \"fx\": {\"photo\": \"xep-chong\"} (áp một lần cho cả nhóm ô ảnh của cảnh) hoặc {\"id\": \"xep-chong\", \"mode\": \"grid|fan\", \"pick\": 0, \"gap\": 0.25} · cảnh gọi thẳng: CK.xepChong(s, ô[], {t, mode, pick, size, press})",
+   "base": "mới – viết từ mô tả (cùng luật «cảnh thắng» với CK.applyPhotoFx)",
+   "en_name": "Stack and fan",
+   "en_desc": "Three to nine photos drop one by one onto a stack that gives a little on each landing, then deal out to their places (or fan out) and one is pulled forward while the rest dim."
+  },
+  {
+   "id": "nhay-gan",
+   "kind": "photo",
+   "name_vi": "Nhảy gần ba nấc",
+   "desc_vi": "Ảnh nhảy gần ba nấc về đúng tâm khung (1 → 1,35 → 1,8), mỗi nấc một nhịp, không trượt – giữa các nấc trôi rất chậm. Có thể chớp sáng mỗi nấc.",
+   "energy": 3,
+   "says_vi": ["nhảy gần ba nấc", "zoom giật ba nấc", "cắt gần dần", "phóng ảnh theo nhịp", "punch in ba lần"],
+   "api": "film.json \"fx\": {\"photo\": \"nhay-gan\"} hoặc {\"id\": \"nhay-gan\", \"beats\": \"0.2;0.9;1.6\", \"levels\": \"1;1.35;1.8\", \"flash\": true}",
+   "base": "mới – viết từ mô tả (tween scale trên ảnh trong ô, tâm = data-fx / data-fy)",
+   "en_name": "Three-step punch-in",
+   "en_desc": "The photo jumps closer in three hard steps toward its focal point (1 → 1.35 → 1.8), one per beat, with a slow drift in between; optional flash on each step."
+  }
+ ],
+ "endcard": [
+  {
+   "id": "khoa-logo",
+   "kind": "endcard",
+   "name_vi": "Khoá logo",
+   "desc_vi": "Một vòng lớn màu nhấn thu về dấu logo, phanh lại có vượt nhẹ; dấu dịch sang trái trong lúc từng chữ của tên thương hiệu trượt ra từ sau dấu. Không có logo thì dấu là chữ cái đầu của tên trong đĩa màu nhấn.",
+   "energy": 2,
+   "says_vi": ["khoá logo", "logo thu vào rồi hiện tên", "vòng tròn thu về logo", "logo chốt cuối phim"],
+   "api": "cảnh kết gọi CK.khoaLogo(s, host, {logo, name, sub, at, x, y, size}) → giây xong; logo từ biến logo / window.CK_BRAND.logo, tên từ biến brand / CK_BRAND.name",
+   "base": "mới – viết từ mô tả (vòng trơn --ck-accent, không phát sáng)",
+   "en_name": "Logo lock-up",
+   "en_desc": "A large accent ring collapses into the logo mark with a braking overshoot; the mark slides left while the brand name's letters slide out from behind it. No logo: a monogram disc from the brand name."
+  }
+ ]
+}

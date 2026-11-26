@@ -1,0 +1,49 @@
+{
+ "_doc": "Đề xuất cho looks/_kit/fx.json › transition (nhóm «transition», fx-library-plan bước 2 mục 3). Mã: looks/_kit/fx/transition.js (nạp sau kit.js). Dùng trong film.json: \"in\": \"<id>\" (+ \"pre\").",
+ "transition": [
+  {
+   "id": "dai-mau",
+   "kind": "transition",
+   "name_vi": "Dải màu quét",
+   "desc_vi": "Một tấm màu nhấn có mép màu mực quét từ trái phủ kín khung; cảnh mới bật ra dưới nó và lộ dần sau lưng tấm khi tấm đi tiếp sang phải.",
+   "en_name": "Colour band sweep",
+   "en_desc": "An accent-coloured sheet with an ink edge sweeps in from the left and covers the frame; the cut happens under it and the new scene is uncovered behind it as it carries on to the right.",
+   "energy": 2,
+   "pre": 0.6,
+   "says_vi": ["dải màu quét qua", "tấm màu quét ngang", "quét màu chuyển cảnh", "che màu rồi mở"]
+  },
+  {
+   "id": "khep-cua",
+   "kind": "transition",
+   "name_vi": "Khép cửa",
+   "desc_vi": "Hai cánh màu nhấn có nẹp màu mực khép lại ở giữa khung, cảnh đổi sau cánh cửa, rồi hai cánh mở ra hai bên.",
+   "en_name": "Closing doors",
+   "en_desc": "Two accent-coloured doors with ink rims close on the centre line, the scene changes behind them, and they open out to the sides.",
+   "energy": 2,
+   "pre": 0.6,
+   "says_vi": ["khép cửa", "đóng cửa rồi mở", "hai cánh cửa", "cửa khép mở"]
+  },
+  {
+   "id": "la-sach",
+   "kind": "transition",
+   "name_vi": "Lá sách",
+   "desc_vi": "Tám lá ngang màu nhấn lật từ cạnh về phẳng nối nhau từ trên xuống như cửa lá sách đóng lại, cảnh đổi sau lá, rồi các lá lật tiếp và biến mất.",
+   "en_name": "Louvre slats",
+   "en_desc": "Eight accent-coloured horizontal slats turn flat one after another from the top, like louvres closing; the scene changes behind them and the slats turn on and vanish.",
+   "energy": 2,
+   "pre": 0.8,
+   "says_vi": ["lá sách", "cửa chớp", "lật từng lá", "rèm lá lật"]
+  },
+  {
+   "id": "quet-thanh",
+   "kind": "transition",
+   "name_vi": "Quét có thanh dẫn",
+   "desc_vi": "Cảnh mới mở từ dưới lên, một thanh màu nhấn có vạch mực chạy ngay trên mép đang mở.",
+   "en_name": "Wipe with a leading bar",
+   "en_desc": "The new scene wipes in from the bottom while an accent bar with an ink rule rides just ahead of the opening edge.",
+   "energy": 1,
+   "pre": 0.6,
+   "says_vi": ["quét có thanh", "thanh màu kéo lên", "kéo lên có thanh dẫn", "thanh quét mở cảnh"]
+  }
+ ]
+}
