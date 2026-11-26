@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  loi-chuc (Thiệp mừng) – LỜI CHÚC CHIẾM KHUNG: trên nền giấy hồng đặc, một tấm thiệp cotton dày mép xé có khung in chìm mang lời
+  chúc Petrona nghiêng nét mảnh thật lớn (2–4 dòng, *nhấn* = hồng sẫm), nét nhũ mảnh và dòng KÝ TÊN viết tay (Charm) hiện ra như
+  đang ký; ở đáy khung một tấm ảnh in mép xé (người nhận, bó hoa, cửa tiệm) được đặt chồng lên mép thiệp.
+  Dùng cho câu chúc / câu cảm ơn / câu chốt (turn · quote · payoff).
+  Biến: kicker, wish (| xuống dòng, *nhấn*), sign (tên người / tiệm ký – chỉ từ đề bài hoặc thương hiệu). Ảnh: 1 (ngang).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"wish","type":"string","label":"Lời chúc","default":""},
+  {"id":"sign","type":"string","label":"Ký tên – chỉ từ đề bài / thương hiệu","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .lc-card { position: absolute; left: 56px; top: 96px; width: 968px; height: 1330px; }
+      .lc-fr { left: 44px; top: 44px; right: 44px; bottom: 44px; }
+      .lc-k { position: absolute; left: 60px; right: 60px; text-align: center; }
+      .lc-w { position: absolute; left: 60px; right: 60px; text-align: center; font-size: 240px; }
+      .lc-rule { position: absolute; left: 384px; width: 200px; }
+      .lc-sg { position: absolute; left: 60px; right: 60px; text-align: center; }
+      .lc-ph { position: absolute; left: 110px; top: 1330px; width: 880px; height: 600px; transform-origin: 50% 0; }
+      .lc-ph .tm-pic { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .lc-ph .ck-photo { inset: 0; }
+    </style>
+    <div class="ck-stage tm-rose">
+      <div class="tm-paper lc-card"><div class="tm-deboss lc-fr"></div>
+        <div class="tm-k lc-k" data-t="kicker"></div>
+        <div class="tm-t lc-w"></div>
+        <div class="tm-foil-line lc-rule"></div>
+        <div class="tm-sign lc-sg"></div>
+      </div>
+      <div class="tm-photo-card lc-ph"><div class="tm-pic"><div class="ck-photo" data-slot="0"></div></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const card = TM.print(s.$(".lc-card"), 23, 6), ph = TM.print(s.$(".lc-ph"), 41, 8);
+        const w = s.$(".lc-w"), sg = s.$(".lc-sg"), k = s.$(".lc-k"), rule = s.$(".lc-rule");
+        let wU = s.v.wish ? CK.text(w, s.v.wish, "line") : [];
+        const gU = s.v.sign ? CK.text(sg, s.v.sign, "line") : [];
+        if (!s.v.wish) w.style.display = "none";
+        if (!s.v.sign) { sg.style.display = "none"; rule.style.display = "none"; }
+        /* khối chữ căn giữa phần thiệp phía trên ảnh (thiệp y 96 – 1330 của khung; chữ ≤ y 1300) */
+        const lay = function () {
+          if (s.v.wish) TM.fit(w, 850, 90, 860, 240);
+          if (s.v.sign) TM.shrink(sg, 820, 50);
+          const kh = s.v.kicker ? 90 : 0, wh = s.v.wish ? w.offsetHeight : 0, gh = s.v.sign ? 50 + sg.offsetHeight : 0;
+          let y = Math.max(80, Math.round((1180 - kh - wh - gh) / 2));
+          k.style.top = y + "px"; y += kh;
+          w.style.top = y + "px"; y += wh;
+          rule.style.top = (y + 22) + "px";
+          sg.style.top = (y + 46) + "px";
+        };
+        TM.ready(s, lay);
+        if (s.v.wish) { wU = TM.wrap(w, wU, 850, 90, 860, 240); lay(); }
+        /* thiệp có mặt từ khung đầu, lắng xuống; ảnh in được đặt chồng lên mép dưới */
+        s.tl.fromTo(card, { y: 60, scale: 1.02 }, { y: 0, scale: 1, duration: 1.2, ease: "power3.out" }, s.at(-0.35));
+        s.tl.fromTo(ph, { y: 260, rotation: 6 }, { y: 0, rotation: -2, duration: 1.2, ease: "expo.out" }, s.at(0.2));
+        let tt = s.at(0.3);
+        if (s.v.kicker) { CK.wipe(s.tl, k, tt, { dir: "center-x", dur: 0.7 }); tt += 0.25; }
+        if (wU.length) tt = CK.rise(s.tl, wU, tt, { dur: 1.0, stagger: 0.16 });
+        if (s.v.sign) { CK.grow(s.tl, rule, tt - 0.3, { dur: 0.7, origin: "50% 50%" }); TM.write(s.tl, gU, tt, { dur: 0.9 }); }
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

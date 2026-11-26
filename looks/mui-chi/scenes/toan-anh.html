@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  toan-anh (Mũi chỉ) – ẢNH TRÀN KHUNG: ảnh / clip phủ kín khung; một NHÃN DỆT cotton (hai đầu gấp, như nhãn may trong áo) được khâu
+  lên góc trên – mũi chỉ denim chạy quanh mép nhãn, kim đi qua rồi rời đi; trên nhãn: dòng nhỏ Andika và tiêu đề Faustina lớn.
+  Nửa dưới ảnh có bóng tối mềm cho phụ đề.
+  Ảnh: 1 (1080×1920, phủ khung). Biến: kicker, title (| xuống dòng, *nhấn*)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ta-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 64%; pointer-events: none;
+        background: linear-gradient(to top, rgba(20, 15, 9, .8) 0%, rgba(20, 15, 9, .62) 52%, rgba(20, 15, 9, 0) 100%); }
+      .ta-shade-t { position: absolute; left: 0; right: 0; top: 0; height: 30%; pointer-events: none;
+        background: linear-gradient(to bottom, rgba(20, 15, 9, .35), rgba(20, 15, 9, 0)); }
+      .ta-labw { left: 64px; top: 196px; transform-origin: 30% 0%; }
+      .ta-lab { position: relative; padding: 40px 74px 46px 74px; max-width: 952px; }
+      .ta-k { font-family: var(--ck-font-body); font-weight: 700; font-size: 34px; letter-spacing: .1em; text-transform: uppercase; color: var(--mc-denim-d); margin-bottom: 10px; white-space: nowrap; }
+      .ta-t { font-size: 112px; width: 800px; }
+    </style>
+    <div class="ck-stage mc-linen">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="ta-shade-t"></div>
+      <div class="ta-shade"></div>
+      <div class="mc-sh ta-labw">
+        <div class="mc-lab ta-lab" style="position:relative">
+          <div class="ta-k" data-t="kicker"></div>
+          <div class="mc-t ta-t"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const t = s.$(".ta-t"), lab = s.$(".ta-lab");
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        if (!s.v.title && !s.v.kicker) s.$(".ta-labw").style.display = "none";
+        const size = function () {
+          if (s.v.title) MC.fit(t, 800, 72, 420, 112);
+          if (s.v.kicker) MC.shrink(s.$(".ta-k"), 800, 28);
+          /* nhãn ôm vừa chữ */
+          const us = Array.from(t.querySelectorAll(".ck-m-line > .ck-u")), k = s.$(".ta-k");
+          const w = Math.max(us.length ? Math.max.apply(null, us.map((u) => u.offsetWidth)) : 0, s.v.kicker ? k.offsetWidth : 0);
+          t.style.width = Math.min(800, w + 6) + "px";
+        };
+        let sw = null;
+        const ring = function () { const lw = lab.offsetWidth, lh = lab.offsetHeight; return [MC.rect(46, 16, lw - 92, lh - 32, 0), lw, lh]; };
+        MC.ready(s, function () { size(); if (sw) { const r = ring(); sw.update(r[0], r[1], r[2]); } });
+        if (s.v.title) { tU = MC.wrap(t, tU, 800, 72, 420, 112); size(); }
+        /* mũi chỉ quanh mép nhãn (kim đi qua rồi rời đi) */
+        const r0 = ring();
+        sw = MC.sew(s, lab, r0[0], s.at(0.35), { w: r0[1], h: r0[2], dur: 1.9, dash: [20, 12], width: 5, park: false });
+        s.tl.fromTo(s.$(".ta-labw"), { y: -40, rotation: -3, opacity: 0 }, { y: 0, rotation: -1.2, opacity: 1, duration: 0.8, ease: "power3.out" }, s.at(-0.25));
+        let tt = s.at(0.05);
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".ta-k"), tt, { dir: "right", dur: 0.6 }); tt += 0.2; }
+        if (tU.length) CK.rise(s.tl, tU, tt, { dur: 0.9, stagger: 0.13 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

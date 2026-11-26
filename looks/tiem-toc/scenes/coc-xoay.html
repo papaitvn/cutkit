@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+  coc-xoay (Tiệm tóc) – MỞ BẰNG CHỮ + CỘT ĐÈN XOAY: tường ván sơn xanh, cột đèn tiệm tóc thật (quả cầu đèn, nắp crôm, ống kính,
+  sọc chéo xoay lên) chạy suốt chiều cao khung bên trái; tiêu đề lớn màu kem bên phải; ảnh lớn trong gương viền crôm ăn xuống đáy khung.
+  Ảnh: 1. Biến: kicker, title, sub
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn – vd TIỆM CẮT TÓC NAM)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cx-k { position: absolute; left: 372px; top: 236px; font-size: 34px; color: var(--tt-blue-l); }
+      .cx-title { position: absolute; left: 372px; top: 300px; width: 640px; font-size: 220px; color: var(--tt-cream); }
+      .cx-sub { position: absolute; left: 372px; width: 618px; font-size: 46px; color: var(--tt-cream); }
+      .cx-mir { left: 352px; width: 710px; height: 1400px; }
+      .cx-bracket { position: absolute; left: 40px; width: 70px; height: 34px; border-radius: 6px; }
+    </style>
+    <div class="ck-stage">
+      <div class="tt-wall"></div>
+      <div class="tt-mirror cx-mir"><div class="tt-mirror-in"><div class="ck-photo" data-slot="0"></div><div class="tt-sheen"></div></div></div>
+      <div class="tt-lab cx-k"></div>
+      <div class="tt-d tt-on-blue tt-hotline cx-title"></div>
+      <div class="tt-b cx-sub"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), title = s.$(".cx-title"), sub = s.$(".cx-sub"), mir = s.$(".cx-mir"), k = s.$(".cx-k");
+        TT.pole(s, st, { x: 86, y: 96, w: 206, h: 1800, speed: 150 });
+        TT.say(s, title, s.v.title, { w: 640, min: 160, h: 660, start: 220, floor: 100 }, function (u) { TT.lines(s.tl, u, s.at(-0.1), { from: "left", dur: 0.55, stagger: 0.1 }); });
+        const ku = s.v.kicker ? CK.text(k, s.v.kicker, "line") : []; if (!s.v.kicker) k.style.display = "none";
+        const su = s.v.sub ? CK.text(sub, s.v.sub, "line") : []; if (!s.v.sub) sub.style.display = "none";
+        TT.ready(s, function () {
+          TT.relayout(s, title);
+          if (s.v.kicker) TT.fit(k, 640, 28, 0, 34);
+          let y = title.offsetTop + title.offsetHeight + 14;
+          if (s.v.sub) { sub.style.top = y + "px"; TT.fit(sub, 618, 32, 160, 46); y += sub.offsetHeight + 10; }
+          mir.style.top = Math.min(1040, Math.max(760, y + 30)) + "px";
+        });
+        CK.wipe(s.tl, mir, s.at(-0.3), { dir: "up", dur: 0.7, ease: "expo.out" });
+        TT.sheen(s.tl, s.$(".cx-mir .tt-sheen"), s.at(0.5), 1.6);
+        if (ku.length) TT.lines(s.tl, ku, s.at(-0.2), { from: "left", dur: 0.45 });
+        
+        if (su.length) TT.lines(s.tl, su, s.at(0.45), { from: "left", dur: 0.5 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

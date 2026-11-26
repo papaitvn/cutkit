@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  khung-anh (Tiệm nhỏ) – ẢNH TRONG KHUNG CHỮ NHẬT TRƠN: trang giấy trắng ngà, chữ đề + tiêu đề serif ở trên, một ảnh dọc cận cảnh
+  trong khung chữ nhật trơn (không bo góc, không viền) chiếm phần lớn khung; một MẨU GIẤY GHI CHÚ viết tay kẹp lệch ở góc trên
+  bên phải ảnh. Đường kẻ đôi dưới chân ảnh. Phụ đề nằm trên ảnh.
+  Ảnh: 1 (900×1180 dọc). Biến: kicker, title (*nhấn*), note (viết tay, ngắn)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"note","type":"string","label":"Ghi chú viết tay (| xuống dòng)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ka-k { position: absolute; left: 90px; top: 180px; }
+      .ka-t { position: absolute; left: 90px; width: 900px; top: 236px; font-size: 92px; }
+      .ka-pic { left: 90px; width: 900px; top: 470px; height: 1160px; }
+      .ka-slip { position: absolute; right: 60px; top: 430px; max-width: 600px; padding: 18px 30px 22px; background: var(--ck-paper-2); box-shadow: 0 12px 26px rgba(30, 18, 10, .3); }
+      .ka-note { font-size: 58px; color: var(--ck-accent); }
+      .ka-r { position: absolute; left: 90px; width: 900px; top: 1680px; color: var(--ck-esp); }
+    </style>
+    <div class="ck-stage tn-paper">
+      <div class="tn-k ka-k" data-t="kicker"></div>
+      <div class="tn-t ka-t"></div>
+      <div class="tn-pic ka-pic"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="ka-slip"><div class="tn-h ka-note"></div></div>
+      <div class="tn-rule2 ka-r" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const TN = window.TN, t = s.$(".ka-t"), pic = s.$(".ka-pic"), slip = s.$(".ka-slip"), note = s.$(".ka-note");
+        let lines = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (lines.length) lines = TN.wrap(t, lines, 900, 60, 220); else t.style.display = "none";
+        /* ảnh bắt đầu ngay dưới tiêu đề (tiêu đề 1 dòng → ảnh cao hơn) */
+        const top = Math.max(400, Math.min(560, t.offsetTop + (lines.length ? lines.length * parseFloat(getComputedStyle(t).fontSize) * 1.1 : 0) + 50));
+        pic.style.top = top + "px"; pic.style.height = (1630 - top) + "px"; slip.style.top = (top - 40) + "px";
+        if (s.v.note) { CK.rich(note, s.v.note); let fs = 58; while (fs > 38 && note.scrollWidth > 540) { fs -= 2; note.style.fontSize = fs + "px"; } }
+        else slip.style.display = "none";
+        s.tl.fromTo(pic, { y: 30 }, { y: 0, duration: 1.1, ease: "power3.out" }, s.at(-0.4));
+        if (s.v.kicker) CK.fade(s.tl, s.$(".ka-k"), s.at(-0.1), { dur: 0.6 });
+        CK.rise(s.tl, lines, s.at(0.0), { dur: 1.0, stagger: 0.14 });
+        CK.grow(s.tl, s.$(".ka-r"), s.at(0.2), { dur: 1.0 });
+        if (s.v.note) {
+          s.tl.fromTo(slip, { opacity: 0, rotation: 9, y: -24 }, { opacity: 1, rotation: 3.5, y: 0, duration: 0.6, ease: "power3.out" }, s.at(0.55));
+          TN.write(s.tl, note, s.at(0.95), { cps: 18 });
+          s.tl.fromTo(slip, { rotation: 3.5 }, { rotation: 2, duration: Math.max(1, s.D - s.at(1.2)), ease: "sine.inOut", immediateRender: false }, s.at(1.2));
+        }
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

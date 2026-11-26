@@ -1,0 +1,89 @@
+<!doctype html>
+<!--
+  ket (Thiệp mừng) – KHUNG KẾT: trên nền giấy hồng đặc, mặt trước một phong bì cotton dày mép xé gần kín khung; phần trên mang logo,
+  dòng nhỏ, tiêu đề Petrona nghiêng lớn, dòng phụ, lời mời trên mảng hồng đặc, liên hệ; phần dưới là mặt ghi địa chỉ: con dấu in
+  chìm viền nhũ và ba dòng kẻ nhũ mảnh (không ghi địa chỉ). Logo và liên hệ tự lấy từ thương hiệu (brand.json) – không gõ tay (DAT-01).
+  Ảnh: 0. Biến: kicker, title (| xuống dòng, *nhấn*), sub, cta, logo
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"cta","type":"string","label":"Lời mời","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-fx { position: absolute; inset: 0; pointer-events: none; }
+      .kt-env { position: absolute; left: 56px; top: 200px; width: 968px; height: 1600px; transform-origin: 50% 50%; }
+      .kt-in { position: absolute; inset: 0; }
+      .kt-fr { left: 40px; top: 40px; right: 40px; bottom: 40px; }
+      .kt-seal { left: 90px; top: 1250px; }
+      .kt-body { position: absolute; left: 60px; right: 60px; top: 70px; height: 1050px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .kt-logo { height: 130px; max-width: 420px; object-fit: contain; margin-bottom: 22px; }
+      .kt-t { font-size: 170px; width: 820px; margin-top: 10px; }
+      .kt-sub { margin-top: 26px; max-width: 800px; font-size: 54px; }
+      .kt-cta { margin-top: 44px; background: var(--tm-rose); padding: 14px 60px 20px; }
+      .kt-cta span { display: inline-block; font-family: var(--ck-font-display); font-style: italic; font-weight: 500; font-size: 72px; line-height: 1.25; color: var(--ck-ink); white-space: nowrap; }
+      .kt-ct { margin-top: 30px; font-family: var(--ck-font-body); font-weight: 500; font-size: 46px; color: var(--ck-muted); white-space: nowrap; }
+    </style>
+    <div class="ck-stage tm-rose">
+      <div class="kt-env">
+        <div class="tm-paper kt-in">
+          <div class="tm-foil-frame kt-fr"></div>
+          <div class="kt-body">
+            <img class="kt-logo" alt="" src="" />
+            <div class="tm-k kt-k" data-t="kicker"></div>
+            <div class="tm-t kt-t"></div>
+            <div class="tm-body kt-sub" data-t="sub"></div>
+            <div class="kt-cta"><span data-t="cta"></span></div>
+            <div class="kt-ct"></div>
+          </div>
+          <div class="tm-seal kt-seal"></div>
+          <div class="kt-fx kt-addr"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = window.CK_BRAND || {}, logo = s.$(".kt-logo");
+        if (s.v.logo) logo.src = s.v.logo; else logo.style.display = "none";
+        const ct = s.$(".kt-ct"), c = B.contact || {}, line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("   ·   ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        if (!s.v.cta) s.$(".kt-cta").style.display = "none";
+        const t = s.$(".kt-t");
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        const room = 1040 - (s.v.logo ? 152 : 0) - (s.v.kicker ? 80 : 0) - (s.v.sub ? 150 : 0) - (s.v.cta ? 170 : 0) - (line ? 84 : 0);
+        const mh = Math.max(140, Math.min(560, room));
+        TM.ready(s, function () { if (s.v.title) TM.fit(t, 820, 60, mh, 170); if (s.v.cta) TM.shrink(s.$(".kt-cta span"), 660, 34); if (line) TM.shrink(ct, 820, 30); });
+        if (s.v.title) tU = TM.wrap(t, tU, 820, 60, mh, 170);
+        /* mặt ghi địa chỉ: ba dòng kẻ nhũ mảnh cạnh con dấu */
+        const env = TM.print(s.$(".kt-in"), 101, 6);
+        const sv = TM.svg(s.$(".kt-addr"), 0, 0, 968, 1600), g = TM.foilGrad(sv);
+        const ln = [1270, 1350, 1430].map((y, i) => TM.path(sv, "M" + (330 + i * 30) + " " + y + " L870 " + y, g, 2));
+        CK.draw(s.tl, ln, s.at(0.5), { dur: 0.8, stagger: 0.12 });
+        s.tl.fromTo(s.$(".kt-env"), { y: 160, rotation: 3, scale: 1.03 }, { y: 0, rotation: -1.6, scale: 1, duration: 1.1, ease: "expo.out" }, s.at(-0.35));
+        let tt = s.at(0.3);
+        if (s.v.logo) { CK.fade(s.tl, logo, tt, { dur: 0.6 }); tt += 0.2; }
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".kt-k"), tt, { dir: "center-x", dur: 0.6 }); tt += 0.2; }
+        if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 0.9, stagger: 0.14 });
+        if (s.v.sub) CK.fade(s.tl, s.$(".kt-sub"), tt - 0.4, { dur: 0.6 });
+        if (s.v.cta) CK.wipe(s.tl, s.$(".kt-cta"), tt - 0.1, { dir: "right", dur: 0.7 });
+        if (line) CK.fade(s.tl, ct, tt + 0.3, { dur: 0.6 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,419 @@
+{
+ "id": "gon",
+ "name_vi": "Gọn",
+ "tagline_vi": "Giấy trắng ngà, mực đen và MỘT thanh màu nhấn lấy từ thương hiệu; chữ không chân rất lớn sát lề, ảnh to cắt thẳng theo lưới, thanh màu trượt – nhảy – mở ảnh. Phong cách trung tính cho mọi ngành.",
+ "industries": [],
+ "keywords": [
+  "tối giản",
+  "đơn giản",
+  "gọn",
+  "trung tính",
+  "ít chữ",
+  "không màu mè",
+  "trắng đen",
+  "giới thiệu sản phẩm",
+  "giới thiệu dịch vụ",
+  "minimal",
+  "minimalist",
+  "clean",
+  "simple",
+  "neutral",
+  "swiss",
+  "product intro",
+  "service intro"
+ ],
+ "energy": 2,
+ "feel_vi": [
+  "gọn",
+  "rõ ràng",
+  "tối giản",
+  "chỉn chu",
+  "tự tin",
+  "điềm tĩnh"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi dồn dập",
+  "vui nhộn",
+  "trẻ em",
+  "hoài cổ",
+  "lễ hội"
+ ],
+ "fonts": {
+  "display": "Inter Tight 800 (OFL)",
+  "body": "Inter Tight 500/600 (OFL) – cùng một phông, hai độ đậm"
+ },
+ "palette": {
+  "paper": "#f4f3ee",
+  "ink": "#111111",
+  "accent": "#d8360f",
+  "muted": "#5e5e59",
+  "muted-dark": "#c9c8c1",
+  "paper-2": "#e4e3dc"
+ },
+ "palette_note_vi": "Chỉ có MỘT màu: `accent` – màu của thanh. Phim của khách: `brandAccent: true` (lấy màu chính của thương hiệu) hoặc `palette.accent`. Đổi sang màu nào cũng được: look.js (GN.tones) tự tính màu chữ đặt trên thanh (trắng / đen), màu chữ nhấn trên giấy (sẫm bớt nếu màu nhấn quá nhạt) và trên nền tối (sáng lên nếu quá sẫm) để luôn đạt ≥ 4,5:1. Không thêm màu thứ hai; `paper` / `ink` chỉ đổi khi thương hiệu có trắng – đen riêng.",
+ "motion_vi": "Mỗi cảnh có MỘT chuyển động của thanh màu nhấn: mọc dài ra, trượt theo lưới, nhảy sang cột / hàng kế đúng lúc lời đọc tới, hoặc phủ qua ô ảnh rồi rút đi để lộ ảnh (power3.inOut, 0,45–0,7 s, dừng đúng chỗ). Chữ lộ ra bằng mặt nạ quét ngang, từng dòng; chữ đề nhỏ hiện tại chỗ; con số đếm lên cùng nhịp với thanh. Không nảy, không rung, không chớp, không mờ rồi trồi lên.",
+ "pace": {
+  "shot_len_s": [
+   2.4,
+   4.5
+  ],
+  "note_vi": "Một ý một cảnh; không dùng một kiểu cảnh hai lần liền. Xen cảnh trang giấy với cảnh ảnh phủ khung: sau hai cảnh nền giấy phải có một cảnh ảnh phủ khung (mo-anh, anh-nhan, doi-chieu, trich). Cảnh danh sách / chi tiết / đối chiếu dài hơn (3,5–5 s) và nhận gap / at theo mốc lời. Chữ chiếm khung tối đa 2 lần mỗi phim (lần hai tone = paper). Phong cách vẫn đẹp khi đi chậm: kéo dài cảnh chứ đừng thêm hiệu ứng."
+ },
+ "transitions": {
+  "default": "cut",
+  "kinds": {
+   "cut": {
+    "pre": 0
+   },
+   "gn-thanh": {
+    "pre": 0.6,
+    "name_vi": "Thanh màu quét ngang khung"
+   },
+   "gn-cot": {
+    "pre": 0.7,
+    "name_vi": "Mở theo bốn cột lưới"
+   },
+   "gn-nhay": {
+    "pre": 0.3,
+    "name_vi": "Thanh màu nhảy ba nấc rồi cắt"
+   },
+   "dissolve": {
+    "pre": 0.5
+   }
+  },
+  "note_vi": "Mặc định cắt thẳng – cảnh nào cũng tự mở bằng thanh màu của nó. «gn-thanh» (thanh màu dựng đứng quét ngang, cảnh mới lộ ra sau nó) khi đổi ý lớn hoặc mở một phần; «gn-cot» (bốn cột lưới kéo xuống so le) khi vào cảnh lưới ảnh / danh sách / chi tiết; «gn-nhay» (thanh nhảy ba nấc trên cảnh cũ rồi cắt) trước cảnh con số / chữ chiếm khung. Mỗi phim 2–4 lần chuyển cảnh có hình, còn lại cắt thẳng; hoà tan chỉ dùng giữa hai clip cùng một không gian."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "none",
+  "note_vi": "Inter Tight 700, 50 px, luôn là chữ mực. Trên ảnh / clip: chữ mực trên dải giấy chữ nhật sát chữ (như nhãn dán thẳng hàng); trên trang giấy: chữ mực đặt thẳng. Từ khoá mang màu nhấn; 3–6 từ khoá cả phim. Đổi cụm tức thì."
+ },
+ "music_vi": [
+  "minimal-modern",
+  "soft-electronic / piano thưa nốt, nhịp đều 85–105 bpm",
+  "warm-acoustic-human (khi phim về con người)"
+ ],
+ "scenes": [
+  {
+   "id": "mo-chu",
+   "name_vi": "Mở bằng chữ",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "slots": [
+    "990×(730–1060) (ngang tới gần vuông) ở nửa dưới khung, tràn mép phải và đáy"
+   ],
+   "use_vi": "Câu mở khi câu chữ mạnh hơn ảnh, hoặc mở một phần lớn: tiêu đề 2–3 dòng rất lớn, ảnh mở ra sau tấm màu ở nửa dưới.",
+   "vars": {
+    "kicker": "GIỚI THIỆU DỊCH VỤ",
+    "index": "Phần 1",
+    "title": "Mọi thứ|*gọn lại*|một nơi",
+    "sub": "Ít bước hơn, rõ ràng hơn."
+   },
+   "sample": [
+    1
+   ]
+  },
+  {
+   "id": "mo-anh",
+   "name_vi": "Mở bằng ảnh",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "slots": [
+    "cả khung 1080×1920 (dọc) – chủ thể ở nửa trên; phần ba dưới được làm tối để đỡ chữ"
+   ],
+   "use_vi": "Câu mở khi ảnh / clip là thứ mạnh nhất: ảnh phủ kín khung, dải màu dọc sát mép trái, tiêu đề trắng 2–3 dòng ở phần ba dưới.",
+   "vars": {
+    "kicker": "TIỆM NHỎ GÓC PHỐ",
+    "title": "Một nơi|để ghé lại",
+    "sub": ""
+   },
+   "sample": [
+    7
+   ]
+  },
+  {
+   "id": "anh-nhan",
+   "name_vi": "Ảnh phủ khung + khối nhãn",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "slots": [
+    "cả khung 1080×1920 (dọc), không làm tối – khối nhãn che một vùng cao ~330 px bên trái hoặc phải tại y"
+   ],
+   "use_vi": "Một ảnh / clip, một ý, một nhãn 1–2 dòng trên khối giấy có chân đế màu nhấn. Đổi side / y để khối không đè chủ thể; luân phiên trái – phải.",
+   "vars": {
+    "kicker": "ĐIỂM ĐẾN",
+    "title": "Hồ nước|*giữa núi*",
+    "side": "left",
+    "y": 660
+   },
+   "sample": [
+    4
+   ]
+  },
+  {
+   "id": "ngang-tron",
+   "name_vi": "Ảnh ngang thấy trọn",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 1212,
+   "capTone": "dark",
+   "slots": [
+    "1080×720 (ngang 3:2 – ảnh ngang thấy TRỌN); đáy khung là ô cận cảnh 720×520 của chính ảnh đó (phóng 2 lần quanh tâm khung)"
+   ],
+   "use_vi": "Ảnh ngang cần thấy TRỌN (toàn cảnh, mặt tiền, ảnh tập thể, sản phẩm bày ngang) – không cắt mất hai bên. Phụ đề nằm trên giấy dưới ảnh; đặt tâm khung vào chi tiết đáng xem gần.",
+   "vars": {
+    "kicker": "MẶT TIỀN",
+    "title": "Ngay góc phố|*quen thuộc*"
+   },
+   "sample": [
+    2
+   ]
+  },
+  {
+   "id": "luoi",
+   "name_vi": "Lưới ba ảnh",
+   "roles": [
+    "label",
+    "list",
+    "proof"
+   ],
+   "media": 3,
+   "cap": "off",
+   "capTone": "dark",
+   "slots": [
+    "440×400 (gần vuông)",
+    "440×400 (gần vuông)",
+    "990×(790–900) (ngang tới gần vuông), tràn mép phải và đáy"
+   ],
+   "use_vi": "Ba việc / ba món / ba nơi trong một câu; từng ô mở ra đúng lúc được nói (at), tên ô đặt trên ô thay phụ đề (bỏ tên thì đặt cap: 1196 và capTone: light cho cảnh).",
+   "vars": {
+    "kicker": "MỖI SÁNG",
+    "title": "Ba việc|*làm trước*",
+    "a": "Tưới cây",
+    "b": "Pha cà phê",
+    "c": "Ghi sổ",
+    "at": "-0.35;0.3;0.9"
+   },
+   "sample": [
+    8,
+    0,
+    9
+   ]
+  },
+  {
+   "id": "chi-tiet",
+   "name_vi": "Sản phẩm + thông tin",
+   "roles": [
+    "label",
+    "term",
+    "list",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "slots": [
+    "1080×(1150–1300) (dọc nhẹ) ở phần dưới khung, tràn ba mép – phụ đề nằm trên ảnh"
+   ],
+   "use_vi": "Giới thiệu một sản phẩm / một hạng mục: tên ở trên, 2–3 thông tin trơn xếp cột (Mục: giá trị), thanh màu nhảy sang cột đang được nói (at). Chỉ ghi thông tin có thật.",
+   "vars": {
+    "kicker": "SẢN PHẨM",
+    "title": "Bình thuỷ tinh|*một cành*",
+    "facts": "Chất liệu: Thuỷ tinh|Chiều cao: 24 cm|Bảo hành: 12 tháng",
+    "at": "0.3;0.9;1.5"
+   },
+   "sample": [
+    5
+   ]
+  },
+  {
+   "id": "chu-lon",
+   "name_vi": "Chữ chiếm khung",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "light",
+   "slots": [],
+   "use_vi": "Câu bước ngoặt / câu cam kết / câu chốt, 2–4 dòng ngắn trên trang mực; dải màu đi qua dòng nào thì dòng đó hiện. Lần dùng thứ hai trong phim: tone = paper.",
+   "vars": {
+    "kicker": "",
+    "text": "Làm ít hơn.|Nhưng làm|*cho tới nơi*.",
+    "tone": "ink"
+   }
+  },
+  {
+   "id": "so",
+   "name_vi": "Một con số",
+   "roles": [
+    "stat",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "slots": [
+    "1080×(770–940) (ngang nhẹ) ở phần dưới khung, tràn ba mép – phụ đề nằm trên ảnh"
+   ],
+   "use_vi": "Một số liệu THẬT có trong lời đọc (số khách, số năm, số sản phẩm, tỉ lệ) – số đếm lên, thanh màu mọc dài cùng nhịp. Không bịa, không làm tròn.",
+   "vars": {
+    "kicker": "MỖI NGÀY",
+    "value": "120",
+    "prefix": "",
+    "suffix": "",
+    "unit": "ly cà phê",
+    "label": "pha bằng tay,|*từng ly một*"
+   },
+   "sample": [
+    0
+   ]
+  },
+  {
+   "id": "buoc",
+   "name_vi": "Các bước",
+   "roles": [
+    "list",
+    "term"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "slots": [
+    "cả khung 1080×1920 (dọc) – khối giấy che góc trên-trái (770 × 1100–1300 px); ảnh còn thấy ở dải phải 310 px và băng dưới: chủ thể nên ở phần ba dưới hoặc sát mép phải"
+   ],
+   "use_vi": "Quy trình / lý do / cam kết 2–4 ý, mỗi ý 1–4 chữ; thanh màu đánh dấu hàng đang nói và nhảy xuống hàng kế theo gap / at. label = \"Bước\" | \"Lý do\" | \"\" (không đánh số).",
+   "vars": {
+    "kicker": "ĐẶT HÀNG",
+    "title": "Ba bước|là *xong*",
+    "items": "Chọn mẫu|Đặt cọc|Nhận hàng",
+    "label": "Bước",
+    "gap": 0.6
+   },
+   "sample": [
+    8
+   ]
+  },
+  {
+   "id": "doi-chieu",
+   "name_vi": "Hai ảnh đối chiếu",
+   "roles": [
+    "compare",
+    "proof"
+   ],
+   "media": 2,
+   "cap": "low",
+   "capTone": "light",
+   "slots": [
+    "1080×938 (ngang nhẹ) nửa trên",
+    "1080×938 (ngang nhẹ) nửa dưới – phụ đề nằm trên ảnh này"
+   ],
+   "use_vi": "Trước / sau, cũ / mới, ở xưởng / ở cửa hàng: thanh màu trượt từ nửa trái sang nửa phải của rãnh giữa đúng lúc lời nói ý thứ hai (gap), ảnh dưới sáng lên.",
+   "vars": {
+    "a": "Lúc đầu",
+    "b": "Bây giờ",
+    "gap": 1.3
+   },
+   "sample": [
+    9,
+    1
+   ]
+  },
+  {
+   "id": "trich",
+   "name_vi": "Câu trích trên khối mực",
+   "roles": [
+    "quote",
+    "person",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "slots": [
+    "cả khung 1080×1920 (dọc) – khối mực che vùng giữa (cao 450–800 px, rộng 990 px từ mép trái); mặt người nên ở phần ba trên"
+   ],
+   "use_vi": "Lời một khách hàng / người sáng lập / nhân viên, 2–4 dòng, trên ảnh người đó hoặc nơi làm việc. Tên và vai trò chỉ lấy từ lời đọc / đề bài.",
+   "vars": {
+    "quote": "«Tôi chỉ làm|một việc,|và làm *cho kỹ*.»",
+    "name": "Anh Minh",
+    "role": "Chủ tiệm"
+   },
+   "sample": [
+    3
+   ]
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết",
+   "roles": [
+    "cta"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "slots": [
+    "1080×(770–1100) (ngang nhẹ) ở phần dưới khung, tràn ba mép – phụ đề nằm trên ảnh"
+   ],
+   "use_vi": "Lời mời cuối phim trên trang mực: tiêu đề lớn, lời mời hành động trên thanh màu chạy tới mép phải; logo và liên hệ tự lấy từ thương hiệu (không gõ tay).",
+   "vars": {
+    "kicker": "TIỆM NHỎ GÓC PHỐ",
+    "title": "Ghé thử|*một lần*",
+    "sub": "Mở cửa mỗi ngày, từ sáng sớm.",
+    "cta": "Nhắn tin đặt chỗ"
+   },
+   "sample": [
+    6
+   ]
+  }
+ ],
+ "signatures": [
+  {
+   "id": "thanh-nhan-di-chuyen",
+   "name_vi": "Một thanh màu đi khắp lưới",
+   "desc_vi": "Một thanh màu nhấn duy nhất chạy theo lưới, dừng lại ở đúng chỗ rồi mở ra ảnh hoặc chữ.",
+   "scenes": [
+    "mo-chu",
+    "mo-anh",
+    "anh-nhan",
+    "ngang-tron",
+    "luoi",
+    "chi-tiet",
+    "chu-lon",
+    "so",
+    "buoc",
+    "doi-chieu",
+    "trich",
+    "ket"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "presenter",
+  "name_vi": "Giới thiệu",
+  "write": "Câu ngắn, thông tin rõ ràng, đi thẳng vào điểm mạnh và con số; giọng cao, nói nhanh như người giới thiệu sản phẩm/dự án – không kể chuyện.",
+  "genre": "gioi-thieu"
+ }
+}

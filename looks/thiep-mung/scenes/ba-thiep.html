@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  ba-thiep (Thiệp mừng) – BA TẤM THIỆP ẢNH: trên giấy lụa hồng, ba tấm thiệp ảnh (viền kem, mép hồng) được CHIA xuống so le
+  trái – phải – trái, mỗi tấm đúng lúc được nói (at); bên cạnh mỗi tấm là một nhãn Petrona nghiêng. Dùng cho ba món quà / ba dịp /
+  ba lời cảm ơn / ba dịch vụ trong một câu. Ảnh: 3 (ngang).
+  Biến: title (| xuống dòng, *nhấn*), a, b, c (nhãn ngắn 1–3 chữ), at (giây hiện từng tấm, vd 0.2;0.8;1.4).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"a","type":"string","label":"Nhãn 1","default":""},
+  {"id":"b","type":"string","label":"Nhãn 2","default":""},
+  {"id":"c","type":"string","label":"Nhãn 3","default":""},
+  {"id":"at","type":"string","label":"Giây hiện từng tấm (a;b;c)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bt-fx { position: absolute; inset: 0; pointer-events: none; }
+      .bt-t { position: absolute; left: 90px; right: 90px; top: 170px; text-align: center; font-size: 86px; }
+      .bt-c { width: 620px; height: 460px; padding: 22px; }
+      .bt-c1 { left: 50px; top: 390px; }
+      .bt-c2 { left: 410px; top: 780px; }
+      .bt-c3 { left: 50px; top: 1170px; }
+      .bt-l { position: absolute; width: 300px; text-align: center; font-size: 70px; line-height: 1.4; white-space: nowrap; }
+      .bt-l1 { left: 690px; top: 560px; }
+      .bt-l2 { left: 95px; top: 930px; }
+      .bt-l3 { left: 690px; top: 1250px; }
+    </style>
+    <div class="ck-stage tm-blush">
+      <div class="tm-t bt-t"></div>
+      <div class="tm-photo-card bt-c bt-c1" data-r="-3"><div class="tm-pic"><div class="ck-photo" data-slot="0"></div></div></div>
+      <div class="tm-photo-card bt-c bt-c2" data-r="2.5"><div class="tm-pic"><div class="ck-photo" data-slot="1"></div></div></div>
+      <div class="tm-photo-card bt-c bt-c3" data-r="-2"><div class="tm-pic"><div class="ck-photo" data-slot="2"></div></div></div>
+      <div class="tm-s bt-l bt-l1"></div>
+      <div class="tm-s bt-l bt-l2"></div>
+      <div class="tm-s bt-l bt-l3"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const t = s.$(".bt-t");
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        const labs = [s.$(".bt-l1"), s.$(".bt-l2"), s.$(".bt-l3")], txt = [s.v.a, s.v.b, s.v.c];
+        const lU = labs.map((el, i) => (txt[i] ? CK.text(el, txt[i], "line") : (el.style.display = "none", [])));
+        const lay = function () {
+          if (s.v.title) TM.fit(t, 900, 50, 200, 86);
+          labs.forEach((el, i) => { if (txt[i]) TM.fit(el, 296, 40, 200, 70); });
+        };
+        TM.ready(s, lay);
+        if (s.v.title) { tU = TM.wrap(t, tU, 900, 50, 200, 86); lay(); }
+        labs.forEach((el, i) => { if (txt[i]) { lU[i] = TM.wrap(el, lU[i], 296, 40, 200, 70); } });
+        lay();
+        const at = TM.times(s.v.at, 3, 0.2, 0.55);
+        const cards = s.$$(".bt-c").map((c, i) => TM.print(c, 81 + i, 7));
+        if (tU.length) CK.rise(s.tl, tU, s.at(0), { dur: 0.9, stagger: 0.14 });
+        cards.forEach((c, i) => {
+          const r = Number(c.dataset.r), from = i % 2 ? 1 : -1, ti = s.at(-0.3 + at[i]);
+          /* thiệp được CHIA xuống: trượt vào từ mép, xoay về đúng góc */
+          s.tl.fromTo(c, { x: from * 760, rotation: r + from * 14, y: 40 }, { x: 0, rotation: r, y: 0, duration: 0.9, ease: "expo.out" }, ti);
+          if (lU[i].length) TM.write(s.tl, lU[i], ti + 0.45, { dur: 0.6, stagger: 0.15 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

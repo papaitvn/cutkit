@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  cau (Bảng mẫu) – CHỮ CHIẾM KHUNG trên vách gỗ óc chó: câu chốt / bước ngoặt / lời khách in cỡ chiếm khung (chữ trắng ngà, *nhấn*
+  nghiêng ô liu nhạt), tên người nói nếu có. Dưới chân vách là một kệ gỗ sồi, trên kệ dựng một hàng mẫu vật thật (nhung gân, đá,
+  lanh, terrazzo) đặt lên từng tấm.
+  Biến: kicker, text, by (tên người nói – chỉ từ đề bài), mats (4 mã mẫu vật trên kệ). Ảnh: 0.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"text","type":"string","label":"Câu","default":""},
+  {"id":"by","type":"string","label":"Người nói","default":""},
+  {"id":"mats","type":"string","label":"Mẫu vật trên kệ (mã;…)","default":"nhung;travertine;lanh;terrazzo"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cu-in { position: absolute; left: 90px; top: 190px; width: 900px; }
+      .cu-k { color: #d9d3c6; }
+      .cu-t { position: relative; margin-top: 30px; width: 900px; font-size: 150px; }
+      .cu-by { margin-top: 44px; font-size: 52px; color: #cfdab0; }
+      .cu-shelf { position: absolute; left: -20px; top: 1690px; width: 1120px; height: 260px; }
+    </style>
+    <div class="ck-stage bm-walnut bm-on-dark">
+      <div class="cu-row"></div>
+      <div class="cu-shelf bm-sw bm-thick bm-oaksw"></div>
+      <div class="cu-in">
+        <div class="bm-k cu-k" data-t="kicker" data-fitw="900"></div>
+        <div class="bm-t cu-t"></div>
+        <div class="bm-name cu-by" data-t="by" data-fitw="900"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const row = s.$(".cu-row"), t = s.$(".cu-t");
+        const mats = BM.list(s.v.mats || "nhung;travertine;lanh;terrazzo");
+        while (mats.length < 4) mats.push(["nhung", "travertine", "lanh", "terrazzo"][mats.length]);
+        const S = [[60, 250, 300, -3], [330, 230, 260, 2], [590, 220, 330, -1.5], [810, 250, 290, 3]];
+        S.forEach(function (q, i) {
+          const e = BM.sw(row, mats[i], "left:" + q[0] + "px;top:" + (1700 - q[2]) + "px;width:" + q[1] + "px;height:" + q[2] + "px", true);
+          e.style.transformOrigin = "50% 100%";
+          s.tl.fromTo(e, { y: -60, opacity: 0, rotation: q[3] + 5 }, { y: 0, opacity: 1, rotation: q[3], duration: 0.8, ease: "power3.out", transformOrigin: "50% 100%" }, s.at(0.3) + i * 0.18);
+        });
+        BM.build(s, function () {
+          if (s.v.kicker) CK.wipe(s.tl, s.$(".cu-k"), s.at(-0.1), { dir: "right", dur: 0.6 }); else s.$(".cu-k").style.display = "none";
+          const room = 1330 - 190 - (s.v.kicker ? 76 : 0) - (s.v.by ? 120 : 0);
+          if (s.v.text) { const u = BM.flow(t, s.v.text, 900, room, 170, 84); CK.rise(s.tl, u, s.at(0.0), { dur: 1.0, stagger: 0.14 }); } else t.style.display = "none";
+          if (s.v.by) CK.wipe(s.tl, s.$(".cu-by"), s.at(0.9), { dir: "right", dur: 0.7 });
+          const blk = s.$(".cu-in"), h = blk.offsetHeight; blk.style.top = Math.round(Math.max(180, 180 + (1150 - h) * 0.42)) + "px";
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

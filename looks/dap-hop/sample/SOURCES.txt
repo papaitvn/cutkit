@@ -1,0 +1,19 @@
+Ảnh mẫu – giấy phép tự do, thu về cạnh dài ≤ 1920 px. CC BY / CC BY-SA: ghi nguồn (tác giả + giấy phép) khi đăng video.
+Năm ảnh SẢN PHẨM trên nền trơn (ảnh người bán hay gửi) + bốn ảnh NGƯỜI / TAY ĐANG DÙNG + một ảnh thùng carton. Không ảnh nào lộ tên hãng.
+
+01-hop-carton.jpg — File:Open Cardboard Moving Box (32067347137).jpg — HireAHelper — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Open_Cardboard_Moving_Box_(32067347137).jpg
+02-tai-nghe-nen-trang.jpg — Isolated Headphones — rawpixel.com — CC0 — https://www.rawpixel.com/image/5967923/isolated-headphones
+03-coc-su-nen-trang.jpg — Free minimal brown coffee mug — rawpixel.com — CC0 — https://www.rawpixel.com/image/5914109/image-background-public-domain-minimalist
+04-kinh-ram-nen-trang.jpg — File:Arcwang.jpg — Emefey49 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Arcwang.jpg
+05-hu-duong-nen-hong.jpg — File:Skin care products displayed on a light pink background with a spoonful of powder near jars.jpg — Shixart1985 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Skin_care_products_displayed_on_a_light_pink_background_with_a_spoonful_of_powder_near_jars.jpg
+06-den-ban-nen-trang.jpg — File:Blaue Halogen-Schreibtischlampe links 2022.jpg — VSchagow — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Blaue_Halogen-Schreibtischlampe_links_2022.jpg
+07-tay-om-coc.jpg — Free hands holding cup coffee — rawpixel.com — CC0 — https://www.rawpixel.com/image/5919287/image-public-domain-hands-free
+08-nguoi-deo-tai-nghe.jpg — File:Man with red headphones (Unsplash).jpg — Andre Hunter (dre0316) — CC0 — https://commons.wikimedia.org/wiki/File:Man_with_red_headphones_(Unsplash).jpg
+09-giay-trang-loi-nuoc.jpg — File:The High Line, New York, United States (Unsplash DOjEoly80Qc).jpg — Julian Alexander (santaana_photography) — CC0 — https://commons.wikimedia.org/wiki/File:The_High_Line,_New_York,_United_States_(Unsplash_DOjEoly80Qc).jpg — đã xoá dòng chữ tên mẫu giày trên gót
+10-tay-cam-hop-qua.jpg — Hand holding a special surprise gift — appealdahal (WordPress Photo Directory) — CC0 — https://wordpress.org/photos/photo/50699d0e38/
+
+Ảnh thùng carton thật dùng làm chất liệu của phong cách (look.css → img/, đã cắt lớp / tách nền):
+img/box-top-*.png (lòng thùng + bốn nắp, nhìn từ trên) — Cardboard isolated white background (open top package) — rawpixel.com — CC0 — https://www.rawpixel.com/ (Openverse: Cardboard isolated white background)
+img/cut-edge.jpg (mép cắt lớp sóng) — cùng ảnh rawpixel trên — CC0
+img/box-front-all.png, img/box-front-near.png (thùng mở nắp nhìn chính diện, đã tách nền) — File:Open Cardboard Moving Box (32067347137).jpg — HireAHelper — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Open_Cardboard_Moving_Box_(32067347137).jpg
+img/card-face.jpg (mặt carton, cắt + lật ghép dọc) — File:Large Cardboard Moving Box Taped Closed (32067345357).jpg — HireAHelper — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Large_Cardboard_Moving_Box_Taped_Closed_(32067345357).jpg

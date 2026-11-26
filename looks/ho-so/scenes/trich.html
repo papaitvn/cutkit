@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  trich (Hồ sơ) – LỜI NÓI GHI VÀO BIÊN BẢN: ảnh người nói (chuyên viên, khách hàng) phủ nửa trên khung; một tờ giấy ghi nhận trượt
+  lên che nửa dưới, đặt hơi chéo, có bóng đổ lên ảnh: dòng đề in hoa trên vạch đậm, lời nói IBM Plex Serif lớn với *ô điền tay* bằng bút
+  xanh, rồi tên đánh máy và vai trò. Tên, lời chỉ từ đề bài.
+  Biến: kicker, quote (| xuống dòng, *ô điền tay*), who, role. Ảnh: 1 (dọc, chủ thể ở nửa trên).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"quote","type":"string","label":"Lời nói","default":""},
+  {"id":"who","type":"string","label":"Tên người nói – chỉ từ đề bài","default":""},
+  {"id":"role","type":"string","label":"Vai trò","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tr-ph { position: absolute; left: 0; right: 0; top: 0; height: 940px; }
+      .tr-tilt { position: absolute; left: 28px; top: 700px; width: 1024px; height: 1300px; transform: rotate(-1.2deg); transform-origin: 50% 0; }
+      .tr-sh { position: absolute; inset: 0; }
+      .tr-k { position: absolute; left: 76px; top: 62px; right: 76px; padding-bottom: 14px; border-bottom: 6px solid #4a4f57; }
+      .tr-q { position: absolute; left: 76px; top: 150px; width: 872px; font-size: 112px; }
+      .tr-who { position: absolute; left: 76px; font-size: 56px; font-weight: 600; white-space: nowrap; }
+      .tr-role { position: absolute; left: 76px; }
+    </style>
+    <div class="ck-stage hs-desk">
+      <div class="ck-photo tr-ph" data-slot="0"></div>
+      <div class="tr-tilt"><div class="tr-sh hs-sheet">
+        <div class="hs-lab tr-k" data-t="kicker"></div>
+        <div class="hs-t tr-q"></div>
+        <div class="hs-type tr-who"></div>
+        <div class="hs-lab tr-role"></div>
+      </div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const q = s.$(".tr-q"), who = s.$(".tr-who"), role = s.$(".tr-role");
+        const clean = (x) => String(x == null ? "" : x).replace(/[*|]/g, " ").trim();
+        if (!s.v.kicker) s.$(".tr-k").style.display = "none";
+        if (s.v.who) who.textContent = clean(s.v.who); else who.style.display = "none";
+        if (s.v.role) role.textContent = clean(s.v.role); else role.style.display = "none";
+        if (!s.v.quote) q.style.display = "none";
+        s.tl.fromTo(s.$(".tr-sh"), { y: 520 }, { y: 0, duration: 1.1, ease: "power3.out" }, s.at(-0.45));
+        HS.build(s, function () {
+          /* lời nói được lớn tới ~y 1560 của khung (cảnh không có phụ đề) */
+          const qTop = s.v.kicker ? 150 : 80, foot = (s.v.who ? 80 : 0) + (s.v.role ? 56 : 0), room = 860 - qTop - foot;
+          let qU = [], inks = [];
+          if (s.v.quote) {
+            const tries = [150, 136, 124, 112, 100];
+            for (let k = 0; k < tries.length; k++) {
+              qU = HS.flow(q, s.v.quote, 872, room, tries[k], 64);
+              if (HS.fs(q) >= tries[k] - 0.5 && q.offsetHeight <= room) break;
+            }
+            inks = HS.fills(q);
+          }
+          q.style.top = qTop + "px";
+          const y = qTop + (s.v.quote ? q.offsetHeight + 24 : 0);
+          who.style.top = y + "px"; HS.shrink(who, 872, 36);
+          role.style.top = (y + (s.v.who ? 76 : 0)) + "px"; HS.shrink(role, 872, 28);
+          let tt = s.at(0.15);
+          if (s.v.kicker) { CK.wipe(s.tl, s.$(".tr-k"), tt, { dir: "right", dur: 0.6 }); tt += 0.12; }
+          if (qU.length) tt = CK.rise(s.tl, qU, tt, { dur: 0.8, stagger: 0.1 });
+          tt = HS.writeFills(s.tl, inks, tt - 0.45);
+          if (s.v.who) CK.wipe(s.tl, who, tt - 0.4, { dir: "right", dur: 0.6 });
+          if (s.v.role) CK.fade(s.tl, role, tt - 0.2, { dur: 0.5 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

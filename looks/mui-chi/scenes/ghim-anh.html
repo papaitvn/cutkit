@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  ghim-anh (Mũi chỉ) – ẢNH GHIM TRÊN VẢI DENIM: nền vải denim chéo go; tiêu đề Faustina màu kem ở trên, một đường chỉ mộc tự khâu
+  dưới tiêu đề (kim dẫn đầu); ảnh lớn mép cắt răng cưa được ghim bằng hai kim gút đầu ngọc trai, hơi nghiêng, tràn xuống gần đáy.
+  Ảnh: 1 (920×1150, dọc – chủ thể ở nửa trên). Biến: kicker, title (| xuống dòng, *nhấn*), sub
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ (ruy băng)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ga-txt { position: absolute; left: 96px; top: 178px; width: 888px; }
+      .ga-rib { margin: 0 0 26px -6px; }
+      .ga-t { font-size: 128px; width: 888px; }
+      .ga-ul { position: relative; width: 888px; height: 22px; margin-top: 10px; }
+      .ga-sub { margin-top: 16px; font-size: 44px; }
+      .ga-phw { left: 84px; top: 640px; width: 912px; height: 1210px; transform-origin: 50% 0%; }
+      .ga-phc { position: absolute; inset: 0; }
+      .ga-ph { position: absolute; inset: 0; }
+      .ga-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 66%; pointer-events: none;
+        background: linear-gradient(to top, rgba(18, 14, 10, .72) 0%, rgba(18, 14, 10, .6) 55%, rgba(18, 14, 10, .35) 82%, rgba(18, 14, 10, 0) 100%); }
+      .ga-pins { position: absolute; inset: 0; pointer-events: none; }
+    </style>
+    <div class="ck-stage mc-denim mc-on-dark">
+      <div class="mc-sh ga-phw"><div class="ga-phc"><div class="ck-photo ga-ph" data-slot="0"></div><div class="ga-shade"></div></div><div class="ga-pins"></div></div>
+      <div class="ga-txt">
+        <div class="mc-rib-w ga-ribw" style="position:relative"><span class="mc-rib ga-rib" data-t="kicker"></span></div>
+        <div class="mc-t ga-t"></div>
+        <div class="ga-ul"></div>
+        <div class="mc-body ga-sub" data-t="sub"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const t = s.$(".ga-t"), box = s.$(".ga-txt"), phw = s.$(".ga-phw");
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) { t.style.display = "none"; s.$(".ga-ul").style.display = "none"; }
+        if (!s.v.kicker) s.$(".ga-ribw").style.display = "none";
+        /* ảnh bắt đầu ngay dưới khối chữ, đáy cố định ở y 1856 */
+        const place = function () {
+          const top = Math.max(560, Math.min(900, 178 + box.offsetHeight + 56));
+          phw.style.top = top + "px"; phw.style.height = (1856 - top) + "px";
+          MC.pinked(s.$(".ga-phc"), 912, 1856 - top, "trbl", 9, 24);
+        };
+        MC.ready(s, function () { if (s.v.title) MC.fit(t, 888, 72, 440, 128); if (s.v.kicker) MC.shrink(s.$(".ga-rib"), 860, 28); place(); });
+        if (s.v.title) tU = MC.wrap(t, tU, 888, 72, 440, 128);
+        place();
+        const pins = s.$(".ga-pins");
+        MC.pin(pins, 70, 46, 28); MC.pin(pins, 842, 46, 152);
+        s.tl.fromTo(phw, { y: -30, rotation: 0.4 }, { y: 0, rotation: 1.4, duration: 1.0, ease: "power3.out" }, s.at(-0.3));
+        s.tl.fromTo(pins, { opacity: 0 }, { opacity: 1, duration: 0.25 }, s.at(0.45));
+        let tt = s.at(0.1);
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".ga-rib"), tt, { dir: "right", dur: 0.6 }); tt += 0.25; }
+        if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 0.9, stagger: 0.13 });
+        if (tU.length) MC.sew(s, s.$(".ga-ul"), "M0 11 L888 11", tt - 0.55, { w: 888, h: 22, dur: 1.3, dash: [24, 14], width: 6, color: "#efe6d2", thread: "#efe6d2", hi: "rgba(255,255,255,.5)", park: false });
+        if (s.v.sub) CK.fade(s.tl, s.$(".ga-sub"), tt - 0.2, { dur: 0.6 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

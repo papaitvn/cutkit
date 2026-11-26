@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  ba-ghe (Tiệm tóc) – BA GƯƠNG TRÊN TƯỜNG GẠCH MEN: tường gạch men trắng của tiệm, tiêu đề xanh lớn; một gương lớn bên trái và hai
+  gương bên phải (viền crôm), ba ảnh / clip ăn xuống đáy khung; biển men xanh mang tên từng dịch vụ bật ra đúng lúc được nhắc.
+  Ảnh: 3. Biến: title, a, b, c, at
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Nhãn gương lớn","default":""},
+  {"id":"b","type":"string","label":"Nhãn gương phải trên","default":""},
+  {"id":"c","type":"string","label":"Nhãn gương phải dưới","default":""},
+  {"id":"at","type":"string","label":"Giây hiện từng nhãn (vd 0.2;0.8;1.4)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bg-title { position: absolute; left: 90px; top: 214px; width: 900px; font-size: 170px; color: var(--tt-ink); }
+      .bg-m { position: absolute; }
+      .bg-m1 { left: 30px; width: 586px; height: 1500px; }
+      .bg-m2 { left: 640px; width: 412px; height: 500px; }
+      .bg-m3 { left: 640px; height: 1000px; width: 412px; }
+      .bg-p { position: absolute; padding: 12px 22px 14px; z-index: 5; }
+      .bg-pt { position: relative; font-size: 62px; line-height: 1.04; }
+    </style>
+    <div class="ck-stage">
+      <div class="tt-tile"></div><div class="tt-tile-shade"></div>
+      <div class="tt-d tt-on-light bg-title"></div>
+      <div class="tt-mirror bg-m bg-m1"><div class="tt-mirror-in"><div class="ck-photo" data-slot="0"></div><div class="tt-sheen"></div></div></div>
+      <div class="tt-mirror bg-m bg-m2"><div class="tt-mirror-in"><div class="ck-photo" data-slot="1"></div></div></div>
+      <div class="tt-mirror bg-m bg-m3"><div class="tt-mirror-in"><div class="ck-photo" data-slot="2"></div></div></div>
+      <div class="tt-enamel-b bg-p bg-pa"><div class="tt-d bg-pt"></div></div>
+      <div class="tt-enamel-b bg-p bg-pb"><div class="tt-d bg-pt"></div></div>
+      <div class="tt-enamel-b bg-p bg-pc"><div class="tt-d bg-pt"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".bg-title"), m1 = s.$(".bg-m1"), m2 = s.$(".bg-m2"), m3 = s.$(".bg-m3");
+        TT.say(s, title, s.v.title, { w: 900, min: 130, h: 330, start: 170, floor: 72 }, function (u) { TT.lines(s.tl, u, s.at(-0.1), { from: "left", dur: 0.5, stagger: 0.1 }); });
+        const plates = [["a", ".bg-pa"], ["b", ".bg-pb"], ["c", ".bg-pc"]].map(function (x) {
+          const p = s.$(x[1]), t = p.querySelector(".bg-pt"); if (!s.v[x[0]]) { p.style.display = "none"; return null; }
+          return { p: p, u: CK.text(t, s.v[x[0]], "line"), t: t };
+        });
+        TT.ready(s, function () {
+          TT.relayout(s, title);
+          const top = Math.max(430, Math.min(580, title.offsetTop + title.offsetHeight + 40));
+          m1.style.top = top + "px"; m2.style.top = top + "px";
+          const h2 = 470; m2.style.height = h2 + "px"; m3.style.top = (top + h2 + 22) + "px";
+          const pos = [[60, top + 40, 500], [670, top + 40, 340], [670, top + h2 + 62, 340]];
+          plates.forEach(function (o, i) { if (!o) return; o.p.style.left = pos[i][0] + "px"; o.p.style.top = pos[i][1] + "px"; TT.fit(o.t, pos[i][2], 34, 0, 62); });
+        });
+        CK.wipe(s.tl, [m1, m2, m3], s.at(-0.3), { dir: "up", dur: 0.6, ease: "expo.out", stagger: 0.08 });
+        TT.sheen(s.tl, s.$(".bg-m1 .tt-sheen"), s.at(0.5), 1.5);
+        
+        const ts = TT.times(s.v.at, 3, 0.35, 0.35);
+        plates.forEach(function (o, i) { if (!o) return; CK.wipe(s.tl, o.p, s.at(ts[i]), { dir: "right", dur: 0.36, ease: "expo.out" }); TT.lines(s.tl, o.u, s.at(ts[i] + 0.1), { from: "left", dur: 0.4 }); });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

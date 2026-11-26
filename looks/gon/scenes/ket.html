@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  ket (Gọn) – KHUNG KẾT: trang mực; logo (nếu thương hiệu có) đặt trên một miếng giấy, chữ đề, tiêu đề rất lớn, một dòng phụ. Lời mời hành động nằm
+  TRÊN thanh màu nhấn: thanh mọc từ lề trái ra tới mép phải khung, chữ mời lộ ra trên thanh (màu chữ tự chọn trắng / đen theo
+  màu nhấn). Bên dưới là liên hệ, rồi ảnh / clip tràn ba mép tới đáy khung; phụ đề nằm trên ảnh.
+  Liên hệ (số điện thoại, website) chỉ hiện khi thương hiệu có thật – cảnh tự lấy từ brand.json, không gõ tay (DAT-01).
+  Ảnh: 1. Biến: kicker, title, sub, cta
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa nhỏ)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"cta","type":"string","label":"Lời mời hành động","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-cell { left: 0; top: 1060px; width: 1080px; height: 860px; }
+      .kt-box { position: absolute; left: 90px; top: 180px; width: 900px; }
+      .kt-logo-w { display: inline-block; background: var(--ck-paper); padding: 20px 28px; margin-bottom: 36px; }
+      .kt-logo { display: block; height: 96px; max-width: 480px; object-fit: contain; object-position: left center; }
+      .kt-k { margin-bottom: 12px; }
+      .kt-title { font-size: 160px; margin-left: -5px; width: 905px; }
+      .kt-sub { margin-top: 28px; max-width: 880px; color: var(--ck-paper); }
+      .kt-cta { position: relative; margin-top: 46px; width: 990px; height: 128px; }
+      .kt-cta-bg { left: 0; top: 0; width: 990px; height: 128px; }
+      .kt-cta-t { position: absolute; left: 34px; top: 0; height: 128px; display: flex; align-items: center; font-family: var(--ck-font-display); font-weight: 800; font-size: 60px;
+        line-height: 1.1; letter-spacing: -.03em; color: var(--gn-on-acc); white-space: nowrap; }
+      .kt-contact { margin-top: 30px; font-family: var(--ck-font-body); font-weight: 600; font-size: 38px; line-height: 1.3; letter-spacing: -.005em; color: var(--ck-paper); white-space: nowrap; }
+    </style>
+    <div class="ck-stage gn-ink">
+      <div class="gn-cell kt-cell"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="kt-box">
+        <div><div class="kt-logo-w"><img class="kt-logo" alt="" src="" /></div></div>
+        <div class="gn-k kt-k" data-t="kicker"></div>
+        <div class="gn-h kt-title"></div>
+        <div class="gn-b kt-sub" data-t="sub"></div>
+        <div class="kt-cta"><div class="gn-bar kt-cta-bg" data-layout-ignore></div><div class="kt-cta-t"><div class="kt-cta-in"></div></div></div>
+        <div class="kt-contact"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = window.CK_BRAND || {}; const logo = s.$(".kt-logo"), logoW = s.$(".kt-logo-w"), box = s.$(".kt-box"), cell = s.$(".kt-cell"), cta = s.$(".kt-cta"), ctaIn = s.$(".kt-cta-in");
+        if (s.v.logo) logo.src = s.v.logo; else logoW.style.display = "none";
+        const ct = s.$(".kt-contact"); const c = B.contact || {}; const line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("   ·   ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        const t = s.$(".kt-title"); let lines = CK.text(t, s.v.title, "line");
+        /* khối chữ phải xong trước y 1090 để ảnh (và phụ đề trên ảnh) còn đủ chỗ: tiêu đề nhường chỗ cho những gì có mặt */
+        const room = 900 - (s.v.logo ? 174 : 0) - (s.v.kicker ? 52 : 0) - (s.v.sub ? 134 : 0) - (s.v.cta ? 174 : 0) - (line ? 80 : 0);
+        const maxH = Math.max(190, Math.min(520, room));
+        lines = GN.wrap(t, lines, 900, 84, maxH);
+        const cu = s.v.cta ? CK.text(ctaIn, s.v.cta, "line") : [];
+        if (!s.v.cta) cta.style.display = "none";
+        GN.ready(s, function () {
+          GN.fit(t, 900, 84, maxH);
+          if (s.v.cta) GN.fit(ctaIn, 900, 40);
+          if (line) { let fs = 38; ct.style.fontSize = ""; while (fs > 28 && ct.scrollWidth > 900) { fs -= 1; ct.style.fontSize = fs + "px"; } }
+          const top = Math.max(820, Math.min(1150, 180 + (box.offsetHeight || 800) + 70));   /* ảnh chiếm phần còn lại; phụ đề (y 1196) nằm trên ảnh */
+          cell.style.top = top + "px"; cell.style.height = (1920 - top) + "px";
+        });
+        if (s.v.logo) GN.open(s.tl, logoW, s.at(0), { dir: "right", dur: 0.45 });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".kt-k"), s.at(-0.3), { dur: 0.4 });
+        GN.lines(s.tl, lines, s.at(-0.25), { dur: 0.6, stagger: 0.11 });
+        if (s.v.sub) CK.fade(s.tl, s.$(".kt-sub"), s.at(0.55), { dur: 0.45 });
+        if (s.v.cta) { CK.grow(s.tl, s.$(".kt-cta-bg"), s.at(0.75), { dur: 0.6, ease: "power3.inOut" }); GN.lines(s.tl, cu, s.at(1.15), { dur: 0.5 }); }
+        if (line) CK.fade(s.tl, ct, s.at(1.55), { dur: 0.45 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

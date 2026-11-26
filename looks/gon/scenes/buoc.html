@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+  buoc (Gọn) – CÁC BƯỚC / DANH SÁCH: ảnh / clip phủ kín khung; một khối giấy lớn phủ góc trên-trái (ảnh còn thấy thành hình chữ L:
+  dải dọc bên phải + băng ngang phía dưới). Trên khối giấy: tiêu đề, rồi 2–4 hàng – mỗi hàng một kẻ mực, một nhãn «Bước 1» in
+  hoa nhỏ và một ý ngắn chữ đậm. Thanh màu nhấn dựng đứng sát mép trái khung đánh dấu hàng đang nói và NHẢY xuống hàng kế đúng
+  lúc lời đọc tới (gap / at). Mỗi ý 1–4 chữ; các hàng thay phụ đề. Chủ thể của ảnh nên ở phần ba dưới hoặc sát mép phải.
+  Ảnh: 1. Biến: kicker, title, items ("ý 1|ý 2|ý 3"), label ("Bước" | "Lý do" | "" = không đánh số), gap, at
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa nhỏ)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các ý (a|b|c – 2 tới 4 ý)","default":""},
+  {"id":"label","type":"string","label":"Chữ đánh số (Bước, Lý do… để trống = không đánh số)","default":"Bước"},
+  {"id":"gap","type":"number","label":"Giây giữa hai hàng","default":0.65},
+  {"id":"at","type":"string","label":"Giây từng hàng (a;b;c) – thay cho gap","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bu-slab { left: 0; top: 0; width: 770px; height: 1250px; }
+      .bu-k { position: absolute; left: 90px; top: 184px; }
+      .bu-title { position: absolute; left: 87px; top: 236px; width: 610px; font-size: 104px; }
+      .bu-rows { position: absolute; left: 90px; top: 520px; width: 600px; }
+      .bu-row { position: relative; height: 200px; }
+      .bu-row .gn-rule { left: 0; top: 0; width: 600px; }
+      .bu-idx { position: absolute; left: 0; top: 30px; }
+      .bu-item { position: absolute; left: -3px; top: 74px; width: 606px; font-size: 78px; }
+      .bu-row[data-plain] .bu-item { top: 40px; }
+      .bu-mark { left: 0; top: 520px; width: 44px; height: 200px; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="gn-slab bu-slab">
+        <div class="gn-k bu-k" data-t="kicker"></div>
+        <div class="gn-h bu-title"></div>
+        <div class="bu-rows"></div>
+      </div>
+      <div class="gn-bar bu-mark" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".bu-title"), host = s.$(".bu-rows"), mark = s.$(".bu-mark"), slab = s.$(".bu-slab");
+        const y0 = s.v.kicker ? 236 : 190;
+        let lines = CK.text(title, s.v.title, "line");
+        lines = GN.wrap(title, lines, 600, 64, 224);
+        const tn = lines.length > 1 ? 2 : 1;
+        const items = GN.list(s.v.items).slice(0, 4), n = items.length || 1, lab = String(s.v.label == null ? "" : s.v.label).trim();
+        /* hình học của các hàng chỉ phụ thuộc số dòng tiêu đề và số ý – không phụ thuộc phép đo chữ, nên mốc nhảy của thanh luôn đúng */
+        const yR = y0 + tn * 112 + 56, rh = Math.round(Math.max(150, Math.min(216, (1296 - yR) / n)));
+        title.style.top = y0 + "px"; host.style.top = yR + "px"; mark.style.top = yR + "px"; mark.style.height = rh + "px";
+        slab.style.height = (yR + n * rh + 4) + "px";
+        const rows = items.map(function (it, i) {
+          const row = document.createElement("div"); row.className = "bu-row"; row.style.height = rh + "px";
+          const rule = document.createElement("div"); rule.className = "gn-rule"; row.appendChild(rule);
+          const idx = document.createElement("div"); idx.className = "gn-k bu-idx"; idx.textContent = lab ? lab + " " + (i + 1) : ""; row.appendChild(idx);
+          if (!lab) { idx.style.display = "none"; row.setAttribute("data-plain", ""); }
+          const item = document.createElement("div"); item.className = "gn-h bu-item"; row.appendChild(item);
+          host.appendChild(row);
+          let u = CK.text(item, it, "line"); u = GN.wrap(item, u, 600, 46, rh - (lab ? 84 : 50));
+          return { rule: rule, idx: idx, item: item, units: u };
+        });
+        GN.ready(s, function () {
+          GN.fit(title, 600, 64, tn * 112);
+          rows.forEach(function (r) { GN.fit(r.item, 600, 46, rh - (lab ? 84 : 50)); });
+        });
+        const at = GN.times(s.v.at, n, 0.35, Number(s.v.gap) || 0.65);
+        GN.open(s.tl, slab, s.at(-0.35), { dir: "down", dur: 0.6 });               /* ảnh có mặt từ khung đầu; khối giấy mở từ trên xuống */
+        if (s.v.kicker) CK.fade(s.tl, s.$(".bu-k"), s.at(-0.2), { dur: 0.4 });
+        GN.lines(s.tl, lines, s.at(-0.12), { dur: 0.55, stagger: 0.1 });
+        rows.forEach(function (r, i) {
+          const t = s.at(at[i]);
+          if (i === 0) s.tl.fromTo(mark, { x: -46 }, { x: 0, duration: 0.35, ease: "power3.out" }, Math.max(0, t - 0.15));
+          else s.tl.fromTo(mark, { y: (i - 1) * rh }, { y: i * rh, duration: 0.36, ease: "power3.inOut", immediateRender: false }, Math.max(0, t - 0.2));
+          CK.grow(s.tl, r.rule, Math.max(0, t - 0.05), { dur: 0.45, ease: "power3.inOut" });
+          if (lab) CK.fade(s.tl, r.idx, t + 0.05, { dur: 0.3 });
+          GN.lines(s.tl, r.units, t + 0.08, { dur: 0.45, stagger: 0.08 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

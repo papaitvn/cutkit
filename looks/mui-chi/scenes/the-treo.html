@@ -1,0 +1,104 @@
+<!doctype html>
+<!--
+  the-treo (Mũi chỉ) – SỐ LIỆU / GIÁ trên THẺ TREO: một thẻ treo cotton dày cỡ lớn (góc trên vát, khoen đồng, viền mũi chỉ denim)
+  treo bằng sợi chỉ denim từ một kim gút cắm trên vải lanh, khẽ đung đưa rồi đứng yên; con số Faustina rất lớn đếm lên (giữ đúng
+  «1.250», «4,8», «350.000»), đơn vị nghiêng denim, dòng giải thích, ghi chú viết tay. Dưới thẻ: ảnh sản phẩm lớn tràn đáy.
+  Ảnh: 1 (1120×780 ngang, nửa dưới khung). Biến: kicker, value (số – CHỈ từ đề bài), unit, label, note
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"value","type":"string","label":"Con số / giá","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị","default":""},
+  {"id":"label","type":"string","label":"Dòng giải thích","default":""},
+  {"id":"note","type":"string","label":"Ghi chú viết tay","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tt-phw { left: -20px; top: 990px; width: 1120px; height: 960px; transform: rotate(-1.2deg); }
+      .tt-phc { position: absolute; inset: 0; }
+      .tt-ph { position: absolute; inset: 0; }
+      .tt-shade { position: absolute; left: 0; right: 0; top: 0; height: 560px; pointer-events: none;
+        background: linear-gradient(to bottom, rgba(20, 15, 9, .7), rgba(20, 15, 9, .6) 50%, rgba(20, 15, 9, 0)); }
+      .tt-fx { position: absolute; inset: 0; pointer-events: none; }
+      .tt-tagw { left: 140px; top: 236px; width: 800px; height: 800px; transform-origin: 400px -90px; }
+      .tt-tag { position: absolute; inset: 0; clip-path: polygon(110px 0, 690px 0, 800px 110px, 800px 800px, 0 800px, 0 110px); }
+      .tt-tag::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 40%, rgba(80, 60, 30, .1)); }
+      .tt-eye { position: absolute; left: 362px; top: 34px; width: 76px; height: 76px; border-radius: 50%;
+        background: radial-gradient(circle, #d4c9b3 0 17px, #6b4f1e 18px, #f1d48d 21px, #c49a45 27px, #8a6a2c 33px, rgba(0, 0, 0, 0) 34px);
+        filter: drop-shadow(0 2px 2px rgba(40, 28, 12, .45)); }
+      .tt-in { position: absolute; left: 70px; right: 70px; top: 130px; bottom: 50px; justify-content: center; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .tt-k { font-family: var(--ck-font-body); font-weight: 700; font-size: 40px; letter-spacing: .1em; text-transform: uppercase; color: var(--mc-denim-d); white-space: nowrap; }
+      .tt-num { display: flex; align-items: baseline; justify-content: center; margin-top: 10px; white-space: nowrap; }
+      .tt-v { font-family: var(--ck-font-display); font-weight: 600; font-size: 330px; line-height: 1; letter-spacing: -.03em; color: var(--mc-ink); font-variant-numeric: lining-nums; }
+      .tt-u { font-family: var(--ck-font-display); font-style: italic; font-weight: 500; font-size: 110px; line-height: 1; margin-left: 14px; color: var(--mc-denim); }
+      .tt-l { margin-top: 30px; font-family: var(--ck-font-display); font-weight: 600; font-size: 74px; line-height: 1.14; color: var(--mc-ink); max-width: 640px; }
+      .tt-l .ck-em { font-style: italic; color: var(--mc-denim); }
+      .tt-n { margin-top: 40px; font-size: 80px; white-space: nowrap; }
+    </style>
+    <div class="ck-stage mc-linen">
+      <div class="mc-sh tt-phw"><div class="tt-phc"><div class="ck-photo tt-ph" data-slot="0"></div><div class="tt-shade"></div></div></div>
+      <div class="tt-fx tt-thread"></div>
+      <div class="mc-sh tt-tagw">
+        <div class="tt-tag mc-cotton-flat">
+          <div class="tt-sfx" style="position:absolute;inset:0"></div>
+          <div class="tt-in">
+            <div class="tt-k" data-t="kicker"></div>
+            <div class="tt-num"><span class="tt-v"></span><span class="tt-u" data-t="unit"></span></div>
+            <div class="tt-l" data-t="label"></div>
+            <div class="mc-hand tt-n" data-t="note"></div>
+          </div>
+        </div>
+        <div class="tt-eye"></div>
+        <div class="tt-loop" style="position:absolute;inset:0;pointer-events:none"></div>
+      </div>
+      <div class="tt-fx tt-pin"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        MC.pinked(s.$(".tt-phc"), 1120, 960, "t", 10, 26);
+        const v = s.$(".tt-v"), tag = s.$(".tt-tagw");
+        if (!s.v.value) s.$(".tt-num").style.display = s.v.unit ? "" : "none";
+        const L = s.$(".tt-l");
+        let lu = s.v.label ? CK.text(L, s.v.label, "line") : [];
+        MC.ready(s, function () {
+          v.textContent = MC.num(s.v.value).final;
+          const nw = s.$(".tt-num"); v.style.fontSize = "330px"; let fs = 330;
+          while (fs > 120 && nw.scrollWidth > 660) { fs *= 0.95; v.style.fontSize = fs + "px"; s.$(".tt-u").style.fontSize = Math.max(56, fs * 0.4) + "px"; }
+          if (s.v.label) MC.fit(L, 660, 44, 260, 74);
+          if (s.v.note) MC.shrink(s.$(".tt-n"), 640, 44);
+          if (s.v.kicker) MC.shrink(s.$(".tt-k"), 640, 28);
+        });
+        if (s.v.label) lu = MC.wrap(L, lu, 660, 44, 260, 74);
+        /* viền mũi chỉ bám theo hình thẻ (góc vát) */
+        const d = "M30 770 L30 122 L122 30 L678 30 L770 122 L770 770 Z";
+        MC.sew(s, s.$(".tt-sfx"), d, s.at(0.1), { w: 800, h: 800, dur: 2.4, dash: [20, 12], width: 5, park: false });
+        /* sợi chỉ treo: từ khoen lên kim gút (toạ độ của thẻ) – vòng chỉ đi lên, nằm yên */
+        const lp = MC.svg(s.$(".tt-loop"), -200, -260, 1200, 400);
+        MC.el(lp, "path", { d: "M582 330 C 566 270, 588 210, 600 170 M618 330 C 634 270, 612 210, 600 170", fill: "none", stroke: "#34558b", "stroke-width": 5, "stroke-linecap": "round" });
+        MC.el(lp, "path", { d: "M582 330 C 566 270, 588 210, 600 170", fill: "none", stroke: "rgba(255,255,255,.35)", "stroke-width": 1.5, transform: "translate(-1 -1)" });
+        MC.pin(s.$(".tt-pin"), 540, 146, 205, { len: 120 });
+        /* đung đưa nhẹ rồi đứng yên (năng lượng 1–2: không nảy) */
+        s.tl.fromTo(tag, { rotation: 5, y: -24 }, { rotation: -1.5, y: 0, duration: 1.5, ease: "power2.out" }, s.at(-0.35));
+        s.tl.fromTo(tag, { rotation: -1.5 }, { rotation: -0.6, duration: 1.2, ease: "sine.inOut", immediateRender: false }, s.at(1.15));
+        let tt = s.at(0.05);
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".tt-k"), tt, { dir: "right", dur: 0.6 }); tt += 0.15; }
+        if (s.v.value) MC.count(s.tl, v, s.v.value, tt, 1.5);
+        if (s.v.unit) CK.wipe(s.tl, s.$(".tt-u"), tt + 0.9, { dir: "right", dur: 0.6 });
+        if (lu.length) CK.rise(s.tl, lu, tt + 0.6, { dur: 0.8, stagger: 0.12 });
+        if (s.v.note) CK.wipe(s.tl, s.$(".tt-n"), tt + 1.2, { dir: "right", dur: 0.9, ease: "power1.inOut" });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

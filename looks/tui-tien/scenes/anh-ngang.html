@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  anh-ngang (Túi tiền) – ẢNH NGANG THẤY TRỌN: ảnh in viền trắng (3:2, thấy trọn ảnh) đặt hơi nghiêng trên mặt bàn gỗ, đè lên miệng
+  một phong bì để dành (tên quỹ viết trên phong bì – tuỳ chọn); hai chồng xu cao dần ở góc dưới. Ảnh: 1 (ngang).
+  Biến: kicker, title, tag (chữ trên phong bì – tuỳ chọn)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"tag","type":"string","label":"Chữ trên phong bì (tuỳ chọn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .an-head { position: absolute; left: 90px; top: 176px; width: 900px; z-index: 30; }
+      .an-k { color: #3d2408; margin-bottom: 14px; }
+      .an-title { width: 900px; font-size: 104px; color: var(--ck-ink); }
+      .an-env { left: 40px; width: 1000px; height: 900px; z-index: 4; }
+      .an-lin { position: absolute; left: 0; top: -70px; width: 100%; height: 70px; z-index: -1;
+        background: repeating-linear-gradient(135deg, var(--ck-accent) 0 18px, #4e9a27 18px 36px); clip-path: polygon(0 100%, 6% 0, 94% 0, 100% 100%); }
+      .an-tag { position: absolute; left: 70px; top: 36px; font-family: var(--ck-font-display); font-weight: 800; font-size: 66px; line-height: 1; color: var(--ck-ink); white-space: nowrap; }
+      .an-tag .ck-em { color: var(--ck-accent-ink); }
+      .an-pr { position: absolute; left: 50px; width: 980px; height: 693px; z-index: 6; }
+      .an-stk { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+    </style>
+    <div class="ck-stage tt-oak">
+      <div class="tt-envb an-env"><div class="an-lin"></div><div class="sl"></div><div class="sr"></div><div class="bw"><div class="bt"></div></div><div class="an-tag" data-t="tag"></div></div>
+      <div class="tt-print an-pr"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="an-stk"></div>
+      <div class="an-head">
+        <div class="tt-k an-k" data-t="kicker"></div>
+        <div class="tt-t an-title"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".an-title"), head = s.$(".an-head"), pr = s.$(".an-pr"), env = s.$(".an-env");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = TT.wrap(title, lines, 900, 72, 240, 104);
+        const hb = s.v.title || s.v.kicker ? head.offsetHeight : 0;
+        const py = Math.max(400, Math.min(520, 176 + hb + 60));
+        pr.style.top = py + "px";
+        const ey = s.v.tag ? Math.min(1140, py + 693 - 40) : py + 560;
+        env.style.top = ey + "px";
+        if (s.v.tag) { const tg = s.$(".an-tag"); tg.style.top = (py + 693 + 30 - ey) + "px"; let f = 66; while (f > 40 && tg.scrollWidth > 860) { f -= 2; tg.style.fontSize = f + "px"; } }
+        gsap.set(pr, { rotation: -2.2 }); gsap.set(env, { rotation: 1.2 });
+        /* hai chồng xu cao dần ở góc dưới phải (vật liệu, không mang chữ) */
+        const host = s.$(".an-stk");
+        const a = TT.stack(host, { x: 470, bottom: 1890, w: 300, n: 11, seed: 5 });
+        const b = TT.stack(host, { x: 760, bottom: 1850, w: 270, n: 17, seed: 9, kind: "s" });
+        TT.grow(s.tl, a.coins, s.at(0.1), s.at(Math.max(0.8, s.d * 0.45)));
+        TT.grow(s.tl, b.coins, s.at(0.3), s.at(Math.max(1.1, s.d * 0.6)));
+        s.tl.fromTo(env, { y: 500 }, { y: 0, duration: 0.6, ease: "power3.out" }, s.at(-0.35));
+        s.tl.fromTo(pr, { y: -1300 }, { y: 0, duration: 0.7, ease: "power3.out" }, s.at(-0.3));
+        TT.lines(s.tl, lines, s.at(-0.2), { dur: 0.6, stagger: 0.1 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".an-k"), s.at(-0.2), { dir: "right", dur: 0.5 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  so-dem (Tiệm tóc) – CON SỐ TRÊN TƯỜNG GẠCH MEN: con số THẬT rất lớn bằng chữ slab xanh (đếm lên, giữ «1.250», «4,8»),
+  đơn vị và dòng giải nghĩa; kệ crôm chạy ngang tường, dưới kệ là ảnh / clip của tiệm ăn xuống đáy khung.
+  Số chỉ lấy từ lời đọc / đề bài (DAT-01). Ảnh: 1. Biến: kicker, value, prefix, suffix, unit, label
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn)","default":""},
+  {"id":"value","type":"string","label":"Con số (số thật; 1.250 hoặc 4,8 đều được)","default":""},
+  {"id":"prefix","type":"string","label":"Ký hiệu trước số","default":""},
+  {"id":"suffix","type":"string","label":"Ký hiệu sau số (+, %)","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị (ngắn)","default":""},
+  {"id":"label","type":"string","label":"Giải nghĩa (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .sd-k { position: absolute; left: 90px; top: 214px; font-size: 40px; color: var(--tt-blue); }
+      .sd-row { position: absolute; left: 76px; top: 250px; padding: 40px 14px 14px; overflow: hidden; white-space: nowrap; }
+      .sd-num { position: relative; font-size: 380px; color: var(--tt-blue); text-shadow: 6px 6px 0 rgba(29, 78, 158, .16); }
+      .sd-fix { font-size: .44em; }
+      .sd-unit { position: absolute; left: 90px; font-size: 140px; color: var(--tt-blue); }
+      .sd-label { position: absolute; left: 90px; width: 900px; font-size: 66px; color: var(--tt-ink); }
+      .sd-shelf { position: absolute; left: 0; width: 1080px; height: 30px; z-index: 3; box-shadow: 0 14px 22px rgba(0, 0, 0, .35); }
+      .sd-ph { position: absolute; left: 0; width: 1080px; bottom: 0; }
+    </style>
+    <div class="ck-stage">
+      <div class="tt-tile"></div><div class="tt-tile-shade"></div>
+      <div class="ck-photo sd-ph" data-slot="0"></div>
+      <div class="tt-chrome-h sd-shelf"></div>
+      <div class="tt-lab sd-k" data-t="kicker"></div>
+      <div class="sd-row"><div class="tt-num sd-num"><span class="sd-fix" data-t="prefix"></span><span class="sd-val"></span><span class="sd-fix" data-t="suffix"></span></div></div>
+      <div class="tt-d sd-unit"></div>
+      <div class="tt-bb tt-on-light sd-label"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const row = s.$(".sd-row"), num = s.$(".sd-num"), val = s.$(".sd-val"), unit = s.$(".sd-unit"), label = s.$(".sd-label"), shelf = s.$(".sd-shelf"), ph = s.$(".sd-ph");
+        let lines = s.v.label ? CK.text(label, s.v.label, "line") : []; if (!s.v.label) label.style.display = "none";
+        const uu = s.v.unit ? CK.text(unit, s.v.unit, "line") : []; if (!s.v.unit) unit.style.display = "none";
+        const p = TT.count(s.tl, val, s.v.value, s.at(0.1), 1.1);
+        TT.ready(s, function () {
+          const keep = val.textContent; val.textContent = p.final;
+          num.style.fontSize = ""; let fs = parseFloat(getComputedStyle(num).fontSize), guard = 60;
+          while (guard-- > 0 && fs > 140 && num.offsetWidth > 910) { fs *= 0.95; num.style.fontSize = fs + "px"; }
+          val.textContent = keep;
+          let y = row.offsetTop + row.offsetHeight - 10;
+          if (s.v.unit) { unit.style.top = y + "px"; TT.fit(unit, 900, 60, 0, 140); y += unit.offsetHeight + 6; }
+          if (s.v.label) { label.style.top = y + "px"; TT.fit(label, 900, 40, 220, 66); y += label.offsetHeight; }
+          const top = Math.max(900, Math.min(1120, y + 50));
+          shelf.style.top = top + "px"; ph.style.top = (top + 24) + "px";
+        });
+        CK.wipe(s.tl, row, s.at(-0.2), { dir: "up", dur: 0.5, ease: "expo.out" });
+        if (uu.length) TT.lines(s.tl, uu, s.at(0.3), { from: "left", dur: 0.45 });
+        if (lines.length) TT.lines(s.tl, lines, s.at(0.5), { from: "left", dur: 0.5, stagger: 0.08 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".sd-k"), s.at(-0.2), { dir: "right", dur: 0.4 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

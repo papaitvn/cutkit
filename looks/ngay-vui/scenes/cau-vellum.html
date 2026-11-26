@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  cau-vellum (Ngày vui) – CHỮ CHIẾM KHUNG: nền nhung đỏ rượu (tone = wine) hoặc vải lanh (tone = linen), một tờ giấy can trôi
+  rất chậm phía sau, hoa ép phẳng ở hai góc; câu bước ngoặt / câu hứa / câu chốt bằng serif lớn, chữ nhấn viết tay, hiện như mực
+  từng dòng. Tối đa 2 lần mỗi phim (lần hai dùng tone = linen). Biến: kicker, text ("dòng|dòng|*nhấn*"), tone (wine | linen)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề viết tay","default":""},
+  {"id":"text","type":"string","label":"Câu (| xuống dòng, *nhấn*)","default":""},
+  {"id":"tone","type":"string","label":"Nền (wine|linen)","default":"wine"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cv-sheet { position: absolute; left: 60px; top: 330px; width: 960px; height: 1060px; }
+      .cv-box { position: absolute; left: 110px; top: 300px; width: 860px; height: 1030px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+      .cv-t { font-size: 118px; width: 860px; line-height: 1.16; }
+      .cv-k { margin-bottom: 18px; }
+      .cv-f1 { left: -50px; top: 1380px; width: 300px; height: 600px; }
+      .cv-f2 { left: 820px; top: 1420px; width: 280px; height: 560px; }
+      .cv-f3 { left: 840px; top: -60px; width: 260px; height: 520px; }
+      .cv-f4 { left: -30px; top: -40px; width: 220px; height: 440px; }
+    </style>
+    <div class="ck-stage cv-stage">
+      <div class="nv-press cv-f1" data-kind="fern" data-r="-22"></div>
+      <div class="nv-press cv-f2" data-kind="euca" data-r="24"></div>
+      <div class="nv-press cv-f3" data-kind="breath" data-r="200"></div>
+      <div class="nv-press cv-f4" data-kind="flower" data-r="150"></div>
+      <div class="nv-vellum cv-sheet"></div>
+      <div class="cv-box">
+        <div class="nv-k cv-k" data-t="kicker"></div>
+        <div class="nv-t cv-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const wine = s.v.tone !== "linen", st = s.$(".cv-stage");
+        st.classList.add(wine ? "nv-wine" : "nv-linen");
+        if (wine) { st.classList.add("nv-on-dark"); s.$(".cv-sheet").classList.remove("nv-vellum"); s.$(".cv-sheet").classList.add("nv-vellum-dim");
+          s.$$(".nv-press").forEach(function (p) { p.dataset.tone = "wine"; }); }
+        NV.press(s);
+        const t = s.$(".cv-t"); let lines = CK.text(t, s.v.text, "line");
+        const mh = s.v.kicker ? 820 : 900;
+        NV.ready(s, function () { NV.fit(t, 860, 72, mh, 118); });
+        lines = NV.wrap(t, lines, 860, 72, mh, 118);
+        s.tl.fromTo(s.$(".cv-sheet"), { y: 30, rotation: -1.2 }, { y: -30, rotation: 0.6, duration: s.D, ease: "sine.inOut" }, 0);
+        NV.pressIn(s.tl, s.$$(".nv-press"), s.at(-0.35), s.D, { stagger: 0.1 });
+        let tt = s.at(0.05);
+        if (s.v.kicker) { NV.write(s.tl, s.$(".cv-k"), tt, { dur: 0.9 }); tt += 0.35; }
+        NV.ink(s.tl, lines, tt, { dur: 1.1, stagger: 0.3 });
+        NV.sweep(s.tl, st, s.at(1.6), { dur: 2.6, a: wine ? 0.1 : 0.22 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

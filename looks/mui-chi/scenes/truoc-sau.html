@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  truoc-sau (Mũi chỉ) – SO SÁNH / TRƯỚC – SAU: hai ảnh dọc cao trọn khung đặt cạnh nhau như hai mảnh vải được may lại với nhau; giữa
+  là một dải ruy băng gân denim dọc, kim khâu chạy dọc đường may từ trên xuống (mũi chỉ kem); mảnh bên phải được «may vào» theo
+  kim. Mỗi mảnh có một nhãn dệt cotton mang chữ Faustina lớn.
+  Ảnh: 2 (mỗi ô 530×1920, dọc). Biến: a (nhãn trái), b (nhãn phải), sa, sb (dòng phụ dưới nhãn – tuỳ chọn)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"a","type":"string","label":"Nhãn ảnh trái","default":"Trước"},
+  {"id":"b","type":"string","label":"Nhãn ảnh phải","default":"Sau"},
+  {"id":"sa","type":"string","label":"Dòng phụ trái","default":""},
+  {"id":"sb","type":"string","label":"Dòng phụ phải","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ts-a { left: 0; top: 0; width: 532px; height: 1920px; }
+      .ts-b { left: 548px; top: 0; width: 532px; height: 1920px; }
+      .ts-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; pointer-events: none;
+        background: linear-gradient(to top, rgba(20, 15, 9, .78) 0%, rgba(20, 15, 9, .62) 56%, rgba(20, 15, 9, 0) 100%); }
+      .ts-shade-t { position: absolute; left: 0; right: 0; top: 0; height: 34%; pointer-events: none; background: linear-gradient(to bottom, rgba(20, 15, 9, .3), rgba(20, 15, 9, 0)); }
+      .ts-rib { position: absolute; left: 512px; width: 56px; top: -10px; height: 1940px;
+        background: linear-gradient(to right, rgba(0, 0, 0, .25), rgba(255, 255, 255, .12) 30%, rgba(255, 255, 255, 0) 60%, rgba(0, 0, 0, .28)),
+          repeating-linear-gradient(0deg, rgba(255, 255, 255, .08) 0 3px, rgba(0, 0, 0, .12) 3px 6px), #34558b;
+        box-shadow: 0 0 18px rgba(20, 15, 9, .5); }
+      .ts-fx { position: absolute; inset: 0; pointer-events: none; }
+      .ts-labw { top: 200px; }
+      .ts-lab { position: relative; padding: 26px 40px 30px; }
+      .ts-l { font-family: var(--ck-font-display); font-weight: 600; font-size: 104px; line-height: 1.05; color: var(--mc-ink); white-space: nowrap; }
+      .ts-s { font-family: var(--ck-font-body); font-size: 40px; line-height: 1.2; color: var(--mc-ink-2); white-space: nowrap; margin-top: 4px; }
+    </style>
+    <div class="ck-stage mc-linen">
+      <div class="ck-photo ts-a" data-slot="0"></div>
+      <div class="mc-denim-flat" style="position:absolute;left:548px;top:0;width:532px;height:1920px"><div style="position:absolute;inset:0;background:rgba(10,18,34,.45)"></div></div>
+      <div class="ts-bw" style="position:absolute;inset:0"><div class="ck-photo ts-b" data-slot="1"></div></div>
+      <div class="ts-shade-t"></div>
+      <div class="ts-shade"></div>
+      <div class="ts-rib"></div>
+      <div class="ts-fx"></div>
+      <div class="mc-sh ts-labw ts-wa" style="left:60px"><div class="mc-lab ts-lab"><div class="ts-l ts-la"></div><div class="ts-s" data-t="sa"></div></div></div>
+      <div class="mc-sh ts-labw ts-wb" style="left:608px"><div class="mc-lab ts-lab"><div class="ts-l ts-lb"></div><div class="ts-s" data-t="sb"></div></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const ua = s.v.a ? CK.text(s.$(".ts-la"), s.v.a, "line") : [], ub = s.v.b ? CK.text(s.$(".ts-lb"), s.v.b, "line") : [];
+        if (!s.v.a && !s.v.sa) s.$(".ts-wa").style.display = "none";
+        if (!s.v.b && !s.v.sb) s.$(".ts-wb").style.display = "none";
+        MC.ready(s, function () {
+          [[".ts-la", s.v.a], [".ts-lb", s.v.b]].forEach(function (p) { if (p[1]) MC.fit(s.$(p[0]), 380, 56, 300, 104); });
+          [".ts-wa .ts-s", ".ts-wb .ts-s"].forEach(function (q) { if (s.$(q).textContent) MC.shrink(s.$(q), 372, 28); });
+        });
+        /* kim may dọc đường ghép, mảnh phải được may vào theo kim */
+        MC.sew(s, s.$(".ts-fx"), "M540 -20 L540 1940", s.at(-0.25), { dur: 1.6, dash: [26, 15], width: 6, color: "#efe6d2", thread: "#efe6d2", hi: "rgba(255,255,255,.5)", ease: "power1.inOut", park: false });
+        s.tl.fromTo(s.$(".ts-bw"), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "power1.inOut" }, s.at(-0.25));
+        s.tl.fromTo(s.$(".ts-wa"), { y: -30, rotation: -4, opacity: 0 }, { y: 0, rotation: -2, opacity: 1, duration: 0.7, ease: "power3.out" }, s.at(0.1));
+        s.tl.fromTo(s.$(".ts-wb"), { y: -30, rotation: 4, opacity: 0 }, { y: 0, rotation: 1.8, opacity: 1, duration: 0.7, ease: "power3.out" }, s.at(0.75));
+        if (ua.length) CK.rise(s.tl, ua, s.at(0.25), { dur: 0.8 });
+        if (ub.length) CK.rise(s.tl, ub, s.at(0.9), { dur: 0.8 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

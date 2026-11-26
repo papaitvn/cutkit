@@ -1,0 +1,89 @@
+<!doctype html>
+<!--
+  danh-sach (Bảng mẫu) – DANH SÁCH ĐỒ CẦN MUA: tờ danh sách của người thiết kế nằm trên mặt bàn gỗ óc chó, mỗi dòng một mẫu vật
+  thật cỡ lớn (gỗ, vải, đá hoặc mảng sơn) + tên món in lớn + ghi chú viết nghiêng; dòng hiện ra đúng lúc được nhắc (at). Ít dòng thì
+  dòng cao và chữ to hơn (2–6 dòng). Chân tờ giấy là xấp mẫu vật thật được để lên.
+  Biến: kicker, title, items («Tên món: ghi chú» | …), mats (mã mẫu từng dòng), at. Ảnh: 0.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"items","type":"string","label":"Các món (Tên: ghi chú | …)","default":""},
+  {"id":"mats","type":"string","label":"Mẫu vật từng dòng (mã;mã…)","default":"go-soi;nhung;travertine;lanh;terrazzo;oc-cho"},
+  {"id":"at","type":"string","label":"Mốc giây từng dòng","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ds-sh { position: absolute; left: 50px; top: 120px; width: 980px; height: 1900px; }
+      .ds-head { position: absolute; left: 70px; top: 56px; width: 840px; }
+      .ds-t { position: relative; margin-top: 18px; width: 840px; font-size: 100px; }
+      .ds-list { position: absolute; left: 70px; width: 840px; }
+      .ds-row { position: absolute; left: 0; width: 840px; }
+      .ds-rule { position: absolute; left: 0; top: 0; width: 840px; height: 3px; background: rgba(35, 36, 30, .8); }
+      .ds-nm { position: absolute; font-family: "BM Sans", sans-serif; font-weight: 600; line-height: 1.04; color: #23241e; white-space: nowrap; }
+      .ds-note { position: absolute; color: #4e5a34; }
+      .ds-pile { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    </style>
+    <div class="ck-stage bm-walnut">
+      <div class="ds-sh bm-sheet">
+        <div class="ds-head"><div class="bm-k ds-k" data-t="kicker" data-fitw="840"></div><div class="bm-t ds-t"></div></div>
+        <div class="ds-list"></div>
+      </div>
+      <div class="ds-pile"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const sh = s.$(".ds-sh"), list = s.$(".ds-list"), t = s.$(".ds-t"), pile = s.$(".ds-pile");
+        const items = BM.list(s.v.items).slice(0, 6), n = items.length;
+        const mats = BM.list(s.v.mats || "go-soi;nhung;travertine;lanh;terrazzo;oc-cho");
+        BM.lay(s.tl, sh, s.at(-0.45), { r: -0.8, dur: 1.0, from: { y: 140 }, dr: 2 });
+        /* xấp mẫu vật để lên chân tờ giấy (dưới vùng chữ) */
+        const P = [["oc-cho", 40, 1430, 520, 330, -6], ["nhung", 470, 1400, 600, 380, 4], ["terrazzo", 180, 1560, 560, 420, -2], ["lanh", 640, 1600, 480, 400, 7]];
+        P.forEach(function (p, i) { const e = BM.sw(pile, p[0], "left:" + p[1] + "px;top:" + p[2] + "px;width:" + p[3] + "px;height:" + p[4] + "px", i === 0 || i === 2); BM.lay(s.tl, e, s.at(-0.2) + i * 0.12, { r: p[5], dur: 0.9 }); });
+        BM.build(s, function () {
+          list.textContent = "";
+          if (s.v.kicker) CK.wipe(s.tl, s.$(".ds-k"), s.at(-0.05), { dir: "right", dur: 0.6 }); else s.$(".ds-k").style.display = "none";
+          let headH = 0;
+          if (s.v.title) { const u = BM.flow(t, s.v.title, 840, 210, 104, 72); CK.rise(s.tl, u, s.at(0.0), { dur: 0.9, stagger: 0.12 }); } else t.style.display = "none";
+          headH = s.$(".ds-head").offsetHeight;
+          const top = 56 + headH + 40, bottom = 1330 - 120 - 20;     /* toạ độ trong tờ giấy (tờ bắt đầu ở y 120) */
+          if (!n) return;
+          const rowH = Math.min(400, (bottom - top) / n);
+          list.style.top = top + "px";
+          const ts = BM.times(s.v.at, n, 0.45, 0.32);
+          items.forEach(function (it, i) {
+            const k = it.indexOf(":"), name = k >= 0 ? it.slice(0, k).trim() : it, note = k >= 0 ? it.slice(k + 1).trim() : "";
+            const row = BM.div(list, "ds-row", "top:" + (i * rowH) + "px;height:" + rowH + "px");
+            const sq = Math.round(Math.min(n <= 3 ? 260 : 220, rowH * 0.74)), pad = Math.round((rowH - sq) / 2);
+            const chip = BM.sw(row, mats[i % mats.length], "left:0;top:" + pad + "px;width:" + Math.round(sq * 1.25) + "px;height:" + sq + "px", false);
+            const tx = Math.round(sq * 1.25) + 36;
+            const nm = BM.div(row, "ds-nm", "left:" + tx + "px;width:" + (840 - tx) + "px");
+            const u = CK.text(nm, name, "line");
+            const big = Math.min(n <= 3 ? 120 : 96, rowH * (note ? 0.4 : 0.5));
+            BM.shrink(nm, 840 - tx, 36, big);
+            let nh = 0, no = null;
+            if (note) { no = BM.div(row, "bm-name ds-note", "left:" + tx + "px"); no.textContent = note; BM.shrink(no, 840 - tx, 30, Math.min(n <= 3 ? 64 : 58, rowH * 0.26)); nh = no.offsetHeight; }
+            const h = nm.offsetHeight + nh + (note ? 6 : 0), y0 = (rowH - h) / 2;
+            nm.style.top = y0 + "px"; if (no) no.style.top = (y0 + nm.offsetHeight + 6) + "px";
+            CK.grow(s.tl, BM.div(row, "ds-rule"), s.at(ts[i]) - 0.1, { dur: 0.5 });
+            BM.lay(s.tl, chip, s.at(ts[i]), { r: i % 2 ? 1.5 : -1.5, dur: 0.7, from: { y: -30 } });
+            CK.rise(s.tl, u, s.at(ts[i]) + 0.1, { dur: 0.7 });
+            if (no) CK.wipe(s.tl, no, s.at(ts[i]) + 0.3, { dir: "right", dur: 0.6 });
+          });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

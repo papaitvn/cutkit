@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  ba-bai (Sân tập) – BA BÀI TẬP: ba dải ảnh NGANG đen trắng xếp chồng kín khung, ngăn nhau bằng vạch sân trắng dày. Cả ba có mặt
+  từ đầu nhưng còn «tắt đèn»; tới lúc lời nhắc bài nào (at) thì dải đó bật sáng, ảnh nhích vào, bảng tên (thẻ volt «Bài 1» +
+  băng đen tên bài) phất ra – trái, phải, trái. Nhãn thay phụ đề.
+  Ảnh: 3 (ngang – mỗi dải khoảng 1080×600). Biến: marker («Bài», «Động tác», «Trạm»), a, b, c (tên từng bài – ngắn), at, calm
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"marker","type":"string","label":"Chữ đứng trước số («Bài», «Động tác», «Trạm»)","default":"Bài"},
+  {"id":"a","type":"string","label":"Tên bài 1","default":""},
+  {"id":"b","type":"string","label":"Tên bài 2","default":""},
+  {"id":"c","type":"string","label":"Tên bài 3","default":""},
+  {"id":"at","type":"string","label":"Giây từng dải bật sáng (a;b;c)","default":"0.2;1.0;1.8"},
+  {"id":"calm","type":"string","label":"Giọng êm (1 = không đập, không rung)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bb-row { position: absolute; left: 0; width: 1080px; overflow: hidden; background: #000; }
+      .bb-r0 { top: 0; height: 600px; } .bb-r1 { top: 600px; height: 580px; } .bb-r2 { top: 1180px; height: 740px; }
+      .bb-veil { position: absolute; inset: 0; background: #0a0b0b; opacity: .66; }
+      .bb-lab { position: absolute; display: flex; align-items: stretch; max-width: 990px; }
+      .bb-r0 .bb-lab { left: 0; top: 196px; } .bb-r1 .bb-lab { right: 0; top: 40px; flex-direction: row-reverse; } .bb-r2 .bb-lab { left: 0; top: 0; }
+      .bb-n { background: var(--ck-accent); color: var(--ck-on-accent); font-family: var(--ck-font-display); font-size: 84px; line-height: 1; text-transform: uppercase; white-space: nowrap; padding: 20px 26px 12px 90px; display: flex; align-items: center; }
+      .bb-r1 .bb-n { padding: 20px 90px 12px 26px; }
+      .bb-name { background: var(--ck-black); padding: 18px 34px 8px 30px; display: flex; align-items: center; }
+      .bb-t { font-size: 124px; line-height: 1; white-space: nowrap; }
+      .bb-nomk .bb-n { display: none; } .bb-nomk .bb-name { padding-left: 90px; } .bb-r1 .bb-nomk .bb-name { padding-left: 30px; padding-right: 90px; }
+      .bb-d1 { left: 0; top: 595px; width: 1080px; } .bb-d2 { left: 0; top: 1175px; width: 1080px; }
+    </style>
+    <div class="ck-stage">
+      <div class="bb-row bb-r0"><div class="st-fill st-bw bb-pz"><div class="ck-photo ck-full" data-slot="0"></div></div><div class="bb-veil" data-layout-ignore></div>
+        <div class="bb-lab"><div class="bb-n"></div><div class="bb-name"><div class="st-t bb-t"></div></div></div></div>
+      <div class="bb-row bb-r1"><div class="st-fill st-bw bb-pz"><div class="ck-photo ck-full" data-slot="1"></div></div><div class="bb-veil" data-layout-ignore></div>
+        <div class="bb-lab"><div class="bb-n"></div><div class="bb-name"><div class="st-t bb-t"></div></div></div></div>
+      <div class="bb-row bb-r2"><div class="st-fill st-bw bb-pz"><div class="ck-photo ck-full" data-slot="2"></div></div><div class="bb-veil" data-layout-ignore></div>
+        <div class="bb-lab"><div class="bb-n"></div><div class="bb-name"><div class="st-t bb-t"></div></div></div></div>
+      <div class="st-line bb-d1" data-layout-ignore></div><div class="st-line bb-d2" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const K = ST.kit(s), v = s.v, names = [v.a, v.b, v.c], mk = String(v.marker == null ? "Bài" : v.marker).trim();
+        const rows = s.$$(".bb-row"), at = ST.times(v.at, 3, 0.2, 0.8);
+        const ts = rows.map(function (r, i) {
+          const t = r.querySelector(".bb-t"), n = r.querySelector(".bb-n"), lab = r.querySelector(".bb-lab");
+          n.textContent = mk + " " + (i + 1); if (!mk) lab.classList.add("bb-nomk");   /* không có chữ đứng trước thì bỏ cả thẻ số (VIS-09) */
+          if (!names[i]) { lab.style.display = "none"; return null; }
+          CK.text(t, names[i], "line"); return t;
+        });
+        ST.ready(s, function () { ts.forEach(function (t, i) { if (!t) return; const n = rows[i].querySelector(".bb-n"); ST.fit(t, mk ? Math.max(240, 926 - n.offsetWidth) : 860, 54, 0, 124); }); });
+        K.line(s.$(".bb-d1"), s.at(-0.2), { origin: "0% 50%", dur: 0.4 });
+        K.line(s.$(".bb-d2"), s.at(-0.1), { origin: "100% 50%", dur: 0.4 });
+        rows.forEach(function (r, i) {
+          const t = s.at(at[i]);
+          K.veil(r.querySelector(".bb-veil"), t);
+          K.punch(r.querySelector(".bb-pz"), t, 0.08);
+          if (ts[i]) { K.flag(r.querySelector(".bb-lab"), t + 0.04, { from: i === 1 ? "right" : "left" }); s.tl.fromTo(ts[i].querySelectorAll(".ck-u"), { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, t + 0.04 + (K.calm ? 0 : 0.2)); }
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

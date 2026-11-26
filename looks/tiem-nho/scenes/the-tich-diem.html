@@ -1,0 +1,108 @@
+<!doctype html>
+<!--
+  the-tich-diem (Tiệm nhỏ) – THẺ TÍCH ĐIỂM ĐÓNG DẤU: tấm thẻ bìa nâu espresso (viền kẻ đôi in nổi) nằm trên giấy trắng ngà;
+  chữ đề in hoa nhỏ, tiêu đề serif, lưới ô vuông; từng ô được ĐÓNG DẤU hình ly cà phê màu đất nung, ô cuối là ô quà (viền đất
+  nung). Dòng viết tay dưới lưới. Phần dưới khung: một ly cà phê nhìn từ trên xuống trên giấy. Chỉ ghi ưu đãi khách thật có.
+  Ảnh: 0. Biến: kicker, title (*nhấn*), total (số ô, mặc định 10), filled (số ô đã đóng dấu – trống = đóng hết trừ ô quà),
+  gift (chữ viết tay trong ô quà), note (viết tay), at (giây bắt đầu đóng dấu)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"total","type":"string","label":"Số ô trên thẻ (6–12)","default":""},
+  {"id":"filled","type":"string","label":"Số ô đã đóng dấu","default":""},
+  {"id":"gift","type":"string","label":"Chữ trong ô quà (viết tay, ngắn)","default":""},
+  {"id":"note","type":"string","label":"Dòng viết tay","default":""},
+  {"id":"at","type":"string","label":"Giây bắt đầu đóng dấu","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .td-card { position: absolute; left: 80px; top: 176px; width: 920px; height: 1060px; background:
+          radial-gradient(120% 70% at 30% 0%, rgba(219, 143, 112, .10), rgba(219, 143, 112, 0) 60%), var(--ck-esp);
+        box-shadow: 0 30px 60px rgba(43, 29, 22, .35); }
+      .td-in { position: absolute; left: 26px; top: 26px; right: 26px; bottom: 26px; border-top: 3px solid rgba(243, 237, 227, .55); border-bottom: 3px solid rgba(243, 237, 227, .55);
+        outline: 1px solid rgba(243, 237, 227, .35); outline-offset: 8px; }
+      .td-box { position: absolute; left: 66px; top: 74px; width: 788px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .td-k { margin-bottom: 18px; }
+      .td-t { font-size: 92px; }
+      .td-grid { position: absolute; left: 66px; width: 788px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+      .td-cell { position: relative; height: 140px; border: 2px solid rgba(243, 237, 227, .5); }
+      .td-cell.gift { border: 3px solid var(--ck-accent-light); }
+      .td-gift { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--ck-font-hand); font-size: 34px; line-height: 1.0; color: var(--ck-accent-light); padding: 6px; }
+      .td-st { position: absolute; left: 13px; top: 13px; width: 110px; height: 110px; border: 6px solid var(--ck-accent-light); display: flex; align-items: center; justify-content: center; }
+      .td-st svg { width: 70px; height: 70px; display: block; }
+      .td-note { position: absolute; left: 66px; width: 788px; text-align: center; font-size: 58px; }
+      .td-cup { position: absolute; left: 520px; top: 1380px; width: 620px; height: 620px; }
+      .td-r { position: absolute; left: 90px; top: 1600px; width: 360px; color: var(--ck-esp); }
+    </style>
+    <div class="ck-stage tn-paper">
+      <div class="td-cup" data-layout-ignore></div>
+      <div class="tn-rule2 td-r" data-layout-ignore></div>
+      <div class="td-card tn-on-dark">
+        <div class="td-in" data-layout-ignore></div>
+        <div class="td-box">
+          <div class="tn-k td-k" data-t="kicker"></div>
+          <div class="tn-t td-t"></div>
+        </div>
+        <div class="td-grid"></div>
+        <div class="tn-h td-note"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const TN = window.TN, card = s.$(".td-card"), grid = s.$(".td-grid"), title = s.$(".td-t"), note = s.$(".td-note");
+        TN.cup(s.$(".td-cup"), { size: 620 });
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (lines.length) lines = TN.wrap(title, lines, 788, 56, 320); else title.style.display = "none";
+        const box = s.$(".td-box"), top = box.offsetTop + box.offsetHeight + 46;
+        const total = Math.max(4, Math.min(12, parseInt(s.v.total, 10) || 10)), cols = total > 10 ? 6 : 5;
+        grid.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+        const cell = cols === 6 ? 113 : 140; let filled = parseInt(s.v.filled, 10); if (isNaN(filled)) filled = total - 1;
+        filled = Math.max(0, Math.min(total, filled));
+        const cup = '<svg viewBox="0 0 70 70"><path d="M14 26 H50 V44 C50 54 42 60 32 60 C22 60 14 54 14 44 Z" fill="var(--ck-accent-light)"/>' +
+          '<path d="M50 31 C60 31 62 44 50 46" fill="none" stroke="var(--ck-accent-light)" stroke-width="5"/>' +
+          '<path d="M24 20 C20 14 28 12 24 6 M34 20 C30 14 38 12 34 6" fill="none" stroke="var(--ck-accent-light)" stroke-width="4" stroke-linecap="round"/></svg>';
+        const stamps = [];
+        for (let i = 0; i < total; i++) {
+          const c = document.createElement("div"); c.className = "td-cell"; c.style.height = cell + "px";
+          const isGift = i === total - 1 && filled < total;
+          if (isGift) { c.classList.add("gift"); if (s.v.gift) { const g = document.createElement("div"); g.className = "td-gift"; g.textContent = s.v.gift; c.appendChild(g); } }
+          if (i < filled) { const st = document.createElement("div"); st.className = "td-st"; st.innerHTML = cup;
+            const k = cell - 30; st.style.width = k + "px"; st.style.height = k + "px"; c.appendChild(st); stamps.push(st); }
+          grid.appendChild(c);
+        }
+        /* thẻ cao cố định (176 → 1266): lưới nằm giữa phần còn lại, dòng viết tay sát đáy thẻ */
+        const CH = 1090, rowsN = Math.ceil(total / cols), gh = rowsN * cell + (rowsN - 1) * 22, foot = s.v.note ? 150 : 60;
+        grid.style.top = (top + Math.max(0, (CH - foot - top - gh) / 2)) + "px";
+        if (s.v.note) { note.textContent = s.v.note; note.style.top = (CH - 140) + "px"; let fs = 58; while (fs > 40 && note.scrollWidth > 788) { fs -= 2; note.style.fontSize = fs + "px"; } }
+        else note.style.display = "none";
+        card.style.height = CH + "px";
+        /* thẻ đặt xuống bàn, chữ in nổi lộ ra, rồi từng ô được đóng dấu */
+        s.tl.fromTo(card, { y: 60, rotation: -2.5, transformOrigin: "50% 60%" }, { y: 0, rotation: -0.6, duration: 1.0, ease: "power3.out" }, s.at(-0.35));
+        s.tl.fromTo(card, { rotation: -0.6 }, { rotation: 0.4, duration: Math.max(1, s.D - s.at(0.7)), ease: "sine.inOut", immediateRender: false }, s.at(0.65));
+        if (s.v.kicker) CK.fade(s.tl, s.$(".td-k"), s.at(0.0), { dur: 0.6 });
+        CK.wipe(s.tl, lines.map((u) => u.parentNode), s.at(0.05), { dir: "right", dur: 0.8, stagger: 0.14 });
+        CK.fade(s.tl, grid.children, s.at(0.3), { dur: 0.5, stagger: 0.03 });
+        const t0 = s.v.at !== "" && s.v.at != null && !isNaN(parseFloat(s.v.at)) ? s.at(parseFloat(s.v.at)) : s.at(0.75);
+        const step = Math.min(0.5, Math.max(0.14, (s.d - 1.8 - (t0 - s.at(0))) / Math.max(1, stamps.length)));
+        stamps.forEach(function (st, i) { TN.press(s.tl, st, t0 + i * step, { rot: [-8, 5, -3, 7, -6, 3][i % 6] }); });
+        const tEnd = t0 + stamps.length * step + 0.1;
+        if (s.v.note) TN.write(s.tl, note, tEnd, { cps: 18 });
+        s.tl.fromTo(s.$(".td-cup"), { x: 80, rotation: -8 }, { x: 0, rotation: 4, duration: s.D, ease: "sine.out" }, 0);
+        CK.grow(s.tl, s.$(".td-r"), s.at(0.2), { dur: 0.9 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,332 @@
+{
+ "id": "tap-chi-sang",
+ "name_vi": "Tạp chí sang",
+ "tagline_vi": "Giấy ngà, than và đồng thau; chữ serif mảnh, đường chỉ tự vẽ, chuyển động chậm và dài.",
+ "industries": [
+  "business-services/real-estate-and-home-rentals",
+  "home-improvement/interior-design-and-decorating-services",
+  "travel",
+  "life-services/hotel",
+  "apparel-and-accessories/luxury"
+ ],
+ "keywords": [
+  "bất động sản",
+  "căn hộ cao cấp",
+  "penthouse",
+  "biệt thự",
+  "nội thất",
+  "nghỉ dưỡng",
+  "resort",
+  "khách sạn",
+  "cao cấp",
+  "sang",
+  "real estate",
+  "interior",
+  "luxury",
+  "villa",
+  "hotel"
+ ],
+ "energy": 1,
+ "feel_vi": [
+  "sang",
+  "thoáng",
+  "nhẹ nhàng",
+  "điềm tĩnh"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi dồn dập",
+  "giải thích kỹ thuật nhiều số",
+  "nội dung trẻ, vui nhộn"
+ ],
+ "fonts": {
+  "display": "Cormorant Garamond (OFL)",
+  "body": "Montserrat (OFL)"
+ },
+ "palette": {
+  "paper": "#f3ede2",
+  "night": "#15171b",
+  "coal": "#1d1b18",
+  "accent": "#b38b4d",
+  "accent-light": "#e6c891"
+ },
+ "motion_vi": "Mọi thứ vào chậm 0,9–1,2 s (expo.out), chữ trồi lên sau mặt nạ, đường chỉ tự vẽ, ảnh mở bằng mặt nạ; không bật nảy, không rung, không chớp.",
+ "pace": {
+  "shot_len_s": [
+   2.2,
+   4.5
+  ],
+  "note_vi": "Một ý một cảnh; đổi kiểu cảnh mỗi 1–2 cảnh, không dùng một kiểu cảnh hai lần liền."
+ },
+ "transitions": {
+  "default": "dissolve",
+  "kinds": {
+   "dissolve": {
+    "pre": 0.7
+   },
+   "wipe-up": {
+    "pre": 0.8
+   },
+   "wipe-center-x": {
+    "pre": 0.8
+   },
+   "cut": {
+    "pre": 0
+   }
+  },
+  "note_vi": "Hoà tan trong một phần; «mở rèm» (wipe-center-x) hoặc kéo lên (wipe-up) khi đổi phần; cắt thẳng chỉ khi cùng một không gian."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "none",
+  "note_vi": "Chữ không chân mảnh 46 px, từ khoá đổi sang serif nghiêng màu đồng; 3–5 từ khoá cả phim."
+ },
+ "music_vi": [
+  "luxury-minimal",
+  "warm-acoustic-human",
+  "piano / dây chậm"
+ ],
+ "scenes": [
+  {
+   "id": "bia",
+   "name_vi": "Trang bìa",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu mở trên ảnh mạnh nhất; mở một phần lớn.",
+   "vars": {
+    "kicker": "CĂN HỘ VEN SÔNG",
+    "title": "Thành phố này|nhìn từ *nhà bạn*",
+    "sub": "",
+    "pos": "center"
+   },
+   "slots": [
+    "cả khung 1080×1920 (dọc)"
+   ]
+  },
+  {
+   "id": "mo-vom",
+   "name_vi": "Mở bằng cửa vòm",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu mở khi ảnh đẹp nhất là ảnh sáng / nội thất; tiêu đề lớn trên giấy, ảnh trong cửa vòm tràn tới đáy.",
+   "vars": {
+    "kicker": "CĂN HỘ VEN SÔNG",
+    "title": "Một nơi|để *chậm lại*"
+   },
+   "sample": [
+    7
+   ],
+   "slots": [
+    "vòm 888×1200 (dọc, đầu tròn – chủ thể ở nửa dưới)"
+   ]
+  },
+  {
+   "id": "anh-nhan",
+   "name_vi": "Ảnh phủ khung + nhãn biên tập",
+   "roles": [
+    "label",
+    "locate"
+   ],
+   "media": 1,
+   "cap": 1310,
+   "capTone": "light",
+   "use_vi": "Một ảnh dọc được / chủ thể ở giữa; một ý một nhãn.",
+   "vars": {
+    "kicker": "TIỆN ÍCH",
+    "title": "Hồ bơi|*trên cao*",
+    "side": "left",
+    "y": 850
+   },
+   "slots": [
+    "cả khung 1080×1920 (dọc) – nhãn che vùng y 700–1150 bên trái hoặc phải"
+   ]
+  },
+  {
+   "id": "khung-vom",
+   "name_vi": "Cửa vòm",
+   "roles": [
+    "label",
+    "term"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Ảnh nội thất / góc nhìn hợp khung dọc; tạo nhịp nghỉ giữa các ảnh phủ khung.",
+   "vars": {
+    "kicker": "NGHỈ NGƠI",
+    "title": "Phòng ngủ *yên tĩnh*"
+   },
+   "slots": [
+    "vòm 820×1500 (rất dọc, đầu tròn) – chỉ thấy dải giữa của ảnh ngang"
+   ]
+  },
+  {
+   "id": "dai-ngang",
+   "name_vi": "Tấm ảnh ngang",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 1150,
+   "capTone": "light",
+   "use_vi": "Ảnh ngang cần thấy TRỌN (toàn cảnh, mặt tiền, toà nhà) – không cắt mất hai bên.",
+   "vars": {
+    "kicker": "VỊ TRÍ",
+    "title": "Tầm nhìn|*ra sông*"
+   },
+   "slots": [
+    "1080×720 (ngang 3:2 – ảnh ngang thấy TRỌN)"
+   ]
+  },
+  {
+   "id": "doi",
+   "name_vi": "Trang đôi",
+   "roles": [
+    "label",
+    "list",
+    "compare"
+   ],
+   "media": 2,
+   "cap": 1196,
+   "capTone": "light",
+   "use_vi": "Hai ý đi cùng nhau trong một câu; hai ảnh ngang.",
+   "vars": {
+    "kicker": "KHÔNG GIAN CHUNG",
+    "a": "Phòng khách",
+    "b": "Bếp"
+   },
+   "slots": [
+    "920×540 (ngang)",
+    "920×600 (ngang) – phụ đề nằm trên ảnh này"
+   ]
+  },
+  {
+   "id": "ba-cot",
+   "name_vi": "Ba cột ảnh",
+   "roles": [
+    "list",
+    "label"
+   ],
+   "media": 3,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Ba tiện ích / ba không gian trong một câu; từng cột kéo lên đúng lúc được nói (at). Nhãn ở chân cột thay phụ đề.",
+   "vars": {
+    "kicker": "TIỆN ÍCH",
+    "title": "Ba điều *mỗi ngày*",
+    "a": "Hồ bơi",
+    "b": "Bữa tối",
+    "c": "Phòng ngủ",
+    "at": "0.2;0.8;1.4"
+   },
+   "sample": [
+    3,
+    5,
+    1
+   ],
+   "slots": [
+    "280×1230 (rất dọc)",
+    "280×1230",
+    "280×1230 – mỗi cột chỉ thấy một dải dọc: đặt tâm khung x đúng chủ thể"
+   ]
+  },
+  {
+   "id": "cau",
+   "name_vi": "Câu chốt chiếm khung",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu bước ngoặt hoặc câu chốt – tối đa 2 lần mỗi phim.",
+   "vars": {
+    "kicker": "",
+    "text": "Nhưng điều|bạn nhớ nhất|là *bên trong*"
+   },
+   "slots": []
+  },
+  {
+   "id": "so",
+   "name_vi": "Một con số thật",
+   "roles": [
+    "stat",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Một số khách đưa (khoảng cách, diện tích, số căn) – số đếm lên, dải ảnh bên dưới. Không bịa số.",
+   "vars": {
+    "kicker": "VỊ TRÍ",
+    "value": "5",
+    "unit": "PHÚT",
+    "label": "đi bộ ra *bờ sông*"
+   },
+   "sample": [
+    2
+   ],
+   "slots": [
+    "1080×920 (gần vuông) ở nửa dưới khung"
+   ]
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết",
+   "roles": [
+    "cta"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Lời mời cuối phim; liên hệ tự lấy từ thương hiệu.",
+   "vars": {
+    "kicker": "CĂN HỘ VEN SÔNG",
+    "title": "Một nơi để|*chậm lại*",
+    "sub": "Tư vấn riêng & hẹn xem căn hộ mẫu",
+    "cta": "Để lại thông tin"
+   },
+   "slots": [
+    "cả khung 1080×1920, bị làm tối 70 %"
+   ]
+  }
+ ],
+ "signatures": [
+  {
+   "id": "anh-khung-vom",
+   "name_vi": "Ảnh trong khung vòm",
+   "desc_vi": "Ảnh nằm trong khung hình vòm, đường viền vòm tự vẽ quanh ảnh.",
+   "scenes": [
+    "khung-vom",
+    "mo-vom"
+   ]
+  },
+  {
+   "id": "khung-chi-manh",
+   "name_vi": "Khung chỉ mảnh tự vẽ",
+   "desc_vi": "Một đường khung mảnh như sợi chỉ tự vẽ quanh trang bìa tạp chí.",
+   "scenes": [
+    "bia"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "presenter",
+  "name_vi": "Giới thiệu",
+  "write": "Câu ngắn, thông tin rõ ràng, đi thẳng vào điểm mạnh và con số; giọng cao, nói nhanh như người giới thiệu sản phẩm/dự án – không kể chuyện.",
+  "genre": "gioi-thieu"
+ }
+}

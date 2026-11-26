@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  hu-ngan-sach (Túi tiền) – NGÂN SÁCH LÀ NHỮNG CÁI HŨ (không phải biểu đồ tròn): 2–4 hũ thuỷ tinh đứng cạnh nhau trên phông tối có
+  đèn rọi, mỗi hũ một khoản; thẻ giấy treo trên miệng hũ ghi tên khoản + con số; xu rơi vào từng hũ đúng lúc khoản đó được đọc (at),
+  hũ đầy theo tỉ lệ con số (con số chỉ lấy từ đề bài – thiếu số thì các hũ đầy như nhau). Không ảnh.
+  Biến: kicker, title, items («Tên khoản: con số» ngăn bằng ;), at (giây từng hũ, ngăn bằng ;)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các khoản «Tên: con số» (ngăn bằng ;)","default":""},
+  {"id":"at","type":"string","label":"Giây xu rơi vào từng hũ (ngăn bằng ;)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .hn-head { position: absolute; left: 90px; top: 176px; width: 900px; z-index: 6; }
+      .hn-k { color: var(--ck-accent); margin-bottom: 14px; }
+      .hn-title { width: 900px; font-size: 104px; color: #fff; }
+      .hn-host { position: absolute; inset: 0; z-index: 2; }
+      .hn-tag { position: absolute; z-index: 5; text-align: center; padding: 26px 16px 22px; }
+      .hn-tag::before { content: ""; position: absolute; left: 50%; top: 12px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
+        background: #0f1a14; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .6), 0 0 0 4px rgba(95, 178, 51, .6); }
+      .hn-tl { margin-top: 18px; font-family: var(--ck-font-display); font-weight: 700; line-height: 1.02; color: var(--ck-ink); white-space: nowrap; }
+      .hn-tv { margin-top: 8px; font-family: var(--ck-font-display); font-weight: 800; line-height: 1; color: var(--ck-accent-ink); white-space: nowrap; }
+      .hn-str { position: absolute; width: 4px; z-index: 4; background: linear-gradient(180deg, #d9cfb8, #a89c80); transform-origin: 50% 0%; }
+    </style>
+    <div class="ck-stage tt-night">
+      <div class="hn-host"></div>
+      <div class="hn-head">
+        <div class="tt-k hn-k" data-t="kicker"></div>
+        <div class="tt-t hn-title"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".hn-title"), head = s.$(".hn-head"), host = s.$(".hn-host");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = TT.wrap(title, lines, 900, 72, 240, 104);
+        const items = TT.items(s.v.items).slice(0, 4), n = Math.max(1, items.length);
+        const gap = n > 3 ? 26 : 40, w = Math.min(440, Math.floor((960 - gap * (n - 1)) / n));
+        const x0 = Math.round((1080 - (n * w + (n - 1) * gap)) / 2);
+        const hb = s.v.title || s.v.kicker ? head.offsetHeight : 0;
+        const tagTop = 176 + hb + 70;
+        /* thẻ giấy: cỡ chữ theo bề ngang hũ */
+        const fsL = Math.max(36, Math.min(64, Math.round(w / 5.4))), fsV = Math.max(40, Math.min(86, Math.round(w / 4.2)));
+        const tags = items.map(function (it, i) {
+          const tg = TT.div(host, "tt-paper hn-tag", "left:" + (x0 + i * (w + gap) + w * 0.06) + "px;top:" + tagTop + "px;width:" + Math.round(w * 0.88) + "px");
+          const a = TT.div(tg, "hn-tl", "font-size:" + fsL + "px"); a.textContent = it.label;
+          if (it.value) { const b = TT.div(tg, "hn-tv", "font-size:" + fsV + "px"); b.textContent = it.value; }
+          return tg;
+        });
+        /* chữ thẻ quá rộng → co lại */
+        tags.forEach(function (tg) { tg.querySelectorAll(".hn-tl, .hn-tv").forEach(function (e) { let fs = parseFloat(e.style.fontSize); while (fs > 30 && e.scrollWidth > tg.clientWidth - 24) { fs -= 2; e.style.fontSize = fs + "px"; } }); });
+        const tagH = Math.max.apply(null, tags.map((t) => t.offsetHeight).concat([0]));
+        const jy = Math.max(tagTop + tagH + 70, 1840 - Math.round(w * 2.9)), jh = 1850 - jy;
+        const max = Math.max.apply(null, items.map((it) => (it.p.ok ? Math.abs(it.p.to) : 0)).concat([0]));
+        const times = TT.times(s.v.at, n, 0.05, Math.max(0.35, Math.min(0.9, (s.d - 1.2) / n)));
+        const span = Math.max(0.9, Math.min(2.2, s.d * 0.38));
+        items.forEach(function (it, i) {
+          const jx = x0 + i * (w + gap);
+          const jar = TT.jar(host, { x: jx, y: jy, w: w, h: jh, neck: 0.72 });
+          const lv = max > 0 && it.p.ok ? 0.16 + 0.76 * Math.abs(it.p.to) / max : 0.6;
+          const coins = TT.pile(jar, { level: lv, seed: 31 + i * 17, d: Math.round(w / 3.9) });
+          TT.drop(s.tl, coins, s.at(times[i]), s.at(times[i] + span), { from: -(jar.nh + 90) });
+          /* dây treo thẻ xuống miệng hũ */
+          const sx = jx + w / 2 - 2, st = TT.div(host, "hn-str", "left:" + sx + "px;top:" + (tagTop + 24) + "px;height:" + (jy - tagTop - 14) + "px");
+          gsap.set(tags[i], { rotation: i % 2 ? 2.5 : -2.5 });
+          TT.place(s.tl, [tags[i], st], s.at(Math.max(-0.3, times[i] - 0.25)), { y: -140 }, { dur: 0.45 });
+          s.tl.fromTo(jar.el, { y: 40 }, { y: 0, duration: 0.6, ease: "power3.out" }, s.at(-0.3 + i * 0.06));
+        });
+        TT.lines(s.tl, lines, s.at(-0.2), { dur: 0.6, stagger: 0.1 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".hn-k"), s.at(-0.2), { dir: "right", dur: 0.5 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

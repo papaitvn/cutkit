@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  mo-anh (Hồ sơ) – CÂU MỞ BẰNG ẢNH: ảnh dọc phủ kín khung (người tư vấn, bàn làm việc, buổi ký); ở trên là một tờ phiếu xé từ tập
+  giấy (mép dưới răng cưa đục lỗ) đặt chéo nhẹ, có bóng đổ lên ảnh – chữ đề in và tiêu đề IBM Plex Serif lớn, *ô điền tay* bằng bút xanh.
+  Phụ đề nằm trên ảnh ở dưới (có dải tối đỡ từ khung đầu).
+  Biến: kicker, title (| xuống dòng, *ô điền tay*). Ảnh: 1 (dọc, cả khung).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ma-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; pointer-events: none;
+        background: linear-gradient(to top, rgba(6, 8, 14, .8) 0%, rgba(6, 8, 14, .55) 40%, rgba(6, 8, 14, 0) 100%); }
+      .ma-tilt { position: absolute; left: 52px; top: 118px; width: 976px; transform: rotate(-1.6deg); transform-origin: 0 0;
+        filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .35)) drop-shadow(0 26px 34px rgba(0, 0, 0, .42)); }
+      .ma-slip { position: relative; width: 976px; padding: 64px 70px 92px;
+        -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 15px) no-repeat, radial-gradient(circle at 13px 15px, rgba(0,0,0,0) 8px, #000 8.6px) bottom / 26px 15px repeat-x;
+        mask: linear-gradient(#000, #000) top / 100% calc(100% - 15px) no-repeat, radial-gradient(circle at 13px 15px, rgba(0,0,0,0) 8px, #000 8.6px) bottom / 26px 15px repeat-x; }
+      .ma-head { position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 16px; border-bottom: 4px solid #4a4f57; }
+      .ma-k { position: relative; }
+      .ma-t { position: relative; margin-top: 34px; width: 836px; font-size: 136px; }
+      .ma-perf { position: absolute; left: 0; right: 0; bottom: 44px; height: 6px;
+        background-image: radial-gradient(circle, rgba(74, 79, 87, .45) 0 2.6px, rgba(0, 0, 0, 0) 3.2px); background-size: 18px 6px; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="ma-shade"></div>
+      <div class="ma-tilt"><div class="ma-in">
+        <div class="ma-slip hs-paper">
+          <div class="ma-head"><div class="hs-lab ma-k" data-t="kicker" data-fitw="836"></div></div>
+          <div class="hs-t ma-t"></div>
+          <div class="ma-perf"></div>
+        </div>
+      </div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const t = s.$(".ma-t"), slip = s.$(".ma-in");
+        if (!s.v.kicker) s.$(".ma-head").style.display = "none";
+        if (!s.v.title) t.style.display = "none";
+        if (!s.v.title && !s.v.kicker) s.$(".ma-tilt").style.display = "none";
+        /* tờ phiếu được đặt xuống từ trên, chữ in hiện, ô trống được điền */
+        s.tl.fromTo(slip, { y: -760, rotation: -2.5 }, { y: 0, rotation: 0, duration: 1.15, ease: "power3.out" }, s.at(-0.35));
+        HS.build(s, function () {
+          let tU = [], inks = [];
+          if (s.v.title) { tU = HS.flow(t, s.v.title, 836, 580, 146, 80); inks = HS.fills(t); }
+          let tt = s.at(0.3);
+          if (s.v.kicker) { CK.wipe(s.tl, s.$(".ma-k"), tt, { dir: "right", dur: 0.6 }); tt += 0.12; }
+          if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 0.85, stagger: 0.12 });
+          HS.writeFills(s.tl, inks, tt - 0.45);
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

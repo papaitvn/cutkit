@@ -1,0 +1,496 @@
+{
+ "id": "ngay-vui",
+ "name_vi": "Ngày vui",
+ "tagline_vi": "Trang album trên vải lanh: ảnh in viền trắng được đặt xuống, giấy can mờ, hoa ép, thiệp hẹn ngày; trắng ấm, hồng phấn, xanh bạch đàn và một màu đỏ rượu; tên người viết tay.",
+ "industries": [
+  "life-services/wedding-celebrations",
+  "life-services/wedding-photography",
+  "life-services/photography",
+  "life-services/gifts-and-flowers",
+  "apparel-and-accessories/traditional-and-ceremonial-clothing"
+ ],
+ "keywords": [
+  "ngày cưới",
+  "video cưới",
+  "phóng sự cưới",
+  "quay phim cưới",
+  "đám cưới",
+  "tiệc cưới",
+  "lễ cưới",
+  "cưới hỏi",
+  "ăn hỏi",
+  "lễ ăn hỏi",
+  "đính hôn",
+  "lễ đính hôn",
+  "dạm ngõ",
+  "cầu hôn",
+  "kỷ niệm ngày cưới",
+  "ảnh cưới",
+  "chụp ảnh cưới",
+  "studio ảnh cưới",
+  "album cưới",
+  "chụp ảnh gia đình",
+  "studio chụp ảnh",
+  "chụp ảnh chân dung",
+  "váy cưới",
+  "áo cưới",
+  "áo dài cưới",
+  "thiệp cưới",
+  "thiệp mời cưới",
+  "cô dâu",
+  "chú rể",
+  "nhẫn cưới",
+  "trang trí tiệc cưới",
+  "trang trí gia tiên",
+  "nhà hàng tiệc cưới",
+  "trung tâm tiệc cưới",
+  "tổ chức tiệc cưới",
+  "tổ chức đám cưới",
+  "tiệc sinh nhật",
+  "tổ chức tiệc",
+  "tổ chức sự kiện",
+  "trang trí sự kiện",
+  "hoa cưới",
+  "hoa cô dâu",
+  "hoa cầm tay",
+  "tiệm hoa",
+  "shop hoa",
+  "điện hoa",
+  "hoa tươi",
+  "wedding",
+  "wedding planner",
+  "wedding photography",
+  "pre-wedding",
+  "engagement",
+  "bridal",
+  "save the date",
+  "florist",
+  "event planner",
+  "event decoration"
+ ],
+ "energy": 1,
+ "feel_vi": [
+  "ngọt ngào",
+  "trang trọng",
+  "lãng mạn",
+  "dịu dàng",
+  "ấm áp",
+  "hạnh phúc"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi dồn dập",
+  "giải thích kỹ thuật",
+  "công nghệ",
+  "thể thao",
+  "công trình",
+  "giá rẻ"
+ ],
+ "fonts": {
+  "display": "Lora 400–600 + nghiêng (OFL) – tiêu đề, con số, ngày tháng",
+  "script": "Dancing Script 600/700 (OFL) – tên người, chữ đề, chữ nhấn, ghi chú ảnh",
+  "body": "Lora 400/500 (OFL)"
+ },
+ "palette": {
+  "linen": "#ebe3d7",
+  "white": "#fdfbf7",
+  "blush": "#efd8d3",
+  "blush-deep": "#dfb5ae",
+  "euca": "#9db3a6",
+  "euca-deep": "#6f8c7e",
+  "wine": "#5e1727",
+  "accent": "#7d1d33",
+  "accent-light": "#f2c4cc",
+  "ink": "#3a2729"
+ },
+ "palette_note_vi": "Đỏ rượu (`accent`) là màu mạnh DUY NHẤT: chữ nhấn / tên viết tay trên vải lanh và giấy can (9:1), góc dán ảnh, ruy băng, sáp niêm phong. `accent-light` (hồng phấn đậm) là chữ nhấn trên ảnh và trên nền đỏ rượu. Hồng phấn và xanh bạch đàn chỉ là chất liệu (phong bì, hoa ép) – không dùng cho chữ. film.palette thay `accent` thì giữ màu đủ sẫm (chữ trên nền sáng ≥ 4,5:1).",
+ "motion_vi": "Chậm và êm (power2 / sine, 1,0–1,6 s): ảnh in được ĐẶT XUỐNG mặt vải (hơi to + bóng xa → đúng cỡ + bóng sát, xoay vài độ); chữ hiện như mực từ trái sang phải; tên người và ghi chú như đang được viết tay; giấy can trượt nhẹ vào; thiệp rút ra khỏi phong bì; hoa ép hiện tại chỗ và xoay rất chậm; một vệt sáng mềm quét qua ảnh. Không nảy, không rung, không chớp.",
+ "pace": {
+  "shot_len_s": [
+   2.8,
+   5.0
+  ],
+  "note_vi": "Một ý một cảnh, nhịp chậm hơn các phong cách khác (cảnh 3–5 s). Không dùng một kiểu cảnh hai lần liền; sau hai cảnh vải lanh nên có một cảnh ảnh phủ khung (tran-anh / bia-cuoi) hoặc nền đỏ rượu (thiep / cau-vellum). Thiệp hẹn ngày chỉ khi lời đọc có NGÀY thật. Chữ chiếm khung tối đa 2 lần (lần hai tone = linen)."
+ },
+ "transitions": {
+  "default": "dissolve",
+  "kinds": {
+   "dissolve": {
+    "pre": 0.7,
+    "name_vi": "Hoà tan"
+   },
+   "nv-vellum": {
+    "pre": 0.9,
+    "name_vi": "Tờ giấy can kéo qua khung"
+   },
+   "nv-trang": {
+    "pre": 0.9,
+    "name_vi": "Lật trang album"
+   },
+   "nv-sang": {
+    "pre": 0.8,
+    "name_vi": "Vệt sáng ấm quét qua"
+   },
+   "cut": {
+    "pre": 0
+   }
+  },
+  "note_vi": "Mặc định hoà tan chậm. «nv-trang» (lật trang album) khi sang một phần / một khoảnh khắc mới; «nv-vellum» (tờ giấy can kéo lên) trước thiệp hẹn ngày, chữ chiếm khung và khung kết; «nv-sang» (vệt sáng ấm) giữa hai cảnh ảnh. Mỗi phim 2–4 lần chuyển cảnh có hình; cắt thẳng chỉ giữa hai clip cùng một khoảnh khắc."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "fade",
+  "note_vi": "Lora 500, 48 px, hiện dịu (fade). Trên ảnh: chữ trắng ấm có bóng mềm, từ khoá viết tay hồng phấn. Trên vải lanh: chữ nâu mận đặt thẳng, từ khoá viết tay đỏ rượu. 3–5 từ khoá cả phim."
+ },
+ "music_vi": [
+  "romantic-acoustic",
+  "piano + dây nhẹ, 60–80 bpm",
+  "guitar mộc ấm, hộp nhạc – không hùng tráng, không EDM"
+ ],
+ "scenes": [
+  {
+   "id": "album",
+   "name_vi": "Mở album (ba ảnh đặt xuống)",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 3,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "CẢNH CHỮ KÝ – câu mở hoặc mở một phần lớn: ba tấm ảnh lần lượt được đặt xuống phủ kín khung, tờ giấy can mang chữ đề, tiêu đề và tên hai người. Tên chỉ lấy từ đề bài; không có thì bỏ trống.",
+   "vars": {
+    "kicker": "Album ngày cưới",
+    "title": "Ngày mình|về *chung một nhà*",
+    "names": "Minh Anh & Quốc Bảo",
+    "gap": 0.35
+   },
+   "sample": [
+    1,
+    6,
+    4
+   ],
+   "slots": [
+    "616×476 (ngang, lệch trái trên)",
+    "536×676 (dọc, bên phải)",
+    "816×596 (ngang, đáy khung – nửa dưới bị giấy can che một phần)"
+   ]
+  },
+  {
+   "id": "bia-cuoi",
+   "name_vi": "Bìa ảnh cưới",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu mở trên một ảnh dọc đẹp nhất (cô dâu chú rể, bàn tay, bó hoa): ảnh in lớn gần kín khung, tên hai người viết tay thật lớn, dải giấy can mang tiêu đề.",
+   "vars": {
+    "kicker": "Studio ảnh cưới",
+    "title": "Giữ lại|*ngày đẹp nhất*",
+    "names": "Thu Hà & Đức Long"
+   },
+   "sample": [
+    3
+   ],
+   "slots": [
+    "936×1756 (dọc, gần cả khung) – chủ thể ở nửa trên; y 860–1330 bị dải giấy can che"
+   ]
+  },
+  {
+   "id": "thiep",
+   "name_vi": "Thiệp hẹn ngày",
+   "roles": [
+    "chapter",
+    "locate",
+    "cta"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "CẢNH CHỮ KÝ – khi lời đọc nói NGÀY của sự kiện (cưới, đính hôn, khai trương, tiệc) hoặc làm khung mời cuối: thiệp rút ra khỏi phong bì trên nền đỏ rượu. Tên, thứ, ngày, giờ, nơi chỉ từ đề bài.",
+   "vars": {
+    "kicker": "Hẹn ngày vui",
+    "names": "Minh Anh & Quốc Bảo",
+    "day": "Thứ Bảy",
+    "date": "12.12.2026",
+    "detail": "17 giờ · tiệc cưới tại nhà hàng ven sông"
+   },
+   "sample": [
+    8
+   ],
+   "slots": [
+    "792×372 (ngang rất dẹt, ở đầu thiệp) – chủ thể giữa"
+   ]
+  },
+  {
+   "id": "khung-trang",
+   "name_vi": "Ảnh dán album",
+   "roles": [
+    "label",
+    "term"
+   ],
+   "media": 1,
+   "cap": 1196,
+   "capTone": "dark",
+   "use_vi": "Một ảnh, một ý, tiêu đề ở trên: ảnh in có bốn góc dán đỏ rượu giữa trang; túi giấy can có hoa ép ở đáy. Hợp với sản phẩm (bó hoa, nhẫn, váy) và ảnh vuông / dọc.",
+   "vars": {
+    "kicker": "Bó hoa cô dâu",
+    "title": "Cắm tay|*từng cành*"
+   },
+   "sample": [
+    2
+   ],
+   "slots": [
+    "696×626 (gần vuông)"
+   ]
+  },
+  {
+   "id": "toan-canh",
+   "name_vi": "Ảnh ngang thấy trọn",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 1196,
+   "capTone": "dark",
+   "use_vi": "Ảnh ngang cần thấy TRỌN (sảnh tiệc, cổng hoa, ảnh tập thể, bàn tiệc) – không cắt mất hai bên; ruy băng đỏ rượu có nơ ở đáy.",
+   "vars": {
+    "kicker": "Trang trí tiệc cưới",
+    "title": "Cả sảnh tiệc|*ngập hoa tươi*"
+   },
+   "sample": [
+    5
+   ],
+   "slots": [
+    "956×646 (ngang 3:2 – ảnh ngang thấy TRỌN)"
+   ]
+  },
+  {
+   "id": "tran-anh",
+   "name_vi": "Ảnh phủ khung + tờ giấy can",
+   "roles": [
+    "label",
+    "locate"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Một ảnh / clip dọc phủ kín khung, vệt sáng mềm quét qua; tờ giấy can áp mép trái hoặc phải mang tiêu đề. Đặt side / y để tờ giấy không che mặt người.",
+   "vars": {
+    "kicker": "Hoa cầm tay",
+    "title": "Hồng phấn|và *bạch đàn*",
+    "side": "left",
+    "y": 320
+   },
+   "sample": [
+    6
+   ],
+   "slots": [
+    "cả khung 1080×1920 (dọc) – tờ giấy che 720 px một bên ở y (300–760) trở xuống ~350 px"
+   ]
+  },
+  {
+   "id": "bo-ba",
+   "name_vi": "Ba ảnh album có ghi chú",
+   "roles": [
+    "list",
+    "label",
+    "proof"
+   ],
+   "media": 3,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Ba khoảnh khắc / ba dịch vụ / ba gói chụp trong một câu: từng tấm ảnh được đặt xuống đúng lúc được nói (at), ghi chú viết tay ở viền dưới thay phụ đề.",
+   "vars": {
+    "title": "Ba khoảnh khắc|*đáng nhớ*",
+    "a": "Lễ ăn hỏi",
+    "b": "Trao nhẫn",
+    "c": "Tiệc cưới",
+    "at": "0.2;0.8;1.4"
+   },
+   "sample": [
+    0,
+    3,
+    7
+   ],
+   "slots": [
+    "548×410 (ngang)",
+    "368×390 (dọc)",
+    "548×260 (ngang rất dẹt)"
+   ]
+  },
+  {
+   "id": "cau-vellum",
+   "name_vi": "Chữ chiếm khung",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu bước ngoặt / lời hứa / câu chốt, 2–4 dòng ngắn trên nền đỏ rượu (tone = wine) hoặc vải lanh (tone = linen, lần thứ hai; khi đó đặt capTone dark nếu bật phụ đề).",
+   "vars": {
+    "kicker": "",
+    "text": "Có những ngày|chỉ đến|*một lần*",
+    "tone": "wine"
+   },
+   "slots": []
+  },
+  {
+   "id": "so",
+   "name_vi": "Một con số thật",
+   "roles": [
+    "stat",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Một số liệu THẬT trong lời đọc (số cặp đôi đã chụp, số năm làm nghề, số khách mời, số bó hoa mỗi tuần) – số đỏ rượu đếm lên, ảnh in ở nửa dưới. Không bịa, không làm tròn.",
+   "vars": {
+    "kicker": "Mười năm làm nghề",
+    "value": "1.250",
+    "prefix": "",
+    "suffix": "",
+    "unit": "cặp đôi",
+    "label": "đã gửi gắm|*ngày trọng đại*"
+   },
+   "sample": [
+    4
+   ],
+   "slots": [
+    "896×916 (gần vuông) ở nửa dưới khung, tràn tới đáy"
+   ]
+  },
+  {
+   "id": "chuong-trinh",
+   "name_vi": "Tờ chương trình / danh sách",
+   "roles": [
+    "list",
+    "label"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Chương trình ngày cưới (dòng bắt đầu bằng giờ «17:00 …»), các gói chụp, dịch vụ tiệm hoa: 2–5 dòng hiện đúng lúc được nói (gap / at). Giờ và tên dịch vụ chỉ lấy từ đề bài.",
+   "vars": {
+    "kicker": "Chương trình",
+    "title": "Một ngày|*trọn vẹn*",
+    "items": "17:00 Đón khách|18:00 Làm lễ|18:30 Khai tiệc|20:00 Cắt bánh",
+    "gap": 0.4,
+    "at": "1.2;1.55;1.9;2.25"
+   },
+   "sample": [
+    9
+   ],
+   "slots": [
+    "496×1616 (rất dọc, lệch mép trái – nửa phải bị tờ giấy che từ x 330)"
+   ]
+  },
+  {
+   "id": "truoc-sau",
+   "name_vi": "Hai ảnh đối chiếu",
+   "roles": [
+    "compare",
+    "proof"
+   ],
+   "media": 2,
+   "cap": 1220,
+   "capTone": "dark",
+   "use_vi": "Hai bộ ảnh, trước / sau, sảnh trống / sảnh đã trang trí, phác thảo / bó hoa thật: tấm thứ hai được đặt chồng lên đúng lúc lời nói ý thứ hai (gap). Nhãn ngắn 1–2 từ.",
+   "vars": {
+    "kicker": "Hai bộ ảnh, một ngày",
+    "a": "Áo đỏ",
+    "b": "Váy cưới",
+    "gap": 1.2
+   },
+   "sample": [
+    0,
+    1
+   ],
+   "slots": [
+    "656×456 (ngang)",
+    "656×456 (ngang)"
+   ]
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết",
+   "roles": [
+    "cta"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Lời mời cuối phim: ảnh in + tờ giấy can, lời mời trên ruy băng đỏ rượu, sáp niêm phong; logo và liên hệ tự lấy từ thương hiệu (không gõ tay).",
+   "vars": {
+    "kicker": "Ngày vui",
+    "title": "Để ngày vui|*được giữ mãi*",
+    "sub": "Nhận lịch chụp và báo giá trọn gói",
+    "cta": "Đặt lịch tư vấn"
+   },
+   "sample": [
+    1
+   ],
+   "slots": [
+    "836×576 (ngang) – nửa dưới bị tờ giấy che từ y 630"
+   ]
+  }
+ ],
+ "signatures": [
+  {
+   "id": "anh-dat-vai-lanh",
+   "name_vi": "Ảnh in đặt lên vải lanh",
+   "desc_vi": "Tấm ảnh in được đặt xuống nền vải lanh, bóng đổ dịu dần như vừa chạm mặt bàn.",
+   "scenes": [
+    "album",
+    "bia-cuoi",
+    "khung-trang",
+    "bo-ba",
+    "so",
+    "chuong-trinh",
+    "truoc-sau",
+    "ket"
+   ]
+  },
+  {
+   "id": "muc-va-hoa-ep",
+   "name_vi": "Chữ mực và hoa ép",
+   "desc_vi": "Chữ viết tay bằng mực hiện từng nét, cạnh đó là những cành hoa ép khô.",
+   "scenes": [
+    "album",
+    "bia-cuoi",
+    "thiep",
+    "khung-trang",
+    "toan-canh",
+    "tran-anh",
+    "bo-ba",
+    "cau-vellum",
+    "so",
+    "chuong-trinh",
+    "truoc-sau",
+    "ket"
+   ]
+  },
+  {
+   "id": "rut-thiep",
+   "name_vi": "Rút thiệp khỏi phong bì",
+   "desc_vi": "Tấm thiệp mời được rút ra từ trong phong bì.",
+   "scenes": [
+    "thiep"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "lively",
+  "name_vi": "Vui tươi",
+  "write": "Thân thiện, vui, như nói với bạn bè; nhịp vừa nhanh.",
+  "genre": "loi-chuc"
+ }
+}

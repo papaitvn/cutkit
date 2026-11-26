@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  khung-trang (Ngày vui) – ẢNH DÁN ALBUM: chữ đề viết tay + tiêu đề serif ở trên, một tấm ảnh in viền trắng có bốn góc dán đỏ
+  rượu nằm giữa trang vải lanh; dưới đáy là túi giấy can có hoa ép bên trong (nhìn xuyên qua giấy). Phụ đề nằm trên vải, dưới ảnh.
+  Ảnh: 1 (dọc hoặc vuông; ô 700×640). Biến: kicker, title ("dòng|*nhấn*")
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề viết tay","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-head { position: absolute; left: 90px; top: 176px; width: 900px; height: 300px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; }
+      .kt-t { font-size: 96px; width: 900px; }
+      .kt-p { left: 170px; top: 500px; width: 740px; height: 670px; }
+      .kt-pocket { left: 0; top: 1400px; width: 1080px; height: 520px; }
+      .kt-in1 { left: 120px; top: 1310px; width: 260px; height: 520px; }
+      .kt-in2 { left: 420px; top: 1340px; width: 230px; height: 460px; }
+      .kt-in3 { left: 700px; top: 1300px; width: 260px; height: 520px; }
+      .kt-pocket.nv-vellum { background: linear-gradient(170deg, rgba(253, 251, 248, .58), rgba(248, 243, 238, .50)); }
+      .kt-edge { position: absolute; left: 0; top: 1400px; width: 1080px; height: 3px; background: rgba(255, 255, 255, .7); }
+    </style>
+    <div class="ck-stage nv-linen">
+      <div class="kt-head">
+        <div class="nv-k kt-k" data-t="kicker"></div>
+        <div class="nv-t kt-t"></div>
+      </div>
+      <div class="nv-press kt-in1" data-kind="fern" data-r="-14"></div>
+      <div class="nv-press kt-in2" data-kind="flower" data-r="6"></div>
+      <div class="nv-press kt-in3" data-kind="euca" data-r="18"></div>
+      <div class="nv-vellum kt-pocket"></div>
+      <div class="kt-edge" data-layout-ignore></div>
+      <div class="nv-print kt-p" data-r="-1.4"><div class="nv-pic"><div class="ck-photo" data-slot="0"></div></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        NV.press(s);
+        const p = s.$(".kt-p"); NV.corners(p);
+        const t = s.$(".kt-t"); let lines = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        const mh = s.v.kicker ? 230 : 300;
+        NV.ready(s, function () { if (s.v.title) NV.fit(t, 900, 62, mh, 96); });
+        if (s.v.title) lines = NV.wrap(t, lines, 900, 62, mh, 96);
+        NV.lay(s.tl, p, s.at(-0.35), { dr: -3 });
+        CK.fade(s.tl, s.$$(".nv-corner"), s.at(0.7), { dur: 0.6, stagger: 0.08 });
+        NV.sweep(s.tl, s.$(".kt-p .nv-pic"), s.at(1.2), { dur: 2.4 });
+        let tt = s.at(0.15);
+        if (s.v.kicker) { NV.write(s.tl, s.$(".kt-k"), tt, { dur: 0.9 }); tt += 0.3; }
+        NV.ink(s.tl, lines, tt, { dur: 1.05, stagger: 0.24 });
+        NV.pressIn(s.tl, s.$$(".nv-press"), s.at(-0.3), s.D, { stagger: 0.15 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

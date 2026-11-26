@@ -1,0 +1,96 @@
+<!doctype html>
+<!--
+  ket (Hồ sơ) – PHIẾU HẸN KHUNG KẾT: trên bàn gỗ, mép một bìa hồ sơ manila lấp góc dưới; giữa khung là một phiếu hẹn giấy dày gần kín
+  khung: logo, chữ đề, tiêu đề IBM Plex Serif lớn (*ô điền tay*), dòng phụ, vạch đậm, rồi dòng lời mời: ô vuông in sẵn được bút xanh
+  ĐÁNH DẤU và lời mời viết tay trên dòng chấm (không phải nút bấm); liên hệ đánh máy ở chân phiếu. Logo và liên hệ tự lấy từ thương
+  hiệu (brand.json) – không gõ tay.
+  Biến: kicker, title, sub, cta, logo. Ảnh: 0.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"cta","type":"string","label":"Lời mời","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-fold { position: absolute; left: -80px; top: 1330px; width: 1000px; height: 900px; transform: rotate(7deg); }
+      .kt-tilt { position: absolute; left: 66px; top: 150px; width: 948px; height: 1380px; transform: rotate(-.9deg); transform-origin: 50% 0; }
+      .kt-c { position: absolute; inset: 0; }
+      .kt-c::before { content: ""; position: absolute; inset: 26px; border: 3px solid rgba(74, 79, 87, .5); pointer-events: none; }
+      .kt-body { position: absolute; left: 84px; right: 84px; top: 84px; bottom: 150px; display: flex; flex-direction: column; }
+      .kt-logo { display: block; height: 110px; max-width: 420px; object-fit: contain; margin-bottom: 34px; }
+      .kt-k { position: relative; padding-bottom: 14px; border-bottom: 4px solid #4a4f57; }
+      .kt-t { position: relative; margin-top: 34px; width: 780px; font-size: 140px; }
+      .kt-sub { position: relative; margin-top: 26px; width: 780px; }
+      .kt-bar { position: relative; margin-top: 40px; height: 7px; background: #4a4f57; }
+      .kt-row { position: relative; margin-top: auto; height: 130px; flex: none; }
+      .kt-box { left: 0; top: 18px; width: 96px; height: 96px; }
+      .kt-cta { position: absolute; left: 136px; top: -14px; font-size: 76px; }
+      .kt-dots { left: 136px; right: 0; top: 118px; }
+      .kt-ct { position: absolute; left: 84px; right: 84px; bottom: 56px; font-size: 44px; white-space: nowrap; padding-top: 20px; border-top: 3px solid #4a4f57; }
+    </style>
+    <div class="ck-stage hs-desk">
+      <div class="kt-fold hs-manila-sheet"></div>
+      <div class="kt-tilt"><div class="kt-c hs-sheet">
+        <div class="kt-body">
+          <img class="kt-logo" alt="" src="" />
+          <div class="hs-lab kt-k" data-t="kicker" data-fitw="780"></div>
+          <div class="hs-t kt-t"></div>
+          <div class="hs-body kt-sub"></div>
+          <div class="kt-bar"></div>
+          <div class="kt-row"><div class="hs-box kt-box"></div><div class="hs-hand kt-cta"></div><div class="hs-dots kt-dots"></div></div>
+        </div>
+        <div class="hs-type kt-ct"></div>
+      </div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const c = s.$(".kt-c"), body = s.$(".kt-body"), B = window.CK_BRAND || {}, logo = s.$(".kt-logo");
+        const t = s.$(".kt-t"), sub = s.$(".kt-sub"), cta = s.$(".kt-cta"), row = s.$(".kt-row"), ct = s.$(".kt-ct");
+        if (s.v.logo) logo.src = s.v.logo; else logo.style.display = "none";
+        if (!s.v.kicker) s.$(".kt-k").style.display = "none";
+        if (!s.v.title) t.style.display = "none";
+        if (!s.v.sub) sub.style.display = "none";
+        if (!s.v.cta) row.style.display = "none";
+        const cc = B.contact || {}, line = [cc.phone || cc.hotline, cc.website || cc.web].filter(Boolean).join("   ·   ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        const sv = HS.svg(body, 0, 0, 780, 1500);
+        const tk = HS.path(sv, "M0 0", HS.PEN, 11);
+        s.tl.fromTo(c, { y: 130, rotation: 1 }, { y: 0, rotation: 0, duration: 1.2, ease: "power3.out" }, s.at(-0.45));
+        CK.grow(s.tl, s.$(".kt-bar"), s.at(0.3), { dur: 0.8 });
+        if (s.v.logo) CK.fade(s.tl, logo, s.at(0.1), { dur: 0.6 });
+        HS.build(s, function () {
+          const room = 1040 - (s.v.logo ? 144 : 0) - (s.v.kicker ? 70 : 0) - (s.v.sub ? 150 : 0) - (s.v.cta ? 190 : 0);
+          const mh = Math.max(160, Math.min(620, room));
+          let tU = [], inks = [], sU = [], cU = [];
+          if (s.v.title) { tU = HS.flow(t, s.v.title, 780, mh, 170, 72); inks = HS.fills(t); }
+          if (s.v.sub) sU = HS.flow(sub, s.v.sub, 780, 140, 52, 38);
+          if (s.v.cta) { cU = CK.text(cta, s.v.cta, "line"); cta.style.fontSize = "80px"; HS.shrink(cta, 640, 40); }
+          if (line) HS.shrink(ct, 780, 30);
+          if (s.v.cta) tk.setAttribute("d", HS.tickD(row.offsetLeft + 12, row.offsetTop + 28, 76));
+          let tt = s.at(0.1);
+          if (s.v.kicker) { CK.wipe(s.tl, s.$(".kt-k"), tt, { dir: "right", dur: 0.6 }); tt += 0.12; }
+          if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 0.8, stagger: 0.1 });
+          tt = HS.writeFills(s.tl, inks, tt - 0.45, { k: 0.8 });
+          if (sU.length) CK.fade(s.tl, sU, tt - 0.7, { dur: 0.5, stagger: 0.08 });
+          if (cU.length) { CK.draw(s.tl, tk, tt - 0.35, { dur: 0.35, ease: "power2.out" }); HS.write(s.tl, cU, tt - 0.05, { dur: 0.75 }); }
+          if (line) CK.fade(s.tl, ct, tt, { dur: 0.6 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

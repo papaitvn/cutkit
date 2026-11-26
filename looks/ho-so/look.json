@@ -1,0 +1,491 @@
+{
+ "id": "ho-so",
+ "name_vi": "Hồ sơ",
+ "tagline_vi": "Chính tờ giấy tờ văn phòng phủ kín khung: phiếu in sẵn được điền tay bằng bút bi xanh, bìa hồ sơ manila có tai phân mục và dây buộc, bảng kẹp danh mục giấy tờ, lịch bloc xé tới ngày hạn, sổ cái gạch hai vạch dưới tổng, con dấu «ĐÃ NHẬN» và chữ ký được ký ngay trên khung.",
+ "industries": [
+  "business-services/legal-services",
+  "business-services/professional-consultation",
+  "business-services/other-business-services",
+  "financial-services/other-financial-services",
+  "financial-services/insurance"
+ ],
+ "keywords": [
+  "hồ sơ",
+  "giấy tờ",
+  "thủ tục",
+  "thủ tục hành chính",
+  "làm giấy tờ",
+  "chuẩn bị giấy tờ",
+  "văn phòng luật",
+  "công ty luật",
+  "luật sư",
+  "tư vấn pháp lý",
+  "dịch vụ pháp lý",
+  "pháp lý",
+  "soạn hợp đồng",
+  "hợp đồng",
+  "ký hợp đồng",
+  "tranh chấp hợp đồng",
+  "công chứng",
+  "văn phòng công chứng",
+  "chứng thực",
+  "uỷ quyền",
+  "kế toán",
+  "dịch vụ kế toán",
+  "kế toán thuế",
+  "kế toán trưởng",
+  "sổ sách kế toán",
+  "báo cáo tài chính",
+  "báo cáo thuế",
+  "thuế",
+  "quyết toán thuế",
+  "khai thuế",
+  "hoàn thuế",
+  "thuế thu nhập cá nhân",
+  "thuế TNCN",
+  "mã số thuế",
+  "đại lý thuế",
+  "thành lập công ty",
+  "đăng ký kinh doanh",
+  "giấy phép kinh doanh",
+  "xin giấy phép",
+  "giấy phép con",
+  "sở hữu trí tuệ",
+  "đăng ký nhãn hiệu",
+  "tư vấn bảo hiểm",
+  "hợp đồng bảo hiểm",
+  "bồi thường bảo hiểm",
+  "hồ sơ bồi thường",
+  "đại lý bảo hiểm",
+  "law firm",
+  "lawyer",
+  "legal services",
+  "legal advice",
+  "notary",
+  "accounting firm",
+  "bookkeeping",
+  "tax filing",
+  "tax return",
+  "tax consultant",
+  "paperwork",
+  "business license",
+  "company registration",
+  "trademark registration",
+  "insurance claim",
+  "compliance"
+ ],
+ "energy": 1,
+ "feel_vi": [
+  "cẩn trọng",
+  "rõ ràng",
+  "đáng tin",
+  "chỉn chu",
+  "điềm tĩnh"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi dồn dập",
+  "giải trí vui nhộn",
+  "ẩm thực",
+  "thời trang",
+  "trẻ em",
+  "sự kiện sôi động"
+ ],
+ "fonts": {
+  "display": "IBM Plex Serif 500/600/700 + nghiêng (OFL) – chữ in của văn bản: tiêu đề cỡ chiếm khung, con số, tên đánh máy, phụ đề",
+  "label": "Be Vietnam Pro 600/700 (OFL) – CHỈ nhãn in hoa của mẫu phiếu và chữ trên con dấu",
+  "hand": "Playwrite VN (OFL) – chữ điền tay bằng bút bi xanh: *ô nhấn*, nội dung ô phiếu, ghi chú, lời mời",
+  "sign": "Comforter (OFL) – CHỈ chữ ký",
+  "note_vi": "Đã thử Noto Serif (quá trung tính) và Source Serif 4 (mảnh, giống chữ sách – dễ lẫn «Trang sách»); IBM Plex Serif dày, vuông vức như chữ văn bản hành chính. Chữ ký: Comforter giống nét ký nhanh nhất (đã thử Corinthia, Ephesis, Updock, Imperial Script)."
+ },
+ "palette": {
+  "paper": "#f6f2e8",
+  "ink": "#1d1f24",
+  "form": "#4a4f57",
+  "rule": "#a3a29c",
+  "accent": "#1b3fa0",
+  "accent-light": "#bfcdfa",
+  "manila": "#dcc08c",
+  "desk": "#3a281b"
+ },
+ "palette_note_vi": "Mực bút ký xanh #1b3fa0 là màu nhấn DUY NHẤT: chữ điền tay, chữ ký, dấu tích trong ô vuông, vòng khoanh ngày hạn, hai vạch dưới tổng, con dấu «ĐÃ NHẬN», chữ in trên liên giấy than. Chữ in là mực đen #1d1f24 trên giấy văn phòng (15:1); nhãn mẫu phiếu xám #4a4f57 (7,6:1). Còn lại là chất liệu: giấy manila, gỗ bàn, ván kẹp, kim loại kẹp / ghim. Không đỏ, không vàng nhũ; không giả con dấu tròn, quốc huy hay mẫu giấy của cơ quan nhà nước.",
+ "motion_vi": "Chậm và chắc tay như làm giấy tờ thật: tờ giấy được ĐẶT xuống (trượt vào chỗ, hơi nghiêng rồi nằm thẳng), chữ in trồi lên sau mặt nạ, rồi các *ô trống* được VIẾT TAY bằng bút xanh từ trái sang phải (dài thì viết lâu hơn); dấu tích được vẽ vào ô vuông; con dấu ấn xuống gọn một lần; tờ lịch xé bay lên; chữ ký lộ dần theo đầu bút ướt rồi hất nét. Không rung / nảy / chớp.",
+ "pace": {
+  "shot_len_s": [
+   3.0,
+   5.5
+  ],
+  "note_vi": "Phim dịch vụ chuyên môn đi vừa (3–5,5 s mỗi cảnh, đủ để đọc). Mở bằng bia (bìa hồ sơ) hoặc mo-anh; giữa phim đan giấy (phieu, giay-to, chu-ky) – manila (dinh-kem) – gỗ bàn (ngan, lich, lien) – ảnh (so, trich); chu-ky cho câu chốt / cam kết (1 lần mỗi phim, đặt `at` lúc đọc tới chữ «ký»); kết bằng ket. Không dùng một kiểu cảnh hai lần liền."
+ },
+ "transitions": {
+  "default": "hs-xep",
+  "kinds": {
+   "hs-xep": {
+    "pre": 0.7,
+    "name_vi": "Xếp tờ (tờ mới trượt lên đè xấp giấy)"
+   },
+   "hs-ngan": {
+    "pre": 0.7,
+    "name_vi": "Lật ngăn hồ sơ (tấm phân mục manila quét sang trái)"
+   },
+   "dissolve": {
+    "pre": 0.5,
+    "name_vi": "Hoà tan"
+   },
+   "cut": {
+    "pre": 0
+   }
+  },
+  "note_vi": "Mặc định «hs-xep». «hs-ngan» khi sang một mảng / mục mới (vào ngan, dinh-kem, lich) – 2–3 lần mỗi phim; hoà tan giữa hai cảnh ảnh; cắt thẳng khi hai câu nối sát."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "fade",
+  "note_vi": "IBM Plex Serif 600, 54 px, hiện dịu. Trên giấy / manila: chữ mực đen, từ khoá mực bút xanh. Trên ảnh: chữ kem có bóng, từ khoá xanh nhạt. 3–5 từ khoá cả phim."
+ },
+ "music_vi": [
+  "piano / đàn dây nhẹ 70–90 bpm, nhịp đều",
+  "tiếng giấy, tiếng bút, một tiếng con dấu làm sfx – không trống mạnh"
+ ],
+ "scenes": [
+  {
+   "id": "bia",
+   "name_vi": "Bìa hồ sơ buộc dây",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu mở bằng chữ / mở một phần: bìa hồ sơ manila gần kín khung trên bàn gỗ, tai hồ sơ có nhãn đánh máy, nhãn giấy trắng lớn mang tiêu đề cỡ chiếm khung với *ô điền tay* bút xanh, ghi chú tay; nửa dưới là khuy bìa cứng có dây quấn.",
+   "vars": {
+    "tab": "Thuế cá nhân",
+    "kicker": "Hồ sơ quyết toán",
+    "title": "Quyết toán thuế|trước ngày *31/3*",
+    "note": "chuẩn bị từ bây giờ"
+   },
+   "slots": []
+  },
+  {
+   "id": "mo-anh",
+   "name_vi": "Phiếu xé trên ảnh",
+   "roles": [
+    "hook",
+    "label",
+    "locate"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Câu mở dẫn bằng ảnh (người tư vấn, bàn làm việc, buổi gặp): ảnh dọc phủ khung, một tờ phiếu xé răng cưa đặt chéo ở trên mang tiêu đề lớn với *ô điền tay*. Phụ đề trên ảnh ở dưới.",
+   "vars": {
+    "kicker": "Văn phòng kế toán",
+    "title": "Giấy tờ thuế,|*có người cùng làm*"
+   },
+   "sample": [
+    4
+   ],
+   "slots": [
+    "cả khung 1080×1920 (dọc) – phần trên bị tờ phiếu che tới ~y 700, chủ thể ở nửa dưới"
+   ]
+  },
+  {
+   "id": "phieu",
+   "name_vi": "Phiếu điền tay + con dấu",
+   "roles": [
+    "list",
+    "term",
+    "label",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "2–4 thông tin của một việc (loại hồ sơ, thời gian xử lý, cần mang gì) hoặc «đã tiếp nhận»: tờ phiếu in sẵn, mỗi ô nhãn in + nội dung VIẾT TAY bút xanh đúng lúc được nói (at), rồi con dấu chữ nhật «ĐÃ NHẬN» ấn xuống (date = ngày trên dấu, để trống thì không có). Một ảnh ngang ở đáy khung dưới mép phiếu. Ô viết dạng «Nhãn: nội dung».",
+   "vars": {
+    "form": "Phiếu tiếp nhận hồ sơ",
+    "items": "Loại hồ sơ: Quyết toán thuế TNCN|Thời gian xử lý: 5 ngày làm việc|Kèm theo: 4 giấy tờ",
+    "at": "",
+    "stamp": "ĐÃ NHẬN",
+    "date": "12.03.2025"
+   },
+   "sample": [
+    1
+   ],
+   "slots": [
+    "1080×770 (ngang, đáy khung, ~1/3 trên bị tờ phiếu che)"
+   ]
+  },
+  {
+   "id": "giay-to",
+   "name_vi": "Bảng kẹp danh mục giấy tờ",
+   "roles": [
+    "list"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "2–5 giấy tờ cần mang / bước cần làm: bảng kẹp hồ sơ trên bàn gỗ, mỗi dòng «Giấy tờ 1» + tên in lớn, ô vuông bên phải được đánh dấu bút xanh đúng lúc được nói (at). tag đổi chữ trước số («Bước», «Việc»). Ít mục thì chữ to hơn.",
+   "vars": {
+    "kicker": "Chuẩn bị trước khi đến",
+    "title": "Giấy tờ *cần mang*",
+    "tag": "Giấy tờ",
+    "items": "Căn cước công dân|Chứng từ khấu trừ thuế|Sổ tài khoản ngân hàng|Giấy uỷ quyền nếu có",
+    "at": ""
+   },
+   "slots": []
+  },
+  {
+   "id": "chu-ky",
+   "name_vi": "Ký tên",
+   "roles": [
+    "payoff",
+    "turn",
+    "quote"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "CẢNH CHỮ KÝ – câu chốt / cam kết: trang văn bản phủ khung, câu in cỡ chiếm khung với *ô điền tay*, dưới là đường ký và CHỮ KÝ ĐƯỢC KÝ ngay trên đó (đầu bút ướt chạy, hất nét), tên đánh máy + vai trò. sign = chữ ký (trống thì ký bằng name); at = giây bắt đầu ký. Tên chỉ từ đề bài. 1 lần mỗi phim.",
+   "vars": {
+    "kicker": "Trước khi ký",
+    "text": "Đọc kỹ từng điều khoản|rồi mới *ký tên*",
+    "label": "Khách hàng xác nhận",
+    "sign": "Minh An",
+    "name": "Nguyễn Minh An",
+    "role": "Khách hàng",
+    "at": 0
+   },
+   "slots": []
+  },
+  {
+   "id": "lich",
+   "name_vi": "Lịch xé tới ngày hạn",
+   "roles": [
+    "stat",
+    "label"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Hạn chót / ngày hẹn: lịch bloc gần kín khung, các tờ ngày trước bị xé bay lên (from → day) tới NGÀY HẠN số cực lớn, bút xanh khoanh tròn, tiêu đề in bên dưới, ghi chú tay. Ngày, tháng chỉ từ đề bài.",
+   "vars": {
+    "month": "Tháng 3",
+    "weekday": "Thứ Hai",
+    "day": "31",
+    "from": "26",
+    "title": "Hạn nộp hồ sơ|*quyết toán thuế*",
+    "note": "nộp trước ngày này"
+   },
+   "slots": []
+  },
+  {
+   "id": "so",
+   "name_vi": "Tổng trên sổ cái",
+   "roles": [
+    "stat",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Một số thật (số hồ sơ đã làm, số năm, số khách, số ngày xử lý): tờ sổ cái kẻ cột đặt chéo trên ảnh bàn làm việc, CON SỐ cực lớn đếm lên trong cột số, bút xanh gạch hai vạch dưới tổng, đơn vị in bên dưới. Chỉ số có trong đề bài, giữ đúng «1.250», «4,8».",
+   "vars": {
+    "kicker": "Năm 2024",
+    "title": "Hồ sơ thuế|*đã hoàn tất*",
+    "label": "Tổng cộng",
+    "value": "1.250",
+    "prefix": "",
+    "suffix": "bộ hồ sơ cá nhân"
+   },
+   "sample": [
+    6
+   ],
+   "slots": [
+    "cả khung 1080×1920 – phần trên bị sổ cái che tới ~y 1150, thấy rõ dải dưới"
+   ]
+  },
+  {
+   "id": "dinh-kem",
+   "name_vi": "Ảnh đính kèm thấy trọn",
+   "roles": [
+    "locate",
+    "label",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "dark",
+   "use_vi": "Ảnh ngang cần thấy TRỌN (văn phòng, phòng tiếp khách, kệ hồ sơ, buổi làm việc): bìa hồ sơ manila mở, nhãn đánh máy mang tiêu đề, ảnh in 3:2 đặt xuống và ghim bấm, túi giấy của bìa ở đáy. Phụ đề chữ tối trên manila.",
+   "vars": {
+    "kicker": "Phòng tiếp khách",
+    "title": "Ngồi xuống,|*đọc kỹ cùng nhau*"
+   },
+   "sample": [
+    2
+   ],
+   "slots": [
+    "964×648 (ngang 3:2 – ảnh ngang thấy TRỌN)"
+   ]
+  },
+  {
+   "id": "ngan",
+   "name_vi": "Ba ngăn hồ sơ có tai",
+   "roles": [
+    "list",
+    "label",
+    "proof"
+   ],
+   "media": 3,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Ba mảng dịch vụ / ba loại hồ sơ / ba bước trong một câu: ba bìa manila xếp lệch trên bàn gỗ, tai phân mục trái · giữa · phải mang tên mục đánh máy, mặt bìa là ảnh lớn; từng bìa trượt lên đúng lúc được nhắc (at). Bìa thứ ba tràn tới đáy.",
+   "vars": {
+    "kicker": "Ba mảng việc",
+    "title": "Chúng tôi *nhận làm*",
+    "a": "Hợp đồng",
+    "b": "Thuế",
+    "c": "Kế toán",
+    "at": "0.2;0.8;1.4"
+   },
+   "sample": [
+    3,
+    0,
+    7
+   ],
+   "slots": [
+    "928×(290–420) (ngang, dải rộng)",
+    "928×(290–420) (ngang, dải rộng)",
+    "928×(500–560) (ngang, tràn gần đáy khung)"
+   ]
+  },
+  {
+   "id": "lien",
+   "name_vi": "Hai liên đối chiếu",
+   "roles": [
+    "compare",
+    "proof"
+   ],
+   "media": 2,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "«Trước / sau», «tự làm / có người làm cùng»: hai tờ phiếu cao cạnh nhau trên bàn gỗ như hai liên biên nhận – liên 2 giấy than ánh xanh có hàng lỗ xé, chữ mực than xanh; mỗi liên nhãn lớn + ảnh dọc lớn. Liên 2 trượt vào đúng lúc ý thứ hai được nói (gap). ta / tb = dòng nhỏ (mặc định «Liên 1», «Liên 2»).",
+   "vars": {
+    "ta": "Trước",
+    "tb": "Sau",
+    "a": "Giấy tờ|*rời rạc*",
+    "b": "Một bộ|*hồ sơ đủ*",
+    "gap": 1.2
+   },
+   "sample": [
+    5,
+    8
+   ],
+   "slots": [
+    "432×(1000–1150) (dọc – ảnh ngang chỉ thấy dải giữa)",
+    "432×(1000–1150) (dọc – ảnh ngang chỉ thấy dải giữa)"
+   ]
+  },
+  {
+   "id": "trich",
+   "name_vi": "Lời nói ghi vào biên bản",
+   "roles": [
+    "quote",
+    "person"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu nói của khách hàng / chuyên viên: ảnh người nói phủ nửa trên, tờ giấy ghi nhận trượt lên che nửa dưới, lời nói in lớn với *ô điền tay*, tên đánh máy và vai trò. Tên, lời chỉ từ đề bài.",
+   "vars": {
+    "kicker": "Ghi nhận ý kiến",
+    "quote": "Tôi được giải thích|*từng dòng*|trước khi ký.",
+    "who": "Chị Thu Hà",
+    "role": "Khách hàng làm hồ sơ thuế"
+   },
+   "sample": [
+    9
+   ],
+   "slots": [
+    "1080×940 nhìn thấy (đáy bị tờ giấy che từ ~y 700) – mặt người ở 2/5 trên"
+   ]
+  },
+  {
+   "id": "ket",
+   "name_vi": "Phiếu hẹn khung kết",
+   "roles": [
+    "cta"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Lời mời cuối phim: phiếu hẹn giấy dày gần kín khung trên bàn gỗ, logo, tiêu đề lớn với *ô điền tay*, dòng phụ, ô vuông được đánh dấu + lời mời viết tay (không phải nút bấm), liên hệ đánh máy ở chân phiếu – logo và liên hệ tự lấy từ thương hiệu.",
+   "vars": {
+    "kicker": "Đặt lịch tư vấn",
+    "title": "Mang hồ sơ đến,|*hỏi trực tiếp*",
+    "sub": "Làm việc từ thứ Hai đến thứ Bảy",
+    "cta": "Nhắn tin đặt lịch"
+   },
+   "slots": []
+  }
+ ],
+ "signatures": [
+  {
+   "id": "but-bi-dien-phieu",
+   "name_vi": "Bút bi xanh điền phiếu",
+   "desc_vi": "Chữ được điền vào ô phiếu bằng nét bút bi xanh.",
+   "scenes": [
+    "bia",
+    "mo-anh",
+    "giay-to",
+    "chu-ky",
+    "lich",
+    "so",
+    "dinh-kem",
+    "ngan",
+    "lien",
+    "trich",
+    "ket"
+   ]
+  },
+  {
+   "id": "ky-ten",
+   "name_vi": "Ký tên",
+   "desc_vi": "Một chữ ký được ký bằng ngòi bút còn ướt mực, có nét lượn cuối.",
+   "scenes": [
+    "chu-ky"
+   ]
+  },
+  {
+   "id": "dau-da-nhan",
+   "name_vi": "Dấu «ĐÃ NHẬN»",
+   "desc_vi": "Con dấu cao su «ĐÃ NHẬN» đóng lên tờ phiếu.",
+   "scenes": [
+    "phieu"
+   ]
+  },
+  {
+   "id": "lich-xe-to",
+   "name_vi": "Lịch bàn xé tờ",
+   "desc_vi": "Tờ lịch bàn bị xé đi để lộ ngày mới.",
+   "scenes": [
+    "lich"
+   ]
+  },
+  {
+   "id": "bia-ho-so-ghim",
+   "name_vi": "Bìa hồ sơ có tab và ghim bấm",
+   "desc_vi": "Bìa hồ sơ màu vàng nâu có tab phân mục và chiếc ghim bấm giữ giấy.",
+   "scenes": [
+    "ngan",
+    "dinh-kem"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "corporate",
+  "name_vi": "Doanh nghiệp",
+  "write": "Trang trọng, chắc chắn, đều nhịp – giới thiệu năng lực công ty, không thân mật, không kể chuyện.",
+  "genre": "doanh-nghiep"
+ }
+}

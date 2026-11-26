@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  ngang-tron (Gọn) – ẢNH NGANG THẤY TRỌN: trang giấy, tiêu đề 1–2 dòng ở trên, ảnh ngang tỉ lệ 3:2 hiện TRỌN hết bề rộng khung
+  (không cắt mất hai bên) – một tấm màu nhấn phủ qua rồi rút đi để lộ ảnh. Phụ đề nằm trên giấy ngay dưới ảnh. Đáy khung là
+  một ô cận cảnh của chính ảnh đó (phóng 2 lần quanh tâm khung), thanh màu nhấn trượt vào từ mép trái tới sát ô cận cảnh.
+  Hợp ảnh toàn cảnh, mặt tiền, ảnh tập thể, sản phẩm bày ngang.
+  Ảnh: 1 (dùng hai lần). Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa nhỏ)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .nt-head { position: absolute; left: 87px; top: 176px; width: 903px; height: 276px; display: flex; flex-direction: column; justify-content: flex-end; }
+      .nt-k { margin-left: 3px; margin-bottom: 8px; }
+      .nt-title { font-size: 106px; }
+      .nt-cell { left: 0; top: 484px; width: 1080px; height: 720px; }
+      .nt-bar { left: 0; top: 1400px; width: 360px; height: 44px; }
+      .nt-detail { left: 360px; top: 1400px; width: 720px; height: 520px; }
+      .nt-detail > .ck-photo { inset: auto; left: -50%; top: -50%; width: 200%; height: 200%; }
+    </style>
+    <div class="ck-stage">
+      <div class="nt-head">
+        <div class="gn-k nt-k" data-t="kicker"></div>
+        <div class="gn-h nt-title"></div>
+      </div>
+      <div class="gn-cell nt-cell"><div class="ck-photo" data-slot="0"></div><div class="gn-cover nt-cover" data-layout-ignore></div></div>
+      <div class="gn-cell nt-detail" data-layout-ignore><div class="ck-photo" data-slot="0"></div></div>
+      <div class="gn-bar nt-bar" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".nt-title");
+        let lines = CK.text(title, s.v.title, "line");
+        lines = GN.wrap(title, lines, 900, 72, 226);
+        GN.ready(s, function () { GN.fit(title, 900, 72, 226); });
+        GN.reveal(s.tl, s.$(".nt-cell .ck-photo"), s.$(".nt-cover"), s.at(-0.35), { axis: "x", d1: 0.36, d2: 0.6 });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".nt-k"), s.at(-0.3), { dur: 0.4 });
+        GN.lines(s.tl, lines, s.at(-0.2), { dur: 0.55, stagger: 0.1 });
+        s.tl.fromTo(s.$(".nt-bar"), { x: -364 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, s.at(0.5));
+        GN.open(s.tl, s.$(".nt-detail"), s.at(0.85), { dir: "right", dur: 0.6 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

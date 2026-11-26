@@ -1,0 +1,13 @@
+Hình lấy từ Wikimedia Commons; đã thu về cạnh dài ≤ 1920 px. Không ảnh nào có biển hiệu / tên cửa hàng thật.
+file — title — author — licence — URL
+
+01-rot-nuoc.jpg — File:Manual drip (pour-over) coffee.jpg — Kim Sanso — CC0 — https://commons.wikimedia.org/wiki/File:Manual_drip_(pour-over)_coffee.jpg
+02-phin-giay.jpg — File:Coffee pour over using Hario cone.jpg — GorillaWarfare — CC BY-SA 1.0 — https://commons.wikimedia.org/wiki/File:Coffee_pour_over_using_Hario_cone.jpg
+03-croissant.jpg — File:Croissants au beurre (18953292873).jpg — Herry Wibisono (herryway) — CC0 — https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_(18953292873).jpg
+04-banh-mi-chua.jpg — File:Sourdough bread - January 2026 - Sarah Stierch 01.jpg — Sarah Stierch (Missvain) — CC0 — https://commons.wikimedia.org/wiki/File:Sourdough_bread_-_January_2026_-_Sarah_Stierch_01.jpg
+05-latte.jpg — File:Foamy latte art (Unsplash).jpg — Brigitte Tohm — CC0 — https://commons.wikimedia.org/wiki/File:Foamy_latte_art_(Unsplash).jpg
+06-goc-quan.jpg — File:Cozy coffee shop corner (Unsplash).jpg — Ilham Hanifa — CC0 — https://commons.wikimedia.org/wiki/File:Cozy_coffee_shop_corner_(Unsplash).jpg
+07-cua-so.jpg — File:Cincinnati coffee shop corner (Unsplash).jpg — Jacob Rank — CC0 — https://commons.wikimedia.org/wiki/File:Cincinnati_coffee_shop_corner_(Unsplash).jpg
+08-tu-banh.jpg — File:The Bakery (Unsplash).jpg — Rhett Noonan — CC0 — https://commons.wikimedia.org/wiki/File:The_Bakery_(Unsplash).jpg
+09-nhao-bot.jpg — File:Kneading bread dough.jpg — Man vyi — Public domain — https://commons.wikimedia.org/wiki/File:Kneading_bread_dough.jpg
+10-latte-viet-quat.jpg — File:Latte art and blueberries (Unsplash).jpg — Toa Heftiba — CC0 — https://commons.wikimedia.org/wiki/File:Latte_art_and_blueberries_(Unsplash).jpg

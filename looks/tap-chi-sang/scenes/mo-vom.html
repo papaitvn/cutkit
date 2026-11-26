@@ -1,0 +1,52 @@
+<!doctype html>
+<!--
+  mo-vom (Tạp chí sang) – MỞ BẰNG CỬA VÒM: trang giấy ngà, tiêu đề serif thật lớn canh trái ở trên, bên dưới một cửa vòm rộng
+  mở lên nhìn ra ảnh (tràn tới đáy khung), viền chỉ đồng tự vẽ. Câu mở khi ảnh đẹp nhất là ảnh sáng / nội thất – khác hẳn
+  «bia» (ảnh tối phủ khung). Ảnh: 1. Biến: kicker, title (2–3 dòng, *nhấn*)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":"Một nơi|để *chậm lại*"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .mv-head { position: absolute; left: 96px; width: 890px; top: 200px; }
+      .mv-kicker { margin-bottom: 30px; }
+      .mv-title { font-size: 150px; line-height: 1.0; }
+      .mv-arch { position: absolute; left: 96px; top: 760px; width: 888px; height: 1200px; border-radius: 444px 444px 0 0; overflow: hidden; }
+      .mv-arch .ck-photo { inset: 0; }
+      .mv-line { position: absolute; left: 66px; top: 730px; width: 948px; height: 1230px; pointer-events: none; }
+      .mv-line path { fill: none; stroke: var(--ck-accent); stroke-width: 2; }
+      .mv-rule { position: absolute; left: 96px; top: 690px; width: 240px; }
+    </style>
+    <div class="ck-stage tc-paper">
+      <div class="mv-head">
+        <div class="tc-kicker mv-kicker" data-t="kicker"></div>
+        <div class="tc-title mv-title"></div>
+      </div>
+      <svg class="mv-line" viewBox="0 0 948 1230" data-layout-ignore><path class="mv-p" pathLength="1" d="M1 1230 V474 A473 473 0 0 1 947 474 V1230" /></svg>
+      <div class="mv-arch"><div class="ck-photo" data-slot="0"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".mv-title"); const lines = CK.text(title, s.v.title, "line"); CK.fit(title, 890, 84, 470);
+        CK.wipe(s.tl, s.$(".mv-arch"), s.at(0), { dir: "up", dur: 1.3, ease: "power3.inOut" });
+        CK.draw(s.tl, s.$(".mv-p"), s.at(0.2), { dur: 1.7 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".mv-kicker"), s.at(0.1), { dir: "right", dur: 0.8 });
+        CK.rise(s.tl, lines, s.at(0.15), { dur: 1.1, stagger: 0.16 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

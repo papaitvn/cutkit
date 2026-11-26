@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  loi-moi (Bàn tiệc) – CHỮ CHIẾM KHUNG: câu chốt / lời của bếp / bước ngoặt, 2–4 dòng in rất lớn (≥ 140 px), căn giữa, chiếm cả chiều
+  cao vùng chữ, dưới quầng nến. Mép dưới là một ĐĨA THẬT chụp từ trên xuống ló lên (không để «sàn» trống). tone = slate (mặc định,
+  chữ kem, nhấn nghệ) hoặc linen (khăn trải bàn sáng, chữ mực, nhấn nghệ đậm) cho lần dùng thứ hai trong phim.
+  Ảnh: 1 (món chụp từ trên xuống). Biến: kicker, text, sign (ký tên – tuỳ chọn), tone
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"text","type":"string","label":"Câu (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sign","type":"string","label":"Ký tên (tuỳ chọn, chỉ từ đề bài)","default":""},
+  {"id":"tone","type":"string","label":"Nền (slate | linen)","default":"slate"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .lm-stage { --gx: 50%; --gy: 46%; }
+      .lm-glow { left: -300px; top: 260px; width: 1680px; height: 1300px; }
+      .lm-plate { left: -110px; top: 1420px; width: 1300px; height: 1300px; }
+      .lm-box { position: absolute; left: 90px; width: 900px; top: 190px; height: 1140px; text-align: center; }
+      .lm-k { margin-bottom: 30px; }
+      .lm-text { font-size: 190px; color: #f6efe2; }
+      .bt-linen .lm-text { color: var(--ck-ink-dark); }
+      .lm-sign { margin-top: 40px; font-size: 56px; color: #d8cfbf; }
+      .bt-linen .lm-sign { color: var(--ck-ink-soft); }
+    </style>
+    <div class="ck-stage bt-slate lm-stage">
+      <div class="bt-glow lm-glow"></div>
+      <div class="bt-dish lm-plate"><div class="bt-dish-in"><div class="ck-photo" data-slot="0"></div></div></div>
+      <div class="lm-box">
+        <div class="bt-k lm-k" data-t="kicker"></div>
+        <div class="bt-t lm-text"></div>
+        <div class="bt-it lm-sign"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), text = s.$(".lm-text"), sign = s.$(".lm-sign");
+        if (String(s.v.tone || "") === "linen") { st.classList.remove("bt-slate"); st.classList.add("bt-linen"); s.$(".lm-glow").style.display = "none"; }
+        let lines = s.v.text ? CK.text(text, s.v.text, "line") : [];
+        const su = s.v.sign ? CK.text(sign, s.v.sign, "line") : [];
+        if (!s.v.sign) sign.style.display = "none";
+        BT.ready(s, function () {
+          const room = 1130 - (s.v.kicker ? 80 : 0) - (s.v.sign ? 110 : 0);
+          lines = BT.wrap(text, lines, 900, 140, room, 190);   /* chữ chiếm khung: không dưới 140 px – dài quá thì tự ngắt thêm dòng */
+          if (s.v.sign) BT.fit(sign, 900, 36, 0, 56);
+          /* chữ + đĩa chia nhau cả khung: khối chữ ở giữa vùng trên, đĩa thật lên sát dưới chữ (ít chữ → đĩa lớn hơn) */
+          const box = s.$(".lm-box"); box.style.height = "auto"; const h = box.offsetHeight;
+          const top = 200 + Math.max(0, (880 - h) / 2); box.style.top = top + "px";
+          s.$(".lm-plate").style.top = Math.min(1420, Math.max(980, top + h + 70)) + "px";
+        });
+        BT.breathe(s.tl, s.$(".lm-glow"), s.D);
+        BT.lay(s.tl, s.$(".lm-plate"), s.at(-0.35), { y: 200, scale: 1.03, dur: 1.2 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".lm-k"), s.at(-0.1), { dir: "right", dur: 0.55 });
+        const end = BT.print(s.tl, lines, s.at(0.05), { dur: 0.75, stagger: 0.28 });
+        if (su.length) BT.print(s.tl, su, end - 0.2, { dur: 0.6 });
+        s.tl.fromTo(s.$(".lm-box"), { scale: 1 }, { scale: 1.025, transformOrigin: "50% 50%", duration: s.D, ease: "sine.inOut" }, 0);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

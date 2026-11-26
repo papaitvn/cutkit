@@ -1,0 +1,93 @@
+<!doctype html>
+<!--
+  ngan (Hồ sơ) – BA NGĂN HỒ SƠ CÓ TAI: trên bàn gỗ, tiêu đề in ở trên; ba bìa hồ sơ manila xếp chồng lệch nhau, mỗi bìa một TAI
+  PHÂN MỤC ở vị trí khác nhau (trái · giữa · phải) mang tên mục đánh máy, mặt bìa là một ảnh lớn. Từng bìa trượt lên vào chỗ đúng
+  lúc mục đó được nói (at); bìa thứ ba tràn tới đáy khung. Dùng cho ba mảng dịch vụ / ba loại hồ sơ / ba bước trong một câu.
+  Biến: kicker, title, a, b, c (tên ba mục), at. Ảnh: 3 (ngang).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"a","type":"string","label":"Mục 1","default":""},
+  {"id":"b","type":"string","label":"Mục 2","default":""},
+  {"id":"c","type":"string","label":"Mục 3","default":""},
+  {"id":"at","type":"string","label":"Giây hiện từng mục (a;b;c)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ng-k { position: absolute; left: 92px; top: 176px; }
+      .ng-t { position: absolute; left: 92px; top: 226px; width: 896px; font-size: 104px; }
+      .ng-f { position: absolute; left: 30px; width: 1020px; height: 900px; }
+      .ng-fi { position: absolute; inset: 0; }
+      .ng-face { position: absolute; left: 0; right: 0; top: 86px; bottom: 0; border-radius: 6px; }
+      .ng-tab { position: absolute; top: 0; width: 400px; height: 104px; border-radius: 20px 20px 0 0; }
+      .ng-tl { position: absolute; left: 26px; right: 26px; top: 16px; height: 72px; background: #fbf9f3; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 1px 2px rgba(40, 25, 5, .35); }
+      .ng-tt { font-family: "HS Serif", serif; font-weight: 600; font-size: 56px; color: #1d1f24; white-space: nowrap; }
+      .ng-pic { position: absolute; left: 34px; right: 34px; top: 120px; height: 420px; background: #fbfaf6; padding: 12px;
+        box-shadow: 0 1px 1px rgba(40, 25, 5, .3), 0 8px 16px rgba(40, 25, 5, .2); }
+      .ng-pic .hs-pic { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    </style>
+    <div class="ck-stage hs-desk">
+      <div class="hs-lab hs-on-dark ng-k" data-t="kicker" data-fitw="896"></div>
+      <div class="ng-tw hs-on-dark"><div class="hs-t ng-t"></div></div>
+      <div class="ng-f" data-i="0"><div class="ng-fi">
+        <div class="ng-tab hs-manila" style="left:30px"><div class="ng-tl"><div class="ng-tt"></div></div></div>
+        <div class="ng-face hs-manila-sheet"><div class="ng-pic"><div class="hs-pic"><div class="ck-photo" style="inset:0" data-slot="0"></div></div></div></div>
+      </div></div>
+      <div class="ng-f" data-i="1"><div class="ng-fi">
+        <div class="ng-tab hs-manila" style="left:310px"><div class="ng-tl"><div class="ng-tt"></div></div></div>
+        <div class="ng-face hs-manila-sheet"><div class="ng-pic"><div class="hs-pic"><div class="ck-photo" style="inset:0" data-slot="1"></div></div></div></div>
+      </div></div>
+      <div class="ng-f" data-i="2"><div class="ng-fi">
+        <div class="ng-tab hs-manila" style="left:590px"><div class="ng-tl"><div class="ng-tt"></div></div></div>
+        <div class="ng-face hs-manila-sheet"><div class="ng-pic"><div class="hs-pic"><div class="ck-photo" style="inset:0" data-slot="2"></div></div></div></div>
+      </div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const t = s.$(".ng-t"), fs = s.$$(".ng-f"), labs = [s.v.a, s.v.b, s.v.c];
+        if (!s.v.title) t.style.display = "none";
+        fs.forEach(function (f, i) {
+          const tt = f.querySelector(".ng-tt");
+          if (labs[i]) tt.textContent = String(labs[i]).replace(/[*|]/g, " "); else f.querySelector(".ng-tl").style.display = "none";
+        });
+        const at = HS.times(s.v.at, 3, 0.2, 0.6);
+        fs.forEach(function (f, i) {
+          const a = i === 0 ? Math.min(s.at(at[0]), s.at(-0.3)) : s.at(at[i]);
+          s.tl.fromTo(f.querySelector(".ng-fi"), { y: 1400 }, { y: 0, duration: 0.9, ease: "power3.out" }, a);
+        });
+        HS.build(s, function () {
+          const kt = s.v.kicker ? 230 : 180;
+          t.style.top = kt + "px";
+          let tU = [], inks = [];
+          if (s.v.title) { tU = HS.flow(t, s.v.title, 896, 230, 108, 66); inks = HS.fills(t); }
+          const y0 = Math.max(330, kt + (s.v.title ? t.offsetHeight : 0) + 30);
+          /* ba bìa xếp lệch; tai bìa thứ ba vẫn trong vùng đọc (≤ 1250), bìa thứ ba tràn tới đáy khung */
+          const P = Math.round(Math.min(420, (1250 - y0) / 2 - 150)), step = P + 150;
+          fs.forEach(function (f, i) {
+            f.style.top = (y0 + i * step) + "px"; f.style.zIndex = String(2 + i);
+            f.style.height = (i < 2 ? step + 200 : 1960 - (y0 + 2 * step)) + "px";
+            const pic = f.querySelector(".ng-pic"); pic.style.height = (i < 2 ? P : 1920 - (y0 + 2 * step) - 150) + "px";
+            const tt = f.querySelector(".ng-tt"); if (labs[i]) { tt.style.fontSize = "58px"; HS.shrink(tt, 330, 34); }
+          });
+          let tt = s.at(-0.1);
+          if (s.v.kicker) { CK.wipe(s.tl, s.$(".ng-k"), tt, { dir: "right", dur: 0.6 }); tt += 0.12; }
+          if (tU.length) { const r = CK.rise(s.tl, tU, tt, { dur: 0.8, stagger: 0.1 }); HS.writeFills(s.tl, inks, r - 0.4); }
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

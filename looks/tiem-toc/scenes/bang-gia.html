@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  bang-gia (Tiệm tóc) – BẢNG GIÁ SƠN: tấm bảng gỗ sơn xanh viền kem đôi chiếm 2/3 khung trên, tên dịch vụ chữ kem lớn, giá chữ
+  slab kiểu nhãn cũ, chấm dẫn nối hai bên; dải sọc cột đèn trôi làm nẹp; ảnh / clip của tiệm ăn xuống đáy khung.
+  Mỗi dòng giá hiện ra đúng lúc được đọc. 2 dòng thì chữ to hơn, 6 dòng vẫn vừa. Mọi giá chỉ lấy từ đề bài.
+  Ảnh: 1. Biến: kicker, title, items (tên – giá, nối bằng |), at, gap
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề bảng (vd Bảng giá)","default":"Bảng giá"},
+  {"id":"items","type":"string","label":"Các dòng «Tên dịch vụ – Giá», nối bằng |","default":""},
+  {"id":"at","type":"string","label":"Giây hiện từng dòng (tuỳ chọn)","default":""},
+  {"id":"gap","type":"number","label":"Cách nhau (giây)","default":0.35},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bp-board { position: absolute; left: 0; top: 0; width: 1080px; height: 1160px; overflow: hidden; }
+      .bp-frame { position: absolute; left: 44px; right: 44px; top: 150px; bottom: 34px; pointer-events: none;
+        box-shadow: inset 0 0 0 5px rgba(244, 236, 220, .9), inset 0 0 0 14px rgba(0, 0, 0, 0), inset 0 0 0 16px rgba(244, 236, 220, .55); }
+      .bp-k { position: absolute; left: 96px; top: 196px; font-size: 34px; color: var(--tt-blue-l); }
+      .bp-title { position: absolute; left: 96px; top: 244px; width: 888px; font-size: 176px; color: var(--tt-cream); }
+      .bp-rows { position: absolute; left: 96px; width: 888px; }
+      .bp-row { position: absolute; left: 0; width: 888px; display: flex; align-items: baseline; overflow: hidden; padding-top: .3em; }
+      .bp-n { font-family: "TT Truc", sans-serif; font-weight: 750; font-stretch: 84%; font-variation-settings: "opsz" 60; color: var(--tt-cream); white-space: nowrap; line-height: 1.05; }
+      .bp-dots { flex: 1; margin: 0 .3em; border-bottom: .09em dotted rgba(244, 236, 220, .6); transform: translateY(-.18em); min-width: 40px; }
+      .bp-p { color: var(--tt-cream); white-space: nowrap; }
+      .bp-rail { position: absolute; left: 0; width: 1080px; top: 1150px; height: 46px; overflow: hidden; z-index: 3; box-shadow: 0 8px 20px rgba(0, 0, 0, .45); }
+      .bp-rail i { position: absolute; left: -300px; right: -300px; top: 7px; bottom: 7px; display: block; }
+      .bp-rail b { position: absolute; left: 0; right: 0; height: 7px; display: block; }
+      .bp-ph { position: absolute; left: 0; top: 1180px; width: 1080px; height: 740px; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo bp-ph" data-slot="0"></div>
+      <div class="bp-board"><div class="tt-wall"></div><div class="bp-frame"></div>
+        <div class="tt-lab bp-k"></div>
+        <div class="tt-d tt-on-blue bp-title"></div>
+        <div class="bp-rows"></div>
+      </div>
+      <div class="bp-rail"><i class="tt-stripes"></i><b class="tt-chrome-h" style="top:0"></b><b class="tt-chrome-h" style="bottom:0"></b></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".bp-title"), k = s.$(".bp-k"), host = s.$(".bp-rows");
+        const tu = s.v.title ? CK.text(title, s.v.title, "line") : []; if (!s.v.title) title.style.display = "none";
+        const ku = s.v.kicker ? CK.text(k, s.v.kicker, "line") : []; if (!s.v.kicker) k.style.display = "none";
+        const items = TT.list(s.v.items).slice(0, 6).map(function (x) {
+          const m = x.split(/\s+[–—-]\s+|\s*:\s+/); const price = m.length > 1 ? m.pop() : ""; return { n: m.join(" – "), p: price };
+        });
+        const rows = items.map(function (it) {
+          const r = TT.div(host, "bp-row"); const n = TT.div(r, "bp-n"); n.textContent = it.n;
+          if (it.p) { TT.div(r, "bp-dots"); const p = TT.div(r, "bp-p tt-num"); p.textContent = it.p; }
+          return r;
+        });
+        TT.ready(s, function () {
+          if (s.v.title) TT.fit(title, 888, 90, 0, 176);
+          const top = (s.v.title ? title.offsetTop + title.offsetHeight : 300) + 40, bottom = 1110, n = Math.max(1, rows.length);
+          const pitch = Math.min(250, (bottom - top) / n), fs = Math.min(130, pitch * 0.6);
+          host.style.top = top + "px";
+          rows.forEach(function (r, i) {
+            r.style.top = (i * pitch + Math.max(0, (bottom - top - n * pitch) * 0.45)) + "px"; r.style.fontSize = fs + "px";
+            const nm = r.querySelector(".bp-n"), pp = r.querySelector(".bp-p");
+            if (pp) pp.style.fontSize = (fs * 0.86) + "px";
+            let f = fs, guard = 30; while (guard-- > 0 && r.scrollWidth > 889 && f > 34) { f *= 0.95; nm.style.fontSize = f + "px"; }
+          });
+        });
+        s.tl.fromTo(s.$(".bp-rail i"), { x: 0 }, { x: -147 * 2, duration: s.D, ease: "none" }, 0);
+        if (ku.length) TT.lines(s.tl, ku, s.at(-0.2), { from: "left", dur: 0.45 });
+        if (tu.length) TT.lines(s.tl, tu, s.at(-0.1), { from: "left", dur: 0.5 });
+        const ts = TT.times(s.v.at, rows.length, 0.3, Number(s.v.gap) || 0.35);
+        rows.forEach(function (r, i) { CK.wipe(s.tl, r, s.at(ts[i]), { dir: "right", dur: 0.45, ease: "expo.out" }); });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

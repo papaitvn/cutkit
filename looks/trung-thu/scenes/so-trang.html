@@ -1,0 +1,93 @@
+<!doctype html>
+<!--
+  so-trang (Trung thu) – CON SỐ THEO TUẦN TRĂNG: vầng trăng trên cao đi từ lưỡi liềm tới tròn rằm đúng lúc con số đếm lên;
+  con số Yeseva khổng lồ màu trăng dưới đó, đơn vị cam, dòng giải thích; chân khung là chuỗi năm tuần trăng (khuyết → tròn) và
+  dải hoạ tiết hộp bánh. Chỉ dùng số khách đưa (DAT-01). Số giữ đúng dấu «1.250», «4,8».
+  Biến: kicker, value, prefix, unit, label (*nhấn*)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn)","default":""},
+  {"id":"value","type":"string","label":"Con số","default":""},
+  {"id":"prefix","type":"string","label":"Trước số","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị (ngắn)","default":""},
+  {"id":"label","type":"string","label":"Dòng giải thích (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .st-k { position: absolute; left: 90px; width: 900px; top: 184px; text-align: center; }
+      .st-halo { left: 40px; top: 50px; width: 1000px; height: 1000px; }
+      .st-mw { position: absolute; left: 270px; top: 270px; width: 540px; height: 540px; border-radius: 50%; overflow: hidden; }
+      .st-mw .tt-moon { inset: 0; box-shadow: none; }
+      .st-shadow { position: absolute; left: 0; top: 0; width: 540px; height: 540px; border-radius: 50%; background: #191d48; }
+      .st-ring { position: absolute; left: 270px; top: 270px; width: 540px; height: 540px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(251, 231, 166, .35); }
+      .st-row { position: absolute; left: 90px; width: 900px; top: 850px; display: flex; justify-content: center; align-items: baseline; gap: 22px; }
+      .st-num { font-size: 260px; color: var(--ck-moon); text-shadow: 0 0 60px rgba(242, 140, 40, .35); }
+      .st-unit { font-family: var(--ck-font-body); font-weight: 700; font-size: 64px; color: var(--ck-accent); white-space: nowrap; }
+      .st-label { position: absolute; left: 96px; width: 888px; top: 1138px; text-align: center; font-size: 76px; }
+      .st-ph { position: absolute; top: 1440px; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; background: #fbe7a6; }
+      .st-ph i { position: absolute; top: 0; width: 120px; height: 120px; border-radius: 50%; background: #191d48; }
+      .st-glow { left: -100px; top: 1180px; width: 1280px; height: 760px; }
+      .st-cl { position: absolute; height: 190px; pointer-events: none; }
+      .st-cl1 { left: -140px; top: 1600px; width: 820px; }
+      .st-cl2 { left: 380px; top: 1660px; width: 840px; }
+      .st-sea { position: absolute; left: 0; top: 1800px; width: 1080px; height: 120px; background: #2a2f6e; }
+    </style>
+    <div class="ck-stage tt-sky">
+      <div class="tt-halo st-halo" data-layout-ignore></div>
+      <div class="st-mw" data-layout-ignore><div class="tt-moon"></div><div class="st-shadow"></div></div>
+      <div class="st-ring" data-layout-ignore></div>
+      <div class="tt-k st-k" data-t="kicker"></div>
+      <div class="st-row"><div class="tt-num st-num"></div><div class="st-unit" data-t="unit"></div></div>
+      <div class="tt-t st-label"></div>
+      <div class="st-ph" style="left:120px" data-layout-ignore><i style="left:30px"></i></div>
+      <div class="st-ph" style="left:300px" data-layout-ignore><i style="left:62px"></i></div>
+      <div class="st-ph" style="left:480px" data-layout-ignore><i style="left:96px"></i></div>
+      <div class="st-ph" style="left:660px" data-layout-ignore><i style="left:112px"></i></div>
+      <div class="st-ph" style="left:840px" data-layout-ignore><i style="left:140px"></i></div>
+      <div class="tt-glow st-glow" data-layout-ignore></div>
+      <div class="st-cl st-cl1" data-layout-ignore></div>
+      <div class="st-cl st-cl2" data-layout-ignore></div>
+      <div class="st-sea" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        s.$(".st-cl1").innerHTML = TT.cloudSVG("#232868", "#f28c28");
+        s.$(".st-cl2").innerHTML = TT.cloudSVG("#2a2f6e", "#fbe7a6");
+        TT.cloud(s.tl, s.$$(".st-cl"), s.D, { dx: 110 });
+        const num = s.$(".st-num"), row = s.$(".st-row"), label = s.$(".st-label");
+        const pre = s.v.prefix ? String(s.v.prefix) : "";
+        const val = document.createElement("span"); num.textContent = pre; num.appendChild(val);
+        let lines = CK.text(label, s.v.label, "line");
+        lines = TT.wrap(label, lines, 888, 56, 180);
+        const p = TT.count(s.tl, val, s.v.value, s.at(0.2), 1.5);
+        TT.ready(s, function () {
+          const keep = val.textContent; val.textContent = p.final;
+          num.style.fontSize = ""; let fs = 260, guard = 60; const uw = s.v.unit ? s.$(".st-unit").offsetWidth + 22 : 0;
+          while (guard-- > 0 && fs > 120 && num.offsetWidth + uw > 900) { fs *= 0.95; num.style.fontSize = fs + "px"; }
+          val.textContent = keep;
+          TT.fit(label, 888, 56, 180);
+        });
+        /* lưỡi liềm → trăng tròn, cùng nhịp với số đếm */
+        s.tl.fromTo(s.$(".st-shadow"), { x: -90 }, { x: 560, duration: 1.7, ease: "power2.inOut" }, s.at(0.1));
+        s.tl.fromTo(s.$(".st-halo"), { opacity: 0.25, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.8, ease: "power2.out" }, s.at(0.1));
+        CK.fade(s.tl, s.$$(".st-mw, .st-ring"), s.at(-0.3), { dur: 0.5 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".st-k"), s.at(0.0), { dir: "center-x", dur: 0.6 });
+        CK.wipe(s.tl, row, s.at(0.15), { dir: "up", dur: 0.7, ease: "power3.out" });
+        CK.rise(s.tl, lines, s.at(0.8), { dur: 0.9, stagger: 0.12 });
+        CK.fade(s.tl, s.$$(".st-ph"), s.at(0.2), { dur: 0.4, stagger: 0.18 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

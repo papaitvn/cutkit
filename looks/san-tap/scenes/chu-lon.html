@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+  chu-lon (Sân tập) – CHỮ KHỔNG LỒ SAU LƯNG: ảnh đen trắng phủ khung bị làm tối phẳng; MỘT từ in hoa khổng lồ màu volt rộng hơn
+  khung (hai mép bị khung cắt) đập vào; một DẢI ẢNH sáng nguyên bản (làn chạy, hai vạch trắng hai bên) mở ra TRƯỚC chữ – người tập
+  trong dải đứng trước chữ, chữ đi sau lưng. Dưới là băng trắng chữ đen bật từng chữ, thẻ đen chữ volt phía trên băng.
+  Ảnh: 1 (người tập ở giữa dải «band»). Biến: word (1 từ ngắn), kicker, title ("dòng 1|dòng *nhấn*"), band ("trái;phải" %), calm
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"word","type":"string","label":"Chữ khổng lồ (1 từ ngắn, 3–6 chữ cái)","default":""},
+  {"id":"kicker","type":"string","label":"Chữ đề trên thẻ (ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"band","type":"string","label":"Dải ảnh sáng đi trước chữ: mép trái;mép phải (% bề ngang)","default":"30;70"},
+  {"id":"outline","type":"string","label":"Nét viền của chữ trên dải ảnh (1 = có, 0 = không)","default":"1"},
+  {"id":"calm","type":"string","label":"Giọng êm (1 = không đập, không rung)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cl-dim { opacity: .64; }
+      .cl-wordbox { position: absolute; left: -460px; width: 2000px; top: 140px; text-align: center; pointer-events: none; }
+      .cl-word { display: inline-block; white-space: nowrap; font-size: 800px; line-height: 1; color: var(--ck-accent); letter-spacing: 0; }
+      .cl-strip { position: absolute; inset: 0; }
+      .cl-word.cl-ghost { color: transparent; -webkit-text-stroke: 5px var(--ck-accent); }
+      .cl-l1, .cl-l2 { top: 0; height: 1920px; }
+      .cl-band { position: absolute; left: 0; width: 1080px; bottom: 590px; }
+      .cl-k { margin-left: 90px; display: inline-block; vertical-align: bottom; }
+      .cl-bar { position: relative; background: var(--ck-white); padding: 30px 90px 20px; }
+      .cl-title { width: 900px; font-size: 176px; color: var(--ck-black); line-height: 1.0; }
+      .cl-title .ck-em { background: var(--ck-black); color: var(--ck-accent); box-shadow: .1em 0 0 var(--ck-black), -.1em 0 0 var(--ck-black); }
+    </style>
+    <div class="ck-stage">
+      <div class="st-fill st-bw cl-pz"><div class="ck-photo ck-full" data-slot="0"></div></div>
+      <div class="st-dim cl-dim" data-layout-ignore></div>
+      <div class="cl-wordbox" data-layout-ignore><div class="st-t cl-word"></div></div>
+      <div class="cl-strip"><div class="st-fill st-bw cl-pz"><div class="ck-photo ck-full" data-slot="0"></div></div>
+        <div class="cl-wordbox" data-layout-ignore><div class="st-t cl-word cl-ghost"></div></div></div>
+      <div class="st-line-v cl-l1" data-layout-ignore></div><div class="st-line-v cl-l2" data-layout-ignore></div>
+      <div class="cl-band">
+        <div class="st-tab st-tab-k cl-k" data-t="kicker"></div>
+        <div class="cl-bar"><div class="st-t st-nowrap cl-title"></div></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const K = ST.kit(s), v = s.v;
+        const words = s.$$(".cl-word"), boxes = s.$$(".cl-wordbox"), word = words[0], title = s.$(".cl-title"), bar = s.$(".cl-bar"), tab = s.$(".cl-k"), strip = s.$(".cl-strip");
+        const w = String(v.word || "").trim(); words.forEach((x) => { x.textContent = w; }); if (!w) boxes.forEach((b) => { b.style.display = "none"; });
+        if (String(v.outline) === "0") boxes[1].style.display = "none";
+        const rg = String(v.band || "").split(/[;,|]/).map(parseFloat);
+        const a = Math.max(0, Math.min(88, isNaN(rg[0]) ? 30 : rg[0])), b = Math.max(a + 10, Math.min(100, isNaN(rg[1]) ? 70 : rg[1])), mid = (a + b) / 2;
+        const clipTo = "inset(0% " + (100 - b) + "% 0% " + a + "%)", clipFrom = "inset(0% " + (100 - mid) + "% 0% " + mid + "%)";
+        s.$(".cl-l1").style.left = (10.8 * a - 5) + "px"; s.$(".cl-l2").style.left = (10.8 * b - 5) + "px";
+        if (a <= 0.5) s.$(".cl-l1").style.display = "none"; if (b >= 99.5) s.$(".cl-l2").style.display = "none";
+        const units = v.title ? CK.text(title, v.title, "word") : []; if (!v.title) bar.style.display = "none";
+        K.open(title);
+        ST.ready(s, function () {
+          ST.tab(tab, 900); ST.fit(title, 900, 96, 370, 176);
+          if (w) {   /* chữ khổng lồ: rộng hơn khung (mép bị cắt) nhưng dấu trên đầu chữ vẫn nằm trong khung và không chạm băng tiêu đề */
+            const room = ((v.title || v.kicker) ? s.$(".cl-band").offsetTop : 1300) - 70;
+            let fs = ST.span(word, 1200, 1150, 300); if (fs * 1.013 > room) fs = Math.max(300, room / 1.013);
+            words.forEach((x) => { x.style.fontSize = fs + "px"; });
+            const top = Math.round(30 + 0.278 * fs + Math.max(0, (room - 1.013 * fs) / 2) - 0.133 * fs) + "px"; boxes.forEach((b) => { b.style.top = top; });
+          }
+        });
+        /* chữ khổng lồ đập vào → ảnh nhích → dải ảnh mở ra trước chữ */
+        const t1 = w ? K.slam(words, s.at(0.04), { from: 1.5, dur: 0.17 }) : s.at(0.1);
+        K.punch(s.$$(".cl-pz"), t1, 0.07); if (w) words.forEach((x) => K.shake(x, t1, 18));
+        /* chữ hiện trọn ~0,4 s (đọc được cả từ) rồi dải ảnh mới mở ra che phần giữa */
+        const ts = t1 + (K.calm ? 0.5 : 0.4);
+        s.tl.fromTo(strip, { clipPath: clipFrom }, { clipPath: clipTo, duration: K.calm ? 0.9 : 0.34, ease: K.calm ? "power2.inOut" : "power4.out" }, ts);
+        K.line(s.$$(".st-line-v"), ts, { axis: "y", origin: "50% 0%", dur: K.calm ? 0.9 : 0.42 });
+        K.punch(s.$$(".cl-pz"), ts, 0.04);
+        if (w) CK.drift(s.tl, boxes, s.D, { x0: -18, x: 18 });
+        /* băng tiêu đề: cờ volt phất qua rồi chữ bật từng chữ */
+        const tb = s.at(0.95);
+        if (v.title) { K.flag(bar, tb); K.words(units, tb + 0.2, { stagger: 0.1 }); }
+        if (v.kicker) K.slam(tab, tb + 0.12, { from: 1.25, dur: 0.12, origin: "0% 100%" });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

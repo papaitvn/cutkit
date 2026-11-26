@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  nang-len (Đập hộp) – CHỮ KÝ THỨ HAI: lòng thùng tối, một luồng đèn rọi từ trên xuống; sản phẩm được NÂNG lên khỏi thành thùng
+  carton (mép cắt lộ lớp sóng) vào quầng sáng. Ảnh sản phẩm nền trắng thành một quầng sáng tròn quanh sản phẩm; cảnh quay điện
+  thoại tan dần vào bóng tối. Tên sản phẩm in lớn phía trên. Ảnh: 1.
+  Biến: kicker, title (tên sản phẩm / câu giới thiệu), sub, disclose
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tên sản phẩm (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"disclose","type":"string","label":"Nhãn tiếp thị liên kết (trống = ẩn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .nl-cone { position: absolute; left: 0; top: 0; width: 1080px; height: 1700px; pointer-events: none;
+        clip-path: polygon(400px 0, 680px 0, 1180px 1700px, -100px 1700px);
+        background: linear-gradient(180deg, rgba(255, 228, 176, .26) 0%, rgba(255, 220, 160, .12) 60%, rgba(255, 220, 160, .04) 100%); }
+      .nl-lift { position: absolute; left: 0; top: 560px; width: 1080px; height: 1120px; z-index: 3; }
+      .nl-glow { position: absolute; left: 140px; top: 0px; width: 800px; height: 800px; border-radius: 50%; pointer-events: none;
+        background: radial-gradient(closest-side, rgba(255, 238, 205, .5), rgba(255, 220, 160, .12) 70%, rgba(255, 220, 160, 0)); }
+      .nl-ph { position: absolute; left: 210px; top: 70px; width: 660px; height: 660px; border-radius: 50%; overflow: hidden; }
+      .nl-sh { left: 260px; top: 900px; width: 560px; height: 80px; }
+      /* thùng mở nhìn hơi từ trên: lòng thùng, vách sau, hai nắp bẻ ra hai bên, vách trước có mép cắt */
+      .nl-box { left: 190px; top: 1005px; width: 700px; height: 895px; pointer-events: none; }
+      .nl-tint { background: linear-gradient(180deg, rgba(255, 214, 150, .22) 0%, rgba(120, 70, 20, .18) 30%, rgba(30, 15, 0, .55) 100%),
+        linear-gradient(90deg, rgba(20, 10, 0, .35) 0%, rgba(20, 10, 0, 0) 30%, rgba(20, 10, 0, 0) 70%, rgba(20, 10, 0, .45) 100%); }
+      .nl-floor { position: absolute; left: 0; top: 1820px; width: 1080px; height: 140px; pointer-events: none;
+        background: radial-gradient(50% 60% at 50% 30%, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); }
+      .nl-k { position: absolute; left: 90px; top: 262px; color: var(--ck-accent-light); z-index: 8; }
+      .nl-title { position: absolute; left: 90px; width: 750px; font-size: 108px; color: #fff; z-index: 8; }
+      .nl-sub { position: absolute; left: 90px; width: 750px; font-size: 40px; color: #e9dccb; z-index: 8; }
+    </style>
+    <div class="ck-stage dh-night">
+      <div class="nl-cone"></div>
+      <div class="nl-floor"></div>
+      <div class="dh-bf dh-bf-all nl-box" style="z-index:1"></div>
+      <div class="dh-bf-tint all nl-box nl-tint" style="z-index:1"></div>
+      <div class="nl-lift">
+        <div class="nl-glow"></div>
+        <div class="nl-ph"><div class="ck-photo dh-fade-soft" data-slot="0" style="inset:0"></div></div>
+      </div>
+      <div class="dh-bf dh-bf-near nl-box" style="z-index:6"></div>
+      <div class="dh-bf-tint near nl-box nl-tint" style="z-index:6"></div>
+      <div class="dh-k nl-k" data-t="kicker"></div>
+      <div class="dh-t nl-title"></div>
+      <div class="dh-b nl-sub" data-t="sub"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".nl-title"), sub = s.$(".nl-sub"), lift = s.$(".nl-lift");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = DH.wrap(title, lines, 750, 72, 210, 108);
+        DH.ready(s, function () {
+          if (s.v.title) DH.fit(title, 750, 72, 210, 108);
+          const t0 = s.v.kicker ? 316 : 262; title.style.top = t0 + "px";
+          sub.style.top = (t0 + (s.v.title ? title.offsetHeight + 14 : 0)) + "px";
+        });
+        DH.disclose(s);
+        /* sản phẩm nâng lên từ sau thành thùng, dừng trong quầng sáng rồi lơ lửng rất chậm */
+        s.tl.fromTo(lift, { y: 760 }, { y: 0, duration: 1.15, ease: "power3.out" }, s.at(-0.3));
+        s.tl.fromTo(s.$(".nl-ph"), { y: 0 }, { y: -18, duration: Math.max(1, s.d - 1), ease: "sine.inOut" }, s.at(0.85));
+        s.tl.fromTo(s.$(".nl-cone"), { opacity: 0.35 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, s.at(-0.3));
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".nl-k"), s.at(0.25), { dir: "right", dur: 0.4 });
+        DH.lines(s.tl, lines, s.at(0.35), { dur: 0.6, stagger: 0.1 });
+        if (s.v.sub) CK.wipe(s.tl, sub, s.at(0.75), { dir: "right", dur: 0.45 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

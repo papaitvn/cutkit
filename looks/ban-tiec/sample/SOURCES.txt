@@ -1,0 +1,11 @@
+# Ảnh mẫu thu về cạnh dài ≤ 1920 px bằng ffmpeg. Định dạng: tệp — tên trên Commons — tác giả — giấy phép — URL
+01-tom-goi.jpg — Vietnamese prawns, Kostheim.jpg — Gerda Arendt — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Vietnamese_prawns,_Kostheim.jpg
+02-hai-san.jpg — Assiette de fruits de mer.jpg — Arnaud 25 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Assiette_de_fruits_de_mer.jpg
+03-bo-dia-trang.jpg — Steak Dinner (Unsplash).jpg — Eduardo Roda Lopes eduroda — CC0 — https://commons.wikimedia.org/wiki/File:Steak_Dinner_(Unsplash).jpg
+04-dia-da.jpg — Los Canarios, restaurant, dessert selection.jpg — Gerda Arendt — CC0 — https://commons.wikimedia.org/wiki/File:Los_Canarios,_restaurant,_dessert_selection.jpg
+05-mon-chinh.jpg — Delicious gourmet dish served at a restaurant highlighting tender meat undefined.jpg — Shixart1985 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Delicious_gourmet_dish_served_at_a_restaurant_highlighting_tender_meat_undefined.jpg
+06-phong-an-toi.jpg — Interior of restaurant Faro in Ruoholahti, Helsinki.jpg — JIP — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Interior_of_restaurant_Faro_in_Ruoholahti,_Helsinki.jpg
+07-sanh-tiec.jpg — Elegant banquet setup for wedding reception with beautifully arranged tables in soft lighting.jpg — Shixart1985 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Elegant_banquet_setup_for_wedding_reception_with_beautifully_arranged_tables_in_soft_lighting.jpg
+08-ban-nen.jpg — DSC 7112 A plate of grilled chicken Caesar salad on a table set for dinner with glasses of red wine and soft candlelight in the background.jpg — PattayaPatrol — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DSC_7112_A_plate_of_grilled_chicken_Caesar_salad_on_a_table_set_for_dinner_with_glasses_of_red_wine_and_soft_candlelight_in_the_background.jpg
+09-mam-viet.jpg — Vietnamese cuisine - table serving.jpg — Michael Osmenda — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Vietnamese_cuisine_-_table_serving.jpg
+10-banh-trang-mieng.jpg — Dessert Fruit Tart (14920013901).jpg — Prayitno / Thank you for (12 millions +) view from Los Angeles, USA — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Dessert_Fruit_Tart_(14920013901).jpg

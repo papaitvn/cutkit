@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  phu-khung (Bàn tiệc) – ẢNH / CLIP PHỦ KÍN KHUNG: món, bàn tiệc, sảnh, bếp đang ra món – sáng, sắc, ánh sáng từ chính bức ảnh
+  (không phủ màu đục lên món). Chỉ hai mép trên / dưới tối dần như góc phòng ăn buổi tối để đỡ tiêu đề và phụ đề; tiêu đề in
+  ra trên dải slate sát chữ ở phía trên. Ảnh: 1 (dọc, chủ thể ở nửa giữa). Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .pk-top { position: absolute; left: 0; right: 0; top: 0; height: 760px; pointer-events: none;
+        background: linear-gradient(to bottom, rgba(18, 20, 23, .86) 0%, rgba(18, 20, 23, .55) 42%, rgba(18, 20, 23, 0) 100%); }
+      .pk-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 820px; pointer-events: none;
+        background: linear-gradient(to top, rgba(18, 20, 23, .78) 0%, rgba(18, 20, 23, .4) 45%, rgba(18, 20, 23, 0) 100%); }
+      .pk-warm { position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse 110% 80% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(30, 18, 4, .38) 100%); }
+      .pk-head { position: absolute; left: 90px; top: 190px; width: 900px; }
+      .pk-k { display: inline-block; margin-bottom: 20px; background: rgba(22, 25, 28, .9); padding: 8px 18px 10px; }
+      .pk-title { font-size: 132px; color: #f6efe2; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="pk-warm"></div>
+      <div class="pk-top"></div>
+      <div class="pk-bot"></div>
+      <div class="pk-head">
+        <div class="bt-k pk-k" data-t="kicker"></div>
+        <div class="bt-t bt-strip pk-title"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".pk-title");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        BT.ready(s, function () { lines = BT.wrap(title, lines, 860, 80, 3 * 132 * 1.04, 132); });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".pk-k"), s.at(-0.05), { dir: "right", dur: 0.55 });
+        BT.print(s.tl, lines, s.at(0.1), { dur: 0.7, stagger: 0.2 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  so (Đập hộp) – SỐ LIỆU: con số rất lớn in kiểu chữ in thùng carton trên mặt thùng, đếm lên đúng cách viết («1.250», «4,8»,
+  «2 ngày»); một mẩu băng keo mang chữ đề; nửa dưới mặt thùng bị rọc một đường thẳng – qua ô khoét (mép cắt lộ lớp sóng) thấy
+  ảnh / clip bên trong. Số chỉ lấy từ đề bài. Ảnh: 1.
+  Biến: kicker, value (vd «1.250», «4,8», «2 ngày»), label, disclose
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề trên mẩu băng keo","default":""},
+  {"id":"value","type":"string","label":"Con số (từ đề bài)","default":""},
+  {"id":"label","type":"string","label":"Dòng giải nghĩa (| xuống dòng, *nhấn*)","default":""},
+  {"id":"disclose","type":"string","label":"Nhãn tiếp thị liên kết (trống = ẩn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .so-num { position: absolute; left: 76px; font-size: 400px; color: var(--ck-ink); z-index: 5; }
+      .so-label { position: absolute; left: 90px; width: 750px; font-size: 84px; color: var(--ck-ink); z-index: 5; }
+      .so-win { position: absolute; left: 0; width: 1080px; bottom: 0; overflow: hidden; z-index: 2; }
+      .so-win .ck-photo { inset: 0; }
+      .so-win::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 36px 40px rgba(20, 10, 0, .45); }
+      .so-cut { left: 0; width: 1080px; z-index: 4; }
+      .so-lip { position: absolute; left: 0; width: 1080px; height: 30px; z-index: 3; background: linear-gradient(180deg, rgba(40, 20, 0, .35), rgba(40, 20, 0, 0)); }
+    </style>
+    <div class="ck-stage dh-card">
+      <div class="so-win"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="so-lip"></div>
+      <div class="dh-edge so-cut"></div>
+      <div class="dh-num so-num"></div>
+      <div class="dh-t so-label"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), num = s.$(".so-num"), label = s.$(".so-label"), win = s.$(".so-win"), cut = s.$(".so-cut"), lip = s.$(".so-lip");
+        const p = DH.val(s.v.value), ne = s.v.value ? DH.bigNum(num, p) : null;
+        const kick = s.v.kicker ? DH.tape(st, { x: 90, y: 262, w: 360, h: 66, rot: -2, seed: 81, z: 7 }) : null;
+        if (kick) { kick.text.className = "dh-tape-t dh-k"; kick.text.style.cssText = "position:absolute;left:30px;top:13px"; kick.text.textContent = s.v.kicker; }
+        let lines = s.v.label ? CK.text(label, s.v.label, "line") : [];
+        if (s.v.label) lines = DH.wrap(label, lines, 750, 56, 280, 84);
+        DH.ready(s, function () {
+          let fs = 400; num.style.fontSize = fs + "px";
+          if (ne) { while (fs > 140 && num.offsetWidth > 764) { fs *= 0.95; num.style.fontSize = fs + "px"; } }
+          if (kick) DH.resize(kick, Math.min(740, kick.text.offsetWidth + 60), 66);
+          const nt = kick ? 360 : 290; num.style.top = nt + "px";
+          if (s.v.label) DH.fit(label, 750, 56, 280, 84);
+          const lt = nt + (ne ? num.offsetHeight + 30 : 0); label.style.top = lt + "px";
+          const wt = Math.max(1060, Math.min(1240, lt + label.offsetHeight + 60));
+          win.style.top = wt + "px"; cut.style.top = (wt - 13) + "px"; lip.style.top = (wt + 13) + "px";
+        });
+        DH.disclose(s);
+        if (kick) DH.lay(s.tl, kick, s.at(-0.1), { dur: 0.3 });
+        s.tl.fromTo(win, { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "power3.inOut" }, s.at(-0.3));
+        s.tl.fromTo(cut, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.inOut" }, s.at(-0.3));
+        if (ne) { CK.wipe(s.tl, num, s.at(0.0), { dir: "up", dur: 0.4 }); DH.count(s.tl, ne, p, s.at(0.05), Math.min(1.6, Math.max(0.8, s.d * 0.45))); }
+        DH.lines(s.tl, lines, s.at(0.35), { dur: 0.6, stagger: 0.1 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

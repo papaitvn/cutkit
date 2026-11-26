@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  toan-khung (Tiệm tóc) – ẢNH PHỦ KHUNG + NHÃN KEM CẠO RÂU: ảnh / clip phủ kín khung; một nhãn men kem kiểu hộp kem cạo râu
+  ngày xưa (viền xanh đôi, dải sọc cột đèn trôi chéo ở đầu nhãn) đập vào nửa dưới, tiêu đề xanh cỡ lớn trên nhãn.
+  Ảnh: 1. Biến: kicker, title, sub
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tk-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(6, 12, 26, .25) 0%, rgba(6, 12, 26, 0) 25%, rgba(6, 12, 26, 0) 40%, rgba(6, 12, 26, .55) 75%, rgba(6, 12, 26, .35) 100%); }
+      .tk-lab { left: 54px; width: 972px; padding: 96px 70px 50px; }
+      .tk-band { position: absolute; left: 23px; right: 23px; top: 23px; height: 50px; overflow: hidden; border-radius: 0; }
+      .tk-band i { position: absolute; left: -200px; right: -200px; top: 0; bottom: 0; display: block; }
+      .tk-k { position: relative; font-size: 34px; color: var(--tt-blue); margin-bottom: 14px; }
+      .tk-title { position: relative; font-size: 196px; color: var(--tt-ink); }
+      .tk-sub { position: relative; font-size: 44px; color: var(--tt-ink); margin-top: 18px; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="tk-shade"></div>
+      <div class="tt-enamel tk-lab">
+        <div class="tk-band"><i class="tt-stripes"></i></div>
+        <div class="tt-lab tk-k"></div>
+        <div class="tt-d tt-on-light tk-title"></div>
+        <div class="tt-b tk-sub"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const lab = s.$(".tk-lab"), title = s.$(".tk-title"), k = s.$(".tk-k"), sub = s.$(".tk-sub");
+        TT.say(s, title, s.v.title, { w: 830, min: 150, h: 520, start: 196, floor: 80 }, function (u) { TT.lines(s.tl, u, s.at(0.25), { from: "left", dur: 0.5, stagger: 0.1 }); });
+        const ku = s.v.kicker ? CK.text(k, s.v.kicker, "line") : []; if (!s.v.kicker) k.style.display = "none";
+        const su = s.v.sub ? CK.text(sub, s.v.sub, "line") : []; if (!s.v.sub) sub.style.display = "none";
+        TT.ready(s, function () {
+          TT.relayout(s, title); if (s.v.sub) TT.fit(sub, 830, 30, 110, 44);
+          lab.style.top = Math.max(300, 1150 - lab.offsetHeight) + "px";
+        });
+        s.tl.fromTo(s.$(".tk-band i"), { x: 0 }, { x: -104 * 2.6, duration: s.D, ease: "none" }, 0);
+        s.tl.fromTo(lab, { scale: 1.12, opacity: 0, transformOrigin: "50% 60%" }, { scale: 1, opacity: 1, duration: 0.34, ease: "expo.in" }, s.at(-0.15));
+        s.tl.fromTo(lab, { y: 0 }, { y: -6, duration: 0.12, ease: "power2.out" }, s.at(0.19));
+        s.tl.fromTo(lab, { y: -6 }, { y: 0, duration: 0.2, ease: "power2.in", immediateRender: false }, s.at(0.31));
+        if (ku.length) TT.lines(s.tl, ku, s.at(0.2), { from: "left", dur: 0.4 });
+        
+        if (su.length) TT.lines(s.tl, su, s.at(0.6), { from: "left", dur: 0.45 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

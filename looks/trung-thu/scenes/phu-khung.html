@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  phu-khung (Trung thu) – ẢNH PHỦ KHUNG DƯỚI TRĂNG: ảnh tràn khung, trời đêm chàm phủ dần từ mép trên, một vầng trăng nhỏ treo
+  góc phải trên, chữ đề + tiêu đề Yeseva góc trái trên (nền đỡ mềm), dải hoạ tiết hộp bánh chạy ngang chân khung.
+  Ảnh: 1 (cả khung 1080×1920, dọc – chủ thể ở giữa / dưới). Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .pk-top { position: absolute; left: 0; right: 0; top: 0; height: 1000px; pointer-events: none;
+        background: linear-gradient(to bottom, rgba(17, 20, 58, .95) 0%, rgba(22, 25, 66, .90) 42%, rgba(27, 31, 75, .55) 70%, rgba(27, 31, 75, 0) 100%); }
+      .pk-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; pointer-events: none;
+        background: linear-gradient(to top, rgba(17, 20, 58, .92) 0%, rgba(17, 20, 58, .70) 40%, rgba(17, 20, 58, 0) 100%); }
+      .pk-moonhalo { left: 620px; top: 20px; width: 520px; height: 520px; }
+      .pk-moon { left: 760px; top: 160px; width: 240px; height: 240px; }
+      /* khối chàm đặc sau chữ (chữ luôn ≥ 4,5:1 dù ảnh sáng tới đâu) */
+      .pk-box { position: absolute; left: 50px; top: 180px; width: 742px; padding: 38px 46px 44px; background: #161a48; border-left: 10px solid var(--ck-accent);
+        box-shadow: 0 24px 60px rgba(5, 6, 25, .45); }
+      .pk-k { margin-bottom: 24px; }
+      .pk-title { font-size: 120px; }
+      .pk-band { top: 1770px; height: 150px; }
+    </style>
+    <div class="ck-stage tt-sky">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="pk-top" data-layout-ignore></div>
+      <div class="pk-bot" data-layout-ignore></div>
+      <div class="tt-halo pk-moonhalo" data-layout-ignore></div>
+      <div class="tt-moon pk-moon" data-layout-ignore></div>
+      <div class="pk-box tt-on-photo">
+        <div class="tt-k pk-k tt-soft" data-t="kicker"></div>
+        <div class="tt-t tt-soft pk-title"></div>
+      </div>
+      <div class="tt-band pk-band" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".pk-title"); let lines = CK.text(title, s.v.title, "line");
+        lines = TT.wrap(title, lines, 640, 72, 420, 0, 100);
+        TT.ready(s, function () { TT.fit(title, 640, 72, 420); });
+        TT.rise(s.tl, s.$$(".pk-moon, .pk-moonhalo"), s.at(-0.3), { from: 160, s0: 0.86, dur: 1.4 });
+        s.tl.fromTo(s.$$(".pk-moon, .pk-moonhalo"), { x: 0 }, { x: -40, duration: s.D, ease: "sine.inOut" }, 0);
+        CK.wipe(s.tl, s.$(".pk-box"), s.at(-0.2), { dir: "right", dur: 0.6 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".pk-k"), s.at(0.05), { dir: "right", dur: 0.6 });
+        CK.rise(s.tl, lines, s.at(0.15), { dur: 0.95, stagger: 0.14 });
+        s.tl.fromTo(s.$(".pk-band"), { backgroundPosition: "0px 0px" }, { backgroundPosition: "-150px 0px", duration: s.D, ease: "none" }, 0);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

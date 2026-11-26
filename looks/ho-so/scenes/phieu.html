@@ -1,0 +1,103 @@
+<!doctype html>
+<!--
+  phieu (Hồ sơ) – PHIẾU ĐƯỢC ĐIỀN RỒI ĐÓNG DẤU: một tờ phiếu in sẵn phủ gần kín khung, đè lên một ảnh ngang ở đáy khung. Tên phiếu
+  in đậm, rồi 2–4 ô: nhãn in (chữ in hoa xám) và nội dung được VIẾT TAY bằng bút xanh trên đường kẻ, từng ô đúng lúc được nói (at);
+  cuối cùng con dấu chữ nhật «ĐÃ NHẬN» (dấu nhận văn thư – không phải con dấu của cơ quan nhà nước) ấn xuống góc phải, có ngày nếu có.
+  Ít ô thì ô cao và chữ to hơn. Dùng cho thông tin một bộ hồ sơ / dịch vụ (loại việc, thời gian, cần mang gì), hoặc «đã tiếp nhận».
+  Biến: form (tên phiếu), items («Nhãn: nội dung» nối bằng |), at, stamp (chữ trên dấu, mặc định ĐÃ NHẬN), date (ngày trên dấu,
+  để trống thì dấu không có dòng ngày). Ảnh: 1 (ngang, đáy khung).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"form","type":"string","label":"Tên phiếu","default":""},
+  {"id":"items","type":"string","label":"Các ô (Nhãn: nội dung | …)","default":""},
+  {"id":"at","type":"string","label":"Giây viết từng ô (a;b;c)","default":""},
+  {"id":"stamp","type":"string","label":"Chữ trên con dấu","default":"ĐÃ NHẬN"},
+  {"id":"date","type":"string","label":"Ngày trên con dấu","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .pf-ph { position: absolute; left: 0; right: 0; top: 1150px; bottom: 0; }
+      .pf-tilt { position: absolute; left: 34px; top: -30px; width: 1012px; height: 1440px; transform: rotate(.7deg); transform-origin: 50% 0; }
+      .pf-sh { position: absolute; inset: 0; }
+      .pf-sheet { position: absolute; inset: 0; }
+      .pf-hd { position: absolute; left: 72px; right: 72px; top: 196px; }
+      .pf-form { font-size: 84px; width: 868px; }
+      .pf-bar { position: absolute; left: 72px; right: 72px; height: 7px; background: #4a4f57; }
+      .pf-bar2 { position: absolute; left: 72px; right: 72px; height: 2px; background: #4a4f57; }
+      .pf-row { position: absolute; left: 72px; width: 868px; }
+      .pf-lab { position: absolute; left: 0; top: 0; }
+      .pf-val { position: absolute; left: 6px; }
+      .pf-line { left: 0; right: 0; }
+    </style>
+    <div class="ck-stage hs-desk">
+      <div class="ck-photo pf-ph" data-slot="0"></div>
+      <div class="pf-tilt"><div class="pf-sh">
+        <div class="hs-sheet pf-sheet">
+          <div class="pf-hd"><div class="hs-t pf-form"></div></div>
+          <div class="pf-bar"></div><div class="pf-bar2"></div>
+        </div>
+      </div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const sheet = s.$(".pf-sheet"), form = s.$(".pf-form"), bar = s.$(".pf-bar"), bar2 = s.$(".pf-bar2");
+        const items = HS.list(s.v.items).slice(0, 4).map(function (x, i) {
+          const k = x.indexOf(":"); return k > 0 ? { lab: x.slice(0, k).trim(), val: x.slice(k + 1).trim() } : { lab: "Mục " + (i + 1), val: x };
+        });
+        const n = items.length;
+        if (!s.v.form) form.style.display = "none";
+        const rowsHost = HS.div(sheet, "position:absolute;inset:0"), stampHost = HS.div(sheet, "position:absolute;inset:0");
+        /* tờ phiếu được đặt xuống */
+        s.tl.fromTo(s.$(".pf-sh"), { y: 140, rotation: 1.2 }, { y: 0, rotation: 0, duration: 1.1, ease: "power3.out" }, s.at(-0.45));
+        CK.grow(s.tl, [bar, bar2], s.at(0), { dur: 0.7 });
+        HS.build(s, function () {
+          rowsHost.textContent = ""; stampHost.textContent = "";
+          let fU = [];
+          if (s.v.form) fU = HS.flow(form, s.v.form, 868, 200, 84, 56);
+          const top = s.v.form ? 196 + form.offsetHeight + 30 : 210;
+          bar.style.top = top + "px"; bar2.style.top = (top + 16) + "px";
+          const y0 = top + 50, room = 1030 - y0, rh = n ? Math.min(330, room / n) : 0;
+          const vs = Math.min(100, rh * 0.4);
+          const rows = items.map(function (it, i) {
+            const r = HS.div(rowsHost, "top:" + (y0 + i * rh) + "px;height:" + rh + "px", "pf-row");
+            const lab = HS.div(r, "font-size:" + Math.max(30, Math.min(38, rh * 0.14)) + "px", "hs-lab pf-lab"); lab.textContent = it.lab;
+            const val = HS.div(r, "font-size:" + vs + "px", "hs-hand pf-val");
+            const vu = CK.text(val, it.val, "line");
+            const ln = HS.div(r, "top:" + (rh - 34) + "px", "hs-line pf-line");
+            HS.shrink(lab, 860, 28);
+            HS.fit(val, 850, 44, 0, vs);
+            const vh = val.offsetHeight || vs * 1.5;
+            val.style.top = (rh - 34 - vh * 0.8) + "px";
+            return { lab: lab, val: val, vu: vu, ln: ln };
+          });
+          let tt = s.at(0.05);
+          if (fU.length) tt = CK.rise(s.tl, fU, tt, { dur: 0.75, stagger: 0.1 }) - 0.35;
+          const at = HS.times(s.v.at, n, tt - s.pre, 0.55);
+          let last = tt;
+          rows.forEach(function (o, i) {
+            const a = s.at(at[i]);
+            CK.fade(s.tl, o.lab, a - 0.15, { dur: 0.35 });
+            last = HS.write(s.tl, o.vu, a, { dur: Math.max(0.45, Math.min(0.9, (o.val.offsetWidth || 400) / 800)) });
+          });
+          /* con dấu: góc phải dưới của vùng ô, đè lên ô cuối */
+          /* ô xác nhận ở chân phiếu: nhãn in bên trái, con dấu ấn vào bên phải */
+          if (n) { const cl = HS.div(stampHost, "left:72px;top:1080px", "hs-lab"); cl.style.position = "absolute"; cl.textContent = "Xác nhận"; CK.fade(s.tl, cl, last - 0.2, { dur: 0.4 }); }
+          if (n) HS.stamp(s, stampHost, { x: 640, y: 1200, w: 470, h: s.v.date ? 236 : 176, rot: -8,
+            text: s.v.stamp || "ĐÃ NHẬN", date: s.v.date, t: last + 0.15 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

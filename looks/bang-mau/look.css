@@ -1,0 +1,113 @@
+/* Phong cách «Bảng mẫu» – nội thất, hoàn thiện, sơn, sàn, rèm, đồ trang trí. Bảng mẫu của người thiết kế: mẫu vật liệu THẬT
+   (gỗ sồi, óc chó, sàn xương cá, nhung gân, lanh, bouclé, travertine, terrazzo, vữa trát) có độ dày, bóng đổ và ánh sáng từ góc
+   trên trái; thẻ màu sơn có tên; ảnh căn phòng lớn cạnh ba mẫu của nó. MỘT màu nhấn: ô liu #7d8f5a (mảng sơn, vải nhung gân,
+   gạch chân từ nhấn). Chữ ô liu trên nền sáng dùng sắc đậm #4e5a34 (cùng màu, đủ tương phản); trên nền tối dùng #cfdab0. */
+@font-face { font-family: "BM Sans"; font-style: normal; font-weight: 100 900; src: url("fonts/LeagueSpartan-VF.ttf"); }
+@font-face { font-family: "BM Serif"; font-style: normal; font-weight: 300; src: url("fonts/Spectral-Light.ttf"); }
+@font-face { font-family: "BM Serif"; font-style: italic; font-weight: 300; src: url("fonts/Spectral-LightItalic.ttf"); }
+@font-face { font-family: "BM Serif"; font-style: normal; font-weight: 400; src: url("fonts/Spectral-Regular.ttf"); }
+@font-face { font-family: "BM Serif"; font-style: italic; font-weight: 400; src: url("fonts/Spectral-Italic.ttf"); }
+@font-face { font-family: "BM Serif"; font-style: normal; font-weight: 500; src: url("fonts/Spectral-Medium.ttf"); }
+@font-face { font-family: "BM Serif"; font-style: italic; font-weight: 500; src: url("fonts/Spectral-MediumItalic.ttf"); }
+
+:root {
+  --ck-bg: #eee9e0;
+  --ck-ink: #23241e;
+  --bm-plaster: #eee9e0;
+  --bm-paper: #f8f5ef;
+  --bm-ink: #23241e;          /* mực chính – 14:1 trên vữa trắng */
+  --bm-ink2: #55564c;         /* chữ phụ – 6,4:1 trên vữa trắng */
+  --bm-olive: #7d8f5a;        /* MÀU NHẤN DUY NHẤT */
+  --bm-olive-deep: #4e5a34;   /* cùng màu ô liu, sắc đậm cho CHỮ trên nền sáng – 6,1:1 */
+  --bm-olive-light: #cfdab0;  /* cùng màu ô liu, sắc nhạt cho chữ trên gỗ tối / ảnh – 9:1 trên óc chó */
+  --ck-accent: #7d8f5a;
+  --ck-accent-light: #cfdab0;
+  --ck-muted: #55564c;
+  --ck-font-display: "BM Sans", sans-serif;
+  --ck-font-body: "BM Sans", sans-serif;
+  --ck-cap-font: "BM Sans", sans-serif;
+  --ck-cap-weight: 500;
+  --ck-cap-size: 56px;
+  --ck-cap-track: 0;
+  --ck-cap-on-photo: #fbf9f4;
+  --ck-cap-on-paper: #23241e;
+  --ck-cap-key: #d6e0b8;
+  --ck-cap-key-dark: #4e5a34;
+  --ck-kw-bg: #f8f5ef;
+  --ck-kw-ink: #23241e;
+  --ck-kw-weight: 600;
+  --ck-kw-size: 88px;
+}
+.ck-kw-t { box-shadow: 0 2px 3px rgba(0, 0, 0, .25), 0 18px 36px rgba(30, 24, 16, .32); border-bottom: 10px solid var(--bm-olive); }
+.ck-plate { background: #f8f5ef; color: #23241e; border-left: 14px solid #7d8f5a; box-shadow: 0 18px 36px rgba(30, 24, 16, .3); }
+.ck-plate-name { font-weight: 600; }
+.ck-plate-role { font-family: "BM Serif", serif; font-style: italic; font-weight: 400; }
+
+/* ---------- chất liệu: vân thật + ánh sáng từ góc trên trái + bóng tối ở góc dưới ---------- */
+.bm-full { position: absolute; inset: 0; }
+.bm-m { background-size: 100% 100%, 100% 100%, 760px 760px; }
+.bm-plaster { background:
+    radial-gradient(120% 70% at 18% 4%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(140% 90% at 85% 108%, rgba(80, 70, 50, .16), rgba(0, 0, 0, 0) 70%),
+    url("img/plaster.jpg") 0 0 / 900px 900px, #eee9e0; color: var(--bm-ink); }
+.bm-oak { background:
+    radial-gradient(110% 70% at 20% 0%, rgba(255, 236, 200, .32), rgba(255, 255, 255, 0) 62%),
+    radial-gradient(130% 90% at 85% 110%, rgba(40, 20, 0, .34), rgba(0, 0, 0, 0) 72%),
+    url("img/oak.jpg") 0 0 / 820px 820px, #b8884f; }
+.bm-walnut { background:
+    radial-gradient(100% 60% at 24% 0%, rgba(255, 220, 170, .16), rgba(255, 255, 255, 0) 64%),
+    radial-gradient(130% 90% at 80% 110%, rgba(0, 0, 0, .45), rgba(0, 0, 0, 0) 72%),
+    url("img/walnut.jpg") 0 0 / 900px 900px, #4a3426; color: #f4f0e6; }
+.bm-parquet { background:
+    radial-gradient(110% 70% at 20% 0%, rgba(255, 230, 190, .26), rgba(255, 255, 255, 0) 62%),
+    radial-gradient(130% 90% at 85% 110%, rgba(30, 14, 0, .42), rgba(0, 0, 0, 0) 72%),
+    url("img/parquet.jpg") 0 0 / 760px 760px, #8a5a33; }
+.bm-cord { background: linear-gradient(150deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, .26)), url("img/cord.jpg") 0 0 / 640px 640px, #7d8f5a; }
+.bm-linen { background: linear-gradient(150deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 45%, rgba(60, 40, 10, .14)), url("img/linen.jpg") 0 0 / 560px 560px, #d6caB6; }
+.bm-boucle { background: linear-gradient(150deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 45%, rgba(60, 40, 10, .14)), url("img/boucle.jpg") 0 0 / 420px 420px, #e8e0d2; }
+.bm-travertine { background: linear-gradient(150deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 45%, rgba(60, 40, 10, .16)), url("img/travertine.jpg") -40px -40px / 1100px 1100px, #d8c9a8; }
+.bm-terrazzo { background: linear-gradient(150deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 45%, rgba(40, 30, 10, .14)), url("img/terrazzo.jpg") 0 0 / 700px 700px, #e2dcd1; }
+.bm-jute { background: linear-gradient(150deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 45%, rgba(40, 20, 0, .2)), url("img/jute.jpg") 0 0 / 520px 520px, #b0946c; }
+.bm-oaksw { background: linear-gradient(150deg, rgba(255, 240, 210, .22), rgba(255, 255, 255, 0) 45%, rgba(40, 20, 0, .2)), url("img/oak.jpg") 0 0 / 700px 700px, #b8884f; }
+.bm-walnutsw { background: linear-gradient(150deg, rgba(255, 220, 180, .18), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, .25)), url("img/walnut.jpg") 0 0 / 700px 700px, #4a3426; }
+.bm-parquetsw { background: linear-gradient(150deg, rgba(255, 240, 210, .2), rgba(255, 255, 255, 0) 45%, rgba(30, 14, 0, .25)), url("img/parquet.jpg") 0 0 / 600px 600px, #8a5a33; }
+.bm-plastersw { background: linear-gradient(150deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 45%, rgba(60, 50, 30, .14)), url("img/plaster.jpg") 0 0 / 700px 700px, #eee9e0; }
+/* sơn: màu (biến --c) lăn trên vữa – vân vữa nhân lên màu sơn + ánh sáng */
+.bm-paint { background:
+    linear-gradient(150deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0) 42%, rgba(0, 0, 0, .14)),
+    url("img/roll.jpg") 0 0 / 640px 640px, var(--c, #7d8f5a);
+  background-blend-mode: normal, multiply, normal; }
+
+/* một mẫu vật: có độ dày (mép dưới tối, mép trên sáng) và bóng đổ hai lớp */
+.bm-sw { position: absolute; overflow: hidden;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .38), inset 0 -6px 0 rgba(0, 0, 0, .16), inset -3px 0 0 rgba(0, 0, 0, .08),
+    0 2px 3px rgba(20, 14, 6, .28), 0 22px 44px -6px rgba(30, 22, 10, .34); }
+.bm-sw.bm-thick { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .38), inset 0 -14px 0 rgba(0, 0, 0, .22), inset -4px 0 0 rgba(0, 0, 0, .1),
+    0 3px 4px rgba(20, 14, 6, .3), 0 28px 50px -6px rgba(30, 22, 10, .38); }
+/* tờ in / tấm bìa giấy: giấy trắng ấm có vân rất nhẹ */
+.bm-sheet { background:
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 60%),
+    url("img/plaster.jpg") 0 0 / 1200px 1200px, #f8f5ef; background-blend-mode: normal, soft-light, normal; color: var(--bm-ink);
+  box-shadow: 0 2px 3px rgba(20, 14, 6, .22), 0 26px 54px -8px rgba(30, 22, 10, .34); }
+/* ảnh in viền trắng */
+.bm-print { position: absolute; background: #faf8f3; padding: 18px;
+  box-shadow: 0 2px 3px rgba(20, 14, 6, .3), 0 30px 60px -8px rgba(20, 14, 6, .42); }
+.bm-print > .ck-photo { position: absolute; inset: 18px; }
+
+/* ---------- chữ ---------- */
+.bm-k { font-family: "BM Sans", sans-serif; font-weight: 500; font-size: 36px; line-height: 1.1; letter-spacing: .16em; text-transform: uppercase; color: var(--bm-ink2); white-space: nowrap; }
+.bm-t { font-family: "BM Sans", sans-serif; font-weight: 600; line-height: 1.0; letter-spacing: -.012em; color: var(--bm-ink); }
+.bm-t .ck-m-line { margin-bottom: -.32em; }
+.bm-t .ck-m-line:last-child { margin-bottom: -.24em; }
+.bm-t .ck-em, .bm-t.ck-em { font-family: "BM Serif", serif; font-style: italic; font-weight: 400; letter-spacing: 0;
+  background: linear-gradient(to top, transparent .06em, var(--bm-olive) .06em, var(--bm-olive) .2em, transparent .2em) no-repeat 0 100% / 100% 100%; }
+.bm-on-dark .bm-t, .bm-t.bm-light { color: #f6f2ea; }
+.bm-on-dark .bm-t .ck-em, .bm-t.bm-light .ck-em { color: var(--bm-olive-light); background: none; }
+.bm-name { font-family: "BM Serif", serif; font-style: italic; font-weight: 400; line-height: 1.1; color: var(--bm-ink); white-space: nowrap; }
+.bm-body { font-family: "BM Sans", sans-serif; font-weight: 400; font-size: 44px; line-height: 1.22; color: var(--bm-ink2); }
+.bm-code { font-family: "BM Sans", sans-serif; font-weight: 500; font-size: 32px; letter-spacing: .12em; text-transform: uppercase; color: var(--bm-ink2); white-space: nowrap; }
+/* nhãn giấy dán trên mẫu vật / ảnh */
+.bm-tag { position: absolute; background: #f8f5ef; padding: 12px 22px 14px; box-shadow: 0 2px 3px rgba(0, 0, 0, .2), 0 10px 22px rgba(20, 14, 6, .22); white-space: nowrap; }
+.bm-tag .bm-name { font-size: 44px; }
+.bm-shade-b { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; pointer-events: none;
+  background: linear-gradient(to top, rgba(18, 14, 8, .72) 0%, rgba(18, 14, 8, .42) 45%, rgba(18, 14, 8, 0) 100%); }

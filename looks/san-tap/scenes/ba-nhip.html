@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  ba-nhip (Sân tập) – BA NHỊP CHIẾM KHUNG: cả khung màu volt, chữ đen in hoa. MỖI DÒNG tự giãn cỡ để rộng đúng bằng bề ngang an
+  toàn (áp phích căn đều hai mép – dòng ngắn thì chữ rất to), mỗi dòng đập vào đúng một nhịp (at). Dòng viết trọn trong *…* là
+  dòng chốt: băng đen chạy hết bề ngang, chữ volt, đập vào kèm một lần chớp + rung. Đáy khung: nửa vòng tròn giữa sân vẽ nét đen.
+  Dùng cho câu bước ngoặt / câu chốt – tối đa 2 lần mỗi phim. Ảnh: 0. Biến: kicker, lines ("dòng 1|dòng 2|*dòng chốt*", 1–4 dòng), at, calm
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Thẻ chữ đề (ngắn)","default":""},
+  {"id":"lines","type":"string","label":"Các dòng (| xuống dòng; cả dòng trong *…* = dòng chốt)","default":""},
+  {"id":"at","type":"string","label":"Giây từng dòng đập vào (a;b;c)","default":""},
+  {"id":"calm","type":"string","label":"Giọng êm (1 = không đập, không chớp)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bn-stage { background: var(--ck-accent); --ck-accent-light: #0a0b0b; }
+      .bn-k { position: absolute; left: 90px; top: 186px; }
+      .bn-box { position: absolute; left: 90px; top: 240px; width: 900px; }
+      .bn-line { position: relative; z-index: 0; height: .985em; font-size: 300px; }
+      .bn-bar { position: absolute; left: -90px; right: -90px; top: -.19em; bottom: -.03em; background: var(--ck-black); z-index: -1; display: none; }
+      .bn-inv { margin: .24em 0 .1em; } .bn-inv .bn-bar { display: block; }
+      .bn-t { display: flow-root; font-size: 1em; line-height: 1; color: var(--ck-on-accent); white-space: nowrap; }
+      .bn-t .ck-em { color: var(--ck-on-accent); }
+      .bn-inv .bn-t, .bn-inv .bn-t .ck-em { color: var(--ck-accent); }
+      .bn-court { left: 0; top: 1340px; width: 1080px; height: 580px; }
+      .bn-court * { stroke-width: 16; }
+      .bn-dot { fill: var(--ck-black) !important; stroke: none !important; }
+    </style>
+    <div class="ck-stage bn-stage">
+      <svg class="st-court st-court-k bn-court" viewBox="0 0 1080 580" data-layout-ignore>
+        <circle class="bn-c" cx="540" cy="580" r="330" pathLength="1" transform="rotate(180 540 580)" />
+        <line class="bn-c" x1="0" y1="572" x2="1080" y2="572" pathLength="1" />
+        <circle class="bn-dot" cx="540" cy="560" r="20" />
+      </svg>
+      <div class="st-tab st-tab-k bn-k" data-t="kicker"></div>
+      <div class="bn-box"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const K = ST.kit(s), v = s.v, box = s.$(".bn-box");
+        const raw = String(v.lines || "").split("|").map((x) => x.trim()).filter(Boolean).slice(0, 4), n = raw.length;
+        const rows = raw.map(function (ln) {
+          const inv = /^\*[^*]+\*$/.test(ln), w = document.createElement("div"); w.className = "bn-line" + (inv ? " bn-inv" : "");
+          const bar = document.createElement("div"); bar.className = "bn-bar"; bar.setAttribute("data-layout-ignore", "");
+          const t = document.createElement("div"); t.className = "st-t bn-t"; w.appendChild(bar); w.appendChild(t); box.appendChild(w);
+          const u = CK.text(t, inv ? ln.replace(/\*/g, "") : ln, "line"); K.open(t);
+          return { w: w, t: t, u: u, bar: bar, inv: inv };
+        });
+        const top0 = v.kicker ? 300 : 210, room = 1300 - top0;
+        ST.ready(s, function () {
+          if (!box.getClientRects().length || !rows.length) return;
+          ST.tab(s.$(".bn-k"), 900);
+          let total = 0;
+          const fs = rows.map(function (r) { r.w.style.fontSize = "100px"; const wd = r.u[0].offsetWidth || 1, f = Math.max(96, Math.min(n === 1 ? 520 : 440, 100 * 900 / wd)); total += f * (0.985 + (r.inv ? 0.34 : 0)); return f; });
+          const k = total > room ? room / total : 1; total *= k;
+          rows.forEach(function (r, i) { r.w.style.fontSize = Math.max(90, fs[i] * k) + "px"; });
+          box.style.top = Math.round(top0 + (room - total) * 0.42) + "px";
+        });
+        CK.draw(s.tl, s.$$(".bn-c"), s.at(-0.1), { dur: K.calm ? 1.6 : 0.9, ease: "power2.inOut", stagger: 0.2 });
+        CK.drift(s.tl, s.$(".bn-court"), s.D, { y0: 14, y: -14 });
+        if (v.kicker) K.slam(s.$(".bn-k"), s.at(0.05), { from: 1.25, dur: 0.12, origin: "0% 50%" });
+        const at = ST.times(v.at, n, 0.12, Math.min(0.6, Math.max(0.3, (s.d - 1.2) / Math.max(1, n))));
+        let hit = -1; rows.forEach(function (r, i) { if (r.inv) hit = i; }); if (hit < 0) hit = n - 1;
+        rows.forEach(function (r, i) {
+          const t = s.at(at[i]);
+          if (r.inv) K.line(r.bar, t - 0.08, { dur: 0.16, origin: i % 2 ? "100% 50%" : "0% 50%" });
+          const t1 = K.slam(r.u, t, { from: 1.7, dur: 0.15 });
+          if (i === hit) { K.flash(t1, 0.75); K.shake(box, t1, 18); }
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

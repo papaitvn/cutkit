@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  hop-ngang (Trung thu) – ẢNH NGANG THẤY TRỌN TRONG HỘP BÁNH: ảnh ngang 3:2 thấy trọn, đặt trong lòng một chiếc hộp bánh có viền
+  hoạ tiết cam (hoa khuôn bánh); tiêu đề trên trời đêm phía trên; dưới hộp là chỗ phụ đề trên nền chàm, rồi hai tầng dải hoạ tiết
+  và một vầng trăng thấp lấp ló ở chân khung.
+  Ảnh: 1 (930×620, ngang 3:2 – thấy TRỌN). Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .hn-moon { left: 140px; top: 1500px; width: 800px; height: 800px; }
+      .hn-band { top: 1640px; height: 300px; }
+      .hn-box { position: absolute; left: 40px; top: 500px; width: 1000px; height: 690px; border: 6px solid var(--ck-moon);
+        box-shadow: 0 30px 80px rgba(5, 6, 25, .7), 0 0 0 14px rgba(242, 140, 40, .25); }
+      .hn-box .tt-band-o { position: absolute; inset: 0; width: auto; height: auto; border: 0; background-repeat: repeat; background-size: 92px 92px; }
+      .hn-ph { position: absolute; left: 29px; top: 29px; width: 930px; height: 620px; border: 4px solid var(--ck-moon); overflow: hidden; }
+      .hn-ph .ck-photo { inset: 0; }
+      .hn-head { position: absolute; left: 96px; top: 176px; width: 888px; height: 294px; display: flex; flex-direction: column; justify-content: flex-end; }
+      .hn-k { margin-bottom: 18px; }
+      .hn-title { font-size: 112px; }
+    </style>
+    <div class="ck-stage tt-sky">
+      <div class="tt-moon hn-moon" data-layout-ignore></div>
+      <div class="tt-band tt-band-tall hn-band" data-layout-ignore></div>
+      <div class="hn-box">
+        <div class="tt-band-o" data-layout-ignore></div>
+        <div class="hn-ph"><div class="ck-photo" data-slot="0"></div></div>
+      </div>
+      <div class="hn-head">
+        <div class="tt-k hn-k" data-t="kicker"></div>
+        <div class="tt-t hn-title"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".hn-title"); let lines = CK.text(title, s.v.title, "line");
+        lines = TT.wrap(title, lines, 888, 72, 230);
+        TT.ready(s, function () { TT.fit(title, 888, 72, 230); });
+        CK.wipe(s.tl, s.$(".hn-ph"), s.at(-0.3), { dir: "center-x", dur: 0.9 });
+        TT.rise(s.tl, s.$(".hn-moon"), s.at(-0.3), { from: 160, s0: 0.95, dur: 1.6 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".hn-k"), s.at(0.1), { dir: "right", dur: 0.6 });
+        CK.rise(s.tl, lines, s.at(0.2), { dur: 0.95, stagger: 0.14 });
+        s.tl.fromTo(s.$(".hn-band"), { backgroundPosition: "0px 0px" }, { backgroundPosition: "150px 0px", duration: s.D, ease: "none" }, 0);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

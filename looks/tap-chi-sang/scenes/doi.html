@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  doi (Tạp chí sang) – TRANG ĐÔI: giấy ngà, hai tấm ảnh ngang xếp lệch (trên lệch trái, dưới lệch phải), mỗi tấm một nhãn in
+  hoa nhỏ trên thẻ giấy; hai tấm lần lượt mở ra. Hai ý đi cùng nhau trong một câu («phòng khách liền bếp»).
+  Ảnh: 2. Biến: a, b (nhãn từng ảnh – ngắn), kicker
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề trên cùng","default":""},
+  {"id":"a","type":"string","label":"Nhãn ảnh trên","default":"Phòng khách"},
+  {"id":"b","type":"string","label":"Nhãn ảnh dưới","default":"Bếp"},
+  {"id":"gap","type":"number","label":"Giây tới lúc ảnh dưới sáng lên (lúc lời nói ý thứ hai)","default":1.4},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .doi-k { position: absolute; left: 90px; top: 236px; }
+      .doi-kr { position: absolute; left: 90px; top: 290px; width: 900px; }
+      .doi-p { position: absolute; width: 920px; height: 540px; overflow: hidden; }
+      .doi-p .ck-photo { inset: 0; }
+      .doi-pa { left: 0; top: 322px; } .doi-pb { left: 160px; top: 892px; height: 600px; }
+      .doi-tag { position: absolute; background: var(--ck-paper); padding: 17px 32px 16px; }
+      .doi-ta { left: 60px; top: 806px; } .doi-tb { right: 60px; top: 868px; }
+      .doi-tag .tc-kicker { font-size: 30px; letter-spacing: .26em; color: var(--ck-coal); }
+      .doi-v { position: absolute; left: 80px; top: 892px; width: 2px; height: 600px; background: var(--ck-accent); }
+      .doi-sh { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(to top, rgba(0,0,0,.66), rgba(0,0,0,0)); }
+      .doi-veil { position: absolute; inset: 0; background: rgba(21, 23, 27, .62); }
+      .doi-foot { position: absolute; left: 0; right: 0; top: 1492px; height: 428px; }
+      .doi-foot .tc-diamond { position: absolute; left: 531px; top: 150px; }
+    </style>
+    <div class="ck-stage tc-paper">
+      <div class="tc-kicker doi-k" data-t="kicker"></div>
+      <div class="tc-rule doi-kr"></div>
+      <div class="doi-p doi-pa tc-plate"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="doi-tag doi-ta"><div class="tc-kicker" data-t="a"></div></div>
+      <div class="doi-v"></div>
+      <div class="doi-p doi-pb tc-plate"><div class="ck-photo" data-slot="1"></div><div class="doi-sh" data-layout-ignore></div><div class="doi-veil" data-layout-ignore></div></div>
+      <div class="doi-tag doi-tb"><div class="tc-kicker" data-t="b"></div></div>
+      <div class="doi-foot" data-layout-ignore><div class="tc-diamond"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const g = Number(s.v.gap) || 1.4;
+        const tb = s.$(".doi-tb");
+        CK.grow(s.tl, s.$(".doi-kr"), s.at(-0.3), { dur: 1.0 });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".doi-k"), s.at(0.1), { dur: 0.7, y: 0 });
+        CK.wipe(s.tl, s.$(".doi-pa"), s.at(-0.35), { dir: "right", dur: 1.1 });
+        CK.wipe(s.tl, s.$(".doi-ta"), s.at(0.5), { dir: "right", dur: 0.6 });
+        /* ảnh dưới có mặt từ đầu nhưng còn «tắt đèn»; tới lúc lời nói ý thứ hai thì sáng lên + nhãn mở ra */
+        CK.grow(s.tl, s.$(".doi-v"), s.at(0), { axis: "y", dur: 0.9, origin: "50% 0%" });
+        /* KHÔNG mở dần ảnh dưới: phụ đề nằm trên ảnh này ngay từ khung đầu của cảnh (kể cả trong lúc chuyển cảnh) – chữ trắng
+           không được nằm trên giấy ngà. Nó chỉ nhích nhẹ về đúng chỗ. */
+        s.tl.fromTo(s.$(".doi-pb"), { x: 46 }, { x: 0, duration: 1.2, ease: "power3.out" }, 0);
+        s.tl.fromTo(s.$(".doi-veil"), { opacity: 1 }, { opacity: 0, duration: 0.9, ease: "power2.inOut" }, s.at(Math.max(1.2, g)));
+        CK.wipe(s.tl, tb, s.at(0.75 + g), { dir: "left", dur: 0.6 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

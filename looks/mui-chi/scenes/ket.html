@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  ket (Mũi chỉ) – KHUNG KẾT: trên bàn vải lanh, một NHÃN DỆT cotton thật lớn (hai đầu gấp) được khâu lên bằng mũi chỉ denim chạy quanh
+  mép (kim dẫn đầu, nằm lại ở cuối); trên nhãn: logo, dòng nhỏ, tiêu đề Faustina lớn, dòng phụ, lời mời trên ruy băng gân denim bản
+  to, liên hệ. Phần dưới nhãn: ba khuy áo khâu chỉ denim (chỉ là hình, không chữ). Logo và liên hệ tự lấy từ thương hiệu.
+  Ảnh: 0. Biến: kicker, title (| xuống dòng, *nhấn*), sub, cta, logo
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"cta","type":"string","label":"Lời mời","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kk-w { left: 60px; top: 160px; width: 960px; height: 1420px; transform-origin: 50% 40%; }
+      .kk-lab { position: absolute; inset: 0; }
+      .kk-fx { position: absolute; inset: 0; pointer-events: none; }
+      .kk-body { position: absolute; left: 80px; right: 80px; top: 50px; height: 1110px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .kk-logo { height: 120px; max-width: 420px; object-fit: contain; margin-bottom: 26px; }
+      .kk-k { font-family: var(--ck-font-body); font-weight: 700; font-size: 36px; letter-spacing: .12em; text-transform: uppercase; color: var(--mc-denim-d); white-space: nowrap; }
+      .kk-t { font-size: 176px; width: 800px; margin-top: 14px; }
+      .kk-sub { margin-top: 26px; max-width: 790px; font-size: 50px; }
+      .kk-ctaw { position: relative; margin-top: 46px; }
+      .kk-cta { font-size: 64px; letter-spacing: .02em; text-transform: none; font-family: var(--ck-font-display); font-weight: 600; padding: 18px 70px 22px; }
+      .kk-ct { margin-top: 28px; font-family: var(--ck-font-body); font-weight: 700; font-size: 42px; color: var(--mc-ink-2); white-space: nowrap; }
+      .kk-btns { position: absolute; left: 0; right: 0; top: 1190px; height: 160px; }
+    </style>
+    <div class="ck-stage mc-linen">
+      <div class="mc-sh kk-w">
+        <div class="mc-lab kk-lab"></div>
+        <div class="kk-fx"></div>
+        <div class="kk-body">
+          <img class="kk-logo" alt="" src="" />
+          <div class="kk-k" data-t="kicker"></div>
+          <div class="mc-t kk-t"></div>
+          <div class="mc-body kk-sub" data-t="sub"></div>
+          <div class="mc-rib-w kk-ctaw"><span class="mc-rib mc-rib-2 kk-cta" data-t="cta"></span></div>
+          <div class="kk-ct"></div>
+        </div>
+        <div class="kk-btns"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = window.CK_BRAND || {}, logo = s.$(".kk-logo");
+        if (s.v.logo) logo.src = s.v.logo; else logo.style.display = "none";
+        const ct = s.$(".kk-ct"), c = B.contact || {}, line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("   ·   ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        if (!s.v.cta) s.$(".kk-ctaw").style.display = "none";
+        const t = s.$(".kk-t");
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        const room = 1080 - (s.v.logo ? 146 : 0) - (s.v.kicker ? 60 : 0) - (s.v.sub ? 150 : 0) - (s.v.cta ? 160 : 0) - (line ? 80 : 0);
+        const mh = Math.max(150, Math.min(600, room));
+        MC.ready(s, function () { if (s.v.title) MC.fit(t, 800, 72, mh, 176); if (s.v.cta) MC.shrink(s.$(".kk-cta"), 760, 34); if (line) MC.shrink(ct, 800, 30); if (s.v.kicker) MC.shrink(s.$(".kk-k"), 800, 28); });
+        if (s.v.title) tU = MC.wrap(t, tU, 800, 72, mh, 176);
+        /* ba khuy áo ở phần dưới nhãn */
+        const bh = s.$(".kk-btns"); [270, 420, 570].forEach(function (x) { MC.button(bh, x, 10, 120); });
+        MC.sew(s, s.$(".kk-fx"), MC.rect(44, 30, 872, 1360, 0), s.at(-0.1), { w: 960, h: 1420, dur: 3.0, dash: [26, 15], width: 6, ease: "power1.inOut" });
+        s.tl.fromTo(s.$(".kk-w"), { y: 70, rotation: 1.5 }, { y: 0, rotation: -0.8, duration: 1.0, ease: "power3.out" }, s.at(-0.35));
+        s.tl.fromTo(bh.children, { scale: 0.6, opacity: 0, rotation: -40 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: "power3.out", stagger: 0.15 }, s.at(0.9));
+        let tt = s.at(0.05);
+        if (s.v.logo) { CK.fade(s.tl, logo, tt, { dur: 0.6 }); tt += 0.2; }
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".kk-k"), tt, { dir: "center-x", dur: 0.6 }); tt += 0.2; }
+        if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 0.9, stagger: 0.13 });
+        if (s.v.sub) CK.fade(s.tl, s.$(".kk-sub"), tt - 0.4, { dur: 0.6 });
+        if (s.v.cta) CK.wipe(s.tl, s.$(".kk-cta"), tt - 0.1, { dir: "right", dur: 0.7 });
+        if (line) CK.fade(s.tl, ct, tt + 0.3, { dur: 0.6 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

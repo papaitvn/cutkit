@@ -1,0 +1,461 @@
+{
+ "id": "tui-tien",
+ "name_vi": "Túi tiền",
+ "tagline_vi": "Tiền sờ được: hũ thuỷ tinh đầy dần từng đồng xu, chồng xu cao lên, phong bì chia lương nằm trên bàn gỗ, hoá đơn giấy in từng dòng và bị gạch bút dạ xanh lá – chi tiêu, để dành, bảo hiểm cho cả nhà, kể bằng đồ vật thật thay vì biểu đồ.",
+ "industries": [
+  "financial-services",
+  "financial-services/commercial-banks",
+  "financial-services/insurance",
+  "financial-services/loan-services",
+  "financial-services/other-financial-services",
+  "financial-services/investment-advisory",
+  "apps/financial-services"
+ ],
+ "keywords": [
+  "tiết kiệm",
+  "tiết kiệm tiền",
+  "mẹo tiết kiệm",
+  "để dành tiền",
+  "để dành",
+  "quỹ tiết kiệm",
+  "hũ tiết kiệm",
+  "6 chiếc hũ",
+  "chia lương",
+  "chia tiền lương",
+  "quản lý chi tiêu",
+  "chi tiêu gia đình",
+  "chi tiêu hằng tháng",
+  "kế hoạch chi tiêu",
+  "ngân sách gia đình",
+  "lập ngân sách",
+  "tài chính cá nhân",
+  "tài chính gia đình",
+  "quản lý tài chính cá nhân",
+  "quỹ khẩn cấp",
+  "quỹ dự phòng",
+  "phong bì chi tiêu",
+  "sổ chi tiêu",
+  "bảo hiểm cho gia đình",
+  "bảo hiểm gia đình",
+  "bảo hiểm nhân thọ",
+  "bảo hiểm sức khoẻ",
+  "mẹo ngân hàng",
+  "gửi tiết kiệm",
+  "sổ tiết kiệm",
+  "thẻ tín dụng cá nhân",
+  "trả góp",
+  "vay tiêu dùng",
+  "tiền nong",
+  "giữ tiền",
+  "tiêu tiền",
+  "personal finance",
+  "budgeting",
+  "budget planning",
+  "household budget",
+  "saving money",
+  "savings tips",
+  "money tips",
+  "emergency fund",
+  "family insurance",
+  "life insurance",
+  "consumer banking",
+  "envelope budgeting"
+ ],
+ "energy": 2,
+ "feel_vi": [
+  "gần gũi",
+  "sờ được",
+  "rõ ràng",
+  "yên tâm",
+  "vui vừa phải",
+  "thật thà"
+ ],
+ "avoid_for_vi": [
+  "sàn chứng khoán / tiền số đầu cơ",
+  "hứa lãi suất",
+  "sang trọng",
+  "khuyến mãi dồn dập",
+  "công nghệ",
+  "tuyển dụng"
+ ],
+ "fonts": {
+  "display": "Dosis 700/800 (OFL) – tiêu đề, con số, nhãn hũ, phong bì (Dosis thiếu ký hiệu ₫ – viết «đ» hoặc «đồng»)",
+  "body": "Cabin 500/600/700 (OFL) – chữ đọc, hoá đơn (Cabin hẹp 85 %), phụ đề"
+ },
+ "palette": {
+  "sweep": "#f1ece2",
+  "night": "#0f1a14",
+  "oak": "#d3a36a",
+  "paper": "#fbf8f1",
+  "ink": "#17221a",
+  "muted": "#4a5548",
+  "accent": "#5fb233",
+  "accent-ink": "#2f6e14",
+  "gold": "#e6b444",
+  "silver": "#c6ccd2"
+ },
+ "palette_note_vi": "MỘT màu nhấn: xanh lá non `accent` #5fb233 – dải nhãn hũ, lót phong bì, băng dính, nét bút dạ, nền cảnh chữ chiếm khung, dải lời mời; trên nền tối dùng thẳng làm chữ nhấn (6,7:1). Chữ xanh trên nền sáng / giấy dùng `accent-ink` #2f6e14 (5,3:1); chữ trắng KHÔNG đặt trên xanh lá (2,7:1) – trên nền xanh lá chữ luôn là mực. Vàng / bạc của đồng xu là màu vật liệu, không phải màu nhấn. film.palette / brandAccent thay `accent` thì thay cả `accent-ink` cho đủ tương phản. Không đổi sang đỏ / cam.",
+ "motion_vi": "Đồ vật được ĐẶT XUỐNG có trọng lượng (power3.out): hũ trồi nhẹ, phong bì trượt vào chồng lên nhau, ảnh in rơi xuống bàn, thiệp rút lên khỏi phong bì. Đồng xu RƠI (power2.in) qua miệng hũ rồi nằm yên – số đếm cùng nhịp với số đồng đã rơi; chồng xu cao dần từng đồng; hoá đơn in từng dòng từ trên xuống, bút dạ gạch khoản nên cắt. Đồng xu khổng lồ lăn vào rồi đứng. Chữ trượt ra sau mép mặt nạ. Không nảy, không rung, không chớp, không mờ rồi trồi lên.",
+ "pace": {
+  "shot_len_s": [
+   2.6,
+   5.0
+  ],
+  "note_vi": "Mở (mo-dai ảnh / mo-xu chữ) → ảnh (anh-ngang, muc-tieu, ba-phong-bi) xen với đồ vật mang số (hu-tien – chữ ký, 1 lần mỗi phim, cảnh 4–12 s; chong-xu; hu-ngan-sach) và danh sách (phong-bi, hoa-don) → cau-chot → ket. Không dùng một kiểu cảnh hai lần liền; không quá hai cảnh hũ trong một phim (hu-tien, hu-ngan-sach, muc-tieu cách nhau). Nền xen kẽ: phông sáng (mo-xu, hu-tien, chong-xu), phông tối (hu-ngan-sach, muc-tieu), bàn gỗ (phong-bi, hoa-don, anh-ngang, ba-phong-bi, ket), giấy xanh lá (cau-chot), ảnh phủ khung (mo-dai)."
+ },
+ "transitions": {
+  "default": "cut",
+  "kinds": {
+   "cut": {
+    "pre": 0
+   },
+   "tt-xu": {
+    "pre": 0.7,
+    "name_vi": "Vòng đồng xu mở khung"
+   },
+   "tt-giay": {
+    "pre": 0.7,
+    "name_vi": "Tờ giấy kem trượt lên"
+   },
+   "dissolve": {
+    "pre": 0.5
+   }
+  },
+  "note_vi": "Mặc định cắt thẳng – mỗi cảnh tự mở bằng đồ vật của nó. «tt-xu» (vòng xu vàng nở từ giữa khung) trước cảnh hũ / chồng xu (hu-tien, chong-xu); «tt-giay» (tờ giấy kem viền xanh lá trượt lên) khi sang phần mới (từ vấn đề sang cách làm, trước ket). Mỗi phim 2–3 chuyển cảnh có hình; hoà tan chỉ giữa hai ảnh cùng một nơi."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "none",
+  "note_vi": "Cabin 600, 52 px, luôn trên dải chữ nhật sát chữ: chữ trắng trên dải mực xanh đen (light) – từ khoá xanh lá sáng #8fd65e; chữ mực trên dải giấy kem (dark) – từ khoá #2f6e14. Đổi cụm tức thì; 3–6 từ khoá cả phim (con số, tên khoản, mục tiêu)."
+ },
+ "music_vi": [
+  "light-acoustic-friendly",
+  "guitar mộc / ukulele + marimba, 95–110 bpm, vui vừa phải, ấm – không EDM, không nhạc «thành công triệu phú»",
+  "sfx: tiếng xu rơi vào hũ thuỷ tinh (khẽ, theo nhịp xu rơi ở hu-tien), giấy sột soạt khi phong bì / thiệp trượt, tiếng in hoá đơn ngắn"
+ ],
+ "regulated_vi": "Tài chính là lĩnh vực có quy định: mọi con số (lương, khoản chi, lãi, phí, quyền lợi bảo hiểm) chỉ lấy từ đề bài / tài liệu của khách; không hứa lợi nhuận, không viết «lãi X %» nếu khách không đưa; chữ mẫu khiêm tốn, mang tính mẹo chi tiêu.",
+ "scenes": [
+  {
+   "id": "mo-dai",
+   "name_vi": "Mở bằng ảnh + đai giấy buộc tiền",
+   "roles": [
+    "hook",
+    "label",
+    "chapter"
+   ],
+   "media": 1,
+   "slots": [
+    "cả khung 1080×1920 – ảnh / clip dọc (người trong ảnh ở nửa dưới, tránh dải đai ở giữa khung)"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Câu mở trên ảnh / clip đẹp nhất (gia đình đi chợ, tay cầm ví, bữa cơm). Tiêu đề in trên một đai giấy buộc tiền quấn ngang khung; pos = top khi chủ thể ở giữa khung.",
+   "vars": {
+    "kicker": "CHI TIÊU GIA ĐÌNH",
+    "title": "Lương về rồi,|*chia ngay*|kẻo hết",
+    "pos": "mid"
+   },
+   "sample": [
+    0
+   ]
+  },
+  {
+   "id": "mo-xu",
+   "name_vi": "Mở bằng chữ + đồng xu khổng lồ lăn vào",
+   "roles": [
+    "hook",
+    "chapter",
+    "turn"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu mở không cần ảnh, hoặc mở một phần mới: tiêu đề cỡ chiếm khung, đồng xu khổng lồ lăn vào nửa dưới. mark = chữ khắc ngắn trên mặt xu (tuỳ chọn, 1–2 chữ: «Tháng 1», «Ngày 1»).",
+   "vars": {
+    "kicker": "MẸO GIỮ TIỀN",
+    "title": "Để dành trước,|*tiêu sau*",
+    "mark": "Tháng 1"
+   }
+  },
+  {
+   "id": "hu-tien",
+   "name_vi": "Hũ xu đầy dần + con số (chữ ký)",
+   "roles": [
+    "stat",
+    "payoff",
+    "proof"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "KHOẢNH KHẮC CHỮ KÝ – một lần mỗi phim: con số tiết kiệm / tổng sau một thời gian (chỉ lấy từ đề bài). Xu rơi vào hũ rải suốt ~70 % cảnh, số trên nhãn đếm cùng nhịp; cảnh dài 4–12 s đều đẹp (càng dài xu rơi càng chậm). level = mức đầy cuối (0,3–0,9).",
+   "vars": {
+    "kicker": "SAU MỘT NĂM",
+    "title": "Mỗi ngày bỏ hũ|*một ít*",
+    "value": "3.650.000",
+    "unit": "đồng đã để dành",
+    "level": 0.86
+   }
+  },
+  {
+   "id": "hu-ngan-sach",
+   "name_vi": "Ngân sách là những cái hũ",
+   "roles": [
+    "list",
+    "compare",
+    "stat"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Chia một khoản tiền thành 2–4 phần (lương tháng, quy tắc chia hũ): mỗi phần một hũ, thẻ giấy ghi tên + con số, xu rơi vào hũ đúng lúc phần đó được đọc (at). Hũ đầy theo tỉ lệ số; không có số thì đầy như nhau.",
+   "vars": {
+    "kicker": "CHIA LƯƠNG THÁNG",
+    "title": "Mỗi khoản|*một cái hũ*",
+    "items": "Chi tiêu: 60%;Để dành: 25%;Dự phòng: 15%",
+    "at": "0.1;0.7;1.3"
+   }
+  },
+  {
+   "id": "phong-bi",
+   "name_vi": "Phong bì chia tiền (danh sách)",
+   "roles": [
+    "list",
+    "label"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Liệt kê 2–5 khoản (chi phí cố định, cách chia phong bì, việc cần làm đầu tháng): mỗi khoản một phong bì đặt chồng lên đúng lúc được đọc (at); con số bên phải chỉ khi đề bài có. Ít khoản → phong bì to hơn.",
+   "vars": {
+    "kicker": "CÁCH CHIA PHONG BÌ",
+    "title": "Bốn phong bì|*cho một tháng*",
+    "items": "Tiền nhà: 4.000.000;Đi chợ: 3.000.000;Điện nước: 800.000;Để dành: 2.000.000",
+    "at": "0;0.5;1.0;1.5"
+   }
+  },
+  {
+   "id": "hoa-don",
+   "name_vi": "Hoá đơn in ra + gạch khoản nên cắt",
+   "roles": [
+    "list",
+    "proof",
+    "turn"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Soi lại các khoản đã chi: hoá đơn in từng dòng; khoản nên cắt (cut, theo thứ tự) bị gạch bút dạ xanh lá; dòng tổng tuỳ chọn. 3–7 dòng, tiền chỉ lấy từ đề bài.",
+   "vars": {
+    "kicker": "XEM LẠI TUẦN NÀY",
+    "title": "Tiền đi đâu|*hết rồi?*",
+    "head": "Chi tiêu tuần này",
+    "items": "Đi chợ: 650.000;Trà sữa: 210.000;Phí giao đồ ăn: 180.000;Xăng xe: 150.000;Mua online: 420.000",
+    "cut": "2;3;5",
+    "total": "Tổng: 1.610.000"
+   }
+  },
+  {
+   "id": "muc-tieu",
+   "name_vi": "Mục tiêu nằm trong hũ (ảnh cắt theo hũ)",
+   "roles": [
+    "label",
+    "proof",
+    "quote"
+   ],
+   "media": 1,
+   "slots": [
+    "lòng hũ ~860×1250 (ảnh dọc hợp nhất – tâm khung vào chủ thể; ảnh ngang thấy dải giữa)"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Mục tiêu để dành (căn nhà, việc học của con, chuyến đi, quỹ cho bố mẹ): ảnh nằm trong lòng một hũ thuỷ tinh lớn, xu rơi thêm dưới đáy, thẻ giấy ở cổ hũ ghi tên quỹ.",
+   "vars": {
+    "kicker": "MỤC TIÊU CỦA NHÀ MÌNH",
+    "title": "Góp từng tháng|*cho căn nhà*",
+    "tag": "Quỹ mua nhà",
+    "level": 0.2
+   },
+   "sample": [
+    7
+   ]
+  },
+  {
+   "id": "anh-ngang",
+   "name_vi": "Ảnh ngang thấy trọn trên phong bì",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "slots": [
+    "936×649 (ngang 3:2 – thấy trọn)"
+   ],
+   "cap": 1240,
+   "capTone": "dark",
+   "use_vi": "Ảnh / clip NGANG cần thấy trọn (bãi biển của chuyến đi, cả bàn ăn, cả căn phòng): ảnh in đặt trên miệng một phong bì để dành (tag = tên quỹ, tuỳ chọn), hai chồng xu cao dần ở góc.",
+   "vars": {
+    "kicker": "QUỸ DU LỊCH",
+    "title": "Mùa hè này|*đi biển*",
+    "tag": "Quỹ *đi biển*"
+   },
+   "sample": [
+    6
+   ]
+  },
+  {
+   "id": "ba-phong-bi",
+   "name_vi": "Ba ảnh rút lên từ phong bì",
+   "roles": [
+    "list",
+    "label",
+    "compare"
+   ],
+   "media": 3,
+   "slots": [
+    "ảnh dọc 434×624 (trái)",
+    "ảnh dọc 434×624 (giữa)",
+    "ảnh dọc 434×624 (phải)"
+   ],
+   "cap": 1230,
+   "capTone": "dark",
+   "use_vi": "Ba quỹ / ba khoản / ba mục tiêu trong một câu: ba ảnh rút lên khỏi một phong bì đúng lúc được đọc (at), thẻ tên ở mép trên mỗi ảnh (1–2 chữ).",
+   "vars": {
+    "kicker": "BA QUỸ RIÊNG",
+    "title": "Mỗi mục tiêu|*một phong bì*",
+    "a": "Ăn uống",
+    "b": "Bảo hiểm",
+    "c": "Du lịch",
+    "at": "0;0.45;0.9"
+   },
+   "sample": [
+    1,
+    8,
+    5
+   ]
+  },
+  {
+   "id": "chong-xu",
+   "name_vi": "Trước / sau – hai chồng xu",
+   "roles": [
+    "compare",
+    "stat"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "So sánh hai con số của kế hoạch tháng (để dành trước / sau khi chia lương, chi trước / sau khi cắt bớt): hai chồng xu cao theo tỉ lệ, số đếm cùng nhịp; chồng thứ hai mọc khi lời đọc nói ý thứ hai (gap).",
+   "vars": {
+    "kicker": "KẾ HOẠCH THÁNG",
+    "title": "Chia trước,|*dành được nhiều hơn*",
+    "unit": "Số tiền để dành mỗi tháng (đồng)",
+    "a": "Trước",
+    "b": "Sau",
+    "va": "500.000",
+    "vb": "2.000.000",
+    "gap": 1.2
+   }
+  },
+  {
+   "id": "cau-chot",
+   "name_vi": "Chữ chiếm khung trên giấy xanh lá",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu chốt / lời khuyên / bước ngoặt, 2–5 dòng ngắn; dòng nhỏ ở trên («Nhớ nhé:», «Mẹo nhỏ:»), ai nói (by) tuỳ chọn.",
+   "vars": {
+    "kicker": "Nhớ nhé:",
+    "text": "Lương về,|trả cho|*chính mình*|trước."
+   }
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết (thiệp rút từ phong bì)",
+   "roles": [
+    "cta"
+   ],
+   "media": 1,
+   "slots": [
+    "848 × 300–560 ở đầu thiệp (ảnh ngang hợp nhất)"
+   ],
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Lời mời cuối phim (theo dõi kênh, đặt lịch tư vấn, tải bảng chi tiêu): thiệp rút lên từ phong bì; logo và liên hệ tự lấy từ thương hiệu (không gõ tay).",
+   "vars": {
+    "title": "Mỗi tuần|*một mẹo nhỏ*|giữ tiền",
+    "sub": "Chuyện tiền nong cho cả nhà",
+    "cta": "Theo dõi kênh"
+   },
+   "sample": [
+    4
+   ]
+  }
+ ],
+ "signatures": [
+  {
+   "id": "xu-roi-hu",
+   "name_vi": "Xu rơi vào hũ",
+   "desc_vi": "Những đồng xu rơi vào chiếc hũ thuỷ tinh và chất đống dần.",
+   "scenes": [
+    "hu-tien",
+    "hu-ngan-sach",
+    "muc-tieu"
+   ]
+  },
+  {
+   "id": "chong-xu-cao",
+   "name_vi": "Chồng xu cao dần",
+   "desc_vi": "Các chồng xu cao dần lên theo con số.",
+   "scenes": [
+    "anh-ngang",
+    "chong-xu"
+   ]
+  },
+  {
+   "id": "hoa-don-gach",
+   "name_vi": "Hoá đơn in từng dòng",
+   "desc_vi": "Hoá đơn in ra từng dòng, có dòng bị gạch bỏ.",
+   "scenes": [
+    "hoa-don"
+   ]
+  },
+  {
+   "id": "phong-bi-chia-tien",
+   "name_vi": "Phong bì chia tiền",
+   "desc_vi": "Những phong bì có thẻ và đồng xu bên trong để chia khoản chi.",
+   "scenes": [
+    "phong-bi",
+    "ba-phong-bi"
+   ]
+  },
+  {
+   "id": "dong-xu-lan",
+   "name_vi": "Đồng xu lăn vào",
+   "desc_vi": "Một đồng xu lăn vào khung rồi dừng lại.",
+   "scenes": [
+    "mo-xu"
+   ]
+  },
+  {
+   "id": "vong-xu-no",
+   "name_vi": "Vòng xu vàng mở cảnh",
+   "desc_vi": "Một vòng xu vàng nở ra từ giữa khung để mở sang cảnh hũ tiền hay chồng xu.",
+   "scenes": [
+    "hu-tien",
+    "chong-xu"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "explainer",
+  "name_vi": "Hướng dẫn",
+  "write": "Giải thích từng bước, rõ ràng, thân thiện; nhịp đều.",
+  "genre": "huong-dan"
+ }
+}

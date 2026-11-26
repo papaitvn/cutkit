@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  loi-hlv (Sân tập) – LỜI HUẤN LUYỆN VIÊN / HỘI VIÊN: nửa trên là ảnh đen trắng (chân dung người nói), vạch trắng dày, nửa dưới
+  nền đen: dấu ngoặc kép volt khổng lồ gác lên mép ảnh, câu nói chữ thường đậm (Be Vietnam Pro) mở từng dòng, tên người nói in
+  hoa màu volt + vai trò. Tên / vai trò chỉ hiện khi đề bài cho (mặc định trống – DAT-01). Đáy khung: dấu ngoặc đóng khổng lồ
+  chỉ có nét viền volt, bị mép khung cắt. Ảnh: 1 (ô 1080×740, mặt ở giữa-trên). Biến: quote (2–4 dòng, *nhấn*), name, role, calm
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"quote","type":"string","label":"Câu nói (| xuống dòng, *nhấn*) – đúng lời người nói","default":""},
+  {"id":"name","type":"string","label":"Tên người nói (chỉ tên thật)","default":""},
+  {"id":"role","type":"string","label":"Vai trò (huấn luyện viên, hội viên…)","default":""},
+  {"id":"calm","type":"string","label":"Giọng êm (1 = không đập, không rung)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .lh-photo { position: absolute; left: 0; top: 0; width: 1080px; height: 740px; overflow: hidden; background: #000; }
+      .lh-r { left: 0; top: 740px; width: 1080px; }
+      .lh-mark { position: absolute; left: 78px; top: 608px; font-family: var(--ck-font-display); font-size: 620px; line-height: 1; color: var(--ck-accent); height: 300px; overflow: hidden; }
+      .lh-end { position: absolute; right: -40px; top: 1290px; font-family: var(--ck-font-display); font-size: 1700px; line-height: 1; color: transparent; -webkit-text-stroke: 7px var(--ck-accent); }
+      .lh-body { position: absolute; left: 90px; top: 880px; width: 900px; }
+      .lh-q { width: 900px; font-size: 84px; }
+      .lh-who { margin-top: 30px; }
+      .lh-name { font-size: 84px; line-height: 1; color: var(--ck-accent); white-space: nowrap; }
+      .lh-role { font-size: 34px; line-height: 1.25; color: var(--ck-muted); margin-top: 2px; }
+    </style>
+    <div class="ck-stage">
+      <div class="lh-end" data-layout-ignore>”</div>
+      <div class="lh-photo"><div class="st-fill st-bw lh-pz"><div class="ck-photo ck-full" data-slot="0"></div></div></div>
+      <div class="st-line lh-r" data-layout-ignore></div>
+      <div class="lh-mark" data-layout-ignore>“</div>
+      <div class="lh-body">
+        <div class="st-q lh-q"></div>
+        <div class="lh-who"><div class="st-t lh-name" data-t="name"></div><div class="st-b lh-role" data-t="role"></div></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const K = ST.kit(s), v = s.v, q = s.$(".lh-q"), who = s.$(".lh-who"), mark = s.$(".lh-mark");
+        const lines = v.quote ? CK.text(q, v.quote, "line") : [];
+        if (!v.name && !v.role) who.style.display = "none";
+        ST.ready(s, function () {
+          const nm = s.$(".lh-name"); if (v.name) { let fs = 84, g = 30; nm.style.fontSize = fs + "px"; while (g-- > 0 && fs > 56 && nm.scrollWidth > 900) { fs -= 3; nm.style.fontSize = fs + "px"; } }
+          ST.fit(q, 900, 44, 450 - ((v.name || v.role) ? 30 : 0) - (v.name ? 86 : 0) - (v.role ? (String(v.role).length > 44 ? 90 : 46) : 0), 84);
+        });
+        K.line(s.$(".lh-r"), s.at(-0.25), { dur: 0.4 });
+        const t0 = K.slam(mark, s.at(0.05), { from: 1.6, dur: 0.15, origin: "20% 30%" });
+        K.punch(s.$(".lh-pz"), t0, 0.06);
+        CK.wipe(s.tl, lines.map((u) => u.parentNode), s.at(0.28), { dir: "right", dur: K.calm ? 0.8 : 0.42, ease: "power3.out", stagger: K.calm ? 0.22 : 0.16 });
+        if (v.name || v.role) CK.wipe(s.tl, who, s.at(0.5 + lines.length * 0.16), { dir: "right", dur: 0.4, ease: "power3.out" });
+        CK.wipe(s.tl, s.$(".lh-end"), s.at(0.3), { dir: "up", dur: K.calm ? 1.2 : 0.7, ease: "power3.out" });
+        CK.drift(s.tl, s.$(".lh-end"), s.D, { y0: 30, y: -30 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

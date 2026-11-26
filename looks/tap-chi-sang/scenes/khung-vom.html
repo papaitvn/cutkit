@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  khung-vom (Tạp chí sang) – CỬA VÒM: trang giấy ngà, ảnh nằm trong khung vòm cao mọc lên từ dưới, viền chỉ đồng tự vẽ
+  quanh vòm; tên ở trên vòm. Hợp ảnh nội thất, phòng, góc nhìn dọc. Ảnh: 1. Biến: kicker, title (một dòng ngắn, *nhấn*)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tên (ngắn, *nhấn*)","default":"Phòng ngủ *yên tĩnh*"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kv-head { position: absolute; left: 90px; width: 900px; top: 186px; text-align: center; }
+      .kv-kicker { margin-bottom: 18px; }
+      .kv-title { font-size: 96px; white-space: nowrap; }
+      .kv-arch { position: absolute; left: 130px; top: 420px; width: 820px; height: 1500px; border-radius: 410px 410px 0 0; overflow: hidden; }
+      .kv-arch .ck-photo { inset: 0; }
+      .kv-line { position: absolute; left: 100px; top: 390px; width: 880px; height: 1540px; pointer-events: none; }
+      .kv-line path { fill: none; stroke: var(--ck-accent); stroke-width: 2; }
+      .kv-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+    </style>
+    <div class="ck-stage tc-paper">
+      <div class="kv-head">
+        <div class="tc-kicker kv-kicker" data-t="kicker"></div>
+        <div class="tc-title kv-title"></div>
+      </div>
+      <svg class="kv-line" viewBox="0 0 880 1540" data-layout-ignore><path class="kv-p" pathLength="1" d="M1 1540 V440 A439 439 0 0 1 879 440 V1540" /></svg>
+      <div class="kv-arch">
+        <div class="ck-photo" data-slot="0"></div>
+        <div class="kv-shade" data-layout-ignore></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".kv-title"); const u = CK.text(title, s.v.title, "line"); CK.fit(title, 900, 60);
+        CK.wipe(s.tl, s.$(".kv-arch"), s.at(0.05), { dir: "up", dur: 1.25, ease: "power3.inOut" });
+        CK.draw(s.tl, s.$(".kv-p"), s.at(0.25), { dur: 1.6 });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".kv-kicker"), s.at(0.35), { dur: 0.7, y: 0 });
+        CK.rise(s.tl, u, s.at(0.45), { dur: 1.05 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

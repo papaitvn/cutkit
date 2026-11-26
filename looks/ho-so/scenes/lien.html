@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  lien (Hồ sơ) – HAI LIÊN ĐỐI CHIẾU: hai tờ phiếu cao đặt cạnh nhau trên bàn gỗ như hai liên của một biên nhận – liên 1 giấy trắng,
+  liên 2 giấy than ánh xanh có hàng lỗ xé ở mép trái, chữ in bằng mực than xanh. Mỗi liên: dòng «Liên 1 / Liên 2» (chữ in hoa), nhãn
+  lớn (a / b) và một ảnh dọc lớn tràn gần đáy tờ. Liên 2 trượt vào đè lên mép liên 1 đúng lúc ý thứ hai được nói (gap).
+  Dùng cho «trước / sau», «tự làm / có người làm cùng», «giấy tờ rời / một bộ hồ sơ».
+  Biến: ta, tb (dòng nhỏ trên mỗi liên, mặc định «Liên 1», «Liên 2»), a, b (nhãn – | xuống dòng), gap. Ảnh: 2 (dọc).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"ta","type":"string","label":"Dòng nhỏ liên 1","default":"Liên 1"},
+  {"id":"tb","type":"string","label":"Dòng nhỏ liên 2","default":"Liên 2"},
+  {"id":"a","type":"string","label":"Nhãn 1","default":""},
+  {"id":"b","type":"string","label":"Nhãn 2","default":""},
+  {"id":"gap","type":"number","label":"Giây hiện liên 2","default":1.2},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .li-w { position: absolute; width: 540px; height: 1760px; }
+      .li-w1 { left: 22px; top: 150px; transform: rotate(-1.6deg); }
+      .li-w2 { left: 516px; top: 196px; transform: rotate(1.5deg); }
+      .li-s { position: absolute; inset: 0; }
+      .li-tg { position: absolute; left: 56px; top: 60px; padding-bottom: 12px; border-bottom: 4px solid currentColor; }
+      .li-l { position: absolute; left: 56px; top: 150px; width: 440px; font-size: 104px; }
+      .li-ph { position: absolute; left: 40px; right: 40px; bottom: 60px; }
+      .li-perf { position: absolute; left: 14px; top: 0; bottom: 0; width: 12px;
+        background-image: radial-gradient(circle, #3a281b 0 5px, rgba(0, 0, 0, 0) 5.6px); background-size: 12px 26px; background-repeat: repeat-y; opacity: .85; }
+      .hs-carbon .hs-t, .hs-carbon .hs-lab { color: #1b3fa0; }
+    </style>
+    <div class="ck-stage hs-desk">
+      <div class="li-w li-w1"><div class="li-s hs-sheet">
+        <div class="hs-lab li-tg li-ta"></div>
+        <div class="hs-t li-l li-a"></div>
+        <div class="hs-print li-ph"><div class="hs-pic"><div class="ck-photo" style="inset:0" data-slot="0"></div></div></div>
+      </div></div>
+      <div class="li-w li-w2"><div class="li-s hs-sheet hs-carbon">
+        <div class="li-perf"></div>
+        <div class="hs-lab li-tg li-tb"></div>
+        <div class="hs-t li-l li-b"></div>
+        <div class="hs-print li-ph"><div class="hs-pic"><div class="ck-photo" style="inset:0" data-slot="1"></div></div></div>
+      </div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const A = s.$(".li-a"), B = s.$(".li-b"), TA = s.$(".li-ta"), TB = s.$(".li-tb");
+        const clean = (x) => String(x == null ? "" : x).replace(/[*|]/g, " ").trim();
+        if (s.v.ta) TA.textContent = clean(s.v.ta); else TA.style.display = "none";
+        if (s.v.tb) TB.textContent = clean(s.v.tb); else TB.style.display = "none";
+        if (!s.v.a) A.style.display = "none";
+        if (!s.v.b) B.style.display = "none";
+        const g = s.at(Number(s.v.gap) > 0 ? Number(s.v.gap) : 1.2);
+        s.tl.fromTo(s.$(".li-w1 .li-s"), { y: 150 }, { y: 0, duration: 1.1, ease: "power3.out" }, s.at(-0.45));
+        s.tl.fromTo(s.$(".li-w2 .li-s"), { x: 640, rotation: 4 }, { x: 0, rotation: 0, duration: 0.9, ease: "power3.out" }, g - 0.45);
+        if (s.v.ta) CK.wipe(s.tl, TA, s.at(0.05), { dir: "right", dur: 0.6 });
+        if (s.v.tb) CK.wipe(s.tl, TB, g + 0.1, { dir: "right", dur: 0.6 });
+        HS.build(s, function () {
+          let aU = [], bU = [], ai = [], bi = [];
+          if (s.v.a) aU = HS.flow(A, s.v.a, 440, 250, 112, 60);
+          if (s.v.b) bU = HS.flow(B, s.v.b, 440, 250, 112, 60);
+          /* hai nhãn cùng cỡ (cỡ nhỏ hơn của hai) để hai liên cân nhau */
+          const fsz = Math.min(s.v.a ? HS.fs(A) : 999, s.v.b ? HS.fs(B) : 999);
+          if (fsz < 999) { A.style.fontSize = fsz + "px"; B.style.fontSize = fsz + "px"; }
+          if (s.v.a) ai = HS.fills(A);
+          if (s.v.b) bi = HS.fills(B);
+          const lh = Math.max(s.v.a ? A.offsetHeight : 0, s.v.b ? B.offsetHeight : 0);
+          s.$$(".li-ph").forEach(function (ph) { ph.style.top = (150 + lh + 40) + "px"; });
+          HS.shrink(TA, 440, 28); HS.shrink(TB, 440, 28);
+          if (aU.length) { const r = CK.rise(s.tl, aU, s.at(0.1), { dur: 0.8, stagger: 0.1 }); HS.writeFills(s.tl, ai, r - 0.4); }
+          if (bU.length) { const r = CK.rise(s.tl, bU, g + 0.1, { dur: 0.8, stagger: 0.1 }); HS.writeFills(s.tl, bi, r - 0.4); }
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

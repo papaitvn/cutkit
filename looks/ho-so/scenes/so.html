@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  so (Hồ sơ) – CON SỐ TRÊN SỔ CÁI: ảnh phủ khung (bàn làm việc, máy tính tiền, chứng từ) và một tờ sổ cái kế toán lớn đặt chéo phía
+  trên: giấy kẻ cột, cột số tiền kẻ đôi; chữ đề + tiêu đề in, nhãn «Tổng cộng» và CON SỐ IBM Plex Serif cực lớn đếm lên trong cột
+  số, đếm xong thì bút xanh gạch HAI VẠCH dưới tổng (cách kế toán chốt sổ); đơn vị in bên dưới. Phụ đề ở dưới trên ảnh (dải tối đỡ).
+  Chỉ số có trong đề bài, giữ đúng «1.250», «4,8».
+  Biến: kicker, title, label (nhãn dòng tổng), value, prefix, suffix (đơn vị). Ảnh: 1 (cả khung, phần dưới lộ ra).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"label","type":"string","label":"Nhãn dòng tổng","default":""},
+  {"id":"value","type":"string","label":"Con số – chỉ từ đề bài","default":""},
+  {"id":"prefix","type":"string","label":"Trước số","default":""},
+  {"id":"suffix","type":"string","label":"Đơn vị","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .so-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 860px; pointer-events: none;
+        background: linear-gradient(to top, rgba(6, 8, 14, .82) 0%, rgba(6, 8, 14, .55) 45%, rgba(6, 8, 14, 0) 100%); }
+      .so-tilt { position: absolute; left: 56px; top: 132px; width: 968px; height: 1010px; transform: rotate(-1.8deg); transform-origin: 50% 0; }
+      .so-sh { position: absolute; inset: 0; }
+      .so-sheet { position: absolute; inset: 0; overflow: hidden; }
+      .so-rows { position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+        background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 71px, rgba(120, 128, 140, .28) 71px 73px); }
+      .so-col { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(74, 79, 87, .45); }
+      .so-k { position: absolute; left: 70px; top: 66px; }
+      .so-t { position: absolute; left: 70px; width: 828px; top: 128px; font-size: 96px; }
+      .so-bar { position: absolute; left: 0; right: 0; height: 6px; background: #4a4f57; }
+      .so-lab { position: absolute; left: 70px; }
+      .so-v { position: absolute; right: 70px; font-family: "HS Serif", serif; font-weight: 700; font-size: 330px; line-height: 1; letter-spacing: -.03em;
+        color: #1d1f24; white-space: nowrap; font-feature-settings: "lnum", "tnum"; text-align: right; }
+      .so-pre { font-size: .42em; letter-spacing: 0; margin-right: .08em; }
+      .so-suf { position: absolute; right: 70px; font-size: 76px; text-align: right; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="so-shade"></div>
+      <div class="so-tilt"><div class="so-sh">
+        <div class="so-sheet hs-sheet">
+          <div class="so-rows"></div>
+          <div class="so-col" style="left:52px"></div><div class="so-col" style="right:52px"></div><div class="so-col" style="right:60px"></div>
+          <div class="hs-lab so-k" data-t="kicker" data-fitw="828"></div>
+          <div class="hs-t so-t"></div>
+          <div class="so-bar"></div>
+          <div class="hs-lab so-lab"></div>
+          <div class="so-v"><span class="so-pre"></span><span class="so-n"></span></div>
+          <div class="hs-t so-suf"></div>
+        </div>
+      </div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const sheet = s.$(".so-sheet"), t = s.$(".so-t"), bar = s.$(".so-bar"), lab = s.$(".so-lab"), v = s.$(".so-v"), n = s.$(".so-n"), pre = s.$(".so-pre"), suf = s.$(".so-suf");
+        const clean = (x) => String(x == null ? "" : x).replace(/[*|]/g, " ").trim();
+        if (!s.v.kicker) s.$(".so-k").style.display = "none";
+        if (!s.v.title) t.style.display = "none";
+        if (s.v.label) lab.textContent = clean(s.v.label); else lab.style.display = "none";
+        if (s.v.prefix) pre.textContent = clean(s.v.prefix); else pre.style.display = "none";
+        const p = HS.num(clean(s.v.value)); n.textContent = p.final;
+        if (!clean(s.v.value)) v.style.display = "none";
+        if (!s.v.suffix) suf.style.display = "none";
+        const sv = HS.svg(sheet, 0, 0, 968, 1010);
+        const u1 = HS.path(sv, "M0 0", HS.PEN, 9), u2 = HS.path(sv, "M0 0", HS.PEN, 9);
+        s.tl.fromTo(s.$(".so-sh"), { y: -160, rotation: -1.2 }, { y: 0, rotation: 0, duration: 1.15, ease: "power3.out" }, s.at(-0.45));
+        CK.grow(s.tl, bar, s.at(0.1), { dur: 0.8 });
+        if (s.v.label) CK.wipe(s.tl, lab, s.at(0.3), { dir: "right", dur: 0.6 });
+        let te = s.at(0.3);
+        if (p.ok) { HS.count(s.tl, n, clean(s.v.value), s.at(0.25), 1.5); te = s.at(0.25) + 1.5; }
+        if (s.v.prefix) CK.fade(s.tl, pre, s.at(0.25), { dur: 0.4 });
+        CK.draw(s.tl, [u1, u2], te - 0.1, { dur: 0.42, stagger: 0.2, ease: "power2.out" });
+        HS.build(s, function () {
+          let tU = [], inks = [], sU = [];
+          const kt = s.v.kicker ? 128 : 70;
+          t.style.top = kt + "px";
+          if (s.v.title) { tU = HS.flow(t, s.v.title, 828, 240, 100, 60); inks = HS.fills(t); }
+          const by = kt + (s.v.title ? t.offsetHeight + 18 : 0);
+          bar.style.top = by + "px";
+          lab.style.top = (by + 40) + "px";
+          n.textContent = p.final; v.style.fontSize = "340px"; HS.shrink(v, 828, 140);
+          const vs = HS.fs(v), vy = by + (s.v.label ? 80 : 36);
+          v.style.top = vy + "px";
+          const vb = vy + v.offsetHeight;
+          const w = Math.max(200, v.offsetWidth), x1 = 968 - 70 + 6, x0 = x1 - w - 12;
+          u1.setAttribute("d", HS.penLine(x0, x1, vb + 2, 31, 4)); u2.setAttribute("d", HS.penLine(x0 + 14, x1 - 6, vb + 30, 47, 3));
+          [u1, u2].forEach(function (u) { u.setAttribute("stroke-width", Math.max(7, vs * 0.028).toFixed(1)); });
+          suf.style.top = (vb + 56) + "px";
+          if (s.v.suffix) sU = HS.flow(suf, s.v.suffix, 828, 200, 80, 48);
+          let tt = s.at(0.05);
+          if (s.v.kicker) { CK.wipe(s.tl, s.$(".so-k"), tt, { dir: "right", dur: 0.6 }); tt += 0.12; }
+          if (tU.length) { const r = CK.rise(s.tl, tU, tt, { dur: 0.8, stagger: 0.1 }); HS.writeFills(s.tl, inks, r - 0.4); }
+          if (sU.length) CK.rise(s.tl, sU, te - 0.6, { dur: 0.8 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

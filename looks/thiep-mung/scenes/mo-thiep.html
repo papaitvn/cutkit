@@ -1,0 +1,105 @@
+<!doctype html>
+<!--
+  mo-thiep (Thiệp mừng) – THIỆP GẤP MỞ RA (câu mở dẫn bằng ảnh): trên nền mực mận, một tấm thiệp gấp đôi nằm ở nửa dưới khung,
+  bìa hồng đặc có khung in chìm mang một dòng chữ; bìa lật VỀ PHÍA MÁY quanh nếp gấp giữa và nằm lên nửa trên – mặt trong bìa là
+  giấy kem mang lời mừng, nửa dưới là ảnh in lớn mép xé. Ảnh: 1 (ngang hoặc vuông, chủ thể giữa).
+  Biến: cover (dòng chữ trên bìa), kicker, title (| xuống dòng, *nhấn* = hồng sẫm), sub.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"cover","type":"string","label":"Dòng chữ trên bìa thiệp","default":""},
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Lời mừng","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .mt-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .mt-card { position: absolute; left: 60px; top: 150px; width: 960px; height: 1660px; perspective: 2300px; perspective-origin: 480px 300px; }
+      .mt-low { position: absolute; left: 0; top: 830px; width: 960px; height: 830px; padding: 26px; }
+      .mt-low .tm-pic { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .mt-low .ck-photo { inset: 0; }
+      .mt-cover { position: absolute; left: 0; top: 0; width: 960px; height: 830px; transform-style: preserve-3d; transform-origin: 50% 100%; }
+      .mt-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+      .mt-in { box-shadow: 0 -6px 30px rgba(0, 0, 0, .25); }
+      .mt-out { transform: rotateX(180deg);
+        background: radial-gradient(80% 60% at 50% 35%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 70%),
+          var(--tm-rose); }
+      .mt-fr { left: 30px; top: 30px; right: 30px; bottom: 30px; }
+      .mt-fr2 { left: 44px; top: 44px; right: 44px; bottom: 44px; border-width: 2px; }
+      .mt-cv { position: absolute; left: 90px; right: 90px; top: 96px; text-align: center; font-size: 92px; line-height: 1.36; }
+      .mt-k { position: absolute; left: 70px; right: 70px; top: 96px; text-align: center; font-size: 50px; }
+      .mt-t { position: absolute; left: 70px; right: 70px; top: 170px; text-align: center; font-size: 140px; }
+      .mt-sub { position: absolute; left: 90px; right: 90px; text-align: center; font-size: 44px; }
+      .mt-fold { position: absolute; left: 60px; top: 978px; width: 960px; height: 4px; }
+      .mt-fx { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+    </style>
+    <div class="ck-stage tm-night">
+      <div class="mt-cam">
+        <div class="mt-card">
+          <div class="tm-paper mt-low"><div class="tm-pic"><div class="ck-photo" data-slot="0"></div></div></div>
+          <div class="mt-cover">
+            <div class="mt-face mt-in tm-paper">
+              <div class="tm-foil-frame mt-fr"></div>
+              <div class="tm-k mt-k" data-t="kicker"></div>
+              <div class="tm-t mt-t"></div>
+              <div class="tm-body mt-sub"></div>
+            </div>
+            <div class="mt-face mt-out tm-on-rose">
+              <div class="tm-foil-frame mt-fr"></div><div class="tm-foil-frame mt-fr2"></div>
+              <div class="tm-s mt-cv"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tm-foil-line mt-fold"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        TM.print(s.$(".mt-low"), 33, 8);
+        const cv = s.$(".mt-cv"), title = s.$(".mt-t"), sub = s.$(".mt-sub");
+        const cvU = s.v.cover ? CK.text(cv, s.v.cover, "line") : [];
+        let tU = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        const sU = s.v.sub ? CK.text(sub, s.v.sub, "line") : [];
+        if (!s.v.cover) cv.style.display = "none";
+        if (!s.v.title) title.style.display = "none";
+        if (!s.v.sub) sub.style.display = "none";
+        /* nội dung mặt trong bìa: căn giữa theo chiều dọc của nửa trên (830 px) */
+        const lay = function () {
+          if (s.v.cover) TM.fit(cv, 760, 48, 220, 92);
+          if (s.v.title) TM.fit(title, 800, 60, 440, 140);
+          if (s.v.sub) TM.fit(sub, 760, 30, 120, 44);
+          const kh = s.v.kicker ? 70 : 0, th = s.v.title ? title.offsetHeight : 0, sh = s.v.sub ? sub.offsetHeight + 24 : 0;
+          const top = Math.max(70, Math.round((830 - kh - th - sh) / 2) - 10);
+          s.$(".mt-k").style.top = top + "px";
+          title.style.top = (top + kh) + "px";
+          sub.style.top = (top + kh + th + 24) + "px";
+        };
+        TM.ready(s, lay);
+        if (s.v.title) { tU = TM.wrap(title, tU, 800, 60, 440, 140); lay(); }
+        s.tl.fromTo(s.$(".mt-cam"), { scale: 1.0 }, { scale: 1.04, duration: s.D, ease: "sine.inOut" }, 0);
+        if (cvU.length) TM.write(s.tl, cvU, s.at(-0.5), { dur: 0.55, stagger: 0.12 });
+        /* nét lượn nhũ vàng trên bìa (luôn có – bìa không bao giờ trơn) */
+        /* BÌA THIỆP LẬT VỀ PHÍA MÁY quanh nếp gấp giữa */
+        const t0 = s.at(0.12);
+        s.tl.fromTo(s.$(".mt-cover"), { rotationX: -180 }, { rotationX: 0, duration: 1.3, ease: "power2.inOut" }, t0);
+        s.tl.fromTo(s.$(".mt-fold"), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.out", transformOrigin: "50% 50%" }, t0 + 1.1);
+        let tt = t0 + 1.05;
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".mt-k"), tt, { dir: "center-x", dur: 0.6 }); tt += 0.2; }
+        if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 0.9, stagger: 0.14 });
+        if (sU.length) CK.rise(s.tl, sU, tt - 0.5, { dur: 0.8, stagger: 0.1 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

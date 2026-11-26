@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+  doi-chieu (Gọn) – HAI ẢNH ĐỐI CHIẾU: hai ảnh / clip xếp chồng, mỗi ảnh nửa khung, ngăn nhau bằng một rãnh mực. Thanh màu nhấn
+  nằm TRONG rãnh: ban đầu ở nửa trái, đỡ nhãn của ảnh trên; tới lúc lời nói ý thứ hai (gap) thanh trượt sang nửa phải, ảnh dưới
+  sáng lên và nhãn của nó mở xuống từ thanh. Trước / sau, cũ / mới, ở xưởng / ở cửa hàng. Phụ đề nằm trên ảnh dưới.
+  Ảnh: 2. Biến: a (nhãn ảnh trên), b (nhãn ảnh dưới), gap (giây tới ý thứ hai)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"a","type":"string","label":"Nhãn ảnh trên","default":"Trước"},
+  {"id":"b","type":"string","label":"Nhãn ảnh dưới","default":"Sau"},
+  {"id":"gap","type":"number","label":"Giây tới lúc nói ý thứ hai","default":1.3},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .dc-a { left: 0; top: 0; width: 1080px; height: 938px; }
+      .dc-b { left: 0; top: 982px; width: 1080px; height: 938px; }
+      .dc-veil { position: absolute; inset: 0; background: rgba(17, 17, 17, .6); }
+      .dc-bar { left: 0; top: 938px; width: 540px; height: 44px; }
+      .dc-la { left: 0; bottom: 982px; padding: 28px 52px 32px 90px; }
+      .dc-lb { right: 0; top: 982px; padding: 28px 90px 32px 52px; }
+      .dc-t { font-size: 92px; margin-left: -3px; }
+    </style>
+    <div class="ck-stage gn-ink">
+      <div class="gn-cell dc-a"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="gn-cell dc-b"><div class="ck-photo" data-slot="1"></div><div class="dc-veil" data-layout-ignore></div></div>
+      <div class="gn-slab dc-la"><div class="gn-h dc-t dc-ta"></div></div>
+      <div class="gn-slab dc-lb"><div class="gn-h dc-t dc-tb"></div></div>
+      <div class="gn-bar dc-bar" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const g = Math.max(0.6, Number(s.v.gap) || 1.3), la = s.$(".dc-la"), lb = s.$(".dc-lb"), ta = s.$(".dc-ta"), tb = s.$(".dc-tb"), bar = s.$(".dc-bar");
+        const ua = s.v.a ? CK.text(ta, s.v.a, "line") : [], ub = s.v.b ? CK.text(tb, s.v.b, "line") : [];
+        if (!s.v.a) la.style.display = "none";
+        if (!s.v.b) lb.style.display = "none";
+        GN.ready(s, function () { if (s.v.a) GN.fit(ta, 760, 60, 200); if (s.v.b) GN.fit(tb, 760, 60, 200); });
+        /* ý thứ nhất: thanh mọc ra ở nửa trái của rãnh, nhãn ảnh trên mở lên từ thanh */
+        s.tl.fromTo(bar, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, s.at(-0.3));
+        GN.open(s.tl, la, s.at(0.1), { dir: "up", dur: 0.45 });
+        GN.lines(s.tl, ua, s.at(0.35), { dur: 0.45 });
+        /* ý thứ hai: thanh trượt sang nửa phải, ảnh dưới sáng lên (ảnh có mặt từ khung đầu – phụ đề nằm trên nó), nhãn mở xuống */
+        s.tl.fromTo(bar, { x: 0 }, { x: 540, duration: 0.5, ease: "power3.inOut", immediateRender: false }, s.at(g - 0.15));
+        s.tl.fromTo(s.$(".dc-veil"), { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.inOut" }, s.at(g));
+        GN.open(s.tl, lb, s.at(g + 0.3), { dir: "down", dur: 0.45 });
+        GN.lines(s.tl, ub, s.at(g + 0.55), { dir: "left", dur: 0.45 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  trong-hop (Đập hộp) – DANH SÁCH «Trong hộp có…»: trên nền giấy lụa, từng món được kéo ra thành một dải băng keo dán ngang khung
+  (dải chạy tràn mép phải), mỗi dải ghi «Món 1» + tên món. Dải tự cao lên khi ít món (2 món = dải lớn, chữ lớn), thấp lại khi nhiều
+  (tới 6). Phía dưới danh sách là ảnh các món bày trên giấy lụa (ảnh nền trắng hoà vào giấy). Ảnh: 1.
+  Biến: title, items (món|món|…), unit (chữ trước số – mặc định «Món»), at (giây từng món, «0.6;1.4;…» – trống = tự rải), disclose
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các món trong hộp (| hoặc ;)","default":""},
+  {"id":"unit","type":"string","label":"Chữ trước số thứ tự","default":"Món"},
+  {"id":"at","type":"string","label":"Giây hiện từng món (0.6;1.4;…)","default":""},
+  {"id":"disclose","type":"string","label":"Nhãn tiếp thị liên kết (trống = ẩn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .th-title { position: absolute; left: 90px; top: 262px; width: 750px; font-size: 128px; color: var(--ck-ink); z-index: 6; }
+      .th-phw { position: absolute; left: -40px; width: 1160px; }
+      .th-phw .ck-photo { inset: 0; }
+      .th-row { position: absolute; left: 116px; display: flex; align-items: center; gap: 26px; }
+      .th-no { font-family: var(--ck-font-body); font-weight: 800; font-variation-settings: "VOLM" 60; letter-spacing: .06em; text-transform: uppercase;
+        white-space: nowrap; line-height: 1; padding: 8px 12px 10px; background: var(--ck-ink); color: #f3e2c6; }
+      .th-name { font-family: var(--ck-font-display); font-weight: 900; font-variation-settings: "VOLM" 100; line-height: 1.04; white-space: nowrap; color: var(--ck-ink); }
+    </style>
+    <div class="ck-stage dh-tissue">
+      <div class="th-phw"><div class="ck-photo dh-cut dh-fade-soft" data-slot="0"></div></div>
+      <div class="dh-t th-title"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), title = s.$(".th-title"), phw = s.$(".th-phw");
+        const items = DH.list(s.v.items).slice(0, 6), n = items.length, unit = String(s.v.unit == null ? "Món" : s.v.unit).trim();
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = DH.wrap(title, lines, 750, 72, 270, 128);
+        const tapes = [], names = [], nos = [];
+        items.forEach(function (it, i) {
+          const tp = DH.tape(st, { x: 60, y: 0, w: 1100, h: 160, rot: i % 2 ? 0.8 : -1.1, seed: 20 + i, ends: "left", z: 8 + i });
+          const row = DH.div(tp.el, "th-row", "z-index:2");
+          const no = DH.div(row, "th-no", ""); no.textContent = (unit ? unit + " " : "") + (i + 1); if (!unit) no.style.display = "none";
+          const nm = DH.div(row, "th-name", ""); nm.textContent = it;
+          tapes.push(tp); names.push(nm); nos.push(no);
+        });
+        const lay = function () {
+          if (s.v.title) DH.fit(title, 750, 72, 270, 128);
+          const top = s.v.title ? 262 + title.offsetHeight + 40 : 290;
+          const area = 1330 - top, gap = n > 4 ? 18 : 28;
+          const h = n ? Math.max(104, Math.min(236, (area - gap * (n - 1)) / n)) : 0;
+          let y = top;
+          tapes.forEach(function (tp, i) {
+            DH.resize(tp, 1100, h); tp.el.style.top = y + "px";
+                        const tall = h >= 170, row = tp.el.querySelector(".th-row"); row.style.height = h + "px";
+            row.style.flexDirection = tall ? "column" : "row"; row.style.alignItems = tall ? "flex-start" : "center";
+            row.style.justifyContent = "center"; row.style.gap = tall ? "10px" : "26px";
+            nos[i].style.fontSize = Math.round(Math.max(30, Math.min(40, h * 0.2))) + "px";
+            let fs = Math.round(Math.min(tall ? 120 : 104, h * (tall ? 0.46 : 0.52))); names[i].style.fontSize = fs + "px";
+            const maxW = 840 - 116 - (tall ? 0 : nos[i].offsetWidth + 26);
+            let g = 60; while (g-- > 0 && fs > 46 && names[i].offsetWidth > maxW) { fs *= 0.95; names[i].style.fontSize = fs + "px"; }
+            y += h + gap;
+          });
+          const pt = n ? Math.min(1240, y - 70) : top;
+          phw.style.top = pt + "px"; phw.style.height = (1920 - pt + 60) + "px";
+        };
+        DH.ready(s, lay);
+        DH.disclose(s);
+        DH.lines(s.tl, lines, s.at(-0.1), { dur: 0.6, stagger: 0.1 });
+        s.tl.fromTo(phw, { y: 260 }, { y: 0, duration: 0.9, ease: "power3.out" }, s.at(-0.3));
+        const given = String(s.v.at || "").split(/[;,|]/).map(parseFloat).filter((x) => !isNaN(x));
+        const step = n ? Math.max(0.28, Math.min(0.85, (s.d - 1.2) / n)) : 0;
+        tapes.forEach(function (tp, i) {
+          const t = given[i] != null ? s.at(given[i] - 0.15) : s.at(0.35 + i * step);
+          s.tl.set(tp.el, { opacity: 1 }, 0);
+          DH.lay(s.tl, tp, t, { dur: 0.34 });
+          s.tl.fromTo(tp.el.querySelector(".th-row"), { x: -90 }, { x: 0, duration: 0.5, ease: "power3.out" }, t);
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

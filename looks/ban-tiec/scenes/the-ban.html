@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  the-ban (Bàn tiệc) – MỞ BẰNG CHỮ: khăn trải bàn vải lanh có nếp gấp, ánh nến ấm từ trên; một ĐĨA SỨ TRẮNG VIỀN VÀNG rất lớn
+  (Ø 1180, tràn mép dưới) vừa được đặt xuống – bàn đã dọn sẵn chờ khách. Câu mở in ra rất lớn ở nửa trên; một dòng in nghiêng
+  (tuỳ chọn) nằm giữa lòng đĩa như tấm thiếp tên bàn. Ảnh: 0. Biến: kicker, title, note
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Câu mở (| xuống dòng, *nhấn*)","default":""},
+  {"id":"note","type":"string","label":"Dòng giữa lòng đĩa (tuỳ chọn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tb-stage { --gx: 50%; --gy: 24%; }
+      .tb-plate { left: -50px; top: 760px; width: 1180px; height: 1180px; }
+      .tb-head { position: absolute; left: 90px; top: 200px; width: 900px; text-align: center; }
+      .tb-k { margin-bottom: 22px; }
+      .tb-title { font-size: 160px; color: var(--ck-ink-dark); }
+      .tb-card { left: 540px; top: 1100px; padding: 30px 56px 38px; }
+      .tb-note { font-size: 84px; font-weight: 600; text-align: center; color: var(--ck-ink-dark); }
+    </style>
+    <div class="ck-stage bt-linen tb-stage">
+      <div class="bt-porc tb-plate"></div>
+      <div class="tb-head">
+        <div class="bt-k tb-k" data-t="kicker"></div>
+        <div class="bt-t tb-title"></div>
+      </div>
+      <div class="bt-tag tb-card"><div class="bt-it tb-note"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".tb-title"), note = s.$(".tb-note"), plate = s.$(".tb-plate");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        const nl = s.v.note ? CK.text(note, s.v.note, "line") : [];
+        const card = s.$(".tb-card");
+        if (!s.v.note) card.style.display = "none";
+        BT.ready(s, function () {
+          lines = BT.wrap(title, lines, 900, 90, 3 * 160 * 1.04 * 0.96, 160);
+          const bottom = 200 + s.$(".tb-head").offsetHeight;
+          /* đĩa lên sát dưới tiêu đề (ít chữ → đĩa cao hơn, lòng đĩa vẫn nằm trong vùng chữ an toàn) */
+          const top = Math.max(620, Math.min(800, bottom + 30));
+          plate.style.top = top + "px";
+          if (s.v.note) {   /* thiếp tên bàn đặt giữa lòng đĩa, chữ lớn; mép dưới thiếp không quá y 1330 */
+            BT.fit(note, 820, 44, 2 * 84 * 1.2, 84);
+            card.style.marginLeft = (-card.offsetWidth / 2) + "px";
+            card.style.top = Math.min(1330 - card.offsetHeight, top + 560 - card.offsetHeight / 2) + "px";
+          }
+        });
+        BT.lay(s.tl, plate, s.at(-0.35), { y: 160, rot: 0, scale: 1.05, dur: 1.2 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".tb-k"), s.at(0.0), { dir: "center-x", dur: 0.7 });
+        BT.print(s.tl, lines, s.at(0.1), { dur: 0.75, stagger: 0.24 });
+        if (nl.length) { BT.lay(s.tl, card, s.at(0.55), { x: 80, y: -60, rot: 9, rot1: -3, scale: 1.12, dur: 0.8, fade: true }); BT.print(s.tl, nl, s.at(0.95), { dur: 0.7, stagger: 0.2 }); }
+        s.tl.fromTo(plate, { scale: 1 }, { scale: 1.03, duration: Math.max(1, s.D - s.at(0.9)), ease: "sine.inOut", immediateRender: false }, s.at(0.9));
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

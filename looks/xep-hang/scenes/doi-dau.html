@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  doi-dau (Xếp hạng) – ĐỐI ĐẦU HAI LỰA CHỌN: hai ảnh / clip chia đôi khung (trên / dưới, mỗi ảnh 1080×~950), thanh vàng giữa
+  với huy hiệu hình thoi «VS» ĐẬP xuống; tên và một dòng ưu điểm của từng bên trên dải mòng két đậm. winner = a | b: bên thắng
+  nhận thẻ «HẠNG 1» + lấp lánh, bên kia tối đi. Để trống winner khi chỉ so sánh.
+  Ảnh: 2. Biến: a, aNote, b, bNote, vs, winner, label
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"a","type":"string","label":"Tên lựa chọn trên","default":""},
+  {"id":"aNote","type":"string","label":"Ưu điểm bên trên (ngắn)","default":""},
+  {"id":"b","type":"string","label":"Tên lựa chọn dưới","default":""},
+  {"id":"bNote","type":"string","label":"Ưu điểm bên dưới (ngắn)","default":""},
+  {"id":"vs","type":"string","label":"Chữ trên huy hiệu","default":"VS"},
+  {"id":"winner","type":"string","label":"Bên thắng (a / b / trống)","default":""},
+  {"id":"label","type":"string","label":"Chữ trên thẻ thắng","default":"Hạng"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .dd-a { position: absolute; left: 0; top: 0; width: 1080px; height: 950px; overflow: hidden; }
+      .dd-b { position: absolute; left: 0; top: 970px; width: 1080px; height: 950px; overflow: hidden; }
+      .dd-a .ck-photo, .dd-b .ck-photo { inset: 0; }
+      .dd-dim { position: absolute; inset: 0; background: rgba(6, 52, 61, .38); pointer-events: none; opacity: 0; }
+      .dd-ash { display: none; }
+      .dd-bar { position: absolute; left: 0; top: 942px; width: 1080px; height: 36px; background: var(--ck-accent); }
+      .dd-vs { position: absolute; left: 430px; top: 850px; width: 220px; height: 220px; }
+      .dd-vsd { position: absolute; left: 30px; top: 30px; width: 160px; height: 160px; background: var(--ck-accent); transform: rotate(45deg); box-shadow: 10px 10px 0 var(--ck-teal-d); }
+      .dd-vst { position: absolute; left: 0; top: 0; width: 220px; height: 220px; display: flex; align-items: center; justify-content: center; font-family: var(--ck-font-display);
+        font-size: 74px; color: var(--ck-teal-d); text-transform: uppercase; white-space: nowrap; }
+      .dd-side { position: absolute; left: 0; max-width: 1080px; }
+      .dd-nm { display: inline-block; background: var(--ck-teal-d); padding: 20px 40px 18px 90px; }
+      .dd-nmt { font-size: 78px; color: #fff; }
+      .dd-note { display: block; width: fit-content; max-width: 900px; background: var(--ck-teal-d); color: #fff; padding: 2px 40px 18px 90px; font: 800 42px/1.25 var(--ck-font-body); }
+      .dd-win { display: inline-block; vertical-align: top; margin-left: 0; }
+    </style>
+    <div class="ck-stage xh-teal">
+      <div class="dd-a"><div class="ck-photo" data-slot="0"></div><div class="dd-ash"></div><div class="dd-dim"></div></div>
+      <div class="dd-b"><div class="ck-photo" data-slot="1"></div><div class="dd-dim"></div></div>
+      <div class="dd-bar"></div>
+      <div class="dd-side dd-sa"><div class="dd-nm"><div class="xh-t dd-nmt"></div></div><div class="dd-note"></div></div>
+      <div class="dd-side dd-sb"><div class="dd-nm"><div class="xh-t dd-nmt"></div></div><div class="dd-note"></div></div>
+      <div class="dd-vs"><div class="dd-vsd"></div><div class="dd-vst"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), sa = s.$(".dd-sa"), sb = s.$(".dd-sb"), vs = s.$(".dd-vs");
+        s.$(".dd-vst").textContent = String(s.v.vs == null ? "" : s.v.vs).trim();
+        if (!String(s.v.vs || "").trim()) vs.style.display = "none";
+        const side = function (box, name, note) {
+          const nmt = box.querySelector(".dd-nmt"), nb = box.querySelector(".dd-note"), nm = box.querySelector(".dd-nm");
+          let u = name ? CK.text(nmt, name, "line") : []; if (name) u = XH.wrap(nmt, u, 860, 46, 180, 78); else nm.style.display = "none";
+          let nu = note ? CK.text(nb, note, "line") : []; if (!note) nb.style.display = "none";
+          return { box, nm, nmt, nb, u, nu };
+        };
+        const A = side(sa, s.v.a, s.v.aNote), B = side(sb, s.v.b, s.v.bNote);
+        const win = String(s.v.winner || "").trim().toLowerCase();
+        let tag = null;
+        if (win === "a" || win === "b") {
+          tag = document.createElement("div"); tag.className = "xh-tag dd-win"; tag.setAttribute("data-layout-ignore", ""); tag.textContent = XH.rankText(s.v.label, 1);
+          tag.style.position = "absolute"; (win === "a" ? sa : sb).appendChild(tag);
+        }
+        XH.ready(s, function () {
+          [A, B].forEach(function (X) { if (X.u.length) XH.fit(X.nmt, 860, 46, 180, 78); if (X.nu.length) XH.fit(X.nb, 820, 32, 120, 42); });
+          /* bên trên: khối chữ kết thúc ở 900 (trên thanh); bên dưới: bắt đầu dưới thanh – mọi chữ trước 1330 */
+          sa.style.top = (900 - sa.offsetHeight) + "px";
+          sb.style.top = "1010px";
+          if (tag) { const host = win === "a" ? sa : sb; tag.style.left = "90px"; tag.style.top = (win === "a" ? -tag.offsetHeight - 14 : host.offsetHeight + 14) + "px"; }
+        });
+        CK.wipe(s.tl, s.$(".dd-a"), s.at(-0.3), { dir: "left", dur: 0.45, ease: "expo.out" });
+        CK.wipe(s.tl, s.$(".dd-b"), s.at(-0.3), { dir: "right", dur: 0.45, ease: "expo.out" });
+        CK.grow(s.tl, s.$(".dd-bar"), s.at(-0.1), { dur: 0.35, origin: "50% 50%" });
+        if (A.u.length) { CK.wipe(s.tl, A.nm, s.at(0.1), { dir: "right", dur: 0.4, ease: "expo.out" }); CK.rise(s.tl, A.u, s.at(0.2), { dur: 0.5 }); }
+        if (A.nu.length) { CK.wipe(s.tl, A.nb, s.at(0.3), { dir: "right", dur: 0.4, ease: "expo.out" }); }
+        if (B.u.length) { CK.wipe(s.tl, B.nm, s.at(0.35), { dir: "right", dur: 0.4, ease: "expo.out" }); CK.rise(s.tl, B.u, s.at(0.45), { dur: 0.5 }); }
+        if (B.nu.length) { CK.wipe(s.tl, B.nb, s.at(0.55), { dir: "right", dur: 0.4, ease: "expo.out" }); }
+        const tv = CK.slam(s.tl, vs, s.at(0.15), { from: 2.6, dur: 0.3 });
+        if (tag) {
+          const tw = s.at(1.3);
+          s.tl.fromTo(tag, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, tw);
+          s.tl.fromTo(s.$(win === "a" ? ".dd-b .dd-dim" : ".dd-a .dd-dim"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, tw);
+          XH.sparks(s, st, win === "a" ? [[860, 200, 1.2], [960, 640, 0.8]] : [[860, 1150, 1.2], [960, 1560, 0.8]], tw + 0.05, "gold");
+        }
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

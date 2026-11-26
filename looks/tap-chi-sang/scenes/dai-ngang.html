@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  dai-ngang (Tạp chí sang) – TẤM ẢNH NGANG: nền đêm, ảnh ngang hiện TRỌN (tỉ lệ 3:2, không cắt mất hai bên) như một tấm in
+  treo giữa trang, hai đường chỉ đồng trên dưới, tiêu đề serif ở trên. Hợp ảnh toàn cảnh, mặt tiền, toà nhà.
+  Ảnh: 1. Biến: kicker, title (1–2 dòng, *nhấn*)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":"Tầm nhìn|*ra sông*"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .dn-head { position: absolute; left: 90px; width: 900px; top: 190px; height: 300px; display: flex; flex-direction: column; justify-content: flex-end; }
+      .dn-kicker { margin-bottom: 20px; }
+      .dn-title { font-size: 108px; }
+      .dn-r1 { position: absolute; left: 90px; top: 524px; width: 900px; }
+      .dn-plate { position: absolute; left: 0; top: 548px; width: 1080px; height: 720px; overflow: hidden; }
+      .dn-plate .ck-photo { inset: 0; }
+      .dn-r2 { position: absolute; left: 90px; top: 1290px; width: 900px; }
+      .dn-capshade { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0)); }
+      .dn-refl { position: absolute; left: 0; top: 1314px; width: 1080px; height: 606px; overflow: hidden; }
+      .dn-refl .ck-photo { inset: 0; height: 720px; }
+      .dn-refl-fade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(21, 23, 27, .62), rgba(21, 23, 27, .9) 45%, rgba(21, 23, 27, 1) 82%); }
+      .dn-orn { position: absolute; left: 531px; top: 1281px; }
+    </style>
+    <div class="ck-stage tc-night">
+      <div class="dn-head">
+        <div class="tc-kicker dn-kicker" data-t="kicker"></div>
+        <div class="tc-title dn-title"></div>
+      </div>
+      <div class="tc-rule dn-r1"></div>
+      <div class="dn-plate tc-plate">
+        <div class="ck-photo" data-slot="0"></div>
+        <div class="dn-capshade" data-layout-ignore></div>
+      </div>
+      <div class="dn-refl" data-layout-ignore><div class="ck-photo" data-slot="0"></div><div class="dn-refl-fade"></div></div>
+      <div class="tc-rule dn-r2"></div>
+      <div class="tc-diamond dn-orn" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".dn-title"); const lines = CK.text(title, s.v.title, "line"); CK.fit(title, 900, 72, 230);
+        CK.wipe(s.tl, s.$(".dn-plate"), s.at(-0.35), { dir: "center-y", dur: 1.0 });
+        gsap.set(s.$(".dn-refl .ck-photo"), { scaleY: -1 });
+        CK.fade(s.tl, s.$(".dn-refl"), s.at(0.15), { dur: 1.2, y: 0 });
+        CK.grow(s.tl, s.$(".dn-r1"), s.at(-0.3), { dur: 1.1, origin: "0% 50%" });
+        CK.grow(s.tl, s.$(".dn-r2"), s.at(0.25), { dur: 1.1, origin: "100% 50%" });
+        CK.pop(s.tl, s.$(".dn-orn"), s.at(1.0), { dur: 0.5, from: 0 });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".dn-kicker"), s.at(0.3), { dur: 0.7, y: 0 });
+        CK.rise(s.tl, lines, s.at(0.05), { dur: 1.05, stagger: 0.14 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

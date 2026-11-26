@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  anh-phu (Thiệp mừng) – ẢNH PHỦ KHUNG + THIỆP ĐẶT BÀN: một ảnh / clip dọc phủ kín khung, máy đẩy chậm; một tấm thiệp kem đứng
+  (thiệp đặt bàn: mép hồng ở đỉnh, viền nhũ vàng) trượt lên ở khoảng giữa khung mang dòng nhỏ và tiêu đề; dải tối mềm ở đáy cho
+  phụ đề. Đặt y để thiệp không che mặt người. Ảnh: 1 (dọc, chủ thể ở nửa trên hoặc hai bên).
+  Biến: kicker, title (| xuống dòng, *nhấn* = hồng sẫm), y (mép trên của thiệp, 560–860).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"y","type":"number","label":"Mép trên của thiệp (560–860)","default":820},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ap-sh { position: absolute; left: 0; right: 0; bottom: 0; height: 760px; pointer-events: none;
+        background: linear-gradient(to top, rgba(30, 6, 18, .78) 0%, rgba(30, 6, 18, .55) 45%, rgba(30, 6, 18, 0) 100%); }
+      .ap-card { position: absolute; left: 80px; width: 920px; transform-origin: 50% 100%; }
+      .ap-in { position: relative; padding: 50px 60px 46px; }
+      .ap-top { position: absolute; left: 0; right: 0; top: 0; height: 16px; background: var(--tm-rose); }
+      .ap-fr { left: 18px; top: 34px; right: 18px; bottom: 18px; border-width: 3px; }
+      .ap-k { position: relative; text-align: center; margin-bottom: 6px; }
+      .ap-t { position: relative; text-align: center; font-size: 88px; }
+      .ap-foot { position: absolute; left: 40px; right: 40px; bottom: -26px; height: 26px; background: linear-gradient(to bottom, rgba(30, 6, 18, .35), rgba(30, 6, 18, 0)); }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="ap-sh"></div>
+      <div class="ap-card">
+        <div class="tm-paper ap-in">
+          <div class="ap-top"></div>
+          <div class="tm-foil-frame ap-fr"></div>
+          <div class="tm-k ap-k" data-t="kicker"></div>
+          <div class="tm-t ap-t"></div>
+        </div>
+        <div class="ap-foot"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const card = s.$(".ap-card"), t = s.$(".ap-t");
+        const y = Math.max(560, Math.min(860, Number(s.v.y) || 820));   /* thiệp kết thúc trước y ≈ 1210 – chừa vùng phụ đề 1270 */
+        card.style.top = y + "px";
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        if (!s.v.kicker && !s.v.title) card.style.display = "none";
+        const lay = function () { if (s.v.title) TM.fit(t, 780, 50, Math.min(230, 1180 - y - 130), 88); };
+        TM.ready(s, lay);
+        if (s.v.title) { tU = TM.wrap(t, tU, 780, 50, Math.min(230, 1180 - y - 130), 88); lay(); }
+        /* thiệp đứng lên (gập từ mặt bàn), rồi chữ */
+        s.tl.fromTo(card, { rotationX: 88, transformPerspective: 1600, y: 30 }, { rotationX: 0, y: 0, duration: 1.0, ease: "power3.out" }, s.at(-0.1));
+        let tt = s.at(0.45);
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".ap-k"), tt, { dir: "center-x", dur: 0.6 }); tt += 0.2; }
+        if (tU.length) CK.rise(s.tl, tU, tt, { dur: 0.9, stagger: 0.14 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

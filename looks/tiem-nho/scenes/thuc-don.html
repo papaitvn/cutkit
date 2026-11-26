@@ -1,0 +1,113 @@
+<!doctype html>
+<!--
+  thuc-don (Tiệm nhỏ) – THỰC ĐƠN IN (không bảng phấn): tấm thực đơn giấy trắng ngà gần kín khung trên mặt bàn espresso, viền kẻ
+  đôi in nổi; chữ đề in hoa nhỏ, tiêu đề serif, các món in thẳng hàng với dấu chấm dẫn tới giá. Một món được KHOANH bằng nét
+  bút đất nung và có dòng ghi chú viết tay. Nửa dưới tấm thực đơn là một ảnh cận cảnh trong khung chữ nhật trơn. Phụ đề nằm
+  trên giấy giữa danh sách và ảnh (chữ tối). Món / giá chỉ lấy từ thực đơn khách đưa (DAT-01).
+  Ảnh: 1 (840×420 ngang). Biến: kicker, title, items (món;món), prices (giá;giá), pick (món thứ mấy được khoanh, trống = không),
+  pick_note (viết tay), at (giây từng món hiện, «0.3;0.6;…»)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các món (cách nhau bằng ;)","default":""},
+  {"id":"prices","type":"string","label":"Giá từng món (cách nhau bằng ;)","default":""},
+  {"id":"pick","type":"string","label":"Món được khoanh (số thứ tự, từ 1)","default":""},
+  {"id":"pick_note","type":"string","label":"Ghi chú viết tay cho món được khoanh","default":""},
+  {"id":"at","type":"string","label":"Giây từng món hiện (0.3;0.6;…)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tm-card { position: absolute; left: 50px; top: 84px; width: 980px; height: 1790px; box-shadow: 0 34px 70px rgba(0, 0, 0, .5); }
+      .tm-fr { position: absolute; left: 30px; top: 30px; right: 30px; bottom: 30px; border: 1px solid rgba(43, 29, 22, .55); outline: 3px solid rgba(43, 29, 22, .8); outline-offset: 7px; }
+      .tm-k { position: absolute; left: 0; width: 980px; top: 104px; text-align: center; }
+      .tm-t { position: absolute; left: 90px; width: 800px; top: 168px; text-align: center; font-size: 96px; }
+      .tm-r { position: absolute; left: 140px; width: 700px; color: var(--ck-esp); }
+      .tm-list { position: absolute; left: 110px; width: 760px; }
+      .tm-row { position: relative; display: flex; align-items: baseline; gap: 16px; font-family: var(--ck-font-body); font-weight: 500; font-size: 54px; line-height: 1.55; color: var(--ck-esp); white-space: nowrap; }
+      .tm-name { position: relative; }
+      .tm-lead { flex: 1 1 auto; min-width: 30px; border-bottom: 3px dotted rgba(43, 29, 22, .42); transform: translateY(-11px); }
+      .tm-price { font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+      .tm-ring { position: absolute; overflow: visible; pointer-events: none; }
+      .tm-ring path { fill: none; stroke: var(--ck-accent); stroke-width: 5; stroke-linecap: round; }
+      .tm-note { position: absolute; right: 110px; text-align: right; font-size: 54px; transform: rotate(-2deg); transform-origin: 100% 50%; }
+      .tm-pic { left: 70px; top: 1256px; width: 840px; height: 440px; }
+    </style>
+    <div class="ck-stage tn-esp">
+      <div class="tm-card tn-paper">
+        <div class="tm-fr" data-layout-ignore></div>
+        <div class="tn-k tm-k" data-t="kicker"></div>
+        <div class="tn-t tm-t"></div>
+        <div class="tn-rule2 tm-r"></div>
+        <div class="tm-list"></div>
+        <div class="tn-h tm-note"></div>
+        <div class="tn-pic tm-pic"><div class="ck-photo" data-slot="0"></div></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const TN = window.TN, card = s.$(".tm-card"), list = s.$(".tm-list"), title = s.$(".tm-t"), note = s.$(".tm-note");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (lines.length) lines = TN.wrap(title, lines, 800, 58, 240); else title.style.display = "none";
+        const rule = s.$(".tm-r"), ry = (lines.length ? title.offsetTop + Math.round(parseFloat(title.style.fontSize || 96) * 1.1 * lines.length) + 34 : 190);
+        rule.style.top = ry + "px";
+        const names = TN.list(s.v.items).slice(0, 7), prices = TN.list(s.v.prices), rows = [];
+        names.forEach(function (n, i) {
+          const r = document.createElement("div"); r.className = "tm-row";
+          const a = document.createElement("span"); a.className = "tm-name"; a.textContent = n; r.appendChild(a);
+          if (prices[i]) { const l = document.createElement("span"); l.className = "tm-lead"; r.appendChild(l);
+            const p = document.createElement("span"); p.className = "tm-price"; p.textContent = prices[i]; r.appendChild(p); }
+          list.appendChild(r); rows.push(r);
+        });
+        list.style.top = (ry + 44) + "px";
+        const pick = parseInt(s.v.pick, 10), hasNote = !!s.v.pick_note && pick >= 1 && pick <= rows.length;
+        const room = 1030 - (ry + 44) - (hasNote ? 78 : 0);           /* danh sách phải xong trước vùng phụ đề */
+        let fs = 54, g = 40;
+        const fitRows = function () { rows.forEach(function (r) { r.style.fontSize = fs + "px"; }); };
+        while (g-- > 0 && fs > 32 && (list.offsetHeight > room || rows.some((r) => r.scrollWidth > 761))) { fs *= 0.96; fitRows(); }
+        /* danh sách ngắn: giãn dòng cho đầy phần giấy phía trên vùng phụ đề */
+        if (rows.length && list.offsetHeight < room) { const lh = Math.min(2.0, 1.55 + (room - list.offsetHeight) / rows.length / fs); rows.forEach(function (r) { r.style.lineHeight = lh; }); }
+        /* món được khoanh */
+        let ring = null;
+        if (pick >= 1 && pick <= rows.length) {
+          const nm = rows[pick - 1].querySelector(".tm-name"), w = nm.offsetWidth, h = rows[pick - 1].offsetHeight,
+                ax = list.offsetLeft + nm.offsetLeft + w / 2, ay = list.offsetTop + rows[pick - 1].offsetTop + h / 2;
+          /* cung Bézier chỉ phủ ~78 % bán kính điểm điều khiển → nới bán kính để nét không cắt qua chữ */
+          const rx = (w / 2 + 30) * 1.28, ryy = Math.min(h * 0.62, 64), pad = 20, cx = rx + pad, cy = ryy + pad;
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "tm-ring");
+          svg.setAttribute("width", 2 * cx); svg.setAttribute("height", 2 * cy); svg.style.left = (ax - cx) + "px"; svg.style.top = (ay - cy) + "px";
+          const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p.setAttribute("d", "M " + (cx + rx * 0.2) + " " + (cy - ryy) + " C " + (cx + rx * 1.05) + " " + (cy - ryy * 1.05) + " " + (cx + rx * 1.08) + " " + (cy + ryy * 1.0) + " " + cx + " " + (cy + ryy) +
+            " C " + (cx - rx * 1.06) + " " + (cy + ryy * 1.02) + " " + (cx - rx * 1.04) + " " + (cy - ryy * 1.1) + " " + (cx + rx * 0.35) + " " + (cy - ryy * 0.92));
+          svg.appendChild(p); card.appendChild(svg); ring = p;
+          if (hasNote) { note.textContent = s.v.pick_note; note.style.top = (list.offsetTop + list.offsetHeight + 4) + "px";
+            let nf = 54; while (nf > 38 && note.scrollWidth > 760) { nf -= 2; note.style.fontSize = nf + "px"; } }
+        }
+        if (!hasNote) note.style.display = "none";
+        /* thực đơn đặt xuống; chữ in lộ ra từng dòng; ảnh nằm sẵn dưới phụ đề từ khung đầu */
+        s.tl.fromTo(card, { y: 40, scale: 1.02, transformOrigin: "50% 40%" }, { y: 0, scale: 1, duration: 1.0, ease: "power3.out" }, s.at(-0.4));
+        s.tl.fromTo(card, { scale: 1 }, { scale: 1.02, duration: Math.max(1, s.D - s.at(0.6)), ease: "sine.inOut", immediateRender: false }, s.at(0.6));
+        if (s.v.kicker) CK.fade(s.tl, s.$(".tm-k"), s.at(-0.1), { dur: 0.6 });
+        CK.wipe(s.tl, lines.map((u) => u.parentNode), s.at(0.0), { dir: "right", dur: 0.85, stagger: 0.14 });
+        CK.grow(s.tl, rule, s.at(0.3), { dur: 0.8, origin: "50% 50%" });
+        const ts = TN.times(s.v.at, rows.length, 0.45, Math.min(0.4, Math.max(0.14, (s.d - 2.6) / Math.max(1, rows.length))));
+        rows.forEach(function (r, i) { CK.wipe(s.tl, r, s.at(ts[i]), { dir: "right", dur: 0.6, ease: "power2.out" }); });
+        const tLast = s.at(ts[ts.length - 1] || 0.6) + 0.35;
+        if (ring) CK.draw(s.tl, ring, tLast, { dur: 0.7, ease: "power1.inOut" });
+        if (hasNote) TN.write(s.tl, note, tLast + 0.45, { cps: 26 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<!--
+  so (Thiệp mừng) – MỘT CON SỐ THẬT như bóng bay chữ số nhũ vàng: trên nền mực mận, con số thật lớn ánh nhũ bay lên và đếm tới
+  đúng giá trị, ba sợi dây nhũ mảnh buông xuống chụm lại ở một con dấu hồng in chìm, hai đuôi dây chạy tới đáy khung; dòng chữ đề và nhãn
+  ở trên. Dùng cho số năm thành lập, số khách hàng, tuổi, số ngày… chỉ số có trong đề bài.
+  Biến: kicker, label (| xuống dòng, *nhấn*), value (vd 5 · 1.250 · 4,8), prefix, suffix (đơn vị đặt sau số, vd «năm»). Ảnh: 0.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"label","type":"string","label":"Nhãn","default":""},
+  {"id":"value","type":"string","label":"Con số – chỉ từ đề bài","default":""},
+  {"id":"prefix","type":"string","label":"Trước số","default":""},
+  {"id":"suffix","type":"string","label":"Đơn vị sau số","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .so-fx { position: absolute; inset: 0; pointer-events: none; }
+      .so-k { position: absolute; left: 100px; right: 100px; top: 200px; text-align: center; }
+      .so-l { position: absolute; left: 100px; right: 100px; top: 270px; text-align: center; font-size: 96px; }
+      .so-g { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .so-n { position: absolute; left: 40px; right: 40px; top: 560px; text-align: center; white-space: nowrap; font-size: 600px; line-height: 1.05; }
+      .so-nv { display: inline-block; font-family: var(--ck-font-display); font-weight: 700; font-size: 1em; line-height: 1.05; letter-spacing: -.035em;
+        font-variant-numeric: lining-nums tabular-nums; background: var(--tm-foil); -webkit-background-clip: text; background-clip: text; color: transparent;
+        padding: 0 .04em; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .45));
+        transform: scaleY(1.38); transform-origin: 50% 0; margin-bottom: .38em; }   /* chữ số bóng bay: kéo cao 1,38 lần (không phần tử nào khác biến đổi nó) */
+      .so-px { font-family: var(--ck-font-body); font-style: italic; font-weight: 500; font-size: .22em; color: #fff3ee; margin: 0 .12em; vertical-align: 6%; }
+      .so-sx { display: block; margin-top: -6px; font-family: var(--ck-font-body); font-style: italic; font-weight: 500; font-size: max(88px, .2em); line-height: 1.2; color: #fff3ee; }
+      .so-sx:empty { display: none; }
+    </style>
+    <div class="ck-stage tm-night tm-on-dark">
+      <div class="tm-k so-k" data-t="kicker"></div>
+      <div class="tm-t so-l"></div>
+      <div class="so-g">
+        <div class="so-fx so-str"></div>
+        <div class="so-n"><span class="so-px"></span><span class="so-nv"></span><span class="so-sx"></span></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const lab = s.$(".so-l"), n = s.$(".so-n"), nv = s.$(".so-nv");
+        s.$(".so-px").textContent = s.v.prefix || ""; s.$(".so-sx").textContent = s.v.suffix || "";
+        let lU = s.v.label ? CK.text(lab, s.v.label, "line") : [];
+        if (!s.v.label) lab.style.display = "none";
+        if (!s.v.value) n.style.display = "none";
+        const p = TM.num(s.v.value); nv.textContent = p.final;
+        const lay = function () {
+          const lt = s.v.kicker ? 266 : 210;
+          lab.style.top = lt + "px";
+          if (s.v.label) TM.fit(lab, 900, 48, 260, 96);
+          if (s.v.value) TM.shrink(n, 1000, 160);
+          n.style.top = (lt + (s.v.label ? lab.offsetHeight : 0) + 10) + "px";
+        };
+        TM.ready(s, lay);
+        if (s.v.label) { lU = TM.wrap(lab, lU, 880, 44, 240, 76); lay(); }
+        /* dây bóng: ba sợi từ chân số chụm về con dấu, hai đuôi dây xuống đáy khung */
+        const sv = TM.svg(s.$(".so-str"), 0, 0, 1080, 1920), g = TM.foilGrad(sv, true);
+        const by = Math.min(1500, parseFloat(n.style.top || 560) + (s.v.value ? n.offsetHeight : 380) + 6), ky = Math.min(1640, by + 190);
+        const strs = [
+          TM.path(sv, "M360 " + by + " C380 " + (by + 80) + ", 500 " + (ky - 60) + ", 540 " + ky, g, 3),
+          TM.path(sv, "M540 " + by + " C520 " + (by + 70) + ", 560 " + (ky - 70) + ", 540 " + ky, g, 3),
+          TM.path(sv, "M720 " + by + " C700 " + (by + 80) + ", 580 " + (ky - 60) + ", 540 " + ky, g, 3),
+          TM.path(sv, "M540 " + ky + " C440 " + (ky + 200) + ", 640 " + (ky + 420) + ", 500 " + (ky + 620) + " S 560 1880, 470 1990", g, 2),
+          TM.path(sv, "M540 " + ky + " C620 " + (ky + 220) + ", 470 " + (ky + 440) + ", 610 " + (ky + 640) + " S 560 1880, 640 1990", g, 2)
+        ];
+        /* dây chụm lại ở một con dấu hồng in chìm viền nhũ */
+        const seal = TM.div(s.$(".so-str"), "left:455px;top:" + (ky - 85) + "px", "tm-seal");
+        s.tl.fromTo(seal, { scale: 0 }, { scale: 1, duration: 0.6, ease: "power3.out" }, s.at(1.0));
+        /* số bay lên + đếm, rồi lơ lửng rất chậm */
+        const t0 = s.at(-0.2);
+        s.tl.fromTo(s.$(".so-g"), { y: 760 }, { y: 0, duration: 1.6, ease: "power3.out" }, t0);
+        s.tl.fromTo(s.$(".so-g"), { y: 0 }, { y: -18, duration: Math.max(0.5, s.D - t0 - 1.6), ease: "sine.inOut", immediateRender: false }, t0 + 1.6);
+        if (p.ok) { const pr = { x: 0 }; s.tl.fromTo(pr, { x: 0 }, { x: p.to, duration: 1.7, ease: "power2.out",
+          onUpdate: function () { nv.textContent = this.progress() >= 1 ? p.final : CK.num(pr.x, p.dec, p.grp, p.dm); } }, t0 + 0.1); }
+        CK.draw(s.tl, strs, t0 + 0.3, { dur: 1.2, stagger: 0.08 });
+        let tt = s.at(0.3);
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".so-k"), tt, { dir: "center-x", dur: 0.6 }); tt += 0.2; }
+        if (lU.length) CK.rise(s.tl, lU, tt, { dur: 0.9, stagger: 0.12 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

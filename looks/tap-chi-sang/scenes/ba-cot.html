@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  ba-cot (Tạp chí sang) – BA CỘT ẢNH: nền đêm, ba tấm ảnh dọc hẹp đứng cạnh nhau so le, lần lượt kéo lên đúng lúc từng ý được
+  nói, mỗi tấm một nhãn in hoa nhỏ; tiêu đề serif ở trên. Danh sách 3 tiện ích / 3 không gian. Tiêu đề: 1 dòng thì lớn nhất
+  (2 dòng tự thu còn ~76 px). Nhãn cột: tối đa ~10 ký tự (dài hơn sẽ thu chữ / xuống dòng).
+  Ảnh: 3. Biến: kicker, title, a, b, c (nhãn từng cột), at ("0.2;1.1;2.0" giây từng cột)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (*nhấn*)","default":"Ba điều *mỗi ngày*"},
+  {"id":"a","type":"string","label":"Nhãn cột 1","default":"Hồ bơi"},
+  {"id":"b","type":"string","label":"Nhãn cột 2","default":"Phòng tập"},
+  {"id":"c","type":"string","label":"Nhãn cột 3","default":"Vườn dạo"},
+  {"id":"at","type":"string","label":"Giây từng cột (a;b;c)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bc-head { position: absolute; left: 90px; width: 900px; top: 196px; }
+      .bc-k { margin-bottom: 20px; }
+      .bc-title { font-size: 104px; }
+      .bc-col { position: absolute; width: 280px; overflow: hidden; }
+      .bc-col .ck-photo { inset: 0; }
+      .bc-c0 { left: 90px; top: 470px; height: 1230px; } .bc-c1 { left: 400px; top: 550px; height: 1230px; } .bc-c2 { left: 710px; top: 630px; height: 1230px; }
+      .bc-c0 .bc-lab { top: 790px; } .bc-c1 .bc-lab { top: 710px; } .bc-c2 .bc-lab { top: 630px; }
+      .bc-c0 .bc-sh { top: 640px; } .bc-c1 .bc-sh { top: 560px; } .bc-c2 .bc-sh { top: 480px; }
+      .bc-sh { position: absolute; left: 0; right: 0; height: 360px; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.66) 46%, rgba(0,0,0,.66) 58%, rgba(0,0,0,0)); }
+      .bc-lab { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--ck-font-body); font-weight: 600; font-size: 30px; letter-spacing: .2em; text-transform: uppercase; color: #fbf7ef; }
+    </style>
+    <div class="ck-stage tc-night">
+      <div class="bc-head"><div class="tc-kicker bc-k" data-t="kicker"></div><div class="tc-title bc-title"></div></div>
+      <div class="bc-col bc-c0 tc-plate"><div class="ck-photo" data-slot="0"></div><div class="bc-sh" data-layout-ignore></div><div class="bc-lab" data-t="a"></div></div>
+      <div class="bc-col bc-c1 tc-plate"><div class="ck-photo" data-slot="1"></div><div class="bc-sh" data-layout-ignore></div><div class="bc-lab" data-t="b"></div></div>
+      <div class="bc-col bc-c2 tc-plate"><div class="ck-photo" data-slot="2"></div><div class="bc-sh" data-layout-ignore></div><div class="bc-lab" data-t="c"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".bc-title"); const lines = CK.text(title, s.v.title, "line"); CK.fit(title, 900, 72, 250);
+        s.$$(".bc-lab").forEach((e) => { let fs = 30; while (fs > 28 && e.scrollWidth > e.clientWidth + 1) { fs -= 1; e.style.fontSize = fs + "px"; e.style.letterSpacing = ".08em"; } });
+        const given = String(s.v.at || "").split(/[;,|]/).map(parseFloat).filter((x) => !isNaN(x));
+        const at = [0, 1, 2].map((i) => (given[i] != null ? given[i] : -0.2 + i * 0.5));   /* cột đầu mở ngay lúc cảnh vào */
+        if (s.v.kicker) CK.fade(s.tl, s.$(".bc-k"), s.at(0.1), { dur: 0.7 });
+        CK.rise(s.tl, lines, s.at(-0.1), { dur: 1.05, stagger: 0.14 });
+        s.$$(".bc-col").forEach((c, i) => {
+          CK.wipe(s.tl, c, s.at(at[i]), { dir: "up", dur: 1.05 });
+          CK.fade(s.tl, c.querySelector(".bc-lab"), s.at(at[i] + 0.7), { dur: 0.5 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

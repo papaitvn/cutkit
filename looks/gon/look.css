@@ -1,0 +1,98 @@
+/* Phong cách «Gọn» – phong cách TRUNG TÍNH: dùng cho mọi ngành chưa có phong cách riêng, và cho ai chỉ muốn một phim sạch sẽ.
+   Kỷ luật áp phích Thuỵ Sĩ: trang giấy trắng ngà + mực gần đen + MỘT màu nhấn (lấy từ thương hiệu – film.json › brandAccent /
+   palette.accent; không có thì là đỏ son). Một phông không chân, hai độ đậm (800 rất lớn · 500 rất nhỏ), chữ lớn khít, chữ đề
+   in hoa giãn. Ảnh to, cắt chữ nhật thẳng theo lưới. Một THANH MÀU NHẤN dày – thứ duy nhất «chuyển động có chủ ý» trong mỗi cảnh.
+   Không bo góc, không bóng đổ, không nghiêng, không hoạ tiết, không hình vẽ.
+   Màu nhấn đổi được: chữ đặt TRÊN thanh màu dùng --gn-on-acc, chữ nhấn trên giấy dùng --gn-acc-paper, trên nền tối dùng
+   --gn-acc-dark – look.js (GN.tones) tính lại ba màu này từ --ck-accent để luôn đạt ≥ 4,5:1. */
+@font-face { font-family: "GN Sans"; font-style: normal; font-weight: 100 900; src: url("fonts/InterTight.ttf"); }
+
+:root {
+  --ck-bg: #f4f3ee;
+  --ck-paper: #f4f3ee;           /* trang giấy trắng ngà */
+  --ck-paper-2: #e4e3dc;         /* giấy sẫm hơn một nấc – nền ô ảnh khi ảnh chưa mở */
+  --ck-ink: #111111;             /* mực */
+  --ck-muted: #5e5e59;           /* mực nhạt – chữ đề nhỏ trên giấy (5,9:1) */
+  --ck-muted-dark: #c9c8c1;      /* chữ đề nhỏ trên trang mực */
+  --ck-accent: #d8360f;          /* đỏ son – màu của THANH; đổi theo thương hiệu */
+  --gn-on-acc: #ffffff;          /* chữ đặt trên thanh màu (GN.tones tính lại) */
+  --gn-acc-paper: #cb330e;       /* chữ nhấn trên giấy (GN.tones tính lại) */
+  --gn-acc-dark: #de5030;        /* chữ nhấn trên trang mực / ảnh tối (GN.tones tính lại) */
+  --gn-bar: 44px;                /* bề dày thanh màu nhấn */
+  --ck-font-display: "GN Sans", sans-serif;
+  --ck-font-body: "GN Sans", sans-serif;
+  /* phụ đề */
+  --ck-cap-font: "GN Sans", sans-serif;
+  --ck-cap-weight: 700;
+  --ck-cap-size: 50px;
+  --ck-cap-track: -0.012em;
+  --ck-cap-on-photo: #111111;
+  --ck-cap-on-paper: #111111;
+  --ck-cap-key: var(--gn-acc-paper);
+  --ck-cap-key-dark: var(--gn-acc-paper);
+  /* từ khoá quanh người nói */
+  --ck-kw-bg: var(--ck-accent);
+  --ck-kw-ink: var(--gn-on-acc);
+  --ck-kw-weight: 800;
+  --ck-kw-size: 96px;
+}
+
+/* ---------- trang ---------- */
+.ck-stage { font-feature-settings: "tnum" 1, "lnum" 1, "calt" 1; font-kerning: normal; }
+.gn-ink { background: var(--ck-ink); color: var(--ck-paper); }
+
+/* ---------- chữ ---------- */
+/* Các dòng của CK.text (.ck-m-line) có lề âm; hai lề kề nhau GỘP lại nên mặc định bước dòng bị dôi .24em. Dòng thứ hai trở đi
+   nhận lề trên bằng tổng hai lề → bước dòng = đúng line-height, giống hệt khi chữ tách theo từ / ký tự (đổi hiệu ứng chữ
+   có tên thì khoảng cách dòng không nhảy). */
+.gn-h .ck-m-line + .ck-m-line, .gn-q .ck-m-line + .ck-m-line { margin-top: -.62em; }
+/* tiêu đề: rất đậm, chữ thường, khít */
+.gn-h { font-family: var(--ck-font-display); font-weight: 800; line-height: 1.06; letter-spacing: -.03em; color: var(--ck-ink); }
+.gn-h .ck-em { color: var(--gn-acc-paper); }
+.gn-ink .gn-h, .gn-on-dark.gn-h, .gn-on-dark .gn-h { color: var(--ck-paper); }
+.gn-ink .gn-h .ck-em, .gn-on-dark.gn-h .ck-em, .gn-on-dark .gn-h .ck-em { color: var(--gn-acc-dark); }
+/* câu trích: độ đậm 500, cỡ lớn; chữ nhấn đậm 800 */
+.gn-q { font-family: var(--ck-font-display); font-weight: 500; line-height: 1.16; letter-spacing: -.028em; }
+.gn-q .ck-em { font-weight: 800; color: var(--gn-acc-paper); }
+.gn-ink .gn-q .ck-em, .gn-on-dark .gn-q .ck-em { color: var(--gn-acc-dark); }
+/* chữ đề: in hoa nhỏ, giãn rộng. Đệm phía trên để dấu chồng của chữ hoa (Ộ, Ễ) không bị mặt nạ cắt */
+.gn-k { font-family: var(--ck-font-body); font-weight: 600; font-size: 30px; line-height: 1.3; letter-spacing: .15em; text-transform: uppercase; white-space: nowrap;
+  color: var(--ck-muted); padding: .34em .2em .1em 0; margin: -.34em -.2em -.1em 0; }
+.gn-ink .gn-k, .gn-on-dark.gn-k, .gn-on-dark .gn-k { color: var(--ck-muted-dark); }
+.gn-on-photo.gn-k { color: #ffffff; }
+/* chữ thường: dòng phụ, chú thích */
+.gn-b { font-family: var(--ck-font-body); font-weight: 500; font-size: 40px; line-height: 1.3; letter-spacing: -.012em; }
+/* con số: rất đậm, khít, chữ số đều bề rộng */
+.gn-num { font-family: var(--ck-font-display); font-weight: 800; line-height: .86; letter-spacing: -.055em; white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+
+/* ---------- thanh màu nhấn + kẻ mực ---------- */
+.gn-bar { position: absolute; background: var(--ck-accent); will-change: transform; }
+.gn-rule { position: absolute; height: 4px; background: var(--ck-ink); }
+.gn-ink .gn-rule { background: var(--ck-paper); }
+/* ô ảnh: chữ nhật thẳng; tấm che màu nhấn dùng cho GN.reveal */
+.gn-cell { position: absolute; overflow: hidden; }
+.gn-cell > .ck-photo { inset: 0; }
+.gn-cover { position: absolute; inset: 0; background: var(--ck-accent); will-change: transform; }
+/* khối giấy đặt trên ảnh (nhãn) */
+.gn-slab { position: absolute; background: var(--ck-paper); color: var(--ck-ink); }
+.gn-slab .gn-h { color: var(--ck-ink); }
+.gn-slab .gn-h .ck-em { color: var(--gn-acc-paper); }
+.gn-slab .gn-k { color: var(--ck-muted); }
+
+/* ---------- phụ đề ---------- */
+/* Luôn là chữ mực. Trên ảnh / nền tối (tone light): chữ mực trên dải giấy chữ nhật sát chữ – như một nhãn dán thẳng hàng;
+   trên trang giấy (tone dark): chữ mực đặt thẳng. Từ khoá mang màu nhấn. */
+.ck-cap { line-height: 1.5; }
+.ck-cap .ck-cap-in { padding: 5px 18px 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ck-cap[data-tone="light"] { color: var(--ck-ink); text-shadow: none; }
+.ck-cap[data-tone="light"] .ck-cap-in { background: var(--ck-paper); }
+.ck-cap[data-tone="dark"] { color: var(--ck-ink); }
+.ck-cap[data-tone="dark"] .ck-cap-in { background: none; }
+.ck-cap .ck-key, .ck-cap[data-tone="dark"] .ck-key { color: var(--gn-acc-paper); }
+
+/* ---------- người nói trước camera (cảnh dùng chung nguoi-noi) ---------- */
+.ck-kw-t { letter-spacing: -.035em; line-height: 1.04; padding: .12em .22em .16em; }
+.ck-plate { background: var(--ck-paper); color: var(--ck-ink); padding: 20px 34px 22px 30px; border-left: var(--gn-bar) solid var(--ck-accent); }
+.ck-plate-name { font-weight: 800; letter-spacing: -.03em; font-size: 58px; }
+.ck-plate-role { font-weight: 500; font-size: 32px; letter-spacing: -.005em; opacity: 1; color: var(--ck-muted); }

@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  chong-xu (Túi tiền) – SO SÁNH «TRƯỚC / SAU» của kế hoạch tháng: hai CHỒNG XU thật (cạnh khía, mặt vàng / bạc, bóng đổ) cao dần từng
+  đồng trên phông chụp sáng; chiều cao theo tỉ lệ hai con số, con số trên mỗi chồng đếm cùng nhịp. Chồng «sau» mọc lên đúng lúc
+  lời đọc nói ý thứ hai (gap). Số chỉ lấy từ đề bài. Không ảnh.
+  Biến: kicker, title, unit (con số là gì), a, b (nhãn hai bên), va, vb (hai con số), gap (giây chồng thứ hai bắt đầu)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"unit","type":"string","label":"Con số là gì (dòng phụ)","default":""},
+  {"id":"a","type":"string","label":"Nhãn bên trái","default":"Trước"},
+  {"id":"b","type":"string","label":"Nhãn bên phải","default":"Sau"},
+  {"id":"va","type":"string","label":"Con số bên trái","default":""},
+  {"id":"vb","type":"string","label":"Con số bên phải","default":""},
+  {"id":"gap","type":"number","label":"Giây chồng bên phải bắt đầu","default":1.2},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cx-head { position: absolute; left: 90px; top: 176px; width: 900px; z-index: 30; }
+      .cx-k { color: var(--ck-accent-ink); margin-bottom: 14px; }
+      .cx-title { width: 900px; font-size: 104px; color: var(--ck-ink); }
+      .cx-unit { margin-top: 16px; width: 900px; font-size: 44px; color: var(--tt-muted); }
+      .cx-col { position: absolute; width: 440px; text-align: center; z-index: 30; }
+      .cx-l { font-family: var(--ck-font-display); font-weight: 700; font-size: 60px; line-height: 1; color: var(--tt-muted); white-space: nowrap; }
+      .cx-v { margin-top: 10px; font-size: 104px; color: var(--ck-ink); }
+      .cx-col.b .cx-l { color: var(--ck-accent-ink); }
+      .cx-col.b .cx-v { color: var(--ck-accent-ink); }
+      .cx-host { position: absolute; inset: 0; z-index: 5; }
+      .cx-sh { z-index: 2; }
+    </style>
+    <div class="ck-stage tt-sweep">
+      <div class="tt-shadow cx-sh" style="left:60px;top:1800px;width:480px;height:120px"></div>
+      <div class="tt-shadow cx-sh" style="left:540px;top:1800px;width:480px;height:120px"></div>
+      <div class="cx-host"></div>
+      <div class="cx-head">
+        <div class="tt-k cx-k" data-t="kicker"></div>
+        <div class="tt-t cx-title"></div>
+        <div class="tt-b cx-unit" data-t="unit"></div>
+      </div>
+      <div class="cx-col a"><div class="cx-l" data-t="a"></div><div class="tt-num cx-v"></div></div>
+      <div class="cx-col b"><div class="cx-l" data-t="b"></div><div class="tt-num cx-v"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".cx-title"), head = s.$(".cx-head"), host = s.$(".cx-host");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = TT.wrap(title, lines, 900, 72, 240, 104);
+        const hb = s.v.title || s.v.kicker || s.v.unit ? head.offsetHeight : 0;
+        const ct = 176 + hb + 60;
+        const ca = s.$(".cx-col.a"), cb = s.$(".cx-col.b");
+        ca.style.left = "80px"; cb.style.left = "560px"; ca.style.top = ct + "px"; cb.style.top = ct + "px";
+        const pa = TT.val(s.v.va), pb = TT.val(s.v.vb);
+        const na = TT.bigNum(s.$(".cx-col.a .cx-v"), pa), nb = TT.bigNum(s.$(".cx-col.b .cx-v"), pb);
+        if (!s.v.va) s.$(".cx-col.a .cx-v").style.display = "none";
+        if (!s.v.vb) s.$(".cx-col.b .cx-v").style.display = "none";
+        [s.$(".cx-col.a .cx-v"), s.$(".cx-col.b .cx-v")].forEach(function (e) { TT.shrink(e, 440, 56, 104); });
+        const colH = Math.max(ca.offsetHeight, cb.offsetHeight);
+        /* chiều cao chồng theo tỉ lệ hai con số */
+        const avail = 1840 - (ct + colH + 70), w = 340, lh = Math.round(w * 0.085);
+        const maxN = Math.max(6, Math.floor(avail / lh) - 2);
+        let ra = 0.36, rb = 0.92;
+        if (pa.ok && pb.ok && Math.max(Math.abs(pa.to), Math.abs(pb.to)) > 0) { const m = Math.max(Math.abs(pa.to), Math.abs(pb.to)); ra = Math.max(0.06, Math.abs(pa.to) / m); rb = Math.max(0.06, Math.abs(pb.to) / m); }
+        const A = TT.stack(host, { x: 130, bottom: 1860, w: w, n: Math.max(2, Math.round(maxN * ra)), seed: 4, kind: "s" });
+        const B = TT.stack(host, { x: 610, bottom: 1860, w: w, n: Math.max(2, Math.round(maxN * rb)), seed: 8 });
+        const g = Math.max(0.5, Math.min(s.d - 1.4, Number(s.v.gap) || 1.2));
+        const ea = TT.grow(s.tl, A.coins, s.at(0.0), s.at(Math.min(g - 0.2, 0.2 + A.coins.length * 0.05)));
+        const eb = TT.grow(s.tl, B.coins, s.at(g), s.at(g + Math.max(0.8, Math.min(s.d - g - 0.8, B.coins.length * 0.05))));
+        if (pa.ok) TT.count(s.tl, na, pa, s.at(0.0), ea - s.at(0.0), "none");
+        if (pb.ok) TT.count(s.tl, nb, pb, s.at(g), eb - s.at(g), "none");
+        CK.wipe(s.tl, ca, s.at(-0.2), { dir: "right", dur: 0.45 });
+        CK.wipe(s.tl, cb, s.at(g - 0.15), { dir: "right", dur: 0.45 });
+        TT.lines(s.tl, lines, s.at(-0.2), { dur: 0.6, stagger: 0.1 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".cx-k"), s.at(-0.2), { dir: "right", dur: 0.5 });
+        if (s.v.unit) CK.wipe(s.tl, s.$(".cx-unit"), s.at(0.2), { dir: "right", dur: 0.5 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

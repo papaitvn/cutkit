@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  ba-mau (Bảng mẫu) – ẢNH PHÒNG VÀ BA MẪU CỦA NÓ: trên tường vữa, ảnh căn phòng in viền trắng thấy TRỌN khung ngang 3:2; bên dưới
+  ba mẫu vật lớn của chính căn phòng đó (gỗ / vải / đá / màu sơn) được đặt xuống từng tấm một đúng lúc được nhắc, mỗi tấm một nhãn
+  tên viết nghiêng; ba tấm tràn xuống đáy khung.
+  Biến: kicker, title, mats (3 mã: go-soi · oc-cho · san-go · nhung · lanh · boucle · travertine · terrazzo · day · vua · #màu),
+  names (3 tên), at (3 mốc giây). Ảnh: 1 (ngang, thấy trọn trong ô 944×630).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"mats","type":"string","label":"Ba mẫu vật (mã;mã;mã)","default":"go-soi;nhung;travertine"},
+  {"id":"names","type":"string","label":"Tên ba mẫu","default":""},
+  {"id":"at","type":"string","label":"Mốc giây từng mẫu","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bm3-head { position: absolute; left: 90px; top: 168px; width: 900px; }
+      .bm3-t { position: relative; margin-top: 20px; width: 900px; font-size: 104px; }
+      .bm3-pr { left: 50px; top: 430px; width: 980px; height: 666px; }
+      .bm3-row { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    </style>
+    <div class="ck-stage bm-plaster">
+      <div class="bm3-row"></div>
+      <div class="bm-print bm3-pr"><div class="ck-photo" data-slot="0"></div><div class="bm-shade-b" style="height:40%"></div></div>
+      <div class="bm3-head"><div class="bm-k bm3-k" data-t="kicker" data-fitw="900"></div><div class="bm-t bm3-t"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const row = s.$(".bm3-row"), t = s.$(".bm3-t"), pr = s.$(".bm3-pr");
+        const mats = BM.list(s.v.mats || "go-soi;nhung;travertine").slice(0, 3), names = BM.list(s.v.names);
+        while (mats.length < 3) mats.push(["go-soi", "nhung", "travertine"][mats.length]);
+        const ts = BM.times(s.v.at, 3, 0.5, 0.45);
+        const X = [44, 380, 716], R = [-1.4, 0.8, -0.6];
+        mats.forEach(function (m, i) {
+          const e = BM.sw(row, m, "left:" + X[i] + "px;top:1150px;width:320px;height:860px", true);
+          if (names[i]) {
+            const tag = BM.div(e, "bm-tag", "left:0;right:0;top:0;padding:16px 20px 18px;box-shadow:0 6px 12px rgba(0,0,0,.18)");
+            const nm = BM.div(tag, "bm-name", "font-size:46px"); nm.textContent = names[i]; nm.setAttribute("data-fitw", "280");
+          }
+          BM.lay(s.tl, e, s.at(ts[i]), { r: R[i], dur: 0.85, from: { y: -90 } });
+        });
+        BM.rot(s.tl, pr, -0.5);
+        BM.build(s, function () {
+          if (s.v.kicker) CK.wipe(s.tl, s.$(".bm3-k"), s.at(-0.1), { dir: "right", dur: 0.6 }); else s.$(".bm3-k").style.display = "none";
+          if (s.v.title) { const u = BM.flow(t, s.v.title, 900, s.v.kicker ? 160 : 220, 110, 72); CK.rise(s.tl, u, s.at(0.0), { dur: 0.9, stagger: 0.12 }); } else t.style.display = "none";
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

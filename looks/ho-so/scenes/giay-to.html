@@ -1,0 +1,110 @@
+<!doctype html>
+<!--
+  giay-to (Hồ sơ) – DANH SÁCH GIẤY TỜ TRÊN BẢNG KẸP: bảng kẹp hồ sơ bằng ván ép nằm trên bàn gỗ, kẹp kim loại giữ một tờ danh mục;
+  chữ đề + tiêu đề in, rồi 2–5 dòng «Giấy tờ 1 … » – tên giấy tờ chữ in lớn, bên phải là ô vuông in sẵn được ĐÁNH DẤU bằng bút xanh
+  đúng lúc giấy tờ đó được nói (at). Ít dòng thì dòng cao, chữ to hơn; các dòng chiếm tới gần đáy tờ (không để dòng kẻ trống).
+  Biến: kicker, title, tag (chữ trước số thứ tự, mặc định «Giấy tờ»), items (| hoặc ;), at. Ảnh: 0.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"tag","type":"string","label":"Chữ trước số thứ tự","default":"Giấy tờ"},
+  {"id":"items","type":"string","label":"Các mục (| hoặc ;)","default":""},
+  {"id":"at","type":"string","label":"Giây đánh dấu từng mục (a;b;c)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .gt-tilt { position: absolute; left: 40px; top: 58px; width: 1000px; height: 1980px; transform: rotate(-1.1deg); transform-origin: 50% 0; }
+      .gt-cb { position: absolute; inset: 0; }
+      .gt-board { position: absolute; inset: 0; border-radius: 30px;
+        box-shadow: 0 2px 3px rgba(0, 0, 0, .45), 0 24px 50px rgba(0, 0, 0, .5), inset 0 2px 2px rgba(255, 220, 170, .25), inset 0 -3px 4px rgba(0, 0, 0, .3); }
+      .gt-paper { position: absolute; left: 46px; top: 128px; width: 908px; height: 1900px; }
+      .gt-clip { position: absolute; left: 250px; top: 16px; width: 500px; height: 196px; }
+      .gt-plate { position: absolute; left: 0; right: 0; top: 54px; height: 120px; border-radius: 18px 18px 40px 40px;
+        background: linear-gradient(to bottom, #f1f2f4 0%, #c3c6cc 30%, #8e939b 52%, #b9bdc4 70%, #7c8089 100%);
+        box-shadow: 0 3px 4px rgba(0, 0, 0, .45), 0 16px 22px rgba(0, 0, 0, .28), inset 0 2px 1px rgba(255, 255, 255, .8); }
+      .gt-lever { position: absolute; left: 70px; right: 70px; top: 0; height: 92px; border-radius: 46px 46px 14px 14px;
+        background: linear-gradient(to bottom, #fafbfc 0%, #cfd2d7 35%, #9a9fa7 60%, #d5d8dc 100%);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, .4), inset 0 -3px 3px rgba(60, 60, 70, .35); }
+      .gt-lever::after { content: ""; position: absolute; left: 50%; top: 26px; width: 120px; height: 30px; margin-left: -60px; border-radius: 15px;
+        background: linear-gradient(to bottom, #6e737b, #a7abb2); box-shadow: inset 0 2px 3px rgba(0, 0, 0, .5); }
+      .gt-rv { position: absolute; top: 104px; width: 30px; height: 30px; border-radius: 50%;
+        background: radial-gradient(circle at 38% 35%, #ffffff, #a8acb3 60%, #6d7179); box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+      .gt-k { position: absolute; left: 80px; top: 230px; }
+      .gt-t { position: absolute; left: 80px; width: 748px; font-size: 112px; }
+      .gt-bar { position: absolute; left: 80px; right: 80px; height: 7px; background: #4a4f57; }
+      .gt-row { position: absolute; left: 80px; width: 748px; }
+      .gt-tag { position: absolute; left: 0; }
+      .gt-name { position: absolute; left: 0; width: 620px; font-size: 96px; }
+      .gt-rule { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #a3a29c; }
+    </style>
+    <div class="ck-stage hs-desk">
+      <div class="gt-tilt"><div class="gt-cb">
+        <div class="gt-board hs-board"></div>
+        <div class="gt-paper hs-sheet">
+          <div class="hs-lab gt-k" data-t="kicker" data-fitw="748"></div>
+          <div class="hs-t gt-t"></div>
+          <div class="gt-bar"></div>
+        </div>
+        <div class="gt-clip"><div class="gt-plate"></div><div class="gt-lever"></div><div class="gt-rv" style="left:40px"></div><div class="gt-rv" style="right:40px"></div></div>
+      </div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const paper = s.$(".gt-paper"), t = s.$(".gt-t"), bar = s.$(".gt-bar");
+        const items = HS.list(s.v.items).slice(0, 5), n = items.length, tag = s.v.tag == null ? "Giấy tờ" : String(s.v.tag);
+        if (!s.v.title) t.style.display = "none";
+        const rowsHost = HS.div(paper, "position:absolute;inset:0");
+        /* bảng kẹp trượt lên */
+        s.tl.fromTo(s.$(".gt-cb"), { y: 160 }, { y: 0, duration: 1.2, ease: "power3.out" }, s.at(-0.45));
+        CK.grow(s.tl, bar, s.at(0.1), { dur: 0.8 });
+        HS.build(s, function () {
+          rowsHost.textContent = "";
+          let tU = [], inks = [];
+          const kt = s.v.kicker ? 300 : 236;
+          t.style.top = kt + "px";
+          if (s.v.title) { tU = HS.flow(t, s.v.title, 748, 260, 120, 72); inks = HS.fills(t); }
+          const by = kt + (s.v.title ? t.offsetHeight + 30 : 0);
+          bar.style.top = by + "px";
+          const y0 = by + 30, room = 1600 - y0, rh = n ? Math.min(560, room / n) : 0;
+          const fs = Math.min(128, rh * 0.34), bs = Math.round(Math.min(116, rh * 0.4)), ts = Math.max(28, Math.min(40, rh * 0.12));
+          const sv = HS.svg(rowsHost, 0, 0, 908, 1900);
+          const rows = items.map(function (it, i) {
+            const r = HS.div(rowsHost, "top:" + (y0 + i * rh) + "px;height:" + rh + "px", "gt-row");
+            const tg = HS.div(r, "font-size:" + ts + "px;top:" + (rh * 0.12) + "px", "hs-lab gt-tag"); tg.textContent = tag ? (tag + " " + (i + 1)) : "";
+            const nm = HS.div(r, "top:" + (rh * 0.12 + ts * 1.45) + "px", "hs-t gt-name");
+            let nu; if (rh >= 400) nu = HS.flow(nm, it, 600, rh * 0.6, fs, 46); else { nu = CK.text(nm, it, "line"); HS.fit(nm, 600, 46, rh * 0.66, fs); }
+            const bx = HS.div(r, "width:" + bs + "px;height:" + bs + "px;left:" + (748 - bs - 6) + "px;top:" + ((rh - bs) / 2 + 6) + "px", "hs-box");
+            HS.div(r, "", "gt-rule");
+            const ox = 80 + 748 - bs - 6, oy = y0 + i * rh + (rh - bs) / 2 + 6;
+            const tick = HS.path(sv, HS.tickD(ox + bs * 0.12, oy + bs * 0.1, bs * 0.78), HS.PEN, Math.max(8, bs * 0.11));
+            return { tg: tg, nu: nu, bx: bx, tick: tick };
+          });
+          let tt = s.at(0.05);
+          if (s.v.kicker) { CK.wipe(s.tl, s.$(".gt-k"), tt, { dir: "right", dur: 0.6 }); tt += 0.12; }
+          if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 0.8, stagger: 0.1 });
+          HS.writeFills(s.tl, inks, tt - 0.4);
+          const at = HS.times(s.v.at, n, tt - s.pre - 0.3, 0.42);
+          rows.forEach(function (o, i) {
+            const a = s.at(at[i]);
+            CK.rise(s.tl, o.nu, a - 0.3, { dur: 0.6, stagger: 0.08 });
+            CK.fade(s.tl, o.tg, a - 0.3, { dur: 0.35 });
+            CK.draw(s.tl, o.tick, a + 0.1, { dur: 0.38, ease: "power2.out" });
+          });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

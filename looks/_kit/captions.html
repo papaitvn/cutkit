@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  captions (Cutkit Looks) – phụ đề chạy của cả phim trong MỘT host (track captions). Kiểu chữ do look.css quyết (.ck-cap*).
+  Biến: cg = JSON [{t: "cụm chữ, *từ khoá*", s, e, y (px, mép trên), tone: light|dark, t2 + tone2 (đổi màu chữ ở giây t2 khi cụm vắt qua chỗ đổi cảnh), w: [[s,e],…] (mốc từng chữ)}]
+        mode = phrase (cả cụm hiện, từ khoá tô màu) | word (cả cụm hiện mờ, từng chữ sáng lên đúng lúc được nói)
+        anim = fade | rise | pop | none
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"cg","type":"string","label":"Các cụm phụ đề (JSON)","default":"[]"},
+  {"id":"mode","type":"string","label":"Kiểu (phrase|word)","default":"phrase"},
+  {"id":"anim","type":"string","label":"Cách hiện (none|fade|rise|pop)","default":"none"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":10}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="captions" data-duration="600">
+    <style>
+      #root { position: absolute; inset: 0; pointer-events: none; }
+    </style>
+    <div class="ck-caps"></div>
+    <script>
+      (function () {
+        const root = document.getElementById("root"); const v = window.__hyperframes.getVariables();
+        const host = root.querySelector(".ck-caps"); const tl = gsap.timeline({ paused: true });
+        let cg = []; try { cg = JSON.parse(v.cg || "[]"); } catch (e) { cg = []; }
+        const mode = v.mode || "phrase", anim = v.anim || "none";
+        cg.forEach((g, gi) => {
+          const el = document.createElement("div"); el.className = "ck-cap"; el.dataset.tone = g.tone || "light"; el.style.top = (g.y || 1180) + "px";
+          const inner = document.createElement("span"); inner.className = "ck-cap-in"; el.appendChild(inner);
+          const words = [];
+          String(g.t || "").split("*").forEach((part, i) => {
+            part.split(/(\s+)/).forEach((tok) => {
+              if (!tok) return;
+              if (/^\s+$/.test(tok)) { inner.appendChild(document.createTextNode(" ")); return; }
+              const w = document.createElement("span"); w.className = "ck-cap-w" + (i % 2 ? " ck-key" : ""); w.style.display = "inline-block"; w.textContent = tok;
+              inner.appendChild(w); words.push(w);
+            });
+          });
+          host.appendChild(el);
+          const s = Math.max(0.02, (Number(g.s) || 0) - 0.066), e = Math.max(s + 0.2, Number(g.e) || s + 1);   /* CAP-02: hiện trước lời ~2 khung */
+          tl.set(el, { visibility: "visible" }, s);
+          if (mode === "word" && Array.isArray(g.w) && g.w.length === words.length) {
+            words.forEach((w, i) => {
+              const ws = Math.max(s, Number(g.w[i][0]) || s);
+              /* chữ chưa nói hiện mờ sẵn (đọc trước được cả cụm, nền đỡ không trống), tới lượt thì sáng lên */
+              tl.set(w, { opacity: 0.34 }, 0);
+              if (anim === "pop") tl.fromTo(w, { opacity: 0.34, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.14, ease: "back.out(2.2)" }, ws);
+              else tl.fromTo(w, { opacity: 0.34 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, ws);
+            });
+          } else if (anim === "rise") tl.fromTo(inner, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, s);
+          else if (anim === "pop") tl.fromTo(el, { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)" }, s);
+          else if (anim === "fade") tl.fromTo(inner, { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power1.out" }, s);
+          if (anim !== "none") tl.to(el, { opacity: 0, duration: 0.1, ease: "power2.in" }, e - 0.1);
+          if (g.t2 != null && g.tone2) tl.set(el, { attr: { "data-tone": g.tone2 } }, Math.max(s + 0.01, Number(g.t2)));   /* cụm vắt qua chỗ đổi cảnh */
+          tl.set(el, { visibility: "hidden" }, e);
+        });
+        tl.to({}, { duration: Number(v.dur) || 10 }, 0);
+        window.__timelines["captions"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

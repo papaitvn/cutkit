@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  buc-nhan-giai (Xếp hạng) – BỤC NHẬN GIẢI TOP 3: ba ẢNH là ba cột của bục, chạy tới mép dưới – Hạng 1 ở giữa cao nhất, Hạng 2 bên
+  trái, Hạng 3 bên phải thấp nhất. Cột mọc lên lần lượt Hạng 3 → Hạng 2 → Hạng 1; trên đỉnh mỗi cột là tấm «HẠNG n» (Hạng 1 vàng,
+  to nhất), ngay dưới là tên trên dải mòng két đậm. Hạng 1 lên sau cùng – loé sáng, lấp lánh. Nền kem, tia sáng vàng phía sau.
+  Ảnh: 3 (ảnh 0 = Hạng 1, ảnh 1 = Hạng 2, ảnh 2 = Hạng 3). Biến: title, a (Hạng 1), b (Hạng 2), c (Hạng 3), label, at
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Tên Hạng 1 (| xuống dòng)","default":""},
+  {"id":"b","type":"string","label":"Tên Hạng 2","default":""},
+  {"id":"c","type":"string","label":"Tên Hạng 3","default":""},
+  {"id":"label","type":"string","label":"Chữ trên tấm hạng","default":"Hạng"},
+  {"id":"at","type":"string","label":"Giây lên bục của Hạng 3;Hạng 2;Hạng 1 (vd 0.2;0.8;1.6)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bn-title { position: absolute; left: 90px; top: 186px; width: 900px; text-align: center; font-size: 84px; color: var(--ck-teal-d); }
+      .bn-col { position: absolute; width: 356px; bottom: 0; }
+      .bn-col .ck-photo { position: absolute; left: 0; right: 0; bottom: 0; }
+      .bn-plate { position: absolute; left: 0; top: 0; width: 356px; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+        font-family: var(--ck-font-display); text-transform: uppercase; z-index: 2; }
+      .bn-col.c1 .bn-plate { background: var(--ck-accent); color: var(--ck-teal-d); box-shadow: inset 0 -12px 0 var(--ck-gold-d); }
+      .bn-col.c2 .bn-plate, .bn-col.c3 .bn-plate { background: var(--ck-teal); color: var(--ck-accent); box-shadow: inset 0 -10px 0 var(--ck-teal-d); }
+      .bn-nmb { position: absolute; left: 0; width: 356px; background: var(--ck-teal-d); padding: 14px 18px 18px; z-index: 2; }
+      .bn-nm { text-align: center; font-size: 54px; color: #fff; line-height: 1.12; }
+      .bn-col.c1 .bn-nm { color: #fff; }
+    </style>
+    <div class="ck-stage xh-cream">
+      <div class="bn-rh" style="position:absolute;inset:0;overflow:hidden"></div>
+      <div class="xh-t bn-title"></div>
+      <div class="bn-col c2" style="left:0px"><div class="ck-photo" data-slot="1"></div><div class="bn-plate"><span class="bn-rk"></span></div><div class="bn-nmb"><div class="xh-b bn-nm"></div></div></div>
+      <div class="bn-col c3" style="left:724px"><div class="ck-photo" data-slot="2"></div><div class="bn-plate"><span class="bn-rk"></span></div><div class="bn-nmb"><div class="xh-b bn-nm"></div></div></div>
+      <div class="bn-col c1" style="left:362px"><div class="ck-photo" data-slot="0"></div><div class="bn-plate"><span class="bn-rk"></span></div><div class="bn-nmb"><div class="xh-b bn-nm"></div></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), title = s.$(".bn-title");
+        XH.rays(s, s.$(".bn-rh"), 540, 380, "on-cream");
+        let tu = CK.text(title, s.v.title, "line"); tu = XH.wrap(title, tu, 900, 56, 190, 84);
+        /* đỉnh cột (y), cao tấm hạng, cỡ chữ hạng */
+        const P = { c1: { key: "a", r: 1, top: 420, ph: 128, fs: 84 }, c2: { key: "b", r: 2, top: 560, ph: 100, fs: 60 }, c3: { key: "c", r: 3, top: 650, ph: 100, fs: 60 } };
+        const cols = {};
+        Object.keys(P).forEach(function (k) {
+          const c = s.$(".bn-col." + k), p = P[k];
+          const plate = c.querySelector(".bn-plate"), rk = c.querySelector(".bn-rk"), nmb = c.querySelector(".bn-nmb"), nm = c.querySelector(".bn-nm"), ph = c.querySelector(".ck-photo");
+          c.style.top = p.top + "px"; plate.style.height = p.ph + "px"; plate.style.fontSize = p.fs + "px";
+          ph.style.top = p.ph + "px"; nmb.style.top = p.ph + "px";
+          rk.textContent = XH.rankText(s.v.label, p.r);
+          const nu = s.v[p.key] ? CK.text(nm, s.v[p.key], "line") : [];
+          if (!nu.length) nmb.style.display = "none";
+          cols[k] = { c, plate, rk, nmb, nm, nu, p };
+        });
+        XH.ready(s, function () {
+          XH.fit(title, 900, 56, 190, 84);
+          Object.keys(cols).forEach(function (k) {
+            const o = cols[k]; let f = o.p.fs; o.plate.style.fontSize = f + "px"; while (f > 36 && o.rk.offsetWidth > 330) { f *= 0.95; o.plate.style.fontSize = f + "px"; }
+            if (o.nu.length) XH.fit(o.nm, 320, 40, 0, 54);
+          });
+        });
+        CK.rise(s.tl, tu, s.at(-0.2), { dur: 0.55, stagger: 0.08 });
+        const at = XH.times(s.v.at, 3, 0.05, 0.5);
+        ["c3", "c2", "c1"].forEach(function (k, i) {
+          const o = cols[k], t = s.at(at[i]);
+          s.tl.fromTo(o.c, { y: 1500 }, { y: 0, duration: 0.55, ease: "expo.out" }, t - 0.2);
+          CK.slam(s.tl, o.plate, t + 0.25, { from: 1.8, dur: 0.26, shake: k === "c1" });
+          if (o.nu.length) { CK.wipe(s.tl, o.nmb, t + 0.45, { dir: "down", dur: 0.35, ease: "expo.out" }); CK.rise(s.tl, o.nu, t + 0.5, { dur: 0.45, stagger: 0.06 }); }
+          if (k === "c1") { XH.flash(s, t + 0.52, 0.5); XH.sparks(s, st, [[370, 400, 1.2], [720, 380, 1.4], [700, 640, 0.8], [380, 660, 0.9]], t + 0.55, "gold"); }
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<!--
+  thang (Xếp hạng) – THANG HẠNG LEO LÊN: cả bảng xếp hạng trên một khung. Các bậc «Hạng N … Hạng 1» xếp từ dưới lên; bậc
+  hiện ra LẦN LƯỢT TỪ DƯỚI LÊN (đếm ngược leo dần), khung vàng leo theo; tới «Hạng 1» thì cả bậc bật vàng, lấp lánh.
+  2–7 mục: chiều cao bậc và cỡ chữ tự giãn (3 mục thì bậc to, không có bậc trống). Ảnh / clip phủ khung, phủ mòng két đậm
+  ở phần chữ, lộ dần ở dưới.
+  Ảnh: 1. Biến: title, items (tên các mục theo thứ tự Hạng 1 trước, nối bằng |), label (mặc định «Hạng»), gap, at
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các mục, Hạng 1 trước (nối bằng |)","default":""},
+  {"id":"label","type":"string","label":"Chữ trên ô hạng","default":"Hạng"},
+  {"id":"gap","type":"number","label":"Giây giữa hai bậc","default":0.4},
+  {"id":"at","type":"string","label":"Giây hiện từng bậc, từ hạng cuối lên Hạng 1 (vd 0.2;0.9;1.6)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .th-sh { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      .th-tbox { position: absolute; left: 60px; top: 190px; background: var(--ck-teal-d); padding: 22px 30px 24px; }
+      .th-title { width: 900px; font-size: 96px; color: #fff; }
+      .th-rows { position: absolute; left: 0; top: 460px; width: 1080px; }
+      .th-row { position: absolute; left: 60px; width: 960px; display: flex; }
+      .th-rk { flex: 0 0 auto; width: 290px; background: var(--ck-accent); color: var(--ck-teal-d); display: flex; align-items: center; justify-content: center;
+        font-family: var(--ck-font-display); text-transform: uppercase; white-space: nowrap; }
+      .th-nm { position: relative; flex: 1 1 auto; background: #157182; color: #fff; display: flex; align-items: center; padding: 0 34px; overflow: hidden; }
+      .th-nmt { font-family: var(--ck-font-body); font-weight: 900; line-height: 1.12; }
+      .th-row.win .th-nm { background: var(--ck-accent); color: var(--ck-teal-d); }
+      .th-mark { position: absolute; left: 44px; width: 992px; border: 10px solid var(--ck-accent); pointer-events: none; z-index: 3; }
+    </style>
+    <div class="ck-stage xh-teal">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="th-sh"></div>
+      <div class="th-tbox"><div class="xh-t th-title"></div></div>
+      <div class="th-rows"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), title = s.$(".th-title"), rows = s.$(".th-rows");
+        let tu = CK.text(title, s.v.title, "line"); tu = XH.wrap(title, tu, 900, 60, 230, 96);
+        const items = XH.list(s.v.items).slice(0, 7), n = items.length;
+        const made = items.map(function (txt, i) {          /* i = 0 → Hạng 1 (trên cùng) */
+          const r = XH.div(rows, "th-row" + (i === 0 ? " win" : ""));
+          const rk = XH.div(r, "th-rk"); rk.textContent = XH.rankText(s.v.label, i + 1);
+          const nm = XH.div(r, "th-nm"); const t = XH.div(nm, "th-nmt");
+          const u = CK.text(t, txt, "line");
+          return { r, rk, nm, t, u };
+        });
+        const mark = n ? XH.div(rows, "th-mark") : null;
+        let geo = { top: 460, h: 160, gap: 16 };
+        XH.ready(s, function () {
+          XH.fit(title, 900, 60, 230, 96);
+          const tb = s.$(".th-tbox"); if (!s.v.title) tb.style.display = "none";
+          const top = (s.v.title ? tb.offsetTop + tb.offsetHeight + 34 : 230);
+          const bottom = 1320, gap = n > 5 ? 12 : 18;
+          const h = Math.max(96, Math.min(230, Math.floor((bottom - top - gap * (n - 1)) / Math.max(1, n))));
+          const used = n * h + (n - 1) * gap;
+          rows.style.top = Math.max(top, bottom - used) + "px";
+          geo = { h: h, gap: gap };
+          const fsR = Math.min(64, Math.round(h * 0.36)), fsN = Math.min(70, Math.round(h * 0.38));
+          made.forEach(function (m, i) {
+            m.r.style.top = (i * (h + gap)) + "px"; m.r.style.height = h + "px";
+            m.rk.style.fontSize = fsR + "px"; m.rk.style.width = Math.round(Math.min(300, fsR * 4.6)) + "px";
+            m.t.style.fontSize = fsN + "px";
+            const avail = 960 - m.rk.offsetWidth - 68;
+            let fs = fsN; while (fs > 30 && m.t.scrollWidth > avail) { fs *= 0.95; m.t.style.fontSize = fs + "px"; }
+          });
+          if (mark) { mark.style.height = (h + 32) + "px"; }
+          const y0 = parseFloat(rows.style.top);
+          
+        });
+        CK.wipe(s.tl, s.$(".th-tbox"), s.at(-0.3), { dir: "right", dur: 0.4, ease: "expo.out" });
+        CK.rise(s.tl, tu, s.at(-0.1), { dur: 0.55, stagger: 0.08 });
+        /* leo từ dưới lên: bậc cuối (hạng N) hiện trước */
+        const tt = XH.times(s.v.at, n, 0.25, Number(s.v.gap) || 0.4);
+        for (let k = 0; k < n; k++) {
+          const i = n - 1 - k, m = made[i], t = s.at(tt[k]);
+          CK.wipe(s.tl, m.rk, t, { dir: "up", dur: 0.28, ease: "expo.out" });
+          CK.wipe(s.tl, m.nm, t + 0.06, { dir: "right", dur: 0.36, ease: "expo.out" });
+          CK.rise(s.tl, m.u, t + 0.14, { dur: 0.45 });
+          if (mark) {
+            const y = i * (geo.h + geo.gap) - 16;
+            if (k === 0) s.tl.set(mark, { opacity: 0 }, 0);
+            s.tl.fromTo(mark, { opacity: 1, y: (i + 1) * (geo.h + geo.gap) - 16 }, { opacity: 1, y: y, duration: 0.3, ease: "power3.out", immediateRender: false }, t);
+          }
+          if (i === 0) {
+            s.tl.fromTo(m.r, { scale: 1.08 }, { scale: 1, duration: 0.5, ease: "back.out(3)", immediateRender: false }, t + 0.3);
+            XH.sparks(s, rows, [[70, -10, 1], [1000, 20, 1.2], [960, geo.h + 10, 0.8]], t + 0.32, "gold");
+          }
+        }
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

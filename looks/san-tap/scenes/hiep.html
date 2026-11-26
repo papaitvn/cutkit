@@ -1,0 +1,87 @@
+<!doctype html>
+<!--
+  hiep (Sân tập) – ĐỒNG HỒ HIỆP TẬP: nền đen, không ảnh. Trên cùng «HIỆP 3 / 5» và hàng vạch đếm hiệp (đã xong = volt); giữa
+  khung là vòng đồng hồ dày: cung volt chạy theo số giây, chữ số «00:45» chạy trong vòng rồi dừng đúng số; dưới là 1–2 dòng
+  chú thích. Đáy khung: con số khổng lồ màu than bị mép khung cắt. Số giây, số hiệp chỉ lấy từ lời đọc / đề bài.
+  Ảnh: 0. Biến: unit («Hiệp», «Vòng», «Lượt»), now, total, seconds, of (vòng đầy ứng với bao nhiêu giây), label, calm
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"unit","type":"string","label":"Tên lượt («Hiệp», «Vòng», «Lượt»)","default":"Hiệp"},
+  {"id":"now","type":"string","label":"Đang ở lượt thứ mấy","default":""},
+  {"id":"total","type":"string","label":"Tổng số lượt","default":""},
+  {"id":"seconds","type":"string","label":"Số giây trên đồng hồ","default":""},
+  {"id":"of","type":"string","label":"Vòng đầy = bao nhiêu giây (bỏ trống = bằng số giây)","default":""},
+  {"id":"label","type":"string","label":"Chú thích (| xuống dòng, *nhấn*)","default":""},
+  {"id":"calm","type":"string","label":"Giọng êm (1 = không đập, không rung)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .hi-echo { position: absolute; left: -200px; width: 1480px; top: 1250px; text-align: center; font-family: var(--ck-font-display); font-size: 1180px; line-height: 1; color: #16191a; white-space: nowrap; }
+      .hi-set { position: absolute; left: 90px; top: 176px; width: 900px; font-size: 170px; line-height: 1; white-space: nowrap; }
+      .hi-set .hi-u { color: var(--ck-accent); } .hi-set .hi-of { color: var(--ck-muted); margin-left: .14em; }
+      .hi-pips { position: absolute; left: 90px; top: 352px; width: 900px; height: 30px; display: flex; gap: 14px; }
+      .hi-pip { flex: 1 1 0; background: var(--ck-coal-2); position: relative; }
+      .hi-pip i { position: absolute; inset: 0; background: var(--ck-accent); display: block; }
+      .hi-ringbox { position: absolute; left: 228px; top: 416px; width: 624px; height: 624px; }
+      .hi-ring { position: absolute; inset: 0; width: 624px; height: 624px; overflow: visible; }
+      .hi-ring circle { fill: none; stroke-width: 54; }
+      .hi-trk { stroke: var(--ck-coal-2); } .hi-arc { stroke: var(--ck-accent); }
+      .hi-clock { position: absolute; left: 0; top: 174px; width: 624px; text-align: center; font-size: 276px; line-height: 1; white-space: nowrap; }
+      .hi-label { position: absolute; left: 90px; top: 1062px; width: 900px; text-align: center; font-size: 132px; }
+    </style>
+    <div class="ck-stage">
+      <div class="hi-echo" data-layout-ignore></div>
+      <div class="st-t hi-set"><span class="hi-u"></span><span class="hi-of"></span></div>
+      <div class="hi-pips" data-layout-ignore></div>
+      <div class="hi-ringbox">
+        <svg class="hi-ring" viewBox="0 0 680 680" data-layout-ignore>
+          <circle class="hi-trk" cx="340" cy="340" r="306" />
+          <circle class="hi-arc" cx="340" cy="340" r="306" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1" transform="rotate(-90 340 340)" />
+        </svg>
+        <div class="st-t hi-clock"></div>
+      </div>
+      <div class="st-t hi-label"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const K = ST.kit(s), v = s.v, num = (x) => parseFloat(String(x == null ? "" : x).replace(",", "."));
+        const sec = num(v.seconds), has = isFinite(sec) && sec > 0, of = num(v.of), frac = has ? Math.max(0.02, Math.min(1, sec / (isFinite(of) && of > 0 ? of : sec))) : 0;
+        const now = parseInt(v.now, 10), total = parseInt(v.total, 10), unit = String(v.unit == null ? "Hiệp" : v.unit).trim();
+        const set = s.$(".hi-set"), pips = s.$(".hi-pips"), label = s.$(".hi-label"), box = s.$(".hi-ringbox"), echo = s.$(".hi-echo");
+        if (now > 0) { s.$(".hi-u").textContent = (unit ? unit + " " : "") + now; s.$(".hi-of").textContent = total > 0 ? "/ " + total : ""; } else set.style.display = "none";
+        const fills = [];
+        if (total > 0 && total <= 12 && now > 0) for (let i = 0; i < total; i++) { const p = document.createElement("div"); p.className = "hi-pip"; if (i < now) { const f = document.createElement("i"); p.appendChild(f); fills.push(f); } pips.appendChild(p); }
+        else pips.style.display = "none";
+        const lines = v.label ? CK.text(label, v.label, "line") : [];
+        K.open(label);
+        ST.ready(s, function () { ST.fit(label, 900, 64, 268, 132); ST.fit(set, 900, 96, 0, 170); });
+        const t0 = s.at(0.08), run = K.calm ? 1.5 : 1.05, t1 = t0 + run;
+        if (now > 0) K.slam(set, s.at(0.02), { from: 1.4, dur: 0.14, origin: "0% 60%" });
+        K.line(fills, s.at(0.16), { dur: 0.22, stagger: 0.1 });
+        if (has) {
+          const ck = ST.clock(s.$(".hi-clock")); ck.set(sec);
+          echo.textContent = String(Math.floor(sec + 1e-6));
+          ST.run(s.tl, ck, 0, sec, t0, run, "power2.out");
+          s.tl.fromTo(s.$(".hi-arc"), { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 1 - frac }, duration: run, ease: "power2.out" }, t0);
+          /* số dừng: vòng đồng hồ nhích một cái, vạch hiệp đang tập nháy */
+          K.punch(box, t1, 0.07); K.shake(s.$(".hi-clock"), t1, 12);
+          if (fills.length && !K.calm) { const cur = fills[fills.length - 1]; s.tl.fromTo(cur, { opacity: 0.2 }, { opacity: 1, duration: 0.12, ease: "none", repeat: 3, immediateRender: false }, t1); }
+        } else { box.style.display = "none"; echo.style.display = "none"; label.style.top = "520px"; }
+        lines.forEach(function (u, i) { K.slam(u, (has ? t1 : s.at(0.3)) + 0.06 + i * 0.18, { from: 1.4, dur: 0.13 }); });
+        CK.drift(s.tl, echo, s.D, { y0: 40, y: -30 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

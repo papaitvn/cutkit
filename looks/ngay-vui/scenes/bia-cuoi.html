@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  bia-cuoi (Ngày vui) – BÌA ẢNH CƯỚI: một tấm ảnh in viền trắng lớn gần kín khung (như ảnh phóng treo tường) đặt xuống vải lanh;
+  tên hai người viết tay thật lớn trên ảnh, dải giấy can ngang khung mang chữ đề + tiêu đề; nhành bạch đàn ép ở góc.
+  Câu mở trên ảnh đẹp nhất (ảnh dọc, chủ thể ở nửa trên). Ảnh: 1. Biến: kicker, title, names (chỉ từ đề bài)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề viết tay (ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"names","type":"string","label":"Tên hai người – chỉ từ đề bài","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bc-p { left: 46px; top: 56px; width: 988px; height: 1808px; padding: 26px; }
+      .bc-shade { position: absolute; left: 0; right: 0; top: 34%; height: 40%; pointer-events: none;
+        background: radial-gradient(80% 60% at 50% 70%, rgba(30, 12, 12, .48), rgba(30, 12, 12, 0) 80%); }
+      .bc-n { position: absolute; left: 90px; width: 900px; top: 760px; text-align: center; color: #fff8f2; font-size: 132px; }
+      .bc-v { left: 46px; top: 1010px; width: 988px; height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px 80px; }
+      .bc-v.bc-hi { top: 860px; height: 470px; }
+      .bc-t { font-size: 92px; width: 840px; }
+      .bc-f1 { left: -30px; top: 1430px; width: 260px; height: 520px; }
+      .bc-f2 { left: 860px; top: 1500px; width: 220px; height: 440px; }
+    </style>
+    <div class="ck-stage nv-linen">
+      <div class="nv-print bc-p" data-r="0"><div class="nv-pic"><div class="ck-photo" data-slot="0"></div><div class="bc-shade" data-layout-ignore></div></div></div>
+      <div class="nv-name nv-shadow bc-n" data-t="names"></div>
+      <div class="nv-vellum bc-v">
+        <div class="nv-k bc-k" data-t="kicker"></div>
+        <div class="nv-t bc-t"></div>
+      </div>
+      <div class="nv-press bc-f1" data-kind="euca" data-r="-18" data-op="0.95"></div>
+      <div class="nv-press bc-f2" data-kind="flower" data-r="20" data-op="0.95"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        NV.press(s);
+        const hasN = !!s.v.names, hasK = !!s.v.kicker;
+        if (!hasN) s.$(".bc-shade").style.display = "none";
+        const v = s.$(".bc-v"); if (!hasN) v.classList.add("bc-hi");
+        const t = s.$(".bc-t"); let lines = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        if (!s.v.title && !hasK) v.style.display = "none";
+        const mh = hasN ? (hasK ? 190 : 250) : (hasK ? 320 : 380);
+        NV.ready(s, function () { if (s.v.title) NV.fit(t, 840, 60, mh, hasN ? 92 : 112); if (hasN) NV.shrink(s.$(".bc-n"), 900, 72); });
+        if (s.v.title) lines = NV.wrap(t, lines, 840, 60, mh, hasN ? 92 : 112);
+        NV.lay(s.tl, s.$(".bc-p"), s.at(-0.4), { from: 1.06, dr: 1.5, y: -20, dur: 1.6 });
+        NV.sweep(s.tl, s.$(".bc-p .nv-pic"), s.at(0.9), { dur: 2.8, a: 0.3 });
+        s.tl.fromTo(v, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.0, ease: "power2.out" }, s.at(0.2));
+        let tt = s.at(0.5);
+        if (hasK) { NV.write(s.tl, s.$(".bc-k"), tt, { dur: 0.9 }); tt += 0.3; }
+        tt = NV.ink(s.tl, lines, tt, { dur: 1.0, stagger: 0.22 });
+        if (hasN) NV.write(s.tl, s.$(".bc-n"), s.at(1.3), { dur: 1.4 });
+        NV.pressIn(s.tl, s.$$(".nv-press"), s.at(0.6), s.D, { stagger: 0.3 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  tran-anh (Ngày vui) – ẢNH PHỦ KHUNG + TỜ GIẤY CAN: ảnh / clip phủ kín khung, một vệt sáng mềm quét qua; một tờ giấy can mờ
+  áp sát mép trái hoặc phải mang chữ đề viết tay + tiêu đề; bông hoa ép nằm trên mép tờ giấy. Phụ đề ở dưới, trên ảnh.
+  Ảnh: 1 (dọc được, chủ thể KHÔNG ở phía tờ giấy). Biến: kicker, title, side (left | right), y (mép trên tờ giấy, 300–760)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề viết tay","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"side","type":"string","label":"Phía tờ giấy (left|right)","default":"left"},
+  {"id":"y","type":"number","label":"Mép trên tờ giấy (px)","default":700},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ta-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none;
+        background: linear-gradient(to top, rgba(28, 12, 12, .74) 0%, rgba(28, 12, 12, .42) 40%, rgba(28, 12, 12, 0) 100%); }
+      .ta-v { position: absolute; width: 720px; padding: 40px 70px 46px 90px; }
+      .ta-v[data-side="right"] { padding: 40px 90px 46px 70px; text-align: right; }
+      .ta-t { font-size: 96px; width: 560px; }
+      .ta-v[data-side="right"] .ta-t { margin-left: auto; }
+      .ta-fl { position: absolute; width: 170px; height: 340px; }
+    </style>
+    <div class="ck-stage nv-linen">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="ta-shade" data-layout-ignore></div>
+      <div class="ta-host" data-layout-ignore style="position:absolute;inset:0;pointer-events:none"></div>
+      <div class="nv-vellum ta-v">
+        <div class="nv-k ta-k" data-t="kicker"></div>
+        <div class="nv-t ta-t"></div>
+      </div>
+      <div class="nv-press ta-fl" data-kind="flower" data-r="-28"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        NV.press(s);
+        const side = s.v.side === "right" ? "right" : "left", v = s.$(".ta-v"), fl = s.$(".ta-fl");
+        const y = Math.max(240, Math.min(760, Number(s.v.y) || 700));
+        v.dataset.side = side; v.style.top = y + "px"; v.style[side] = "0px";
+        const t = s.$(".ta-t"); let lines = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        const mh = Math.min(330, 1140 - y - 90 - (s.v.kicker ? 70 : 0));
+        NV.ready(s, function () {
+          if (s.v.title) NV.fit(t, 560, 60, mh, 96);
+          fl.style.top = (y + v.offsetHeight - 250) + "px"; fl.style.left = side === "left" ? "600px" : "310px";
+          if (side === "right") fl.dataset.r = "28";
+        });
+        if (s.v.title) lines = NV.wrap(t, lines, 560, 60, mh, 96);
+        NV.sweep(s.tl, s.$(".ta-host"), s.at(0.4), { dur: 3.0, a: 0.26 });
+        s.tl.fromTo(v, { clipPath: side === "left" ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)" }, { clipPath: "inset(0 0% 0 0%)", duration: 1.1, ease: "power2.inOut" }, s.at(-0.25));
+        let tt = s.at(0.45);
+        if (s.v.kicker) { NV.write(s.tl, s.$(".ta-k"), tt, { dur: 0.9 }); tt += 0.3; }
+        NV.ink(s.tl, lines, tt, { dur: 1.05, stagger: 0.24 });
+        NV.pressIn(s.tl, fl, s.at(0.9), s.D);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

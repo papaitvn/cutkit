@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  ket (Tạp chí sang) – KHUNG KẾT: ảnh làm tối, khung chỉ đồng, chữ đề, tiêu đề serif, dòng phụ, nút mời hành động viền đồng.
+  Liên hệ (số điện thoại, địa chỉ) chỉ hiện khi thương hiệu có thật – cảnh tự lấy từ brand.json, không gõ tay (DAT-01).
+  Ảnh: 1. Biến: kicker, title, sub, cta
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":"Một nơi để|*chậm lại*"},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"cta","type":"string","label":"Nút mời","default":"Để lại thông tin"},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ket-dim { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(16, 18, 22, .78), rgba(16, 18, 22, .66) 45%, rgba(16, 18, 22, .86)); }
+      .ket-box { position: absolute; left: 110px; width: 860px; top: 330px; height: 800px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fbf7ef; }
+      .ket-logo { height: 120px; margin-bottom: 44px; object-fit: contain; }
+      .ket-k { margin-bottom: 40px; }
+      .ket-title { font-size: 132px; }
+      .ket-r { width: 150px; margin: 48px 0 36px; }
+      .ket-sub { color: #efe7d8; max-width: 800px; }
+      .ket-cta { margin-top: 56px; border: 2px solid var(--ck-accent-light); padding: 26px 58px 25px; position: relative; overflow: hidden; }
+      .ket-cta span { position: relative; font-family: var(--ck-font-body); font-weight: 600; font-size: 34px; letter-spacing: .24em; text-transform: uppercase; color: #fbf7ef; white-space: nowrap; }
+      .ket-fill { position: absolute; inset: 0; background: var(--ck-accent-light); }
+      .ket-contact { margin-top: 34px; font-family: var(--ck-font-body); font-weight: 500; font-size: 32px; letter-spacing: .06em; color: #efe7d8; }
+    </style>
+    <div class="ck-stage tc-night">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="ket-dim" data-layout-ignore></div>
+      <svg class="tc-frame" viewBox="0 0 1000 1840" data-layout-ignore><rect class="ket-fr" x="1" y="1" width="998" height="1838" pathLength="1" /></svg>
+      <div class="ket-box">
+        <img class="ket-logo" alt="" src="" />
+        <div class="tc-kicker ket-k" data-t="kicker"></div>
+        <div class="tc-title ket-title"></div>
+        <div class="tc-rule ket-r"></div>
+        <div class="tc-sub ket-sub" data-t="sub"></div>
+        <div class="ket-cta"><div class="ket-fill"></div><span data-t="cta"></span></div>
+        <div class="ket-contact"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = window.CK_BRAND || {}; const logo = s.$(".ket-logo");
+        if (s.v.logo) logo.src = s.v.logo; else logo.style.display = "none";
+        const ct = s.$(".ket-contact"); const c = B.contact || {}; const line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("   ·   ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        if (!s.v.cta) s.$(".ket-cta").style.display = "none";
+        const t = s.$(".ket-title"); const lines = CK.text(t, s.v.title, "line"); CK.fit(t, 860, 80, 330);
+        CK.draw(s.tl, s.$(".ket-fr"), s.at(0.05), { dur: 1.8 });
+        if (s.v.logo) CK.fade(s.tl, logo, s.at(0.1), { dur: 0.8, y: 0 });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".ket-k"), s.at(0.2), { dur: 0.7, y: 0 });
+        CK.rise(s.tl, lines, s.at(0.25), { dur: 1.1, stagger: 0.16 });
+        CK.grow(s.tl, s.$(".ket-r"), s.at(0.8), { dur: 0.9, origin: "50% 50%" });
+        if (s.v.sub) CK.fade(s.tl, s.$(".ket-sub"), s.at(0.95), { dur: 0.8 });
+        if (s.v.cta) { CK.wipe(s.tl, s.$(".ket-cta"), s.at(1.25), { dir: "center-x", dur: 0.9 }); CK.grow(s.tl, s.$(".ket-fill"), s.at(1.9), { dur: 0.8, origin: "0% 50%", ease: "power3.inOut" }); s.tl.fromTo(s.$(".ket-cta span"), { color: "#fbf7ef" }, { color: "#1d1b18", duration: 0.5, ease: "power1.inOut" }, s.at(2.1)); }
+        if (line) CK.fade(s.tl, ct, s.at(1.7), { dur: 0.7 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

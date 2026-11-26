@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  chip (Bảng mẫu) – THẺ MÀU SƠN KHỔNG LỒ: câu mở bằng chữ / mở một phần. Trên mặt bàn gỗ sồi, quạt màu sơn xoè ra phía sau; một thẻ
+  màu gần kín khung nằm đè lên: mảng sơn lớn (màu = biến mau, trống thì ô liu của phong cách) được lăn xuống, dưới là tên màu viết
+  nghiêng + mã, tiêu đề cỡ lớn, và dải năm sắc độ của chính màu đó ở chân thẻ.
+  Biến: kicker, title, name (tên màu), code (mã màu – chỉ từ đề bài), mau (#mã màu). Ảnh: 0.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"name","type":"string","label":"Tên màu","default":""},
+  {"id":"code","type":"string","label":"Mã màu","default":""},
+  {"id":"mau","type":"string","label":"Màu sơn (#mã)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cp-fan { position: absolute; inset: 0; }
+      .cp-card { position: absolute; left: 64px; top: 120px; width: 952px; height: 1690px; }
+      .cp-field { position: absolute; left: 34px; right: 34px; top: 34px; height: 520px; }
+      .cp-txt { position: absolute; left: 58px; right: 58px; top: 590px; }
+      .cp-nm { font-size: 66px; }
+      .cp-code { margin-top: 12px; }
+      .cp-rule { margin-top: 30px; height: 4px; background: #23241e; }
+      .cp-k { margin-top: 30px; }
+      .cp-t { margin-top: 18px; width: 836px; font-size: 120px; }
+      .cp-row { position: absolute; left: 34px; right: 34px; bottom: 34px; height: 330px; display: flex; gap: 10px; }
+      .cp-row > div { position: relative; flex: 1; }
+    </style>
+    <div class="ck-stage bm-oak">
+      <div class="cp-fan"></div>
+      <div class="cp-card bm-sheet">
+        <div class="cp-field bm-paint"></div>
+        <div class="cp-txt">
+          <div class="bm-name cp-nm" data-fitw="836"></div>
+          <div class="bm-code cp-code" data-t="code" data-fitw="836"></div>
+          <div class="cp-rule"></div>
+          <div class="bm-k cp-k" data-t="kicker" data-fitw="836"></div>
+          <div class="bm-t cp-t"></div>
+        </div>
+        <div class="cp-row"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const col = BM.isPaint(s.v.mau) ? String(s.v.mau).trim() : BM.OLIVE;
+        const card = s.$(".cp-card"), field = s.$(".cp-field"), fan = s.$(".cp-fan"), row = s.$(".cp-row"), nm = s.$(".cp-nm"), t = s.$(".cp-t");
+        field.style.setProperty("--c", col);
+        /* quạt màu: các thanh thẻ màu xoè từ đinh tán ở đáy khung */
+        const fanCols = BM.shades(col, 7);
+        const ang = [-34, -24, -14, 14, 24, 34, 44];
+        const strips = ang.map(function (a, i) {
+          const e = BM.div(fan, "bm-sw bm-paint", "left:" + (540 - 150) + "px;top:300px;width:300px;height:1640px;--c:" + fanCols[i] + ";transform-origin:50% 96%");
+          BM.div(e, "bm-sheet", "position:absolute;left:0;right:0;bottom:0;height:300px;box-shadow:none");
+          return e;
+        });
+        strips.forEach(function (e, i) { s.tl.fromTo(e, { rotation: 0 }, { rotation: ang[i], duration: 1.3, ease: "power3.out", transformOrigin: "50% 96%" }, s.at(-0.4) + i * 0.04); });
+        /* thẻ chính đặt xuống, mảng sơn lăn từ trên xuống */
+        BM.lay(s.tl, card, s.at(-0.45), { r: -1.0, dur: 1.0, dr: 3, from: { y: 120 } });
+        CK.wipe(s.tl, field, s.at(-0.1), { dir: "down", dur: 0.9, ease: "power2.inOut" });
+        /* năm sắc độ ở chân thẻ */
+        BM.shades(col, 5).forEach(function (c, i) {
+          const b = BM.div(row, "bm-paint", "position:relative;flex:1;--c:" + c); s.tl.fromTo(b, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.6, ease: "power2.out" }, s.at(0.5) + i * 0.1);
+        });
+        if (s.v.name) nm.textContent = s.v.name; else nm.style.display = "none";
+        if (!s.v.code) s.$(".cp-code").style.display = "none";
+        if (!s.v.name && !s.v.code) s.$(".cp-rule").style.display = "none";
+        BM.build(s, function () {
+          let tt = s.at(0.25);
+          if (s.v.name) CK.wipe(s.tl, nm, s.at(0.2), { dir: "right", dur: 0.7 });
+          if (s.v.code) CK.fade(s.tl, s.$(".cp-code"), s.at(0.5), { dur: 0.5 });
+          CK.grow(s.tl, s.$(".cp-rule"), s.at(0.3), { dur: 0.8 });
+          if (s.v.kicker) CK.wipe(s.tl, s.$(".cp-k"), s.at(0.4), { dir: "right", dur: 0.6 });
+          if (s.v.title) {
+            const room = 568 - (s.v.name ? 80 : 0) - (s.v.code ? 52 : 0) - (s.v.kicker ? 70 : 0);
+            const u = BM.flow(t, s.v.title, 836, Math.max(220, room), 132, 72);
+            CK.rise(s.tl, u, s.at(0.45), { dur: 0.95, stagger: 0.12 });
+          } else t.style.display = "none";
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

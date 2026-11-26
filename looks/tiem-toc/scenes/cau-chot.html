@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+  cau-chot (Tiệm tóc) – CHỮ CHIẾM KHUNG VIẾT TRÊN GƯƠNG: cả khung là một tấm gương tối viền crôm của tiệm; câu chốt / bước ngoặt
+  bằng chữ kem rất lớn, từng dòng được «gạt» ra từ trái như lưỡi dao gạt bọt; dòng có chữ nhấn nằm trên khối kem, chữ xanh;
+  vệt bóng gương lướt qua. tone = xanh: tường ván sơn xanh thay cho gương (lần dùng thứ hai trong phim).
+  Ảnh: 0. Biến: kicker, text, tone
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (ngắn, tuỳ chọn)","default":""},
+  {"id":"text","type":"string","label":"Câu chốt 2–4 dòng ngắn (| xuống dòng, *nhấn*)","default":""},
+  {"id":"tone","type":"string","label":"Nền (guong | xanh)","default":"guong"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cc-bez { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+        box-shadow: inset 0 0 0 26px #c9ced3, inset 0 0 0 28px rgba(255, 255, 255, .6), inset 0 0 0 34px #6f777f, inset 0 0 0 36px rgba(0, 0, 0, .5), inset 0 0 60px 40px rgba(0, 0, 0, .35); }
+      .cc-bez::before { content: ""; position: absolute; inset: 0; border: 26px solid transparent;
+        border-image: linear-gradient(135deg, #6b737b 0%, #f7f9fb 18%, #9aa2aa 36%, #e6e9ec 52%, #6f777f 70%, #dfe3e6 86%, #7d858d 100%) 1; }
+      .cc-sheen { position: absolute; top: -10%; bottom: -10%; width: 34%; left: 0; pointer-events: none; z-index: 3;
+        background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .07) 45%, rgba(255, 255, 255, .13) 50%, rgba(255, 255, 255, .07) 55%, rgba(255, 255, 255, 0) 100%); }
+      .cc-k { position: absolute; left: 96px; font-size: 38px; color: var(--tt-blue-l); }
+      .cc-text { position: absolute; left: 96px; width: 900px; font-size: 270px; color: var(--tt-cream); }
+    </style>
+    <div class="ck-stage">
+      <div class="tt-glass cc-glass"></div>
+      <div class="tt-wall cc-wall" style="display:none"></div>
+      <div class="cc-sheen"></div>
+      <div class="cc-bez"></div>
+      <div class="tt-lab cc-k"></div>
+      <div class="tt-d tt-on-dark tt-hotline cc-text"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const text = s.$(".cc-text"), k = s.$(".cc-k");
+        if (String(s.v.tone || "") === "xanh") { s.$(".cc-glass").style.display = "none"; s.$(".cc-wall").style.display = ""; s.$(".cc-bez").style.display = "none"; }
+        TT.say(s, text, s.v.text, { w: 890, min: 200, h: 1000, start: 270, floor: 100 }, function (u) { CK.wipe(s.tl, u.map(function (u) { return u.parentNode; }), s.at(-0.05), { dir: "right", dur: 0.5, ease: "power3.out", stagger: 0.16 }); });
+        const ku = s.v.kicker ? CK.text(k, s.v.kicker, "line") : []; if (!s.v.kicker) k.style.display = "none";
+        TT.ready(s, function () {
+          TT.relayout(s, text);
+          const h = text.offsetHeight + (s.v.kicker ? 70 : 0), top = Math.max(250, Math.round(250 + (1300 - 250 - h) * 0.42));
+          k.style.top = top + "px"; text.style.top = (top + (s.v.kicker ? 70 : 0)) + "px";
+        });
+        TT.sheen(s.tl, s.$(".cc-sheen"), s.at(0.0), 2.2);
+        if (ku.length) TT.lines(s.tl, ku, s.at(-0.2), { from: "left", dur: 0.4 });
+        
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

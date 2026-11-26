@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  anh-ngang (Đập hộp) – ẢNH NGANG THẤY TRỌN: chính tấm ảnh / clip ngang đó phủ kín khung làm nền (phủ tối nâu), và ở giữa khung
+  là tấm ảnh nguyên vẹn 960 × 640 được dán lên bằng bốn mẩu băng keo chéo góc. Tiêu đề chữ sáng phía trên. Ảnh: 1 (dùng hai lần).
+  Biến: kicker, title, disclose
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"disclose","type":"string","label":"Nhãn tiếp thị liên kết (trống = ẩn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .an-bg { position: absolute; inset: -40px; }
+      .an-bg .ck-photo { inset: 0; }
+      .an-dim { position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(180deg, rgba(26, 18, 11, .86) 0%, rgba(26, 18, 11, .72) 30%, rgba(26, 18, 11, .62) 60%, rgba(26, 18, 11, .80) 100%); }
+      .an-pic { position: absolute; left: 60px; width: 960px; height: 640px; z-index: 4; background: #f7f3ec; padding: 14px;
+        box-shadow: 0 30px 50px rgba(0, 0, 0, .55), 0 6px 12px rgba(0, 0, 0, .4); }
+      .an-pic .an-ph { position: relative; width: 932px; height: 612px; overflow: hidden; }
+      .an-pic .ck-photo { inset: 0; }
+      .an-k { position: absolute; left: 90px; top: 262px; color: var(--ck-accent-light); z-index: 6; }
+      .an-title { position: absolute; left: 90px; width: 750px; font-size: 104px; color: #fff; z-index: 6; }
+    </style>
+    <div class="ck-stage dh-on-dark" style="background:#1a120b">
+      <div class="an-bg"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="an-dim"></div>
+      <div class="dh-k an-k" data-t="kicker"></div>
+      <div class="dh-t an-title"></div>
+      <div class="an-pic"><div class="an-ph"><div class="ck-photo" data-slot="0"></div></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), title = s.$(".an-title"), pic = s.$(".an-pic");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = DH.wrap(title, lines, 750, 72, 240, 104);
+        const corners = [[-60, -24, -38], [880, -24, 38], [-60, 600, 38], [880, 600, -38]];
+        const tapes = corners.map(function (c, i) { return DH.tape(pic, { x: c[0], y: c[1], w: 150, h: 62, rot: c[2], seed: 111 + i, z: 6 }); });
+        tapes.forEach(function (tp) { tp.el.style.transformOrigin = "50% 50%"; });
+        DH.ready(s, function () {
+          if (s.v.title) DH.fit(title, 750, 72, 240, 104);
+          const tt = s.v.kicker ? 316 : 262; title.style.top = tt + "px";
+          const pt = Math.max(620, tt + (s.v.title ? title.offsetHeight : 0) + 70); pic.style.top = Math.min(700, pt) + "px";
+        });
+        gsap.set(pic, { rotation: -1.2 });
+        DH.disclose(s);
+        s.tl.fromTo(pic, { y: 160, rotation: -5, opacity: 0 }, { y: 0, rotation: -1.2, opacity: 1, duration: 0.6, ease: "power3.out" }, s.at(-0.3));
+        tapes.forEach(function (tp, i) { DH.lay(s.tl, tp, s.at(0.15 + i * 0.08), { dur: 0.2 }); });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".an-k"), s.at(0.0), { dir: "right", dur: 0.4 });
+        DH.lines(s.tl, lines, s.at(0.1), { dur: 0.6, stagger: 0.1 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

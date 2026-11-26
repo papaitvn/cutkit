@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  the-sp (Đập hộp) – THẺ SẢN PHẨM (affiliate): ảnh sản phẩm cắt nền trắng THẬT LỚN nằm trên giấy lụa ở nửa dưới khung (có bóng
+  tiếp đất), phía trên: tên sản phẩm, 2–3 điểm (mỗi điểm một mẩu băng keo nhỏ làm dấu đầu dòng), giá in trên dải băng keo, giá cũ
+  gạch ngang, mã giảm giá, dòng ngày áp dụng giá. MỌI chữ chỉ lấy từ biến, trống thì ẩn (Luật Quảng cáo 2025: giá / voucher chỉ
+  từ đề bài, kèm ngày). Ảnh: 1 (sản phẩm nền trắng hoặc cảnh quay).
+  Biến: title, facts (điểm|điểm|điểm), price, old, voucher, pdate, disclose
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tên sản phẩm (| xuống dòng, *nhấn*)","default":""},
+  {"id":"facts","type":"string","label":"2–3 điểm (| hoặc ;)","default":""},
+  {"id":"price","type":"string","label":"Giá bán (từ đề bài)","default":""},
+  {"id":"old","type":"string","label":"Giá cũ (gạch ngang)","default":""},
+  {"id":"voucher","type":"string","label":"Mã giảm giá / voucher","default":""},
+  {"id":"pdate","type":"string","label":"Ngày áp dụng giá (vd Giá ngày 26/11)","default":""},
+  {"id":"disclose","type":"string","label":"Nhãn tiếp thị liên kết (trống = ẩn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ts-sweep { position: absolute; left: 0; width: 1080px; bottom: 0; pointer-events: none;
+        background: radial-gradient(70% 55% at 50% 45%, rgba(255, 255, 255, .92), rgba(255, 255, 255, .45) 60%, rgba(255, 255, 255, 0)); }
+      .ts-phw { position: absolute; left: 0; width: 1080px; }
+      .ts-phw .ck-photo { inset: 0; }
+      .ts-sh { left: 190px; width: 700px; height: 110px; }
+      .ts-box { position: absolute; left: 90px; top: 262px; width: 750px; z-index: 6; }
+      .ts-title { width: 750px; font-size: 100px; color: var(--ck-ink); }
+      .ts-facts { margin-top: 22px; }
+      .ts-f { position: relative; display: flex; align-items: center; gap: 18px; font-size: 44px; color: var(--ck-ink); font-weight: 600; margin-top: 8px; white-space: nowrap; }
+      .ts-dot { position: relative; flex: none; width: 34px; height: 24px; }
+      .ts-row { position: relative; display: flex; align-items: flex-end; gap: 28px; margin-top: 30px; }
+      .ts-price { position: relative; flex: none; }
+      .ts-pt { position: relative; z-index: 2; padding: 12px 34px 14px; font-size: 124px; white-space: nowrap; color: var(--ck-ink); }
+      .ts-side { display: flex; flex-direction: column; gap: 10px; padding-bottom: 12px; }
+      .ts-old { font-family: var(--ck-font-body); font-weight: 650; font-size: 50px; color: var(--dh-muted); text-decoration: line-through; text-decoration-thickness: 4px; white-space: nowrap; }
+      .ts-vc { align-self: flex-start; padding: 6px 16px 8px; border: 3px dashed var(--ck-ink); background: #fbf8f2; font-family: var(--ck-font-body); font-weight: 800; font-size: 38px; white-space: nowrap; color: var(--ck-ink); }
+      .ts-date { margin-top: 14px; font-size: 32px; color: var(--dh-muted); font-weight: 600; }
+    </style>
+    <div class="ck-stage dh-tissue">
+      <div class="ts-sweep"></div>
+      <div class="dh-shadow ts-sh"></div>
+      <div class="ts-phw"><div class="ck-photo dh-cut dh-fade" data-slot="0"></div></div>
+      <div class="ts-box">
+        <div class="dh-t ts-title"></div>
+        <div class="dh-b ts-facts"></div>
+        <div class="ts-row">
+          <div class="ts-price"><div class="dh-t ts-pt"></div></div>
+          <div class="ts-side"><div class="ts-old" data-t="old"></div><div class="ts-vc" data-t="voucher"></div></div>
+        </div>
+        <div class="dh-b ts-date" data-t="pdate"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const box = s.$(".ts-box"), title = s.$(".ts-title"), facts = DH.list(s.v.facts).slice(0, 3), fh = s.$(".ts-facts");
+        const pr = s.$(".ts-price"), pt = s.$(".ts-pt"), row = s.$(".ts-row"), phw = s.$(".ts-phw"), sh = s.$(".ts-sh"), sw = s.$(".ts-sweep");
+        DH.contain(s, ".ts-phw");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = DH.wrap(title, lines, 750, 64, 220, 100);
+        const fe = facts.map(function (f, i) {
+          const r = DH.div(fh, "ts-f", ""); const d = DH.div(r, "ts-dot", "");
+          const tp = DH.tape(d, { x: 0, y: 0, w: 34, h: 24, rot: i % 2 ? 4 : -5, seed: 50 + i, z: 1 });
+          const t = DH.div(r, "", ""); t.textContent = f; return r;
+        });
+        if (s.v.price) pt.textContent = s.v.price; else pr.style.display = "none";
+        const ptape = s.v.price ? DH.tape(pr, { x: 0, y: 0, w: 400, h: 150, rot: -1.5, seed: 61, z: 1 }) : null;
+        if (!s.v.price && !s.v.old && !s.v.voucher) row.style.display = "none";
+        DH.ready(s, function () {
+          if (s.v.title) DH.fit(title, 750, 64, 220, 100);
+          fe.forEach(function (r) { let fs = 44; r.style.fontSize = fs + "px"; while (fs > 32 && r.scrollWidth > 750) { fs -= 1; r.style.fontSize = fs + "px"; } });
+          if (s.v.price) {
+            let fs = 124; pt.style.fontSize = fs + "px";
+            const side = s.$(".ts-side").offsetWidth + 28;
+            while (fs > 64 && pt.offsetWidth > 750 - side) { fs *= 0.95; pt.style.fontSize = fs + "px"; }
+            DH.resize(ptape, pt.offsetWidth, pt.offsetHeight);
+          }
+          const bottom = 262 + box.offsetHeight;
+          const top = Math.max(760, bottom + 10);
+          phw.style.top = top + "px"; phw.style.height = (1920 - top + 40) + "px";
+          sw.style.top = (top - 60) + "px";
+          sh.style.top = Math.min(1800, top + (1920 - top) * 0.78) + "px";
+        });
+        DH.disclose(s);
+        s.tl.fromTo(phw, { y: 320, scale: 0.94 }, { y: 0, scale: 1, duration: 0.9, ease: "power3.out" }, s.at(-0.3));
+        s.tl.fromTo(sh, { scaleX: 0.6, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.9, ease: "power3.out" }, s.at(-0.3));
+        DH.lines(s.tl, lines, s.at(-0.05), { dur: 0.6, stagger: 0.1 });
+        fe.forEach(function (r, i) { CK.wipe(s.tl, r, s.at(0.35 + i * 0.14), { dir: "right", dur: 0.4 }); });
+        const tp = s.at(0.5 + facts.length * 0.14);
+        if (ptape) { DH.lay(s.tl, ptape, tp, { dur: 0.34 }); CK.wipe(s.tl, pt, tp + 0.12, { dir: "right", dur: 0.4 }); }
+        if (s.v.old) CK.wipe(s.tl, s.$(".ts-old"), tp + 0.35, { dir: "right", dur: 0.35 });
+        if (s.v.voucher) s.tl.fromTo(s.$(".ts-vc"), { rotation: -8, scale: 1.25, opacity: 0 }, { rotation: -2, scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, tp + 0.5);
+        if (s.v.pdate) CK.fade(s.tl, s.$(".ts-date"), tp + 0.6, { dur: 0.4 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

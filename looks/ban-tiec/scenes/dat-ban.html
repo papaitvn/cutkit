@@ -1,0 +1,111 @@
+<!doctype html>
+<!--
+  dat-ban (Bàn tiệc) – KHUNG KẾT: THẺ ĐẶT BÀN giấy dày viền đôi đặt trên mặt đá slate: logo, chữ đề, lời mời lớn, một dòng
+  in nghiêng, các KHUNG GIỜ (tuỳ chọn – chỉ giờ có trong đề bài) in thành ô, một ô được chọn tô nghệ như vừa giữ chỗ; lời kêu gọi
+  trên dải nghệ ở chân thẻ; liên hệ tự lấy từ thương hiệu (không gõ tay). Dưới thẻ, một đĩa thật ló lên từ mép dưới.
+  Ảnh: 1. Biến: kicker, title, sub, slots («18:00;19:00;20:30»), pick (ô được chọn, 1…n; 0 = không chọn), cta, logo (tự điền)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Lời mời (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng in nghiêng","default":""},
+  {"id":"slots","type":"string","label":"Khung giờ (ngăn bằng ;) – chỉ từ đề bài","default":""},
+  {"id":"pick","type":"number","label":"Ô giờ được chọn (1…n, 0 = không)","default":0},
+  {"id":"cta","type":"string","label":"Lời kêu gọi","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .db-stage { --gx: 40%; --gy: 30%; }
+      .db-glow { left: -300px; top: -100px; width: 1600px; height: 1300px; }
+      .db-dish { left: 300px; top: 1240px; width: 900px; height: 900px; }
+      .db-card { left: 64px; top: 150px; width: 952px; }
+      .db-in { position: relative; padding: 78px 84px 46px; text-align: center; }
+      .db-logo { display: block; height: 100px; max-width: 460px; object-fit: contain; margin: 0 auto 22px; }
+      .db-k { margin-bottom: 10px; }
+      .db-title { font-size: 128px; }
+      .db-sub { margin-top: 14px; font-size: 54px; color: var(--ck-ink-soft); }
+      .db-slots { display: flex; justify-content: center; gap: 22px; margin-top: 38px; }
+      .db-slot { position: relative; min-width: 200px; padding: 16px 26px 20px; border: 3px solid var(--ck-accent-deep); font-size: 58px; color: var(--ck-ink-dark); }
+      .db-slot .db-fill { position: absolute; inset: 0; background: var(--ck-accent); }
+      .db-slot .bt-num { position: relative; }
+      .db-cta { margin: 40px -44px 0; padding: 30px 44px 36px; background: var(--ck-accent); color: #1f1d1a; }
+      .db-cta-t { font-size: 72px; color: #1f1d1a; }
+      .db-cta-t .ck-em { color: #1f1d1a; }
+      .db-contact { margin: 0 -44px; padding: 22px 44px 8px; font-family: var(--ck-font-label); font-weight: 600; font-size: 36px; line-height: 1.3; color: var(--ck-ink-dark); white-space: nowrap; }
+    </style>
+    <div class="ck-stage bt-slate db-stage">
+      <div class="bt-glow db-glow"></div>
+      <div class="bt-dish db-dish"><div class="bt-dish-in"><div class="ck-photo" data-slot="0"></div></div></div>
+      <div class="bt-card db-card">
+        <div class="db-in">
+          <img class="db-logo" alt="" src="" />
+          <div class="bt-k db-k" data-t="kicker"></div>
+          <div class="bt-t db-title"></div>
+          <div class="bt-it db-sub"></div>
+          <div class="db-slots"></div>
+          <div class="db-cta"><div class="bt-t db-cta-t"></div></div>
+          <div class="db-contact"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = window.CK_BRAND || {}; const logo = s.$(".db-logo"), card = s.$(".db-card"), inner = s.$(".db-in"), dish = s.$(".db-dish");
+        const title = s.$(".db-title"), sub = s.$(".db-sub"), cta = s.$(".db-cta"), ctaT = s.$(".db-cta-t"), host = s.$(".db-slots");
+        if (s.v.logo) logo.src = s.v.logo; else logo.style.display = "none";
+        const ct = s.$(".db-contact"); const c = B.contact || {}; const line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("   ·   ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        let tu = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        const su = s.v.sub ? CK.text(sub, s.v.sub, "line") : [];
+        if (!s.v.sub) sub.style.display = "none";
+        const cu = s.v.cta ? CK.text(ctaT, s.v.cta, "line") : [];
+        if (!s.v.cta) cta.style.display = "none";
+        const slots = BT.list(s.v.slots).slice(0, 4), pick = Number(s.v.pick) || 0;
+        if (!slots.length) host.style.display = "none";
+        const boxes = slots.map(function (t, i) {
+          const b = document.createElement("div"); b.className = "db-slot"; host.appendChild(b);
+          const f = document.createElement("div"); f.className = "db-fill"; b.appendChild(f);
+          const n = document.createElement("div"); n.className = "bt-num"; n.textContent = t; b.appendChild(n);
+          if (i + 1 !== pick) f.style.display = "none";
+          return { b: b, f: f };
+        });
+        BT.ready(s, function () {
+          tu = BT.wrap(title, tu, 784, 76, 2 * 128 * 1.04, 128);
+          if (s.v.sub) BT.fit(sub, 784, 36, 2 * 54 * 1.2, 54);
+          if (s.v.cta) BT.fit(ctaT, 784, 44, 0, 72);
+          if (line) { let fs = 36; ct.style.fontSize = ""; while (fs > 28 && ct.scrollWidth > 784) { fs -= 1; ct.style.fontSize = fs + "px"; } }
+          let fsz = 58; host.style.fontSize = ""; boxes.forEach((x) => (x.b.style.fontSize = fsz + "px"));
+          while (fsz > 36 && host.scrollWidth > 784) { fsz -= 2; boxes.forEach((x) => (x.b.style.fontSize = fsz + "px")); }
+          const h = inner.offsetHeight + (s.v.cta || line ? 0 : 60);
+          const top = Math.max(150, Math.min(240, 1330 - h));
+          card.style.top = top + "px"; card.style.height = h + "px";
+          dish.style.top = Math.max(1080, top + h - 120) + "px";
+        });
+        BT.breathe(s.tl, s.$(".db-glow"), s.D);
+        BT.lay(s.tl, card, s.at(-0.45), { x: -120, y: 900, rot: -8, rot1: 0.6, scale: 1.02, dur: 1.1 });
+        BT.lay(s.tl, dish, s.at(0.1), { x: 200, y: 300, rot: 12, scale: 1.05, dur: 1.0, fade: true });
+        if (s.v.logo) CK.fade(s.tl, logo, s.at(0.1), { dur: 0.5 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".db-k"), s.at(0.1), { dir: "center-x", dur: 0.5 });
+        BT.print(s.tl, tu, s.at(0.2), { dur: 0.7, stagger: 0.2 });
+        if (su.length) BT.print(s.tl, su, s.at(0.7), { dur: 0.6 });
+        boxes.forEach(function (x, i) { CK.wipe(s.tl, x.b, s.at(0.85 + i * 0.15), { dir: "right", dur: 0.4 }); });
+        if (pick > 0 && boxes[pick - 1]) CK.grow(s.tl, boxes[pick - 1].f, s.at(1.5), { origin: "0% 50%", dur: 0.5 });
+        if (s.v.cta) { CK.wipe(s.tl, cta, s.at(1.1), { dir: "right", dur: 0.6 }); BT.print(s.tl, cu, s.at(1.35), { dur: 0.55 }); }
+        if (line) CK.fade(s.tl, ct, s.at(1.6), { dur: 0.5 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

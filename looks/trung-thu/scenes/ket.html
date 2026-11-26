@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  ket (Trung thu) – KHUNG KẾT DƯỚI TRĂNG: vầng trăng trên cao chứa logo thương hiệu (có logo) hoặc ảnh (không logo); hai đèn ông
+  sao hai bên đung đưa một lần; tiêu đề Yeseva, dòng phụ, nút mời hành động chữ nhật cam, liên hệ; chân khung là dải hoạ tiết
+  hộp bánh hai tầng. Liên hệ chỉ lấy từ thương hiệu (window.CK_BRAND), logo từ biến logo (DAT-01).
+  Ảnh: 1 (tròn 560×560 – chỉ hiện khi không có logo). Biến: kicker, title, sub, cta, logo
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"cta","type":"string","label":"Nút mời","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-halo { left: 40px; top: -40px; width: 1000px; height: 1000px; }
+      .kt-moon { left: 260px; top: 200px; width: 560px; height: 560px; }
+      .kt-logo { position: absolute; left: 380px; top: 320px; width: 320px; height: 320px; object-fit: contain; }
+      .kt-solid { left: 260px; top: 200px; width: 560px; height: 560px; }
+      .kt-box { position: absolute; left: 96px; top: 800px; width: 888px; height: 530px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .kt-k { margin-bottom: 14px; }
+      .kt-title { font-size: 104px; }
+      .kt-sub { margin-top: 18px; font-family: var(--ck-font-body); font-weight: 600; font-size: 38px; line-height: 1.3; color: var(--ck-muted); max-width: 860px; }
+      .kt-cta { margin-top: 30px; position: relative; padding: 18px 46px 20px; background: var(--ck-accent); }
+      .kt-cta span { font-family: var(--ck-font-body); font-weight: 700; font-size: 42px; color: var(--ck-night); white-space: nowrap; letter-spacing: .02em; }
+      .kt-contact { margin-top: 22px; font-family: var(--ck-font-body); font-weight: 700; font-size: 34px; letter-spacing: .04em; color: var(--ck-moon); }
+      .kt-band { top: 1520px; height: 400px; }
+    </style>
+    <div class="ck-stage tt-sky">
+      <div class="tt-halo kt-halo" data-layout-ignore></div>
+      <div class="tt-band tt-band-tall kt-band" data-layout-ignore></div>
+      <div class="tt-moonwin kt-moon"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="tt-moon kt-solid" data-layout-ignore></div>
+      <img class="kt-logo" alt="" src="" />
+      <div class="kt-box">
+        <div class="tt-k kt-k" data-t="kicker"></div>
+        <div class="tt-t kt-title"></div>
+        <div class="kt-sub" data-t="sub"></div>
+        <div class="kt-cta"><span data-t="cta"></span></div>
+        <div class="kt-contact"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = window.CK_BRAND || {}, logo = s.$(".kt-logo"), hasLogo = !!s.v.logo;
+        if (hasLogo) { logo.src = s.v.logo; s.$(".kt-moon").style.display = "none"; }
+        else { logo.style.display = "none"; s.$(".kt-solid").style.display = "none"; }
+        const ct = s.$(".kt-contact"), c = B.contact || {}, line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("   ·   ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        if (!s.v.cta) s.$(".kt-cta").style.display = "none";
+        const st = s.$(".ck-stage");
+        const L = [TT.star(st, { x: 140, y: -10, size: 180, len: 300, z: 6 }), TT.star(st, { x: 940, y: -10, size: 200, len: 420, z: 6 })];
+        const title = s.$(".kt-title"); let lines = CK.text(title, s.v.title, "line");
+        const maxH = 250 - (s.v.sub ? 60 : 0) - (line ? 30 : 0);
+        lines = TT.wrap(title, lines, 888, 64, maxH, 0, 90);
+        TT.ready(s, function () { TT.fit(title, 888, 64, maxH); });
+        const m = hasLogo ? s.$$(".kt-solid, .kt-logo") : s.$(".kt-moon");
+        TT.rise(s.tl, m, s.at(-0.3), { from: 280, s0: 0.85, dur: 1.5 });
+        TT.rise(s.tl, s.$(".kt-halo"), s.at(-0.3), { from: 280, s0: 0.6, dur: 1.7 });
+        TT.drop(s.tl, L, s.at(0.0), { dur: 0.9, amp: 12, swing: 2.4, stagger: 0.2 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".kt-k"), s.at(0.2), { dir: "center-x", dur: 0.6 });
+        CK.rise(s.tl, lines, s.at(0.3), { dur: 1.0, stagger: 0.15 });
+        if (s.v.sub) CK.wipe(s.tl, s.$(".kt-sub"), s.at(0.9), { dir: "right", dur: 0.7 });
+        if (s.v.cta) CK.wipe(s.tl, s.$(".kt-cta"), s.at(1.2), { dir: "center-x", dur: 0.7 });
+        if (line) CK.fade(s.tl, ct, s.at(1.6), { dur: 0.6 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

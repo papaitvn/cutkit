@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+  cau (Tạp chí sang) – CÂU CHỐT CHIẾM KHUNG: nền đêm (không có ảnh – cần ảnh phía sau chữ thì dùng «bia»), một câu serif lớn giữa khung, một chữ
+  nghiêng màu đồng, hai đường chỉ khép lại trên dưới. Câu bước ngoặt / câu chốt – câu này KHÔNG chạy phụ đề.
+  Ảnh: 0. Biến: text (| xuống dòng, *nhấn*), kicker
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"text","type":"string","label":"Câu (| xuống dòng, *nhấn*)","default":"Nhưng điều|bạn nhớ nhất|là *bên trong*"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cau-box { position: absolute; left: 100px; width: 880px; top: 470px; height: 800px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .cau-r { width: 880px; } .cau-k { margin: 40px 0 0; } .cau-mid { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; }
+      .cau-text { font-size: 124px; line-height: 1.1; color: #fbf7ef; }
+      .cau-glow { position: absolute; left: 140px; top: 620px; width: 800px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, rgba(230, 200, 145, .16), rgba(230, 200, 145, 0)); }
+    </style>
+    <div class="ck-stage tc-night">
+      <div class="cau-glow" data-layout-ignore></div>
+      <div class="cau-box">
+        <div class="tc-rule cau-r cau-r1"></div>
+        <div class="tc-kicker cau-k" data-t="kicker"></div>
+        <div class="cau-mid"><div class="tc-title tc-quote cau-text"></div></div>
+        <div class="tc-rule cau-r cau-r2"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const t = s.$(".cau-text"); const lines = CK.text(t, s.v.text, "line"); CK.fit(t, 880, 76, 620);
+        CK.grow(s.tl, s.$(".cau-r1"), s.at(0.05), { dur: 1.1, origin: "50% 50%" });
+        CK.grow(s.tl, s.$(".cau-r2"), s.at(0.05), { dur: 1.1, origin: "50% 50%" });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".cau-k"), s.at(0.2), { dur: 0.7, y: 0 });
+        CK.rise(s.tl, lines, s.at(0.2), { dur: 1.15, stagger: 0.2 });
+        CK.drift(s.tl, s.$(".cau-glow"), s.D, { s0: 0.9, s: 1.15 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

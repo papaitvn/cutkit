@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  dat-lich (Tiệm tóc) – THẺ HẸN GIỜ TRÊN DA GHẾ: nửa trên là da bọc ghế cắt tóc (chần trám, nút bọc), nửa dưới là ảnh / clip của tiệm;
+  một thẻ hẹn in xanh trên giấy kem đè lên cả hai: đầu thẻ xanh mang tiêu đề, các ô giờ trống viền xanh, ô được chọn đổ xanh
+  và đóng chữ «đã giữ». 2 ô thì một cột chữ to, 4–6 ô thì hai cột. Giờ chỉ lấy từ đề bài.
+  Ảnh: 1. Biến: kicker, title, slots (giờ, nối bằng |), pick (số thứ tự ô được giữ, từ 1), mark, note
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề trên thẻ (in hoa, ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề thẻ (| xuống dòng, *nhấn*)","default":""},
+  {"id":"slots","type":"string","label":"Các giờ, nối bằng | (vd 9:00|10:30)","default":""},
+  {"id":"pick","type":"number","label":"Ô được giữ (1, 2, …; 0 = không)","default":0},
+  {"id":"mark","type":"string","label":"Chữ trên ô được giữ","default":"Đã giữ"},
+  {"id":"note","type":"string","label":"Dòng cuối thẻ (cách đặt lịch)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .dl-ph { position: absolute; left: 0; top: 860px; width: 1080px; height: 1060px; }
+      .dl-rail { position: absolute; left: 0; width: 1080px; top: 846px; height: 26px; z-index: 2; box-shadow: 0 10px 18px rgba(0, 0, 0, .45); }
+      .dl-lea { position: absolute; left: 0; top: 0; width: 1080px; height: 860px; overflow: hidden; }
+      .dl-card { position: absolute; left: 100px; top: 196px; width: 880px; background: var(--tt-cream); z-index: 4;
+        background-image: linear-gradient(170deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 40%), repeating-linear-gradient(0deg, rgba(120, 100, 60, .035) 0 2px, rgba(0, 0, 0, 0) 2px 5px);
+        box-shadow: 0 34px 60px rgba(0, 0, 0, .5), 0 6px 12px rgba(0, 0, 0, .35); transform-origin: 50% 0%; }
+      .dl-head { position: relative; background: var(--tt-blue); color: var(--tt-cream); padding: 30px 44px 34px; }
+      .dl-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+        background: repeating-linear-gradient(-45deg, var(--tt-cream) 0 8px, var(--tt-red) 8px 18px, var(--tt-cream) 18px 26px, var(--tt-blue) 26px 36px); }
+      .dl-k { position: relative; font-size: 34px; color: var(--tt-blue-l); margin-bottom: 8px; }
+      .dl-title { position: relative; font-size: 150px; }
+      .dl-grid { position: relative; padding: 40px 44px 10px; display: grid; gap: 22px; }
+      .dl-slot { position: relative; border: 5px solid var(--tt-blue); color: var(--tt-blue); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0 30px; overflow: hidden; }
+      .dl-slot .tt-num { position: relative; }
+      .dl-slot .dl-mk { position: relative; font-size: 32px; color: var(--tt-cream); margin-top: 6px; }
+      .dl-slot .dl-fill { position: absolute; inset: 0; background: var(--tt-blue); }
+      .dl-note { position: relative; padding: 14px 44px 36px; font-size: 44px; color: var(--tt-ink); }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo dl-ph" data-slot="0"></div>
+      <div class="dl-lea"><div class="tt-leather"></div></div>
+      <div class="tt-chrome-h dl-rail"></div>
+      <div class="dl-card">
+        <div class="dl-head"><div class="tt-lab dl-k"></div><div class="tt-d tt-on-blue dl-title"></div></div>
+        <div class="dl-grid"></div>
+        <div class="tt-bb tt-on-light dl-note"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const card = s.$(".dl-card"), title = s.$(".dl-title"), k = s.$(".dl-k"), grid = s.$(".dl-grid"), note = s.$(".dl-note");
+        if (s.v.title) TT.say(s, title, s.v.title, { w: 790, min: 120, h: 300, start: 150, floor: 64 }, function (u) { TT.lines(s.tl, u, s.at(0.05), { from: "left", dur: 0.5, stagger: 0.1 }); }); else title.style.display = "none";
+        const ku = s.v.kicker ? CK.text(k, s.v.kicker, "line") : []; if (!s.v.kicker) k.style.display = "none";
+        const nu = s.v.note ? CK.text(note, s.v.note, "line") : []; if (!s.v.note) note.style.display = "none";
+        const times = TT.list(s.v.slots).slice(0, 6), pick = Math.round(Number(s.v.pick) || 0);
+        const cols = times.length <= 3 ? 1 : 2, rowH = cols === 1 ? 160 : 150;
+        grid.style.gridTemplateColumns = cols === 1 ? "1fr" : "1fr 1fr";
+        if (!times.length) grid.style.display = "none";
+        const cells = times.map(function (t, i) {
+          const c = TT.div(grid, "dl-slot"); c.style.height = rowH + "px";
+          const f = (i + 1 === pick) ? TT.div(c, "dl-fill") : null;
+          const n = TT.div(c, "tt-num"); n.textContent = t; n.style.fontSize = (cols === 1 ? 96 : 72) + "px";
+          let m = null; if (f && s.v.mark) { m = TT.div(c, "tt-lab dl-mk"); m.textContent = s.v.mark; }
+          return { c: c, f: f, n: n, m: m };
+        });
+        TT.ready(s, function () {
+          if (s.v.title) TT.relayout(s, title);
+          if (nu.length) TT.fit(note, 790, 30, 120, 44);
+          let guard = 40; while (guard-- > 0 && card.offsetHeight > 1010) { cells.forEach(function (o) { o.c.style.height = (parseFloat(o.c.style.height) * 0.95) + "px"; }); }
+        });
+        CK.wipe(s.tl, card, s.at(-0.3), { dir: "down", dur: 0.55, ease: "expo.out" });
+        if (ku.length) TT.lines(s.tl, ku, s.at(0.0), { from: "left", dur: 0.4 });
+        
+        cells.forEach(function (o, i) { CK.wipe(s.tl, o.c, s.at(0.3 + i * 0.12), { dir: "right", dur: 0.36, ease: "expo.out" }); });
+        const tp = s.at(0.3 + cells.length * 0.12 + 0.25);
+        cells.forEach(function (o) {
+          if (!o.f) return;
+          s.tl.fromTo(o.f, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.28, ease: "expo.out" }, tp);
+          s.tl.set(o.n, { color: "#1d4e9e" }, 0); s.tl.set(o.n, { color: "#f4ecdc" }, tp + 0.08);
+          s.tl.fromTo(o.c, { scale: 1 }, { scale: 1.04, duration: 0.12, ease: "power2.out" }, tp);
+          s.tl.fromTo(o.c, { scale: 1.04 }, { scale: 1, duration: 0.22, ease: "power2.in", immediateRender: false }, tp + 0.12);
+          if (o.m) CK.wipe(s.tl, o.m, tp + 0.18, { dir: "right", dur: 0.3, ease: "expo.out" });
+        });
+        if (nu.length) TT.lines(s.tl, nu, tp + 0.3, { from: "left", dur: 0.45 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

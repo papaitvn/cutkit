@@ -1,0 +1,476 @@
+{
+ "id": "thiep-mung",
+ "name_vi": "Thiệp mừng",
+ "tagline_vi": "Văn phòng phẩm cao cấp: giấy cotton dày mép xé, chữ in chìm, phong bì hồng mở nắp vào máy với lớp lót hoa văn, ảnh in lớn mép xé; lời chúc Petrona nghiêng nét mảnh, chữ ký viết tay.",
+ "industries": [
+  "life-services/gifts-and-flowers",
+  "business-services/marketing-and-advertising",
+  "business-services/individual-entrepreneurship",
+  "life-services/other-life-services",
+  "news-and-entertainment/relationship-information"
+ ],
+ "keywords": [
+  "thiệp mừng",
+  "thiệp chúc mừng",
+  "lời chúc",
+  "lời chúc mừng",
+  "gửi lời chúc",
+  "video chúc mừng",
+  "khai trương",
+  "chúc mừng khai trương",
+  "mừng khai trương",
+  "lễ khai trương",
+  "ngày khai trương",
+  "khai trương cửa hàng",
+  "chúc mừng sinh nhật",
+  "mừng sinh nhật",
+  "sinh nhật khách hàng",
+  "sinh nhật cửa hàng",
+  "8/3",
+  "8-3",
+  "mùng 8 tháng 3",
+  "quốc tế phụ nữ",
+  "ngày quốc tế phụ nữ",
+  "20/10",
+  "20-10",
+  "ngày phụ nữ việt nam",
+  "20/11",
+  "20-11",
+  "ngày nhà giáo",
+  "nhà giáo việt nam",
+  "tri ân thầy cô",
+  "tri ân",
+  "tri ân khách hàng",
+  "cảm ơn khách hàng",
+  "lời cảm ơn",
+  "thư cảm ơn",
+  "gửi lời cảm ơn",
+  "quà tri ân",
+  "greeting card",
+  "greetings",
+  "thank you video",
+  "customer appreciation",
+  "grand opening",
+  "happy birthday",
+  "women's day",
+  "teachers' day",
+  "chúc mừng 8/3",
+  "chúc mừng 20/10",
+  "chúc mừng 20/11",
+  "gửi thầy cô"
+ ],
+ "energy": 2,
+ "feel_vi": [
+  "ấm áp",
+  "trân trọng",
+  "thanh lịch",
+  "duyên dáng",
+  "biết ơn"
+ ],
+ "avoid_for_vi": [
+  "tết",
+  "giáng sinh",
+  "noel",
+  "đám cưới",
+  "khuyến mãi dồn dập",
+  "giải thích kỹ thuật"
+ ],
+ "fonts": {
+  "display": "Petrona nghiêng 300/400 (OFL) – lời chúc, tiêu đề, con số, chữ đề in hoa giãn",
+  "body": "Petrona 400–500 (OFL) – dòng phụ, phụ đề",
+  "script": "Charm 700 (OFL) – CHỈ chữ ký"
+ },
+ "palette": {
+  "paper": "#f7f2ea",
+  "paper-2": "#efe6da",
+  "night": "#26151f",
+  "accent": "#f0567a",
+  "rose-ink": "#b01f48",
+  "accent-light": "#ffb3c6",
+  "gold": "#c99a3e",
+  "ink": "#2a1520"
+ },
+ "palette_note_vi": "Hồng #f0567a là màu nhấn DUY NHẤT, dùng như MẢNG ĐẶC tự tin (phong bì, bìa thiệp, nền lời chúc, nhãn, dải lời mời, con dấu) – không rải thành hoa văn khắp nơi và không làm chữ trên nền sáng (3:1). Chữ nhấn trên giấy kem: `rose-ink` #b01f48 (6:1); trên nền hồng chữ là mực mận #2a1520 (5,2:1); trên nền mực và ảnh: `accent-light`. Nhũ vàng CHỈ là nét rất mảnh (1–2 px: mép nắp, dòng kẻ, dây bóng, viền con dấu). Khung trên giấy là in chìm (bóng sáng / tối), không viền màu.",
+ "motion_vi": "Điềm tĩnh, sang: nắp phong bì và bìa thiệp lật VỀ PHÍA MÁY (3D, 1,3–1,4 s), thiệp cotton trồi lên khỏi phong bì (expo.out), ảnh in mép xé được đặt xuống có bóng đổ, thiệp đặt bàn đứng dậy; chữ Petrona trồi lên sau mặt nạ từng dòng; chữ ký hiện từ trái sang phải như đang ký; dòng kẻ nhũ tự vẽ. Không giấy hoa vụn, không nơ, không rung / nảy / chớp.",
+ "pace": {
+  "shot_len_s": [
+   2.6,
+   4.8
+  ],
+  "note_vi": "Phim lời chúc thường ngắn (15–30 s): mở bằng phong-bi (hoặc mo-thiep khi có ảnh đẹp), một cảnh «gửi tới» (gui-toi), lời chúc (loi-chuc), quà / ưu đãi nếu có (uu-dai), khung kết. Không dùng một kiểu cảnh hai lần liền; phong-bi chỉ một lần mỗi phim. Đan nền: hồng – kem – ảnh – mực mận."
+ },
+ "transitions": {
+  "default": "dissolve",
+  "kinds": {
+   "dissolve": {
+    "pre": 0.6,
+    "name_vi": "Hoà tan"
+   },
+   "tm-nap": {
+    "pre": 0.7,
+    "name_vi": "Mở hình chữ V như nắp phong bì"
+   },
+   "tm-mo": {
+    "pre": 0.8,
+    "name_vi": "Mở như trang thiệp gấp (xoay về phía máy)"
+   },
+   "wipe-up": {
+    "pre": 0.7,
+    "name_vi": "Kéo lên"
+   },
+   "cut": {
+    "pre": 0
+   }
+  },
+  "note_vi": "Mặc định hoà tan. «tm-mo» khi sang một ý mới (lời chúc, ưu đãi); «tm-nap» vào khung kết hoặc cảnh «gửi tới»; cắt thẳng giữa hai ảnh cùng không gian."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "fade",
+  "note_vi": "Petrona 600, 52 px, hiện dịu. Trên ảnh / nền mực: chữ kem có bóng mềm, từ khoá nghiêng hồng phấn. Trên giấy kem: chữ mực mận, từ khoá nghiêng hồng sẫm. 3–5 từ khoá cả phim."
+ },
+ "music_vi": [
+  "warm-acoustic-human",
+  "piano / dây ấm, 70–95 bpm cho lời tri ân",
+  "guitar mộc nhẹ cho khai trương – không EDM, không hùng tráng"
+ ],
+ "scenes": [
+  {
+   "id": "phong-bi",
+   "name_vi": "Phong bì mở nắp",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "CẢNH CHỮ KÝ – câu mở: mặt sau phong bì hồng phủ kín khung, dòng «gửi tới» in chìm trên nắp, nắp lật về phía máy để lộ lớp lót hoa văn, thiệp cotton mép xé trồi lên mang lời mừng Petrona nghiêng thật lớn. Một lần mỗi phim.",
+   "vars": {
+    "to": "Gửi bạn",
+    "kicker": "Ngày đầu mở cửa",
+    "title": "Cảm ơn|bạn đã|*ghé thăm*",
+    "sub": "Quán cà phê góc phố"
+   },
+   "slots": []
+  },
+  {
+   "id": "mo-thiep",
+   "name_vi": "Thiệp gấp mở ra",
+   "roles": [
+    "hook",
+    "chapter",
+    "quote"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu mở dẫn bằng ảnh, hoặc mở một dịp (8/3, 20/10, sinh nhật): bìa hồng đặc lật về phía máy, mặt trong mang lời mừng, nửa dưới là ảnh in lớn mép xé.",
+   "vars": {
+    "cover": "Mừng ngày 8/3",
+    "kicker": "Gửi những người phụ nữ",
+    "title": "Luôn rạng rỡ|*như hoa*",
+    "sub": "Tặng mỗi khách nữ một bông tulip"
+   },
+   "sample": [
+    2
+   ],
+   "slots": [
+    "908×778 (gần vuông, nửa dưới khung) – chủ thể giữa"
+   ]
+  },
+  {
+   "id": "gui-toi",
+   "name_vi": "Gửi tới",
+   "roles": [
+    "locate",
+    "person",
+    "label"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Lời chúc / lời cảm ơn gửi TỚI AI (khách quen, thầy cô, chị em, đối tác): phong bì cotton ở nửa trên mang tên người nhận Petrona nghiêng trên dòng kẻ nhũ, ảnh lớn tràn nửa dưới. Người nhận chỉ lấy từ đề bài.",
+   "vars": {
+    "label": "Gửi tới",
+    "to": "Những vị khách|*thân thiết nhất*",
+    "sub": "Ba năm qua, cảm ơn vì đã ở lại"
+   },
+   "sample": [
+    7
+   ],
+   "slots": [
+    "1080×(1060–1400) (nửa dưới khung, tràn tới mép đáy; mép trên bị phong bì đè ~150 px) – chủ thể giữa"
+   ]
+  },
+  {
+   "id": "loi-chuc",
+   "name_vi": "Lời chúc chiếm khung",
+   "roles": [
+    "quote",
+    "payoff",
+    "turn"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu chúc / câu cảm ơn / câu chốt: thiệp cotton mép xé trên nền hồng đặc, lời chúc Petrona nghiêng thật lớn 2–4 dòng, dòng kẻ nhũ, chữ ký viết tay (sign: tên tiệm / người ký từ đề bài hoặc thương hiệu); ảnh in mép xé ở đáy khung.",
+   "vars": {
+    "kicker": "Nhân ngày 20/10",
+    "wish": "Chúc bạn|luôn|rạng rỡ|như *hoa*",
+    "sign": "Cả nhà tiệm hoa"
+   },
+   "slots": [
+    "832×552 (ngang, ảnh in mép xé ở đáy khung, chồng lên mép thiệp)"
+   ],
+   "sample": [
+    0
+   ]
+  },
+  {
+   "id": "uu-dai",
+   "name_vi": "Phiếu quà mừng",
+   "roles": [
+    "cta",
+    "stat",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Quà / ưu đãi nhân dịp mừng: phiếu quà cotton trên nền hồng đặc, con số Petrona nghiêng đếm lên, điều kiện, cuống phiếu có ảnh món quà. Số và điều kiện chỉ từ đề bài.",
+   "vars": {
+    "kicker": "Quà mừng khai trương",
+    "value": "20",
+    "prefix": "",
+    "suffix": "%",
+    "label": "cho mọi hoá đơn|*tuần đầu tiên*",
+    "detail": "Từ thứ Hai tới Chủ nhật",
+    "note": "Mang thiệp này tới quầy"
+   },
+   "slots": [
+    "712×312 (ngang, ảnh món quà in mép xé ở cuống phiếu)"
+   ],
+   "sample": [
+    9
+   ]
+  },
+  {
+   "id": "so",
+   "name_vi": "Con số bóng bay",
+   "roles": [
+    "stat",
+    "proof"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Một số thật (số năm, tuổi của tiệm, số khách quen, số đơn…): chữ số nhũ vàng bay lên như bóng bay và đếm tới đúng giá trị, dây nhũ mảnh chụm ở con dấu hồng. Không bịa, không làm tròn.",
+   "vars": {
+    "kicker": "Sinh nhật ba tuổi",
+    "label": "Cảm ơn|*những người bạn*",
+    "value": "1.250",
+    "prefix": "",
+    "suffix": "khách quen"
+   },
+   "slots": []
+  },
+  {
+   "id": "toan-canh",
+   "name_vi": "Ảnh ngang thấy trọn",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 1180,
+   "capTone": "light",
+   "use_vi": "Ảnh ngang cần thấy TRỌN (cửa tiệm ngày khai trương, cả nhóm khách, bàn tiệc, quầy hàng): ảnh in mép xé cắm vào phong bì hồng đặc đã mở có con dấu in chìm. Phụ đề nằm trên mép dưới của ảnh.",
+   "vars": {
+    "kicker": "Ngày khai trương",
+    "title": "Cả quán|*rộn ràng*"
+   },
+   "sample": [
+    8
+   ],
+   "slots": [
+    "952×635 (ngang 3:2 – ảnh ngang thấy TRỌN, in mép xé)"
+   ]
+  },
+  {
+   "id": "anh-phu",
+   "name_vi": "Ảnh phủ khung + thiệp đặt bàn",
+   "roles": [
+    "label",
+    "locate",
+    "person"
+   ],
+   "media": 1,
+   "cap": 1270,
+   "capTone": "light",
+   "use_vi": "Một ảnh / clip dọc phủ kín khung; thiệp đặt bàn đứng dậy ở giữa khung mang tiêu đề. Đặt y (560–860) để thiệp không che mặt người.",
+   "vars": {
+    "kicker": "Mừng 20/10",
+    "title": "Một bó hoa|*thay lời cảm ơn*",
+    "y": 840
+   },
+   "sample": [
+    1
+   ],
+   "slots": [
+    "cả khung 1080×1920 (dọc) – thiệp che y (560–860) tới +350 px"
+   ]
+  },
+  {
+   "id": "ba-thiep",
+   "name_vi": "Ba thiệp ảnh",
+   "roles": [
+    "list",
+    "label",
+    "proof"
+   ],
+   "media": 3,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Ba món quà / ba dịp / ba dịch vụ trong một câu: ba ảnh in mép xé được chia xuống so le đúng lúc được nói (at), nhãn chữ nghiêng bên cạnh thay phụ đề.",
+   "vars": {
+    "title": "Ba món quà|*cho ngày vui*",
+    "a": "Bánh kem",
+    "b": "Hoa tươi",
+    "c": "Cà phê",
+    "at": "0.2;0.75;1.3"
+   },
+   "sample": [
+    6,
+    0,
+    4
+   ],
+   "slots": [
+    "574×400 (ngang)",
+    "574×400 (ngang)",
+    "574×400 (ngang)"
+   ]
+  },
+  {
+   "id": "danh-sach",
+   "name_vi": "Thiệp liệt kê",
+   "roles": [
+    "list",
+    "cta"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "2–4 dòng (quà tặng, ưu đãi, lời hứa, giờ mở cửa) hiện đúng lúc được nói, hạt thoi nhũ; ảnh in mép xé lấp nửa dưới khung (ít dòng thì chữ to hơn, ảnh dâng lên). Chỉ ghi những gì có trong đề bài.",
+   "vars": {
+    "kicker": "Tuần lễ tri ân",
+    "title": "Quà gửi|*khách quen*",
+    "items": "Tặng *bánh ngọt* cho đơn đầu|Giảm 10% *cả tuần*|Thiệp viết tay *tận bàn*",
+    "at": "0.9;1.35;1.8",
+    "gap": 0.45
+   },
+   "sample": [
+    9
+   ],
+   "slots": [
+    "1020×(710–1100) (ngang, đáy khung, in mép xé)"
+   ]
+  },
+  {
+   "id": "truoc-sau",
+   "name_vi": "Hai ảnh đối chiếu",
+   "roles": [
+    "compare",
+    "proof"
+   ],
+   "media": 2,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "«Ngày đầu / hôm nay», «năm ấy / năm nay», hai cơ sở: ảnh in mép xé thứ hai được chia vào đúng lúc ý thứ hai (gap); nhãn trên mảng hồng đặc.",
+   "vars": {
+    "kicker": "Ba năm một chặng đường",
+    "a": "Ngày đầu",
+    "b": "Hôm nay",
+    "gap": 1.2
+   },
+   "sample": [
+    8,
+    5
+   ],
+   "slots": [
+    "920×580 (ngang)",
+    "920×580 (ngang)"
+   ]
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết",
+   "roles": [
+    "cta"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Lời mời cuối phim: mặt trước phong bì cotton mép xé trên nền hồng đặc; tiêu đề lớn, lời mời trên mảng hồng; phần dưới là mặt ghi địa chỉ với con dấu in chìm và dòng kẻ nhũ; logo và liên hệ tự lấy từ thương hiệu (không gõ tay).",
+   "vars": {
+    "kicker": "Hẹn gặp bạn",
+    "title": "Ghé quán|*nhận quà mừng*",
+    "sub": "Quà tặng kèm mọi đơn trong tuần khai trương",
+    "cta": "Ghé quán hôm nay"
+   },
+   "slots": []
+  }
+ ],
+ "signatures": [
+  {
+   "id": "mo-phong-bi",
+   "name_vi": "Mở phong bì",
+   "desc_vi": "Nắp phong bì mở về phía người xem qua ba nhịp rồi tấm thiệp nhô lên.",
+   "scenes": [
+    "phong-bi"
+   ]
+  },
+  {
+   "id": "mo-bia-thiep",
+   "name_vi": "Mở bìa thiệp",
+   "desc_vi": "Bìa tấm thiệp gấp xoay mở ra về phía người xem.",
+   "scenes": [
+    "mo-thiep"
+   ]
+  },
+  {
+   "id": "anh-mep-xe",
+   "name_vi": "Ảnh in mép xé",
+   "desc_vi": "Ảnh in có mép giấy xé răng cưa và bóng đổ nhẹ.",
+   "scenes": [
+    "phong-bi",
+    "uu-dai",
+    "danh-sach",
+    "mo-thiep",
+    "loi-chuc",
+    "toan-canh",
+    "ba-thiep",
+    "truoc-sau",
+    "ket"
+   ]
+  },
+  {
+   "id": "chi-vang-dau-hong",
+   "name_vi": "Chỉ ánh vàng và dấu hồng",
+   "desc_vi": "Đường chỉ nhũ vàng và dây bóng bay tự vẽ, kết lại ở một con dấu sáp hồng.",
+   "scenes": [
+    "so",
+    "gui-toi",
+    "ket",
+    "phong-bi"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "gentle",
+  "name_vi": "Nhẹ nhàng",
+  "write": "Nhẹ, ấm, chậm vừa – chăm sóc, em bé, lời chúc.",
+  "genre": "loi-chuc"
+ }
+}

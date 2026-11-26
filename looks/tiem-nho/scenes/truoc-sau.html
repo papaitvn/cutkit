@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  truoc-sau (Tiệm nhỏ) – HAI ẢNH ĐẶT CẠNH NHAU (so sánh / trước – sau / hạt – ly): mặt bàn espresso; chữ đề + tiêu đề sáng ở
+  trên; hai ảnh dọc trong khung chữ nhật trơn đứng cạnh nhau tràn xuống đáy. Ảnh A có sẵn; ảnh B mở từ trên xuống đúng lúc vế
+  sau được nói (gap). Mỗi ảnh có một nhãn giấy: chữ serif + một dòng viết tay. Phụ đề nằm trên hai ảnh.
+  Ảnh: 2 (440×1450 rất dọc – mỗi ảnh chỉ thấy một dải dọc, đặt tâm khung đúng chủ thể).
+  Biến: kicker, title (*nhấn*), a, b (nhãn), sa, sb (viết tay dưới nhãn), gap (giây B hiện)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Nhãn ảnh trái","default":"Trước"},
+  {"id":"b","type":"string","label":"Nhãn ảnh phải","default":"Sau"},
+  {"id":"sa","type":"string","label":"Viết tay dưới nhãn trái","default":""},
+  {"id":"sb","type":"string","label":"Viết tay dưới nhãn phải","default":""},
+  {"id":"gap","type":"number","label":"Giây ảnh phải hiện","default":1.2},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ts-k { position: absolute; left: 90px; top: 180px; }
+      .ts-t { position: absolute; left: 90px; width: 900px; top: 232px; font-size: 88px; }
+      .ts-a { left: 90px; top: 470px; width: 440px; height: 1450px; }
+      .ts-b { left: 550px; top: 470px; width: 440px; height: 1450px; }
+      .ts-tag { position: absolute; top: 500px; max-width: 390px; padding: 10px 24px 14px; background: var(--ck-paper-2); box-shadow: 0 10px 22px rgba(0, 0, 0, .3); }
+      .ts-ta { left: 116px; } .ts-tb { left: 576px; }
+      .ts-l { font-family: var(--ck-font-display); font-weight: 600; font-size: 64px; line-height: 1.15; color: var(--ck-esp); white-space: nowrap; }
+      .ts-tb .ts-l { color: var(--ck-accent); }
+      .ts-s { font-size: 42px; color: var(--ck-esp); white-space: nowrap; }
+    </style>
+    <div class="ck-stage tn-esp">
+      <div class="tn-k ts-k" data-t="kicker"></div>
+      <div class="tn-t ts-t"></div>
+      <div class="tn-pic ts-a"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="tn-pic ts-b"><div class="ck-photo" data-slot="1"></div></div>
+      <div class="ts-tag ts-ta"><div class="ts-l" data-t="a"></div><div class="tn-h ts-s" data-t="sa"></div></div>
+      <div class="ts-tag ts-tb"><div class="ts-l" data-t="b"></div><div class="tn-h ts-s" data-t="sb"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const TN = window.TN, t = s.$(".ts-t"), gap = Number(s.v.gap) || 1.2;
+        let lines = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (lines.length) lines = TN.wrap(t, lines, 900, 56, 200); else t.style.display = "none";
+        s.$$(".ts-tag").forEach(function (g) { [".ts-l", ".ts-s"].forEach(function (q) { const e = g.querySelector(q); let fs = parseFloat(getComputedStyle(e).fontSize), k = 30;
+          while (k-- > 0 && fs > 30 && e.scrollWidth > 342) { fs *= 0.95; e.style.fontSize = fs + "px"; } }); });
+        if (!s.v.a && !s.v.sa) s.$(".ts-ta").style.display = "none";
+        if (!s.v.b && !s.v.sb) s.$(".ts-tb").style.display = "none";
+        if (s.v.kicker) CK.fade(s.tl, s.$(".ts-k"), s.at(-0.1), { dur: 0.6 });
+        CK.rise(s.tl, lines, s.at(0.0), { dur: 1.0, stagger: 0.14 });
+        s.tl.fromTo(s.$(".ts-a"), { y: 30 }, { y: 0, duration: 1.1, ease: "power3.out" }, s.at(-0.4));
+        CK.wipe(s.tl, s.$(".ts-ta"), s.at(0.35), { dir: "right", dur: 0.55, ease: "power2.out" });
+        if (s.v.sa) TN.write(s.tl, s.$(".ts-ta .ts-s"), s.at(0.8), { cps: 20 });
+        CK.wipe(s.tl, s.$(".ts-b"), s.at(gap - 0.25), { dir: "down", dur: 0.85, ease: "power3.inOut" });
+        CK.wipe(s.tl, s.$(".ts-tb"), s.at(gap + 0.35), { dir: "right", dur: 0.55, ease: "power2.out" });
+        if (s.v.sb) TN.write(s.tl, s.$(".ts-tb .ts-s"), s.at(gap + 0.8), { cps: 20 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

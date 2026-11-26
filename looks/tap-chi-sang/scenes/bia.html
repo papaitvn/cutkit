@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  bia (Tạp chí sang) – TRANG BÌA: ảnh phủ kín khung, khung chỉ đồng tự vẽ, chữ đề in hoa giãn, tiêu đề serif lớn trồi lên
+  từng dòng, một chữ nghiêng màu đồng. Dùng cho câu mở (0–3 s) hoặc mở một phần lớn.
+  Ảnh: 1. Biến: kicker, title ("dòng 1|dòng *nhấn*"), sub, pos (top | center | low)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":"Thành phố này|nhìn từ *nhà bạn*"},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"pos","type":"string","label":"Vị trí chữ (top|center|low)","default":"center"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bia-veil { position: absolute; inset: 0; background: radial-gradient(90% 55% at 50% 42%, rgba(10, 12, 16, .50), rgba(10, 12, 16, .12) 70%, rgba(10, 12, 16, 0) 100%); }
+      .bia-box { position: absolute; left: 110px; width: 860px; text-align: center; color: #fbf7ef; }
+      .bia-box[data-pos="top"] { top: 250px; } .bia-box[data-pos="center"] { top: 520px; } .bia-box[data-pos="low"] { top: 820px; }
+      .bia-krow { display: flex; align-items: center; justify-content: center; gap: 26px; margin-bottom: 44px; }
+      .bia-krow .tc-rule { width: 90px; }
+      .bia-title { font-size: 138px; }
+      .bia-rule2 { width: 150px; margin: 52px auto 36px; }
+      .bia-sub { color: #f1e9db; }
+    </style>
+    <div class="ck-stage tc-night">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="ck-shade-t" data-layout-ignore></div><div class="ck-shade-b" data-layout-ignore></div><div class="bia-veil" data-layout-ignore></div>
+      <svg class="tc-frame" viewBox="0 0 1000 1840" data-layout-ignore><rect class="bia-fr" x="1" y="1" width="998" height="1838" pathLength="1" /></svg>
+      <div class="bia-box">
+        <div class="bia-krow"><div class="tc-rule bia-kr"></div><div class="tc-kicker tc-shadow" data-t="kicker"></div><div class="tc-rule bia-kr"></div></div>
+        <div class="tc-title tc-shadow bia-title"></div>
+        <div class="tc-rule bia-rule2"></div>
+        <div class="tc-sub tc-shadow bia-sub" data-t="sub"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const box = s.$(".bia-box"); box.dataset.pos = s.v.pos || "center";
+        const title = s.$(".bia-title"); const lines = CK.text(title, s.v.title, "line");
+        CK.fit(title, 860, 84);
+        const hasK = !!s.v.kicker; if (!hasK) s.$(".bia-krow").style.display = "none";
+        if (!s.v.sub) { s.$(".bia-sub").style.display = "none"; }
+        CK.draw(s.tl, s.$(".bia-fr"), s.at(0.05), { dur: 1.8, ease: "power2.inOut" });
+        if (hasK) { CK.grow(s.tl, s.$$(".bia-kr"), s.at(0.1), { dur: 0.9, origin: "50% 50%" }); CK.fade(s.tl, s.$(".tc-kicker"), s.at(0.15), { dur: 0.8, y: 0 }); }
+        CK.rise(s.tl, lines, s.at(0.2), { dur: 1.15, stagger: 0.16 });
+        CK.grow(s.tl, s.$(".bia-rule2"), s.at(0.2 + 0.16 * lines.length + 0.35), { dur: 0.9, origin: "50% 50%" });
+        if (s.v.sub) CK.fade(s.tl, s.$(".bia-sub"), s.at(0.2 + 0.16 * lines.length + 0.6), { dur: 0.8 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

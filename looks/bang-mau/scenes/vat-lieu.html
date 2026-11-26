@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  vat-lieu (Bảng mẫu) – MẪU VẬT LIỆU CẬN CẢNH: ảnh món đồ / góc phòng phủ nửa trên khung; một tấm mẫu vật cỡ lớn (vải nhung gân, gỗ,
+  đá, lanh… hoặc mảng sơn) được đặt chéo đè lên nửa dưới, tràn đáy khung, mang nhãn giấy: tên vật liệu viết nghiêng cỡ lớn + dòng
+  đặc tính. Dùng cho câu giới thiệu một chất liệu / một món / một màu.
+  Biến: kicker, name (tên vật liệu), spec (đặc tính – chỉ từ đề bài), mat (mã mẫu vật hoặc #màu). Ảnh: 1 (ô 1080×1100, chủ thể giữa).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"name","type":"string","label":"Tên vật liệu","default":""},
+  {"id":"spec","type":"string","label":"Đặc tính","default":""},
+  {"id":"mat","type":"string","label":"Mẫu vật (mã hoặc #màu)","default":"nhung"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .vl-ph { left: 0; top: 0; width: 1080px; height: 1130px; }
+      .vl-ktag { left: 90px; top: 168px; }
+      .vl-lab { position: absolute; left: 56px; right: 56px; top: 50px; padding: 34px 44px 38px; }
+      .vl-nm { font-size: 96px; }
+      .vl-spec { margin-top: 14px; font-size: 42px; }
+    </style>
+    <div class="ck-stage bm-plaster">
+      <div class="ck-photo vl-ph" data-slot="0"></div>
+      <div class="bm-shade-b" style="bottom:auto;top:640px;height:490px"></div>
+      <div class="bm-tag vl-ktag"><div class="bm-k" style="color:#23241e" data-t="kicker" data-fitw="760"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage");
+        const sw = BM.sw(st, s.v.mat || "nhung", "left:-30px;top:1010px;width:1140px;height:1000px", true);
+        const lab = BM.div(sw, "vl-lab bm-sheet");
+        const nm = BM.div(lab, "bm-name vl-nm"), sp = BM.div(lab, "bm-body vl-spec");
+        if (!s.v.name && !s.v.spec) lab.style.display = "none";
+        if (!s.v.kicker) s.$(".vl-ktag").style.display = "none";
+        BM.lay(s.tl, sw, s.at(-0.35), { r: -2.2, dur: 1.0, from: { y: 160 }, dr: 3 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".vl-ktag"), s.at(0), { dir: "right", dur: 0.6 });
+        BM.build(s, function () {
+          if (s.v.name) { const u = CK.text(nm, s.v.name, "line"); BM.fit(nm, 900, 56, 0, 96); CK.rise(s.tl, u, s.at(0.35), { dur: 0.9 }); } else nm.style.display = "none";
+          if (s.v.spec) { const u2 = BM.flow(sp, s.v.spec, 900, 110, 44, 32); CK.fade(s.tl, u2, s.at(0.8), { dur: 0.6 }); } else sp.style.display = "none";
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

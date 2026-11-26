@@ -1,0 +1,95 @@
+/* Phong cách «Xếp hạng» – top-N, bảng xếp hạng, «5 quán đáng thử», so nhiều lựa chọn.
+   Một gameshow xếp hạng: nền xanh mòng két đậm #0b4f5c, MỘT màu nhấn vàng #ffcf33. Khối «HẠNG» vàng đập xuống chiếm khung,
+   con số lăn ngược như máy quay số rồi dừng đúng hạng; viền bóng đèn sân khấu chạy vòng; thang hạng leo từ dưới lên;
+   bục nhận giải ba bậc; đua thanh khi có số; dải «VÌ SAO» dưới mỗi mục.
+   Phông: Bungee (OFL) cho mọi chữ trình diễn – in hoa khối, chữ số nổi khối (đổ bóng đặc nhiều lớp); Be Vietnam Pro chỉ là chữ đọc.
+   Không bo góc, không kính mờ, không nhãn viên thuốc. Bóng đèn tròn là vật thể sân khấu, không phải nút bấm. */
+@font-face { font-family: "XH Bungee"; font-weight: 400; src: url("fonts/Bungee-Regular.ttf"); }
+@font-face { font-family: "XH Text"; font-weight: 500; src: url("fonts/BeVietnamPro-Medium.ttf"); }
+@font-face { font-family: "XH Text"; font-weight: 800; src: url("fonts/BeVietnamPro-ExtraBold.ttf"); }
+@font-face { font-family: "XH Text"; font-weight: 900; src: url("fonts/BeVietnamPro-Black.ttf"); }
+
+:root {
+  --ck-bg: #0b4f5c;
+  --ck-ink: #ffffff;
+  --ck-teal: #0b4f5c;          /* nền chính */
+  --ck-teal-d: #06343d;        /* dải tên, dải VÌ SAO, bóng khối của chữ số */
+  --ck-teal-l: #157182;        /* thanh phụ, tia sáng */
+  --ck-cream: #fff6dc;         /* nền sáng (bục nhận giải, khung kết) */
+  --ck-accent: #ffcf33;        /* vàng gameshow – MÀU NHẤN DUY NHẤT */
+  --ck-accent-light: #ffcf33;
+  --ck-gold-d: #c99a12;        /* mặt bên khối vàng (bóng, không phải màu thứ hai) */
+  --ck-font-display: "XH Bungee", sans-serif;
+  --ck-font-body: "XH Text", sans-serif;
+  --ck-cap-font: "XH Text", sans-serif;
+  --ck-cap-weight: 800;
+  --ck-cap-size: 54px;
+  --ck-cap-on-photo: #ffffff;
+  --ck-cap-on-paper: #06343d;
+  --ck-cap-key: #ffcf33;
+  --ck-cap-key-dark: #06343d;
+  --ck-kw-bg: #ffcf33;
+  --ck-kw-ink: #06343d;
+  --ck-kw-weight: 400;
+  --ck-kw-size: 84px;
+  --ck-kw-case: uppercase;
+}
+
+/* ---------- nền ---------- */
+.xh-teal { background: var(--ck-teal); color: #fff; }
+.xh-gold { background: var(--ck-accent); color: var(--ck-teal-d); }
+.xh-cream { background: var(--ck-cream); color: var(--ck-teal-d); }
+/* tia sáng xoay chậm của sân khấu gameshow (tâm đặt bằng left/top) */
+.xh-rays { position: absolute; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; pointer-events: none; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .055) 0deg 7deg, rgba(255, 255, 255, 0) 7deg 15deg); will-change: transform; }
+.xh-rays.on-gold { background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .28) 0deg 7deg, rgba(255, 255, 255, 0) 7deg 15deg); }
+.xh-rays.on-cream { background: repeating-conic-gradient(from 0deg, rgba(255, 207, 51, .30) 0deg 7deg, rgba(255, 207, 51, 0) 7deg 15deg); }
+
+/* ---------- chữ ---------- */
+.xh-t .ck-m-line + .ck-m-line, .xh-b .ck-m-line + .ck-m-line { margin-top: -.62em; }
+.xh-t { font-family: var(--ck-font-display); font-weight: 400; line-height: 1.08; text-transform: uppercase; letter-spacing: .005em; }
+.xh-b { font-family: var(--ck-font-body); font-weight: 800; line-height: 1.22; }
+.xh-k { font-family: var(--ck-font-display); font-size: 40px; line-height: 1; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.xh-t .ck-em, .xh-b .ck-em { color: var(--ck-accent); }
+.xh-gold .xh-t .ck-em, .xh-cream .xh-t .ck-em, .xh-on-light .ck-em { color: var(--ck-teal-d); background: linear-gradient(to bottom, rgba(0,0,0,0) .52em, rgba(255,255,255,.55) .52em, rgba(255,255,255,.55) .98em, rgba(0,0,0,0) .98em); }
+.xh-cream .xh-t .ck-em { background: linear-gradient(to bottom, rgba(0,0,0,0) .52em, #ffcf33 .52em, #ffcf33 .98em, rgba(0,0,0,0) .98em); }
+/* chữ số nổi khối: bóng đặc nhiều lớp (không blur) */
+.xh-num { font-family: var(--ck-font-display); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xh-3d { text-shadow: 2px 2px 0 var(--ck-teal-d), 4px 4px 0 var(--ck-teal-d), 6px 6px 0 var(--ck-teal-d), 8px 8px 0 var(--ck-teal-d), 10px 10px 0 var(--ck-teal-d), 12px 12px 0 var(--ck-teal-d), 14px 14px 0 var(--ck-teal-d), 16px 16px 0 var(--ck-teal-d); }
+.xh-3d-g { text-shadow: 2px 2px 0 var(--ck-gold-d), 4px 4px 0 var(--ck-gold-d), 6px 6px 0 var(--ck-gold-d), 8px 8px 0 var(--ck-gold-d), 10px 10px 0 var(--ck-gold-d), 12px 12px 0 var(--ck-gold-d); }
+.xh-3d-s { text-shadow: 2px 2px 0 var(--ck-teal-d), 4px 4px 0 var(--ck-teal-d), 6px 6px 0 var(--ck-teal-d), 8px 8px 0 var(--ck-teal-d); }
+
+/* ---------- đồ vật gameshow ---------- */
+/* thẻ hạng: «HẠNG 3» – nhãn chữ đầy đủ, không bao giờ số trơn (VIS-09) */
+.xh-tag { display: inline-block; background: var(--ck-accent); color: var(--ck-teal-d); font-family: var(--ck-font-display); font-size: 44px; line-height: 1;
+  padding: 16px 22px 12px; white-space: nowrap; text-transform: uppercase; }
+/* dải VÌ SAO: nhãn vàng + lý do chữ trắng trên dải mòng két đậm */
+.xh-why { position: absolute; left: 0; width: 1080px; display: flex; align-items: stretch; background: var(--ck-teal-d); }
+.xh-why-l { flex: 0 0 auto; background: var(--ck-accent); color: var(--ck-teal-d); font: 400 38px/1 var(--ck-font-display); padding: 0 26px 0 90px;
+  display: flex; align-items: center; white-space: nowrap; }
+.xh-why-t { position: relative; flex: 1 1 auto; padding: 22px 90px 24px 28px; color: #fff; font: 800 46px/1.22 var(--ck-font-body); }
+.xh-why-t .ck-em { color: var(--ck-accent); }
+/* bóng đèn sân khấu */
+.xh-bulbs { position: absolute; pointer-events: none; }
+.xh-bulb { position: absolute; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #fffbe8 0 28%, #ffcf33 62%, #e0ad16 100%);
+  box-shadow: 0 0 12px 3px rgba(255, 207, 51, .75); will-change: opacity; }
+.xh-bulbs.on-gold .xh-bulb { background: radial-gradient(circle at 40% 38%, #ffffff 0 34%, #fff6dc 70%, #f3e3ad 100%); box-shadow: 0 0 12px 4px rgba(255, 255, 255, .9); }
+/* tia lấp lánh bốn cánh (chỉ ở khoảnh khắc chốt hạng – energy 3) */
+.xh-spark { position: absolute; width: 80px; height: 80px; pointer-events: none; will-change: transform, opacity; }
+.xh-spark path { fill: #fff6dc; }
+.xh-spark.gold path { fill: #ffcf33; }
+/* màn loé khi chốt hạng */
+.xh-flash { position: absolute; inset: 0; background: #fff6dc; pointer-events: none; z-index: 40; opacity: 0; }
+
+/* ---------- phụ đề: chữ trắng trên dải mòng két đậm sát chữ, từ khoá vàng ---------- */
+.ck-cap { line-height: 1.5; }
+.ck-cap .ck-cap-in { padding: 6px 22px 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ck-cap[data-tone="light"] { text-shadow: none; }
+.ck-cap[data-tone="light"] .ck-cap-in { background: #06343d; }
+.ck-cap[data-tone="dark"] .ck-cap-in { background: #fff6dc; color: #06343d; }
+.ck-cap[data-tone="dark"] .ck-key { color: #06343d; background: #ffcf33; padding: 0 .1em; }
+
+/* ---------- cảnh dùng chung nguoi-noi ---------- */
+.ck-kw-t { font-family: var(--ck-font-display); box-shadow: 8px 8px 0 #06343d; padding: .16em .3em .1em; }
+.ck-plate { background: #06343d; color: #fff; box-shadow: inset 14px 0 0 #ffcf33; padding: 18px 30px 22px 44px; }
+.ck-plate-name { font-family: var(--ck-font-display); font-weight: 400; text-transform: uppercase; color: #ffcf33; }

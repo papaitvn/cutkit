@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  uu-dai (Thiệp mừng) – QUÀ / ƯU ĐÃI KÈM LỜI CHÚC: trên nền giấy hồng đặc, một tấm phiếu quà cotton dày nghiêng nhẹ, khung in chìm;
+  con số ưu đãi Petrona nghiêng thật lớn đếm lên, dòng ưu đãi, điều kiện; phần cuống phiếu (đường răng cưa, hai lỗ bấm) mang một
+  dòng ngắn và ảnh món quà in mép xé. Chỉ số và điều kiện có trong đề bài.
+  Biến: kicker, value (vd 20 · 1.000 · 4,8), prefix, suffix (vd %), label (| xuống dòng, *nhấn*), detail, note (dòng ở cuống phiếu).
+  Ảnh: 1 (ngang – món quà / cửa tiệm, ở cuống phiếu).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"value","type":"string","label":"Con số – chỉ từ đề bài","default":""},
+  {"id":"prefix","type":"string","label":"Trước số","default":""},
+  {"id":"suffix","type":"string","label":"Sau số (vd %)","default":""},
+  {"id":"label","type":"string","label":"Ưu đãi gì","default":""},
+  {"id":"detail","type":"string","label":"Thời gian / điều kiện – chỉ từ đề bài","default":""},
+  {"id":"note","type":"string","label":"Dòng ở cuống phiếu","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ud-fx { position: absolute; inset: 0; pointer-events: none; }
+      .ud-card { position: absolute; left: 100px; top: 240px; width: 880px; height: 1460px; transform-origin: 50% 40%; }
+      .ud-in { position: absolute; inset: 0; }
+      .ud-fr { left: 24px; top: 24px; right: 24px; bottom: 24px; }
+      .ud-k { position: absolute; left: 60px; right: 60px; top: 110px; text-align: center; }
+      .ud-num { position: absolute; left: 40px; right: 40px; top: 170px; text-align: center; white-space: nowrap; font-family: var(--ck-font-display);
+        font-style: italic; font-weight: 300; font-size: 360px; line-height: 1.1; color: var(--ck-ink); letter-spacing: -.03em; font-variant-numeric: lining-nums tabular-nums; }
+      .ud-num .ud-sx, .ud-num .ud-px { font-size: .46em; font-weight: 300; letter-spacing: 0; color: var(--tm-rose-ink); }
+      .ud-l { position: absolute; left: 60px; right: 60px; text-align: center; font-size: 76px; }
+      .ud-d { position: absolute; left: 70px; right: 70px; text-align: center; font-style: italic; color: var(--ck-muted); }
+      .ud-perf { position: absolute; left: 24px; right: 24px; top: 900px; height: 4px;
+        background: repeating-linear-gradient(90deg, rgba(110, 85, 96, .55) 0 14px, rgba(0, 0, 0, 0) 14px 26px); }
+      .ud-notch { position: absolute; top: 880px; width: 44px; height: 44px; border-radius: 50%; background: var(--tm-rose); }
+      .ud-n { position: absolute; left: 70px; right: 70px; top: 940px; text-align: center; font-size: 60px; line-height: 1.3; }
+      .ud-ph { position: absolute; left: 60px; top: 1060px; width: 760px; height: 360px; }
+      .ud-ph .tm-pic { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .ud-ph .ck-photo { inset: 0; }
+    </style>
+    <div class="ck-stage tm-rose tm-on-rose">
+      <div class="ud-card">
+        <div class="tm-paper ud-in">
+          <div class="tm-foil-frame ud-fr"></div>
+          <div class="tm-k ud-k" data-t="kicker"></div>
+          <div class="ud-num"></div>
+          <div class="tm-t ud-l"></div>
+          <div class="tm-body ud-d"></div>
+          <div class="ud-perf"></div>
+          <div class="ud-notch" style="left:-22px"></div><div class="ud-notch" style="right:-22px"></div>
+          <div class="tm-s ud-n"></div>
+          <div class="ud-ph"><div class="tm-pic"><div class="ck-photo" data-slot="0"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const num = s.$(".ud-num"), lab = s.$(".ud-l"), det = s.$(".ud-d"), note = s.$(".ud-n");
+        num.textContent = "";
+        const px = document.createElement("span"); px.className = "ud-px"; px.textContent = s.v.prefix || "";
+        const nv = document.createElement("span"); nv.className = "ud-v";
+        const sx = document.createElement("span"); sx.className = "ud-sx"; sx.textContent = s.v.suffix || "";
+        num.appendChild(px); num.appendChild(nv); num.appendChild(sx);
+        let lU = s.v.label ? CK.text(lab, s.v.label, "line") : [];
+        const dU = s.v.detail ? CK.text(det, s.v.detail, "line") : [];
+        const nU = s.v.note ? CK.text(note, s.v.note, "line") : [];
+        if (!s.v.value) num.style.display = "none";
+        if (!s.v.label) lab.style.display = "none";
+        if (!s.v.detail) det.style.display = "none";
+        if (!s.v.note) note.style.display = "none";
+        const p = TM.num(s.v.value); nv.textContent = p.final;
+        const lay = function () {
+          if (s.v.value) TM.shrink(num, 800, 120);
+          let y = 170 + (s.v.value ? num.offsetHeight : 0) + 6;
+          lab.style.top = y + "px";
+          if (s.v.label) { TM.fit(lab, 760, 40, 190, 76); y += lab.offsetHeight + 16; }
+          det.style.top = y + "px";
+          if (s.v.detail) TM.fit(det, 740, 30, 110, 40);
+          if (s.v.note) TM.fit(note, 740, 40, 100, 64);
+        };
+        TM.ready(s, lay);
+        if (s.v.label) { lU = TM.wrap(lab, lU, 760, 40, 190, 76); lay(); }
+        TM.deckle(s.$(".ud-ph"), 760, 360, 53, 7);
+        /* phiếu đặt xuống ngay khi vào cảnh */
+        s.tl.fromTo(s.$(".ud-card"), { y: 140, rotation: 4, scale: 1.04 }, { y: 0, rotation: -3, scale: 1, duration: 1.0, ease: "expo.out" }, s.at(-0.35));
+        let tt = s.at(0.35);
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".ud-k"), tt, { dir: "center-x", dur: 0.6 }); tt += 0.2; }
+        if (s.v.value) {
+          s.tl.fromTo(num, { clipPath: "inset(-10% 100% -10% 0%)" }, { clipPath: "inset(-10% -2% -10% 0%)", duration: 0.5, ease: "power2.out" }, tt);
+          if (p.ok) { const pr = { x: 0 }; s.tl.fromTo(pr, { x: 0 }, { x: p.to, duration: 1.4, ease: "power2.out",
+            onUpdate: function () { nv.textContent = this.progress() >= 1 ? p.final : CK.num(pr.x, p.dec, p.grp, p.dm); } }, tt); }
+          tt += 0.9;
+        }
+        if (lU.length) tt = CK.rise(s.tl, lU, tt, { dur: 0.8, stagger: 0.12 }) - 0.4;
+        if (dU.length) CK.rise(s.tl, dU, tt, { dur: 0.7 });
+        if (nU.length) TM.write(s.tl, nU, tt + 0.3, { dur: 0.7 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

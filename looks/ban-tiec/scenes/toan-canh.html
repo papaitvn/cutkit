@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  toan-canh (Bàn tiệc) – ẢNH NGANG THẤY TRỌN: phòng ăn, sảnh tiệc, cả dãy bàn, quầy buffet – ảnh 3:2 / 4:3 trọn bề ngang
+  (1080 × 810) đặt trên mặt đá slate bóng; một dải phản chiếu ngắn dưới gờ nghệ (mép bàn), rồi một ĐĨA thật (Ø 1000) ló lên
+  từ mép dưới – phòng ăn và món trên bàn trong một khung. Tiêu đề in ra phía trên.
+  Ảnh: 2 (0 = ngang – thấy trọn; 1 = món chụp từ trên xuống).
+  Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tc-stage { --gx: 50%; --gy: 20%; }
+      .tc-head { position: absolute; left: 90px; top: 196px; width: 900px; }
+      .tc-k { margin-bottom: 16px; }
+      .tc-title { font-size: 112px; color: #f6efe2; }
+      .tc-shot { position: absolute; left: 0; top: 470px; width: 1080px; height: 810px; box-shadow: 0 30px 60px rgba(0, 0, 0, .55); }
+      .tc-shot .ck-photo { inset: 0; }
+      .tc-edge { position: absolute; left: 0; width: 1080px; top: 1280px; height: 6px; background: linear-gradient(90deg, #7a5600, #e0a100 30%, #f2c24c 50%, #e0a100 70%, #7a5600); }
+      .tc-refl { position: absolute; left: 0; top: 1286px; width: 1080px; height: 810px; transform: scaleY(-1); opacity: .42;
+        -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .35) 40%, rgba(0, 0, 0, 0) 78%);
+        mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .35) 40%, rgba(0, 0, 0, 0) 78%); }
+      .tc-refl .ck-photo { inset: 0; }
+      .tc-dish { left: 40px; top: 1380px; width: 1000px; height: 1000px; }
+      .tc-sheen { position: absolute; left: 0; right: 0; top: 1286px; bottom: 0; pointer-events: none;
+        background: linear-gradient(to bottom, rgba(34, 38, 43, .2), rgba(26, 29, 33, .75) 70%), repeating-linear-gradient(90deg, rgba(255, 255, 255, .02) 0 2px, rgba(0, 0, 0, 0) 2px 11px); }
+    </style>
+    <div class="ck-stage bt-slate tc-stage">
+      <div class="tc-refl"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="tc-sheen"></div>
+      <div class="tc-shot"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="tc-edge"></div>
+      <div class="bt-dish tc-dish"><div class="bt-dish-in"><div class="ck-photo" data-slot="1"></div></div></div>
+      <div class="tc-head">
+        <div class="bt-k tc-k" data-t="kicker"></div>
+        <div class="bt-t tc-title"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".tc-title");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        BT.ready(s, function () {
+          lines = BT.wrap(title, lines, 900, 76, 2 * 112 * 1.04, 112);
+          /* ảnh lên sát dưới tiêu đề nếu tiêu đề ngắn – cả cụm ảnh + phản chiếu + đĩa dời theo */
+          const top = Math.max(400, Math.min(520, 196 + s.$(".tc-head").offsetHeight + 34)), dy = top - 470;
+          s.$(".tc-shot").style.top = top + "px"; s.$(".tc-edge").style.top = (1280 + dy) + "px";
+          s.$(".tc-refl").style.top = (1286 + dy) + "px"; s.$(".tc-sheen").style.top = (1286 + dy) + "px"; s.$(".tc-dish").style.top = (1380 + dy) + "px";
+        });
+        /* ảnh có mặt từ khung đầu (phụ đề nằm trên nó); chỉ phản chiếu «lan» ra mặt đá */
+        s.tl.fromTo(s.$(".tc-shot"), { y: 40 }, { y: 0, duration: 1.0, ease: "power3.out" }, s.at(-0.35));
+        CK.wipe(s.tl, s.$(".tc-refl"), s.at(-0.1), { dir: "up", dur: 1.1 });   /* lật dọc: «up» cục bộ = lan từ mép bàn xuống */
+        BT.lay(s.tl, s.$(".tc-dish"), s.at(0.3), { y: 260, rot: 10, scale: 1.04, dur: 1.1 });
+        CK.grow(s.tl, s.$(".tc-edge"), s.at(-0.35), { origin: "50% 50%", dur: 0.9 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".tc-k"), s.at(0.05), { dir: "right", dur: 0.55 });
+        BT.print(s.tl, lines, s.at(0.15), { dur: 0.7, stagger: 0.2 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  khung-ngang (Tiệm tóc) – ẢNH NGANG THẤY TRỌN TRONG GƯƠNG: chính ảnh đó phóng lớn, nhuộm xanh tiệm tóc làm nền cả khung;
+  ở giữa là tấm gương viền crôm chứa ảnh NGANG trọn vẹn (3:2); tiêu đề kem phía trên; nhãn kem nhỏ ghim ở góc gương.
+  Ảnh: 1 (dùng hai lần: nền nhuộm + ảnh trọn). Biến: title, label
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"label","type":"string","label":"Nhãn ở góc gương (ngắn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kn-bg { position: absolute; inset: -40px; }
+      .kn-bg .ck-photo { position: absolute; inset: 0; }
+      .kn-tint { position: absolute; inset: 0; pointer-events: none; background: #1d4e9e; mix-blend-mode: multiply; opacity: .92; }
+      .kn-dark { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 20, 48, .62) 0%, rgba(8, 20, 48, .35) 40%, rgba(8, 20, 48, .55) 100%); }
+      .kn-title { position: absolute; left: 90px; top: 220px; width: 900px; font-size: 180px; color: var(--tt-cream); }
+      .kn-mir { left: 24px; width: 1032px; height: 695px; }
+      .kn-lab { position: absolute; left: 76px; padding: 14px 24px 16px; background: var(--tt-cream); color: var(--tt-blue); z-index: 5; font-size: 44px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+    </style>
+    <div class="ck-stage">
+      <div class="kn-bg"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="kn-tint"></div>
+      <div class="kn-dark"></div>
+      <div class="tt-d tt-on-blue kn-title"></div>
+      <div class="tt-mirror kn-mir"><div class="tt-mirror-in"><div class="ck-photo" data-slot="0"></div><div class="tt-sheen"></div></div></div>
+      <div class="tt-lab kn-lab"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".kn-title"), mir = s.$(".kn-mir"), lab = s.$(".kn-lab");
+        TT.say(s, title, s.v.title, { w: 900, min: 140, h: 300, start: 180, floor: 80 }, function (u) { TT.lines(s.tl, u, s.at(-0.1), { from: "left", dur: 0.55, stagger: 0.1 }); });
+        const lu = s.v.label ? CK.text(lab, s.v.label, "line") : []; if (!s.v.label) lab.style.display = "none";
+        TT.ready(s, function () {
+          TT.relayout(s, title); if (s.v.label) TT.fit(lab, 760, 28, 0, 44);
+          const top = Math.max(470, Math.min(545, title.offsetTop + title.offsetHeight + 24));
+          mir.style.top = top + "px"; lab.style.top = (top - 34) + "px";
+        });
+        CK.wipe(s.tl, mir, s.at(-0.3), { dir: "center-y", dur: 0.6, ease: "expo.out" });
+        TT.sheen(s.tl, s.$(".kn-mir .tt-sheen"), s.at(0.4), 1.6);
+        
+        if (lu.length) CK.wipe(s.tl, lab, s.at(0.4), { dir: "right", dur: 0.4, ease: "expo.out" });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

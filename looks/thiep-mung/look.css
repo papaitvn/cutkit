@@ -1,0 +1,123 @@
+/* Phong cách «Thiệp mừng» (hướng «Giấy in nổi») – lời chúc, lời cảm ơn của mọi doanh nghiệp: khai trương, sinh nhật, 8/3, 20/10,
+   20/11, tri ân khách hàng. Văn phòng phẩm cao cấp: giấy cotton dày mép xé, chữ in chìm / in nổi, phong bì sâu có lớp lót hoa văn,
+   ảnh in lớn mép xé. Lời chúc Petrona nghiêng nét mảnh (mềm, thanh), chữ ký viết tay Charm. Mực mận đen trên giấy kem; MỘT màu nhấn
+   hồng #f0567a dùng như mảng đặc tự tin (phong bì, nhãn, dải lời mời); nhũ vàng chỉ là nét rất mảnh. Không giấy hoa vụn, không nơ. */
+@font-face { font-family: "TM Serif"; font-style: normal; font-weight: 100 900; src: url("fonts/Petrona.ttf"); }
+@font-face { font-family: "TM Serif"; font-style: italic; font-weight: 100 900; src: url("fonts/Petrona-Italic.ttf"); }
+@font-face { font-family: "TM Sign"; font-style: normal; font-weight: 700; src: url("fonts/Charm-Bold.ttf"); }
+
+:root {
+  --ck-bg: #f7f2ea;
+  --ck-ink: #2a1520;
+  --ck-paper: #f7f2ea;
+  --tm-cream: #f7f2ea;          /* giấy cotton */
+  --tm-cream-2: #efe6da;
+  --tm-blush: #f3e6e0;          /* giấy cotton ánh hồng (nền phụ) */
+  --tm-night: #26151f;          /* mực mận đen – nền tối */
+  --tm-rose: #f0567a;           /* MÀU NHẤN DUY NHẤT – mảng đặc */
+  --tm-rose-2: #e2466c;
+  --tm-rose-3: #b8294f;
+  --tm-rose-ink: #b01f48;       /* chữ nhấn trên giấy sáng (≥ 6:1 trên kem) */
+  --tm-pink: #ffb3c6;           /* chữ nhấn trên nền tối / ảnh */
+  --tm-gold: #c99a3e;
+  --tm-foil: linear-gradient(115deg, #a47624 0%, #f3d488 22%, #c99a3e 40%, #fff0bf 55%, #b8862f 72%, #ecc870 90%, #a47624 100%);
+  --ck-accent: #f0567a;
+  --ck-accent-light: #ffb3c6;
+  --ck-muted: #6e5560;
+  --ck-font-display: "TM Serif", serif;
+  --ck-font-body: "TM Serif", serif;
+  --tm-script: "TM Sign", cursive;
+  /* phụ đề */
+  --ck-cap-font: "TM Serif", serif;
+  --ck-cap-weight: 600;
+  --ck-cap-size: 52px;
+  --ck-cap-track: 0;
+  --ck-cap-on-photo: #fffaf5;
+  --ck-cap-on-paper: #2a1520;
+  --ck-cap-key: #ffb3c6;
+  --ck-cap-key-dark: #b01f48;
+  /* từ khoá quanh người nói: mảng hồng, chữ mực (5,2:1) */
+  --ck-kw-bg: #f0567a;
+  --ck-kw-ink: #2a1520;
+  --ck-kw-weight: 500;
+  --ck-kw-size: 92px;
+}
+
+/* ---------- nền ---------- */
+/* giấy cotton: hạt sợi rất mịn + ánh sáng xiên từ trên trái */
+.tm-cream, .tm-card-bg, .tm-cotton { background:
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(130% 70% at 90% 110%, rgba(120, 90, 70, .10), rgba(120, 90, 70, 0) 70%),
+    repeating-radial-gradient(circle at 30% 40%, rgba(120, 100, 80, .035) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    repeating-linear-gradient(17deg, rgba(120, 100, 80, .03) 0 1px, rgba(0, 0, 0, 0) 1px 4px),
+    var(--tm-cream); color: var(--ck-ink); }
+.tm-blush { background:
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 60%),
+    repeating-radial-gradient(circle at 30% 40%, rgba(150, 90, 90, .04) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    var(--tm-blush); color: var(--ck-ink); }
+/* hồng đặc (giấy màu nhuộm, hạt rất mịn) */
+.tm-rose { background:
+    radial-gradient(100% 60% at 30% 10%, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 70%),
+    repeating-radial-gradient(circle at 40% 30%, rgba(255, 255, 255, .035) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    var(--tm-rose); color: var(--ck-ink); }
+.tm-night { background:
+    radial-gradient(90% 55% at 50% 30%, rgba(240, 86, 122, .12), rgba(240, 86, 122, 0) 70%),
+    radial-gradient(120% 70% at 50% 110%, rgba(0, 0, 0, .45), rgba(0, 0, 0, 0) 70%),
+    var(--tm-night); color: #fff5f0; }
+/* lớp lót phong bì: hoa văn chấm hồng + chấm vàng trên kem */
+.tm-liner { background:
+    radial-gradient(circle at 50% 50%, rgba(240, 86, 122, .9) 0 7px, rgba(0, 0, 0, 0) 8px) 0 0 / 64px 64px,
+    radial-gradient(circle at 50% 50%, rgba(196, 148, 56, .8) 0 3px, rgba(0, 0, 0, 0) 4px) 32px 32px / 64px 64px,
+    repeating-linear-gradient(45deg, rgba(196, 148, 56, .35) 0 1px, rgba(0, 0, 0, 0) 1px 45px),
+    repeating-linear-gradient(-45deg, rgba(196, 148, 56, .35) 0 1px, rgba(0, 0, 0, 0) 1px 45px), #fbefe9; }
+
+/* ---------- giấy, in chìm, nhũ ---------- */
+.tm-paper { position: absolute; background:
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 60%),
+    repeating-radial-gradient(circle at 30% 40%, rgba(120, 100, 80, .035) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    repeating-linear-gradient(17deg, rgba(120, 100, 80, .03) 0 1px, rgba(0, 0, 0, 0) 1px 4px), var(--tm-cream);
+  box-shadow: 0 2px 2px rgba(60, 30, 30, .10), 0 18px 30px rgba(60, 20, 30, .22), 0 50px 80px rgba(60, 20, 30, .16); }
+/* khung in chìm (deboss) – thay cho viền màu */
+.tm-foil-frame, .tm-deboss { position: absolute; pointer-events: none; border: 0;
+  box-shadow: inset 2px 2px 3px rgba(90, 60, 50, .26), inset -2px -2px 2px rgba(255, 255, 255, .95), 1px 1px 0 rgba(255, 255, 255, .85), -1px -1px 0 rgba(90, 60, 50, .12); }
+.tm-rose .tm-foil-frame, .tm-on-rose .tm-foil-frame { box-shadow: inset 2px 2px 3px rgba(110, 10, 40, .45), inset -2px -2px 2px rgba(255, 200, 215, .55); }
+.tm-foil { background: var(--tm-foil); }
+.tm-foil-line { position: absolute; height: 2px; background: var(--tm-foil); }
+svg.tm-svg { position: absolute; overflow: visible; pointer-events: none; }
+/* ảnh in mép xé: .tm-print-sh (bóng) > ảnh in có clip-path mép xé (TM.print) */
+.tm-print-sh { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(0 16px 22px rgba(50, 15, 25, .32)) drop-shadow(0 2px 3px rgba(50, 15, 25, .2)); }
+.tm-print-sh > * { pointer-events: auto; }
+.tm-photo-card { position: absolute; padding: 24px; background:
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 60%), var(--tm-cream); }
+.tm-photo-card .tm-pic { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.tm-photo-card .tm-pic .ck-photo { inset: 0; }
+/* con dấu in chìm trên giấy hồng (không phải sáp, không chữ) */
+.tm-seal { position: absolute; width: 170px; height: 170px; border-radius: 50%; background: var(--tm-rose);
+  box-shadow: inset 3px 3px 5px rgba(110, 10, 40, .45), inset -3px -3px 4px rgba(255, 200, 215, .5), 0 0 0 2px rgba(201, 154, 62, .9), 0 8px 18px rgba(60, 0, 20, .3); }
+.tm-seal::after { content: ""; position: absolute; inset: 26px; border-radius: 50%;
+  box-shadow: inset -2px -2px 3px rgba(110, 10, 40, .4), inset 2px 2px 3px rgba(255, 200, 215, .5); }
+
+/* ---------- chữ ---------- */
+/* tiêu đề / lời chúc: Petrona nghiêng nét mảnh; chữ nhấn cùng phông, màu hồng sẫm */
+.tm-t, .tm-s { font-family: "TM Serif", serif; font-style: italic; font-weight: 300; line-height: 1.12; letter-spacing: -.015em; color: var(--ck-ink); }
+.tm-t .ck-em, .tm-s .ck-em { font-style: italic; font-weight: 300; color: var(--tm-rose-ink); }
+.tm-on-dark .tm-t, .tm-on-dark .tm-s { color: #fff5f0; }
+.tm-on-dark .tm-t .ck-em, .tm-on-dark .tm-s .ck-em { color: var(--tm-pink); }
+.tm-on-rose .tm-t .ck-em, .tm-on-rose .tm-s .ck-em { color: var(--ck-ink); font-weight: 500; }
+.tm-t .ck-m-line + .ck-m-line, .tm-s .ck-m-line + .ck-m-line { margin-top: -.62em; }
+/* chữ đề: chữ hoa giãn rộng, nghiêng nhẹ */
+.tm-k { font-family: "TM Serif", serif; font-style: italic; font-weight: 400; font-size: 34px; line-height: 1.3; letter-spacing: .3em; text-transform: uppercase; color: var(--ck-muted); white-space: nowrap; }
+.tm-on-dark .tm-k { color: var(--tm-pink); }
+.tm-on-rose .tm-k { color: var(--ck-ink); }
+.tm-caps { font-family: "TM Serif", serif; font-weight: 500; font-size: 32px; letter-spacing: .26em; text-transform: uppercase; color: var(--ck-muted); white-space: nowrap; }
+.tm-body { font-family: "TM Serif", serif; font-style: italic; font-weight: 400; font-size: 42px; line-height: 1.35; color: var(--ck-muted); }
+.tm-on-dark .tm-body { color: #f6e7e4; }
+/* chữ ký viết tay (Charm) – chỉ dùng cho chữ ký / tên người nhận ngắn */
+.tm-sign { font-family: var(--tm-script); font-weight: 700; font-size: 80px; line-height: 1.5; color: var(--tm-rose-ink); white-space: nowrap;
+  padding: .3em .12em .25em; margin: -.3em -.12em -.25em; }
+
+/* phụ đề: serif đậm vừa; từ khoá nghiêng */
+.ck-cap[data-tone="light"] { text-shadow: 0 2px 16px rgba(30, 6, 18, .85), 0 0 4px rgba(30, 6, 18, .6); }
+.ck-cap .ck-key { font-style: italic; font-weight: 600; }
+.ck-kw-t { font-family: "TM Serif", serif; font-style: italic; font-weight: 500; }
+.ck-plate-name { font-family: "TM Serif", serif; font-style: italic; font-weight: 500; }

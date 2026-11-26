@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  bang (Bảng mẫu) – CẢNH CHỮ KÝ: tấm bảng mẫu của người thiết kế trên tường vữa. Sáu mẫu vật thật (gỗ, thẻ sơn, nhung gân, đá,
+  lanh, terrazzo) được ĐẶT xuống bảng từng tấm một phủ kín khung, mỗi tấm một nhãn giấy tên viết nghiêng; rồi ẢNH CĂN PHÒNG in
+  viền trắng hạ xuống phủ gần hết khung (at = giây ảnh tới). Tiêu đề lớn trên cùng.
+  Biến: kicker, title, mats (6 mã mẫu vật: go-soi · oc-cho · san-go · nhung · lanh · boucle · travertine · terrazzo · day · vua ·
+  #mã màu sơn), names (tên 4 mẫu đầu), at. Ảnh: 1 (ảnh căn phòng – ngang hay dọc đều được, ô ~964×1100).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"mats","type":"string","label":"Sáu mẫu vật (mã; mã…)","default":"go-soi;#7d8f5a;nhung;travertine;lanh;terrazzo"},
+  {"id":"names","type":"string","label":"Tên các mẫu (a;b;c;d)","default":""},
+  {"id":"at","type":"number","label":"Giây ảnh phòng hạ xuống","default":2.0},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bg-head { position: absolute; left: 90px; top: 168px; width: 900px; }
+      .bg-k { position: relative; }
+      .bg-t { position: relative; margin-top: 26px; width: 900px; font-size: 128px; }
+      .bg-board { position: absolute; inset: 0; }
+      .bg-pr { left: 52px; top: 500px; width: 976px; height: 1150px; }
+      .bg-tagw { position: absolute; }
+    </style>
+    <div class="ck-stage bm-plaster">
+      <div class="bg-board"></div>
+      <div class="bm-print bg-pr"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="bg-head"><div class="bm-k bg-k" data-t="kicker" data-fitw="900"></div><div class="bm-t bg-t"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const board = s.$(".bg-board"), pr = s.$(".bg-pr"), t = s.$(".bg-t");
+        const mats = BM.list(s.v.mats || "go-soi;#7d8f5a;nhung;travertine;lanh;terrazzo");
+        while (mats.length < 6) mats.push(["go-soi", "nhung", "travertine", "lanh", "terrazzo", "vua"][mats.length]);
+        const names = BM.list(s.v.names);
+        /* bố cục bảng: x, y, w, h, góc – phủ từ dưới tiêu đề tới tràn đáy khung */
+        const G = [[46, 520, 480, 640, -1.6], [556, 500, 476, 470, 1.2], [600, 1010, 440, 540, 2.2],
+                   [30, 1130, 540, 440, 1.0], [500, 1440, 600, 560, -1.8], [-50, 1530, 620, 480, 2.6]];
+        const sws = G.map(function (g, i) {
+          const e = BM.sw(board, mats[i], "left:" + g[0] + "px;top:" + g[1] + "px;width:" + g[2] + "px;height:" + g[3] + "px", i === 0 || i === 3);
+          if (BM.isPaint(mats[i])) {         /* thẻ màu sơn: chân thẻ giấy trắng */
+            const foot = BM.div(e, "bm-sheet", "position:absolute;left:0;right:0;bottom:0;height:118px;box-shadow:none");
+          }
+          if (names[i] && i < 4) {
+            const tag = BM.div(e, "bm-tag", BM.isPaint(mats[i]) ? "left:26px;bottom:24px;box-shadow:none;background:transparent;padding:0" : "left:26px;top:26px");
+            const nm = BM.div(tag, "bm-name", "font-size:46px"); nm.textContent = names[i];
+          }
+          return e;
+        });
+        const at = s.at(Number(s.v.at) || 2.0);
+        sws.forEach(function (e, i) { BM.lay(s.tl, e, s.at(-0.35) + i * 0.26, { r: G[i][4], dur: 0.85, dr: i % 2 ? -4 : 4 }); });
+        /* ảnh căn phòng hạ xuống phủ bảng */
+        BM.lay(s.tl, pr, at, { r: -0.8, dur: 1.1, s0: 1.12, from: { y: -120 }, dr: 3 });
+        s.tl.fromTo(board, { scale: 1 }, { scale: 1.03, duration: s.D, ease: "sine.inOut", transformOrigin: "50% 60%" }, 0);
+        BM.build(s, function () {
+          if (!s.v.title) { t.style.display = "none"; return; }
+          const u = BM.flow(t, s.v.title, 900, 250, 128, 72);
+          CK.rise(s.tl, u, s.at(0.0), { dur: 0.9, stagger: 0.12 });
+        });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".bg-k"), s.at(-0.1), { dir: "right", dur: 0.7 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

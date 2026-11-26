@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  anh-nhan (Gọn) – ẢNH PHỦ KHUNG + KHỐI NHÃN: ảnh / clip phủ kín khung, không làm tối. Thanh màu nhấn trượt vào từ mép khung,
+  một khối giấy trắng mở lên từ thanh (thanh thành chân đế của khối), trên khối là chữ đề nhỏ và tiêu đề 1–2 dòng.
+  Một ảnh, một ý, một nhãn. Đổi side / y để khối không đè chủ thể; luân phiên trái – phải giữa các cảnh.
+  Ảnh: 1. Biến: kicker, title, side (left | right), y (mép trên của khối, px)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa nhỏ)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"side","type":"string","label":"Phía đặt khối (left|right)","default":"left"},
+  {"id":"y","type":"number","label":"Mép trên của khối (px)","default":660},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .an-box { left: 0; top: 660px; padding: 38px 60px 44px 90px; }
+      .an-box[data-side="right"] { left: auto; right: 0; padding: 38px 90px 44px 60px; }
+      .an-k { margin-bottom: 8px; }
+      .an-title { font-size: 112px; margin-left: -3px; }
+      .an-bar { left: 0; top: 1000px; width: 600px; height: 44px; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="gn-slab an-box">
+        <div class="gn-k an-k" data-t="kicker"></div>
+        <div class="gn-h an-title"></div>
+      </div>
+      <div class="gn-bar an-bar"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const box = s.$(".an-box"), title = s.$(".an-title"), bar = s.$(".an-bar");
+        const right = s.v.side === "right", y = Math.max(180, Number(s.v.y) || 660);
+        box.dataset.side = right ? "right" : "left";
+        let lines = CK.text(title, s.v.title, "line");
+        lines = GN.wrap(title, lines, 780, 72, 250);
+        GN.ready(s, function () {
+          GN.fit(title, 780, 72, 250);
+          const w = box.offsetWidth || 600, h = box.offsetHeight || 300;
+          const top = Math.min(y, 1150 - 44 - h);                                /* khối + thanh kết thúc trên vùng phụ đề */
+          box.style.top = top + "px"; bar.style.top = (top + h) + "px"; bar.style.width = w + "px"; bar.style.left = (right ? 1080 - w : 0) + "px";
+        });
+        s.tl.fromTo(bar, { scaleX: 0, transformOrigin: right ? "100% 50%" : "0% 50%" }, { scaleX: 1, duration: 0.55, ease: "power3.inOut" }, s.at(-0.3));
+        GN.open(s.tl, box, s.at(0.12), { dir: "up", dur: 0.5 });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".an-k"), s.at(0.5), { dur: 0.4 });
+        GN.lines(s.tl, lines, s.at(0.42), { dir: right ? "left" : "right", dur: 0.55, stagger: 0.1 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

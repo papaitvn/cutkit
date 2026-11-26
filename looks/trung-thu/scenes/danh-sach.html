@@ -1,0 +1,77 @@
+<!doctype html>
+<!--
+  danh-sach (Trung thu) – DANH SÁCH ĐÈN ÔNG SAO: mỗi ý là một dòng Yeseva, đầu dòng là một chiếc đèn ông sao nhỏ treo trên dây
+  dọc, đèn hạ xuống và đung đưa một lần đúng lúc ý đó được nói (at); chữ dẫn tuỳ chọn «Vị 1», «Bước 2» (lead). Chân khung là ảnh
+  trong một vầng trăng lớn đang lên.
+  Ảnh: 1 (tròn 1240×1240, chỉ thấy chỏm trên 1240×480 – chủ thể ở nửa trên ảnh). Biến: kicker, title, items ("a;b;c", 2–4 ý), lead, at
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các ý (a;b;c – 2 đến 4 ý)","default":""},
+  {"id":"lead","type":"string","label":"Chữ dẫn trước số (vd Bước, Vị) – trống = không đánh số","default":""},
+  {"id":"at","type":"string","label":"Giây hiện từng ý","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ds-head { position: absolute; left: 96px; top: 180px; width: 888px; }
+      .ds-k { margin-bottom: 14px; }
+      .ds-title { font-size: 100px; }
+      .ds-list { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .ds-it { position: absolute; left: 260px; width: 730px; }
+      .ds-lead { font-family: var(--ck-font-body); font-weight: 700; font-size: 32px; letter-spacing: .12em; text-transform: uppercase; color: var(--ck-accent); line-height: 1.2; margin-bottom: 4px; }
+      .ds-txt { font-size: 72px; }
+      .ds-rope { position: absolute; left: 160px; top: 470px; width: 3px; height: 880px; background: linear-gradient(#c9a35a, rgba(201, 163, 90, .2)); }
+      .ds-mwin { left: -80px; top: 1440px; width: 1240px; height: 1240px; }
+      .ds-band { top: 1800px; height: 120px; z-index: 3; }
+    </style>
+    <div class="ck-stage tt-sky">
+      <div class="tt-moonwin ds-mwin"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="tt-band ds-band" data-layout-ignore></div>
+      <div class="ds-rope" data-layout-ignore></div>
+      <div class="ds-head"><div class="tt-k ds-k" data-t="kicker"></div><div class="tt-t ds-title"></div></div>
+      <div class="ds-list"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const items = TT.list(s.v.items).slice(0, 4), n = items.length, host = s.$(".ds-list");
+        const title = s.$(".ds-title"); let lines = CK.text(title, s.v.title, "line");
+        lines = TT.wrap(title, lines, 888, 64, 150);
+        const top0 = 520, room = 1330 - top0, step = n ? Math.min(240, room / n) : 240;
+        const rows = items.map(function (txt, i) {
+          const it = document.createElement("div"); it.className = "ds-it"; it.style.top = (top0 + i * step) + "px"; host.appendChild(it);
+          if (s.v.lead) { const ld = document.createElement("div"); ld.className = "ds-lead"; ld.textContent = s.v.lead + " " + (i + 1); it.appendChild(ld); }
+          const t = document.createElement("div"); t.className = "tt-t ds-txt"; it.appendChild(t);
+          let u = CK.text(t, txt, "line"); u = TT.wrap(t, u, 730, 46, step - (s.v.lead ? 70 : 30));
+          const star = TT.star(host, { x: 161, y: top0 + i * step - 26, size: 118, len: 22, z: 4 });
+          return { it: it, t: t, u: u, star: star };
+        });
+        TT.ready(s, function () { TT.fit(title, 888, 64, 150); rows.forEach(function (r) { TT.fit(r.t, 730, 46, step - (s.v.lead ? 70 : 30)); }); });
+        const T = TT.times(s.v.at, n, 0.5, 0.55);
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".ds-k"), s.at(-0.1), { dir: "right", dur: 0.6 });
+        CK.rise(s.tl, lines, s.at(0.0), { dur: 0.9, stagger: 0.12 });
+        CK.grow(s.tl, s.$(".ds-rope"), s.at(-0.2), { axis: "y", origin: "50% 0%", dur: 1.0 });
+        TT.rise(s.tl, s.$(".ds-mwin"), s.at(-0.3), { from: 220, s0: 0.95, dur: 1.6 });
+        rows.forEach(function (r, i) {
+          const t = s.at(T[i]);
+          s.tl.fromTo(r.star, { scale: 0.2, opacity: 0, transformOrigin: "50% 0%" }, { scale: 1, opacity: 1, duration: 0.45, ease: "power2.out" }, t - 0.1);
+          TT.swing(s.tl, r.star, t + 0.1, { amp: 14, dur: 1.8 });
+          if (r.it.querySelector(".ds-lead")) CK.wipe(s.tl, r.it.querySelector(".ds-lead"), t, { dir: "right", dur: 0.45 });
+          CK.rise(s.tl, r.u, t + 0.05, { dur: 0.75, stagger: 0.1 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

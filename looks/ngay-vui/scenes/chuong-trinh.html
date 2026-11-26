@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  chuong-trinh (Ngày vui) – TỜ CHƯƠNG TRÌNH / DANH SÁCH: một tấm ảnh in dọc cao nằm lệch mép trái, tờ giấy can đặt chồng bên phải
+  mang chữ đề viết tay, tiêu đề và 2–5 dòng; mỗi dòng hiện như mực đúng lúc lời nhắc tới (gap / at). Dòng bắt đầu bằng giờ
+  («17:00 Đón khách») thì giờ đứng thành cột đỏ rượu; không có giờ thì đầu dòng là một bông hoa ép nhỏ.
+  Chương trình ngày cưới, các gói chụp, dịch vụ của tiệm hoa. Ảnh: 1 (dọc). Biến: kicker, title, items (a|b|c), gap, at
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề viết tay","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các dòng (| hoặc ;) – có thể bắt đầu bằng giờ 17:00","default":""},
+  {"id":"gap","type":"number","label":"Giây giữa hai dòng","default":0.5},
+  {"id":"at","type":"string","label":"Giây từng dòng (ghi đè gap)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ct-p { left: -40px; top: 140px; width: 540px; height: 1660px; }
+      .ct-v { left: 330px; top: 300px; width: 690px; height: 1020px; padding: 54px 50px 50px 60px; }
+      .ct-t { font-size: 86px; width: 580px; margin: 0 0 40px; }
+      .ct-list { width: 580px; }
+      .ct-row { display: flex; align-items: center; gap: 24px; padding: 24px 0; border-top: 2px solid rgba(125, 29, 51, .16); }
+      .ct-time { flex: 0 0 auto; min-width: 136px; font-family: var(--ck-font-display); font-weight: 600; font-size: 44px; color: var(--ck-accent); font-variant-numeric: lining-nums; white-space: nowrap; }
+      .ct-bul { position: relative; flex: 0 0 auto; width: 40px; height: 80px; }
+      .ct-bul .nv-press { left: 0; top: 0; width: 40px; height: 80px; }
+      .ct-txt { font-family: var(--ck-font-display); font-weight: 500; font-size: 48px; line-height: 1.2; color: var(--ck-ink); }
+      .ct-txt .ck-em { font-family: var(--nv-script); font-weight: 600; color: var(--ck-accent); font-size: 1.14em; }
+      .ct-f1 { left: 620px; top: 1340px; width: 250px; height: 500px; }
+      .ct-f2 { left: 850px; top: 1380px; width: 220px; height: 440px; }
+    </style>
+    <div class="ck-stage nv-linen">
+      <div class="nv-print ct-p" data-r="-1.8"><div class="nv-pic"><div class="ck-photo" data-slot="0"></div></div></div>
+      <div class="nv-press ct-f1" data-kind="fern" data-r="20"></div>
+      <div class="nv-press ct-f2" data-kind="breath" data-r="-16"></div>
+      <div class="nv-vellum ct-v">
+        <div class="nv-k ct-k" data-t="kicker"></div>
+        <div class="nv-t ct-t"></div>
+        <div class="ct-list"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const items = NV.list(s.v.items).slice(0, 5), host = s.$(".ct-list"), rows = [], txts = [];
+        items.forEach(function (it) {
+          const m = it.match(/^(\d{1,2}(?::|h)\d{2}|\d{1,2}h)\s+(.+)$/);
+          const row = document.createElement("div"); row.className = "ct-row";
+          if (m) { const tm = document.createElement("div"); tm.className = "ct-time"; tm.textContent = m[1]; row.appendChild(tm); }
+          else { const b = document.createElement("div"); b.className = "ct-bul"; b.innerHTML = '<div class="nv-press" data-kind="flower" data-r="0"></div>'; row.appendChild(b); }
+          const tx = document.createElement("div"); tx.className = "ct-txt"; row.appendChild(tx);
+          host.appendChild(row); rows.push(row); txts.push({ el: tx, raw: m ? m[2] : it });
+        });
+        NV.press(s);
+        const t = s.$(".ct-t"); let lines = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        const units = txts.map(function (x) { return CK.text(x.el, x.raw, "line"); });
+        const small = items.length >= 5 ? 50 : items.length === 4 ? 58 : 62;
+        NV.ready(s, function () {
+          if (s.v.title) NV.fit(t, 580, 60, 210, 86);
+          txts.forEach(function (x) { const tw = 580 - (x.el.previousSibling ? x.el.previousSibling.offsetWidth + 22 : 0); x.el.style.fontSize = small + "px"; NV.fit(x.el, tw, 32, 0, small); });
+        });
+        if (s.v.title) lines = NV.wrap(t, lines, 580, 60, 210, 86);
+        NV.lay(s.tl, s.$(".ct-p"), s.at(-0.35), { from: 1.05, dr: -2.5 });
+        NV.sweep(s.tl, s.$(".ct-p .nv-pic"), s.at(1.0), { dur: 2.8 });
+        s.tl.fromTo(s.$(".ct-v"), { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 1.0, ease: "power2.out" }, s.at(-0.1));
+        let tt = s.at(0.3);
+        if (s.v.kicker) { NV.write(s.tl, s.$(".ct-k"), tt, { dur: 0.8 }); tt += 0.25; }
+        tt = NV.ink(s.tl, lines, tt, { dur: 0.95, stagger: 0.2 });
+        const at = NV.times(s.v.at, rows.length, Math.max(0.9, tt - s.pre - 0.3), Number(s.v.gap) || 0.5);
+        rows.forEach(function (r, i) {
+          const t0 = s.at(at[i]);
+          CK.fade(s.tl, r.firstChild, t0, { dur: 0.5 });
+          s.tl.fromTo(r, { borderTopColor: "rgba(125, 29, 51, 0)" }, { borderTopColor: "rgba(125, 29, 51, .16)", duration: 0.6, ease: "sine.out" }, t0);
+          NV.ink(s.tl, units[i], t0 + 0.1, { dur: 0.8, stagger: 0.15 });
+        });
+        NV.pressIn(s.tl, s.$$(".ct-f1, .ct-f2"), s.at(0.2), s.D, { stagger: 0.2 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

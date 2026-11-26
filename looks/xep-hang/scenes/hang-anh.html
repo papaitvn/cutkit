@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  hang-anh (Xếp hạng) – MỤC TRÊN ẢNH PHỦ KHUNG: ảnh / clip của mục phủ kín khung; tháp hạng vàng ở góc trên (chữ «HẠNG» + số
+  lăn ngược ngắn rồi dừng) với viền bóng đèn; tên mục trên dải mòng két đậm và dải «VÌ SAO» ở dưới, nền tối mòng két đỡ phụ đề.
+  Ảnh: 1. Biến: rank, label, name, why, whyLabel
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"rank","type":"string","label":"Hạng (số)","default":""},
+  {"id":"label","type":"string","label":"Chữ trên số","default":"Hạng"},
+  {"id":"name","type":"string","label":"Tên mục (| xuống dòng, *nhấn*)","default":""},
+  {"id":"why","type":"string","label":"Vì sao (một câu ngắn)","default":""},
+  {"id":"whyLabel","type":"string","label":"Nhãn dải lý do","default":"Vì sao"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ha-sh { display: none; }
+      .ha-tower { position: absolute; left: 90px; top: 196px; width: 330px; height: 410px; background: var(--ck-accent); overflow: hidden; }
+      .ha-lab { position: absolute; left: 0; width: 330px; top: 30px; text-align: center; font-size: 62px; color: var(--ck-teal-d); }
+      .ha-reel { position: absolute; left: 0; width: 330px; top: 108px; height: 1.1em; overflow: hidden; text-align: center; font-size: 250px; color: var(--ck-teal); }
+      .ha-name { position: absolute; left: 0; top: 900px; max-width: 1080px; background: var(--ck-teal-d); padding: 24px 90px 26px; }
+      .ha-namet { font-size: 96px; color: #fff; }
+    </style>
+    <div class="ck-stage xh-teal">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="ha-sh"></div>
+      <div class="ha-tower"><div class="xh-t ha-lab"></div><div class="xh-num xh-3d-g ha-reel"></div></div>
+      <div class="ha-name"><div class="xh-t ha-namet"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), tower = s.$(".ha-tower"), reel = s.$(".ha-reel"), nameBox = s.$(".ha-name"), namet = s.$(".ha-namet");
+        const rank = String(s.v.rank || "").trim();
+        const lu = CK.text(s.$(".ha-lab"), String(s.v.label == null ? "" : s.v.label), "line");
+        let nu = s.v.name ? CK.text(namet, s.v.name, "line") : [];
+        if (s.v.name) nu = XH.wrap(namet, nu, 900, 52, 220, 96); else nameBox.style.display = "none";
+        const why = XH.why(s, st, 1080);
+        if (!rank) tower.style.display = "none";
+        XH.ready(s, function () {
+          if (s.v.name) XH.fit(namet, 900, 52, 220, 96);
+          XH.fit(s.$(".ha-lab"), 290, 36, 0, 62);
+          reel.style.fontSize = (rank.length >= 3 ? 150 : rank.length === 2 ? 200 : 250) + "px";
+          const wh = why ? why.offsetHeight : 0, nh = s.v.name ? nameBox.offsetHeight : 0;
+          const bottom = 1200;                            /* phụ đề ở 1236: tên + lý do kết thúc trước đó */
+          if (why) why.style.top = (bottom - wh) + "px";
+          nameBox.style.top = (bottom - wh - nh) + "px";
+        });
+        if (rank) {
+          XH.bulbs(s, st, 74, 180, 362, 442, { gap: 56, size: 20, t0: s.at(0.9) });
+          const t1 = CK.slam(s.tl, tower, s.at(-0.15), { from: 2.2, dur: 0.3 });
+          CK.rise(s.tl, lu, t1 - 0.05, { dur: 0.4 });
+          const tStop = XH.reel(s, reel, rank, t1, { steps: 4, dur: 0.85 });
+          XH.sparks(s, st, [[440, 220, 0.9], [100, 620, 0.7], [420, 590, 1.1]], tStop, "gold");
+          XH.glint(s, tower, tStop + 1.4, { every: 2.6, a: 0.5 });
+        }
+        const t2 = s.at(0.35);
+        if (s.v.name) { CK.wipe(s.tl, nameBox, t2, { dir: "right", dur: 0.42, ease: "expo.out" }); CK.rise(s.tl, nu, t2 + 0.12, { dur: 0.55, stagger: 0.08 }); }
+        XH.whyIn(s, why, t2 + 0.4);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  mo-dai (Túi tiền) – MỞ BẰNG ẢNH: ảnh / clip phủ kín khung; tiêu đề in trên một ĐAI GIẤY buộc tiền (giấy kem, viền in xanh lá,
+  hai đầu cong tối theo thân cọc tiền) quấn ngang khung, hơi nghiêng. Đai siết vào từ trái, chữ trượt ra sau mép đai.
+  Ảnh: 1. Biến: kicker, title, pos (top | mid – vị trí đai)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ trên đai","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"pos","type":"string","label":"Vị trí đai (top | mid)","default":"mid"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .md-band { position: absolute; left: -60px; width: 1200px; z-index: 3; transform-origin: 0% 50%;
+        background:
+          linear-gradient(90deg, rgba(60, 40, 10, .38) 0%, rgba(60, 40, 10, 0) 6%, rgba(255, 255, 255, 0) 90%, rgba(60, 40, 10, .34) 100%),
+          linear-gradient(180deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, 0) 18%, rgba(0, 0, 0, 0) 80%, rgba(90, 60, 20, .14) 100%),
+          repeating-linear-gradient(60deg, rgba(95, 178, 51, .07) 0 3px, rgba(0, 0, 0, 0) 3px 14px),
+          #faf5e8;
+        box-shadow: 0 26px 40px rgba(0, 0, 0, .45), 0 6px 10px rgba(0, 0, 0, .3); }
+      .md-band::before, .md-band::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background: var(--ck-accent); }
+      .md-band::before { top: 18px; box-shadow: 0 16px 0 -6px #faf5e8, 0 18px 0 -6px var(--ck-accent); }
+      .md-band::after { bottom: 18px; }
+      .md-in { position: absolute; left: 150px; width: 860px; }
+      .md-k { color: var(--ck-accent-ink); margin-bottom: 10px; }
+      .md-title { width: 860px; font-size: 128px; color: var(--ck-ink); }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="ck-shade-b" style="height:40%"></div>
+      <div class="md-band tt-on-paper"><div class="md-in"><div class="tt-k md-k" data-t="kicker"></div><div class="tt-t md-title"></div></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const band = s.$(".md-band"), inn = s.$(".md-in"), title = s.$(".md-title");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (!s.v.title && !s.v.kicker) band.style.display = "none";
+        if (s.v.title) lines = TT.wrap(title, lines, 860, 72, 420, 128);
+        TT.ready(s, function () {
+          if (s.v.title) TT.fit(title, 860, 72, 420, 128);
+          const ih = inn.offsetHeight, bh = ih + 130;
+          const cy = s.v.pos === "top" ? 470 : 760;
+          band.style.height = bh + "px"; band.style.top = Math.max(190, cy - bh / 2) + "px"; inn.style.top = "68px";
+        });
+        gsap.set(band, { rotation: -3 });
+        s.tl.fromTo(band, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, s.at(-0.25));
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".md-k"), s.at(0.05), { dir: "right", dur: 0.45 });
+        TT.lines(s.tl, lines, s.at(0.0), { dur: 0.6, stagger: 0.1 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

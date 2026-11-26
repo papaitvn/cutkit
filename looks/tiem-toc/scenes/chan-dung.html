@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+  chan-dung (Tiệm tóc) – LỜI THỢ / LỜI KHÁCH: tường ván sơn xanh phía trên mang câu nói bằng chữ kem lớn dưới dấu ngoặc slab;
+  dưới thanh crôm là chân dung người nói (ảnh / clip) ăn xuống đáy khung; biển men kem mang tên và vai trò đè lên mép ảnh.
+  Tên, vai trò, câu nói chỉ lấy từ lời đọc / đề bài. Ảnh: 1. Biến: quote, name, role
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"quote","type":"string","label":"Câu nói 2–4 dòng (| xuống dòng, *nhấn*)","default":""},
+  {"id":"name","type":"string","label":"Tên người nói","default":""},
+  {"id":"role","type":"string","label":"Vai trò (thợ, khách quen…)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cd-mark { position: absolute; left: 82px; top: 150px; font-size: 230px; color: var(--tt-blue-l); line-height: 1; }
+      .cd-q { position: absolute; left: 90px; top: 330px; width: 900px; font-size: 172px; color: var(--tt-cream); }
+      .cd-rail { position: absolute; left: 0; width: 1080px; height: 26px; z-index: 3; box-shadow: 0 12px 20px rgba(0, 0, 0, .45); }
+      .cd-ph { position: absolute; left: 0; width: 1080px; bottom: 0; }
+      .cd-plate { left: 76px; padding: 26px 40px 28px; z-index: 5; }
+      .cd-name { position: relative; font-size: 84px; color: var(--tt-blue); white-space: nowrap; }
+      .cd-role { position: relative; font-size: 38px; color: var(--tt-ink); margin-top: 6px; white-space: nowrap; }
+    </style>
+    <div class="ck-stage">
+      <div class="tt-wall"></div>
+      <div class="ck-photo cd-ph" data-slot="0"></div>
+      <div class="tt-chrome-h cd-rail"></div>
+      <div class="tt-num cd-mark">“</div>
+      <div class="tt-d tt-on-blue tt-hotline cd-q"></div>
+      <div class="tt-enamel cd-plate"><div class="tt-d cd-name"></div><div class="tt-b cd-role"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const q = s.$(".cd-q"), ph = s.$(".cd-ph"), rail = s.$(".cd-rail"), plate = s.$(".cd-plate"), nm = s.$(".cd-name"), rl = s.$(".cd-role");
+        TT.say(s, q, s.v.quote, { w: 900, min: 120, h: 580, start: 172, floor: 64 }, function (u) { TT.lines(s.tl, u, s.at(-0.1), { from: "left", dur: 0.55, stagger: 0.12 }); });
+        const nu = s.v.name ? CK.text(nm, s.v.name, "line") : []; if (!s.v.name) nm.style.display = "none";
+        const ru = s.v.role ? CK.text(rl, s.v.role, "line") : []; if (!s.v.role) rl.style.display = "none";
+        if (!s.v.name && !s.v.role) plate.style.display = "none";
+        TT.ready(s, function () {
+          TT.relayout(s, q);
+          if (s.v.name) TT.fit(nm, 820, 40, 0, 84); if (s.v.role) TT.fit(rl, 820, 28, 0, 38);
+          const top = Math.max(800, Math.min(960, q.offsetTop + q.offsetHeight + 60));
+          rail.style.top = top + "px"; ph.style.top = (top + 20) + "px"; plate.style.top = (top - 40) + "px";
+        });
+        CK.wipe(s.tl, s.$(".cd-mark"), s.at(-0.25), { dir: "up", dur: 0.4, ease: "expo.out" });
+        
+        if (s.v.name || s.v.role) { CK.wipe(s.tl, plate, s.at(0.5), { dir: "right", dur: 0.4, ease: "expo.out" }); TT.lines(s.tl, nu.concat(ru), s.at(0.6), { from: "left", dur: 0.4, stagger: 0.08 }); }
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

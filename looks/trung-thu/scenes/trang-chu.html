@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  trang-chu (Trung thu) – CHỮ TRONG LÒNG TRĂNG: vầng trăng rằm khổng lồ (1000 px) lên giữa trời đêm, tiêu đề Yeseva màu chàm nằm
+  trong lòng trăng; dưới trăng là một dây treo ba chiếc đèn ông sao đung đưa một lần; dải hoạ tiết hộp bánh ở đáy. Không ảnh.
+  Câu mở khi chưa có ảnh đẹp, hoặc lời chúc / tên chương trình.
+  Biến: kicker, title (| xuống dòng, *nhấn*), sub
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề trong trăng (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ trong trăng","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tc2-halo { left: -400px; top: -70px; width: 1880px; height: 1880px; }
+      .tc2-moonw { position: absolute; left: 30px; top: 300px; width: 1020px; height: 1020px; }
+      .tc2-moon { inset: 0; }
+      .tc2-in { position: absolute; left: 150px; top: 150px; width: 720px; height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .tc2-title { font-size: 150px; }
+      .tc2-sub { margin-top: 30px; font-family: var(--ck-font-body); font-weight: 700; font-size: 38px; line-height: 1.3; color: var(--ck-night); max-width: 640px; }
+      .tc2-k { position: absolute; left: 90px; width: 900px; top: 196px; text-align: center; }
+      .tc2-rope { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; pointer-events: none; z-index: 5; }
+      .tc2-band { top: 1790px; height: 130px; }
+    </style>
+    <div class="ck-stage tt-sky">
+      <div class="tt-halo tc2-halo" data-layout-ignore></div>
+      <div class="tc2-moonw">
+        <div class="tt-moon tc2-moon"></div>
+        <div class="tc2-in tt-on-moon"><div class="tt-t tc2-title"></div><div class="tc2-sub" data-t="sub"></div></div>
+      </div>
+      <div class="tt-k tc2-k" data-t="kicker"></div>
+      <svg class="tc2-rope" viewBox="0 0 1080 160" data-layout-ignore><path class="tc2-rp" d="M-10 30 Q270 150 540 92 T1090 30" fill="none" stroke="#c9a35a" stroke-width="4" /></svg>
+      <div class="tt-band tc2-band" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage");
+        const L = [TT.star(st, { x: 220, y: 1420, size: 230, len: 40 }), TT.star(st, { x: 540, y: 1405, size: 290, len: 50 }), TT.star(st, { x: 860, y: 1420, size: 230, len: 40 })];
+        const title = s.$(".tc2-title"); let lines = CK.text(title, s.v.title, "line");
+        const maxH = s.v.sub ? 420 : 560;
+        lines = TT.wrap(title, lines, 700, 76, maxH);
+        TT.ready(s, function () { TT.fit(title, 700, 76, maxH); });
+        TT.rise(s.tl, s.$(".tc2-moonw"), s.at(-0.3), { from: 700, s0: 0.7, dur: 1.6 });
+        TT.rise(s.tl, s.$(".tc2-halo"), s.at(-0.3), { from: 700, s0: 0.5, dur: 1.8 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".tc2-k"), s.at(0.2), { dir: "center-x", dur: 0.8 });
+        CK.draw(s.tl, s.$(".tc2-rp"), s.at(-0.2), { dur: 0.8 });
+        CK.fade(s.tl, L, s.at(-0.1), { dur: 0.5 });
+        TT.swing(s.tl, L, s.at(0.1), { amp: 11, dur: 2.4, stagger: 0.14 });
+        CK.rise(s.tl, lines, s.at(0.75), { dur: 1.0, stagger: 0.15 });
+        if (s.v.sub) CK.wipe(s.tl, s.$(".tc2-sub"), s.at(1.3), { dir: "right", dur: 0.7 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

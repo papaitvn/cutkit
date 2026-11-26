@@ -1,0 +1,63 @@
+/* Phong cách «Tạp chí sang» – bất động sản cao cấp, nội thất, nghỉ dưỡng, khách sạn.
+   Giấy ngà + than + đồng thau; chữ serif mảnh, chữ in hoa giãn; đường chỉ mảnh tự vẽ; chuyển động chậm, dài, không giật. */
+@font-face { font-family: "TC Serif"; font-style: normal; font-weight: 300 700; src: url("fonts/CormorantGaramond.ttf"); }
+@font-face { font-family: "TC Serif"; font-style: italic; font-weight: 300 700; src: url("fonts/CormorantGaramond-Italic.ttf"); }
+@font-face { font-family: "TC Sans"; font-style: normal; font-weight: 100 900; src: url("fonts/Montserrat.ttf"); }
+
+:root {
+  --ck-bg: #15171b;
+  --ck-ink: #f6f1e7;
+  --ck-paper: #f3ede2;
+  --ck-paper-2: #e7dfd0;
+  --ck-night: #15171b;
+  --ck-coal: #1d1b18;
+  --ck-accent: #b38b4d;          /* đồng thau trên giấy sáng */
+  --ck-accent-light: #e6c891;    /* đồng thau trên nền tối / ảnh */
+  --ck-muted: #8b8272;
+  --ck-font-display: "TC Serif", serif;
+  --ck-font-body: "TC Sans", sans-serif;
+  /* phụ đề */
+  --ck-cap-font: "TC Sans", sans-serif;
+  --ck-cap-weight: 500;
+  --ck-cap-size: 46px;
+  --ck-cap-track: 0.01em;
+  --ck-cap-on-photo: #fbf7ef;
+  --ck-cap-on-paper: #2a2620;
+  --ck-cap-key: #efd29c;
+  --ck-cap-key-dark: #96702f;
+}
+
+/* nền */
+.tc-paper { background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(90% 60% at 50% 100%, rgba(120, 96, 58, .14), rgba(120, 96, 58, 0) 70%),
+    var(--ck-paper); color: var(--ck-coal); }
+.tc-night { background:
+    radial-gradient(110% 70% at 50% 8%, rgba(230, 200, 145, .10), rgba(230, 200, 145, 0) 60%),
+    var(--ck-night); color: var(--ck-ink); }
+
+/* chữ */
+.tc-kicker { font-family: var(--ck-font-body); font-weight: 600; font-size: 30px; letter-spacing: .32em; text-transform: uppercase;
+  color: var(--ck-accent-light); white-space: nowrap; }
+.tc-paper .tc-kicker { color: var(--ck-accent); }
+.tc-title { font-family: var(--ck-font-display); font-weight: 500; line-height: 1.04; letter-spacing: -.005em; font-variant-numeric: lining-nums; }
+.tc-title .ck-em, .tc-quote .ck-em { font-style: italic; font-weight: 500; color: var(--ck-accent-light); }
+.tc-paper .tc-title .ck-em { color: var(--ck-accent); }
+.tc-sub { font-family: var(--ck-font-body); font-weight: 500; font-size: 34px; line-height: 1.35; letter-spacing: .02em; }
+.tc-rule { height: 2px; background: var(--ck-accent-light); }
+.tc-paper .tc-rule { background: var(--ck-accent); }
+.tc-diamond { width: 18px; height: 18px; background: var(--ck-accent-light); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.tc-paper .tc-diamond { background: var(--ck-accent); }
+.tc-shadow { text-shadow: 0 2px 26px rgba(0, 0, 0, .55), 0 0 2px rgba(0, 0, 0, .35); }
+
+/* khung chỉ mảnh quanh khung hình */
+.tc-frame { position: absolute; left: 40px; top: 40px; width: 1000px; height: 1840px; pointer-events: none; }
+.tc-frame rect { fill: none; stroke: var(--ck-accent-light); stroke-width: 2; }
+
+/* ảnh có viền giấy */
+.tc-plate { box-shadow: 0 30px 70px rgba(30, 22, 10, .28); }
+.tc-night .tc-plate { box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+
+/* phụ đề: mảnh, thanh – không viền đậm */
+.ck-cap[data-tone="light"] { text-shadow: 0 2px 18px rgba(0, 0, 0, .78), 0 0 4px rgba(0, 0, 0, .5); }
+.ck-cap .ck-key { font-family: "TC Serif", serif; font-style: italic; font-weight: 600; font-size: 1.22em; letter-spacing: 0; }

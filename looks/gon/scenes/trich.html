@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  trich (Gọn) – CÂU TRÍCH: ảnh / clip phủ kín khung (người nói, sản phẩm, nơi làm việc). Thanh màu nhấn dựng đứng mọc ra ở mép
+  trái, một khối mực lớn mở ngang từ thanh; trong khối là câu trích 2–4 dòng chữ thanh (độ đậm 500), chữ nhấn đậm 800, bên dưới
+  là tên và vai trò. Ảnh còn thấy ở trên, bên phải và dưới khối. Lời một khách hàng / người sáng lập / nhân viên – tên và vai trò
+  chỉ lấy từ lời đọc / đề bài (DAT-01).
+  Ảnh: 1. Biến: quote ("dòng 1|dòng 2|dòng *nhấn*"), name, role
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"quote","type":"string","label":"Câu trích (| xuống dòng, *nhấn*)","default":""},
+  {"id":"name","type":"string","label":"Tên người nói","default":""},
+  {"id":"role","type":"string","label":"Vai trò","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tr-panel { position: absolute; left: 0; top: 520px; width: 990px; padding: 70px 64px 66px 122px; }
+      .tr-quote { font-size: 96px; color: var(--ck-paper); }
+      .tr-name { margin-top: 44px; font-family: var(--ck-font-display); font-weight: 800; font-size: 46px; line-height: 1.2; letter-spacing: -.02em; color: var(--ck-paper); white-space: nowrap; }
+      .tr-role { margin-top: 2px; font-family: var(--ck-font-body); font-weight: 500; font-size: 34px; line-height: 1.3; color: var(--ck-muted-dark); white-space: nowrap; }
+      .tr-bar { left: 0; top: 520px; width: 44px; height: 500px; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="gn-ink tr-panel">
+        <div class="gn-q tr-quote"></div>
+        <div class="tr-name" data-t="name"></div>
+        <div class="tr-role" data-t="role"></div>
+      </div>
+      <div class="gn-bar tr-bar"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const panel = s.$(".tr-panel"), quote = s.$(".tr-quote"), bar = s.$(".tr-bar");
+        let lines = CK.text(quote, s.v.quote, "line");
+        lines = GN.wrap(quote, lines, 800, 56, 600);
+        if (!s.v.name && s.v.role) s.$(".tr-role").style.marginTop = "44px";
+        GN.ready(s, function () {
+          GN.fit(quote, 800, 56, 600);
+          const h = panel.offsetHeight || 640, top = Math.round(Math.max(250, Math.min(1320 - h, 790 - h / 2)));
+          panel.style.top = top + "px"; bar.style.top = top + "px"; bar.style.height = h + "px";
+        });
+        s.tl.fromTo(bar, { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.55, ease: "power3.inOut" }, s.at(-0.3));
+        GN.open(s.tl, panel, s.at(0.05), { dir: "right", dur: 0.6 });
+        GN.lines(s.tl, lines, s.at(0.45), { dur: 0.55, stagger: 0.11 });
+        if (s.v.name) CK.fade(s.tl, s.$(".tr-name"), s.at(1.25), { dur: 0.4 });
+        if (s.v.role) CK.fade(s.tl, s.$(".tr-role"), s.at(1.35), { dur: 0.4 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  ba-anh (Tiệm nhỏ) – BA ẢNH CẬN CẢNH: trang giấy trắng ngà; chữ đề + tiêu đề ở trên; một ảnh ngang lớn rồi hai ảnh dọc cạnh nhau
+  tràn xuống đáy khung – tất cả là khung chữ nhật trơn, cách nhau một khe giấy. Mỗi ảnh có một NHÃN GIẤY in hoa nhỏ gài ở góc,
+  hiện đúng lúc món đó được nói (at). Phụ đề nằm trên hai ảnh dưới.
+  Ảnh: 3 (900×560 ngang · 440×790 dọc · 440×790 dọc). Biến: kicker, title (*nhấn*), a, b, c (nhãn từng ảnh), at («0.3;0.9;1.5»)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Nhãn ảnh lớn","default":""},
+  {"id":"b","type":"string","label":"Nhãn ảnh dưới trái","default":""},
+  {"id":"c","type":"string","label":"Nhãn ảnh dưới phải","default":""},
+  {"id":"at","type":"string","label":"Giây từng nhãn hiện (a;b;c)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bn-k { position: absolute; left: 90px; top: 180px; }
+      .bn-t { position: absolute; left: 90px; width: 900px; top: 232px; font-size: 88px; }
+      .bn-a { left: 90px; top: 470px; width: 900px; height: 560px; }
+      .bn-b { left: 90px; top: 1100px; width: 440px; height: 820px; }
+      .bn-c { left: 550px; top: 1100px; width: 440px; height: 820px; }
+      .bn-tag { position: absolute; padding: 8px 22px 12px; background: var(--ck-paper-2); color: var(--ck-esp); font-family: var(--ck-font-display); font-weight: 600;
+        font-size: 44px; line-height: 1.2; letter-spacing: .1em; font-variant-caps: all-small-caps; white-space: nowrap; box-shadow: 0 8px 18px rgba(30, 18, 10, .25); }
+      .bn-ta { left: 120px; top: 952px; }
+      .bn-tb { left: 120px; top: 1122px; }
+      .bn-tc { left: 580px; top: 1122px; }
+    </style>
+    <div class="ck-stage tn-paper">
+      <div class="tn-k bn-k" data-t="kicker"></div>
+      <div class="tn-t bn-t"></div>
+      <div class="tn-pic bn-a"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="tn-pic bn-b"><div class="ck-photo" data-slot="1"></div></div>
+      <div class="tn-pic bn-c"><div class="ck-photo" data-slot="2"></div></div>
+      <div class="bn-tag bn-ta" data-t="a"></div>
+      <div class="bn-tag bn-tb" data-t="b"></div>
+      <div class="bn-tag bn-tc" data-t="c"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const TN = window.TN, t = s.$(".bn-t");
+        let lines = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (lines.length) lines = TN.wrap(t, lines, 900, 58, 200); else t.style.display = "none";
+        ["a", "b", "c"].forEach(function (k) { const e = s.$(".bn-t" + k); let fs = 44; while (fs > 32 && e.offsetWidth > 420) { fs -= 2; e.style.fontSize = fs + "px"; } });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".bn-k"), s.at(-0.1), { dur: 0.6 });
+        CK.rise(s.tl, lines, s.at(0.0), { dur: 1.0, stagger: 0.14 });
+        CK.wipe(s.tl, s.$(".bn-a"), s.at(-0.35), { dir: "down", dur: 0.95, ease: "power3.inOut" });
+        s.tl.fromTo([s.$(".bn-b"), s.$(".bn-c")], { y: 26 }, { y: 0, duration: 1.1, ease: "power3.out", stagger: 0.08 }, s.at(-0.4));
+        const ts = TN.times(s.v.at, 3, 0.45, 0.45);
+        ["a", "b", "c"].forEach(function (k, i) { if (s.v[k]) CK.wipe(s.tl, s.$(".bn-t" + k), s.at(ts[i]), { dir: "right", dur: 0.55, ease: "power2.out" }); });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

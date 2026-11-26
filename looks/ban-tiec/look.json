@@ -1,0 +1,462 @@
+{
+ "id": "ban-tiec",
+ "name_vi": "Bàn tiệc",
+ "tagline_vi": "Cái bàn lúc tối: mặt đá slate, đĩa chụp từ trên xuống thành những vòng sáng, tờ thực đơn giấy dày đặt xuống bàn và từng món in ra «Món 1 – Khai vị», khăn trải bàn vải lanh, đĩa sứ viền vàng, quầng nến ấm, thẻ đặt bàn ở khung kết.",
+ "industries": [
+  "food-and-beverage/cuisine",
+  "food-and-beverage/other-food-and-beverage",
+  "life-services/wedding-celebrations",
+  "travel/hotels-and-accommodation",
+  "life-services/consumer-services"
+ ],
+ "keywords": [
+  "nhà hàng",
+  "nhà hàng sang trọng",
+  "nhà hàng cao cấp",
+  "nhà hàng gia đình",
+  "nhà hàng hải sản",
+  "nhà hàng chay",
+  "nhà hàng âu",
+  "nhà hàng á",
+  "nhà hàng nhật",
+  "nhà hàng khách sạn",
+  "restaurant",
+  "fine dining",
+  "set menu",
+  "set ăn",
+  "set trưa",
+  "set tối",
+  "thực đơn set",
+  "thực đơn tiệc",
+  "thực đơn nhà hàng",
+  "món khai vị",
+  "khai vị",
+  "món chính",
+  "tráng miệng",
+  "buffet",
+  "tiệc buffet",
+  "buffet hải sản",
+  "buffet tối",
+  "buffet trưa",
+  "đặt bàn",
+  "đặt bàn trước",
+  "giữ bàn",
+  "đặt tiệc",
+  "bàn tiệc",
+  "tiệc công ty",
+  "tiệc tất niên",
+  "tiệc tri ân",
+  "tiệc gia đình",
+  "tiệc sinh nhật nhà hàng",
+  "sảnh tiệc",
+  "phòng tiệc",
+  "trung tâm hội nghị tiệc",
+  "tiệc hội nghị",
+  "đãi tiệc",
+  "nấu cỗ",
+  "đặt cỗ",
+  "catering",
+  "banquet",
+  "banquet hall",
+  "dinner",
+  "bữa tối",
+  "ăn tối",
+  "bữa tối lãng mạn",
+  "hẹn hò ăn tối",
+  "phòng riêng",
+  "bếp trưởng",
+  "chef",
+  "món mới của bếp",
+  "tasting menu",
+  "omakase",
+  "steakhouse",
+  "nhà hàng bít tết",
+  "lẩu nhà hàng",
+  "table booking",
+  "reservation",
+  "book a table"
+ ],
+ "energy": 1,
+ "feel_vi": [
+  "ấm",
+  "sang",
+  "chậm rãi",
+  "ngon mắt",
+  "trang trọng",
+  "tối ấm cúng"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi dồn dập",
+  "quán vỉa hè",
+  "ăn vặt",
+  "công nghệ",
+  "trẻ em",
+  "giảm giá sốc"
+ ],
+ "fonts": {
+  "display": "Alegreya 600/700 + nghiêng (OFL, Huerta Tipográfica) – tiêu đề, tên món, chữ in nghiêng",
+  "label": "Trirong SemiBold (OFL, Cadson Demak) – chữ đề in hoa, «MÓN 1 – KHAI VỊ», số, giá, giờ",
+  "body": "Alegreya 500 (OFL)"
+ },
+ "palette": {
+  "slate": "#22262b",
+  "slate-deep": "#16191c",
+  "paper": "#f4ecdc",
+  "linen": "#ebe3d2",
+  "ink": "#f6efe2",
+  "ink-dark": "#1f1d1a",
+  "ink-soft": "#4b4338",
+  "accent": "#e0a100",
+  "accent-deep": "#855c00",
+  "accent-light": "#f2c24c",
+  "cream-soft": "#d8cfbf"
+ },
+ "palette_note_vi": "Một màu nhấn: nghệ `accent` #e0a100 – chữ nhấn, số, viền thẻ, dải kêu gọi, vành vàng của đĩa sứ, mép bàn (6,8:1 trên slate). Chữ nghệ trên giấy thực đơn / vải lanh dùng `accent-deep` #855c00 (≥ 4,6:1); chữ nhấn trên dải tối đặt trên ảnh dùng `accent-light`. film.palette / brandAccent thay `accent` thì thay cả `accent-deep`, `accent-light` cho đủ tương phản. Không đổi sang đỏ / cam.",
+ "motion_vi": "Năng lượng 1 – mọi thứ được ĐẶT XUỐNG bàn: đĩa xoay nhẹ rồi nằm yên, tờ thực đơn trượt lên từ mép dưới rồi xoay về gần thẳng, thẻ tên món đặt cạnh đĩa. Chữ IN ra: từng dòng lộ từ trái sang phải như mực vừa in rồi đậm lên. Quầng nến thở rất chậm suốt cảnh; ảnh luôn có chuyển động máy chậm. Vào chậm, dừng êm (power3.out); không nảy, không rung, không chớp, không mờ rồi trồi lên.",
+ "pace": {
+  "shot_len_s": [
+   3.0,
+   5.5
+  ],
+  "note_vi": "Chậm và ngon mắt: mở (mo-dia ảnh dẫn / the-ban chữ dẫn) → thuc-don (chữ ký, 1 lần mỗi phim, đặt at theo lời đọc từng món) → ảnh (phu-khung, toan-canh, ba-dia, quay-buffet) xen so / doi → loi-moi → dat-ban. Không dùng một kiểu cảnh hai lần liền. Mặt đá slate tối đa một nửa số cảnh – xen vải lanh (the-ban, quay-buffet, loi-moi tone linen) và ảnh phủ kín (phu-khung, doi)."
+ },
+ "transitions": {
+  "default": "cut",
+  "kinds": {
+   "cut": {
+    "pre": 0
+   },
+   "dissolve": {
+    "pre": 0.6
+   },
+   "bt-nen": {
+    "pre": 0.7,
+    "name_vi": "Ánh nến thắp cảnh mới từ giữa"
+   },
+   "bt-khan": {
+    "pre": 0.8,
+    "name_vi": "Khăn vải lanh kéo chéo qua khung"
+   }
+  },
+  "note_vi": "Mặc định cắt thẳng – mỗi cảnh tự mở bằng đồ vật đặt xuống bàn. «bt-nen» (khung tối dần rồi sáng lên từ một quầng nến) trước thuc-don, loi-moi, dat-ban; «bt-khan» (tấm khăn lanh kéo chéo qua) khi đổi không gian (từ bàn sang sảnh, từ trưa sang tối). Hoà tan chỉ giữa hai clip cùng một phòng. Mỗi phim 2–3 lần chuyển cảnh có hình."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "none",
+  "note_vi": "Alegreya 600, 56 px. Trên ảnh / slate: chữ kem trên dải chữ nhật slate sát chữ, gạch chân nghệ mảnh; từ khoá nghệ sáng. Trên vải lanh / giấy: chữ mực trên dải lanh sát chữ, từ khoá nghệ đậm. Đổi cụm tức thì; 3–6 từ khoá cả phim (tên món, giờ, số khách)."
+ },
+ "music_vi": [
+  "warm-jazz-dinner",
+  "piano / guitar jazz nhẹ, contrabass, chổi trống, 70–90 bpm – ấm, sang, không ồn",
+  "sfx rất nhẹ: tiếng đĩa sứ đặt xuống bàn ở thuc-don / ba-dia, tiếng ly chạm ở dat-ban"
+ ],
+ "scenes": [
+  {
+   "id": "mo-dia",
+   "name_vi": "Mở bằng đĩa lớn (vòng sáng trên bàn đá)",
+   "roles": [
+    "hook",
+    "label",
+    "proof"
+   ],
+   "media": 1,
+   "slots": [
+    "vòng tròn Ø 1220 (ảnh món chụp từ trên xuống – tâm khung vào giữa đĩa; ảnh ngang hay dọc đều được)"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Câu mở trên món đẹp nhất: tên món / lời mời in ra ở trên, một đĩa thật rất lớn vừa đặt xuống mặt đá. Giá (price) chỉ khi đề bài có. Cũng dùng giữa phim cho một món chủ lực.",
+   "vars": {
+    "kicker": "Món mới của bếp",
+    "title": "Gỏi tôm|*sốt chanh dây*",
+    "price": "185.000đ"
+   },
+   "sample": [
+    0
+   ]
+  },
+  {
+   "id": "the-ban",
+   "name_vi": "Mở bằng chữ (bàn đã dọn, đĩa sứ viền vàng)",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu mở kiểu lời mời («Tối nay, bàn của bạn đã sẵn sàng»), hoặc mở một phần mới: chữ in rất lớn trên khăn trải bàn, một đĩa sứ trống viền vàng; note là dòng in nghiêng giữa lòng đĩa (số khách, dịp – chỉ khi lời đọc / đề bài có).",
+   "vars": {
+    "kicker": "Nhà hàng gia đình",
+    "title": "Tối nay,|bàn đã *dọn sẵn*",
+    "note": "cho bốn người, lúc bảy giờ"
+   }
+  },
+  {
+   "id": "thuc-don",
+   "name_vi": "Tờ thực đơn đặt xuống, từng món in ra (chữ ký)",
+   "roles": [
+    "list",
+    "term"
+   ],
+   "media": 1,
+   "slots": [
+    "vòng tròn Ø 860 đè góc dưới tờ thực đơn, thấy khoảng 2/3 đĩa (món chủ lực của set, chụp từ trên xuống)"
+   ],
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "KHOẢNH KHẮC CHỮ KÝ – một lần mỗi phim: set menu / thực đơn tiệc / các món của buffet. Tờ thực đơn trượt lên bàn, tên set in ra, rồi mỗi món in ra đúng lúc được đọc (at): «Món 1 – Khai vị» + tên món. items «phần: tên món», 2–6 món; tên món chỉ lấy từ lời đọc / đề bài. Cảnh dài 4–7 s.",
+   "vars": {
+    "kicker": "Thực đơn",
+    "title": "Set tối|*bốn món*",
+    "items": "Khai vị: Gỏi ngó sen tôm thịt;Súp: Súp cua bể;Món chính: Cá chẽm hấp xì dầu;Tráng miệng: Chè hạt sen long nhãn",
+    "label": "Món",
+    "at": "0.5;0.95;1.4;1.85"
+   },
+   "sample": [
+    2
+   ]
+  },
+  {
+   "id": "phu-khung",
+   "name_vi": "Ảnh / clip phủ kín khung",
+   "roles": [
+    "label",
+    "proof",
+    "locate"
+   ],
+   "media": 1,
+   "slots": [
+    "cả khung 1080×1920 – ảnh / clip dọc (món, bàn tiệc, sảnh, bếp ra món); chủ thể ở nửa giữa"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Cảnh quay đẹp nhất phủ kín khung: sảnh tiệc đã dọn, bếp đang ra món, một đĩa cận cảnh. Tiêu đề in trên dải slate sát chữ ở phía trên; ánh sáng là của chính bức ảnh.",
+   "vars": {
+    "kicker": "Sảnh tiệc tầng hai",
+    "title": "Ba mươi bàn|*tròn, ấm, gọn*"
+   },
+   "sample": [
+    6
+   ]
+  },
+  {
+   "id": "toan-canh",
+   "name_vi": "Ảnh ngang thấy trọn + đĩa trên bàn",
+   "roles": [
+    "locate",
+    "label",
+    "proof"
+   ],
+   "media": 2,
+   "slots": [
+    "1080×810 (ngang 3:2 / 4:3 – thấy trọn)",
+    "vòng tròn Ø 1000 ló lên từ mép dưới (món chụp từ trên xuống)"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Ảnh / clip NGANG cần thấy trọn: cả phòng ăn, cả dãy bàn, cả quầy buffet, mặt tiền buổi tối; bên dưới một đĩa thật ló lên trên mặt đá – không gian và món trong một khung.",
+   "vars": {
+    "kicker": "Phòng ăn buổi tối",
+    "title": "Đèn vàng,|*bàn gỗ, ghế êm*"
+   },
+   "sample": [
+    5,
+    2
+   ]
+  },
+  {
+   "id": "ba-dia",
+   "name_vi": "Ba đĩa trên bàn đá + thẻ tên món",
+   "roles": [
+    "list",
+    "label",
+    "compare"
+   ],
+   "media": 3,
+   "slots": [
+    "vòng tròn Ø 640",
+    "vòng tròn Ø 560",
+    "vòng tròn Ø 740 (tràn mép dưới) – đều là ảnh món chụp từ trên xuống"
+   ],
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Ba món trong một câu («khai vị, món chính, tráng miệng», «ba món được gọi nhiều nhất»): từng đĩa đặt xuống đúng lúc được nói (at), thẻ giấy in tên món thay phụ đề.",
+   "vars": {
+    "kicker": "Được gọi nhiều nhất",
+    "title": "Ba món|*khách nhớ tên*",
+    "a": "Gỏi tôm",
+    "b": "Hải sản đá",
+    "c": "Bò sốt vang",
+    "at": "0.1;0.6;1.1"
+   },
+   "sample": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "quay-buffet",
+   "name_vi": "Quầy buffet – hai hàng đĩa trôi ngang",
+   "roles": [
+    "list",
+    "proof",
+    "label"
+   ],
+   "media": 3,
+   "slots": [
+    "đĩa Ø 600 ×3 (ẢNH món chụp từ trên xuống – không dùng clip: ảnh được nhân thành dải đĩa)"
+   ],
+   "cap": 1250,
+   "capTone": "dark",
+   "use_vi": "Buffet, mâm tiệc, nhiều món: hai hàng đĩa trôi chậm ngược chiều như đi dọc quầy; hàng trên mang tên ba món (items). Phụ đề nằm trên khăn lanh giữa hai hàng.",
+   "vars": {
+    "kicker": "Buffet tối cuối tuần",
+    "title": "Đi một vòng|*quầy buffet*",
+    "items": "Hải sản;Gỏi tôm;Bánh trái cây",
+    "speed": 70
+   },
+   "sample": [
+    1,
+    0,
+    9
+   ]
+  },
+  {
+   "id": "so",
+   "name_vi": "Số liệu lớn dưới quầng nến + ảnh",
+   "roles": [
+    "stat"
+   ],
+   "media": 1,
+   "slots": [
+    "1080 × ~900 ở nửa dưới, mép trên tan vào mặt đá (sảnh, quầy buffet, bàn đã dọn)"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Một con số thật trong đề bài: sức chứa sảnh, số món buffet, số bàn, số năm mở cửa, điểm đánh giá. Số màu nghệ đếm lên, đơn vị in nghiêng, một dòng giải thích.",
+   "vars": {
+    "kicker": "Sảnh tiệc",
+    "value": "1.250",
+    "unit": "khách mỗi tối",
+    "note": "ba sảnh, *ba mươi bàn tròn*"
+   },
+   "sample": [
+    8
+   ]
+  },
+  {
+   "id": "doi",
+   "name_vi": "Hai lựa chọn trên – dưới",
+   "roles": [
+    "compare"
+   ],
+   "media": 2,
+   "slots": [
+    "1080×900 (trên)",
+    "1080×908 (dưới)"
+   ],
+   "cap": 1250,
+   "capTone": "light",
+   "use_vi": "Hai lựa chọn: set trưa / set tối, buffet / gọi món, bàn đôi / bàn tiệc. Ảnh dưới «được thắp đèn» đúng lúc lời nói tới ý thứ hai (gap).",
+   "vars": {
+    "a": "Set trưa nhẹ nhàng",
+    "b": "Set tối thịnh soạn",
+    "mid": "hay",
+    "gap": 1.4
+   },
+   "sample": [
+    7,
+    4
+   ]
+  },
+  {
+   "id": "loi-moi",
+   "name_vi": "Chữ chiếm khung (câu chốt)",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu chốt / lời của bếp / bước ngoặt, 2–4 dòng ngắn in rất lớn (≥ 140 px) căn giữa; một đĩa thật ló lên ở mép dưới. sign là ký tên (chỉ khi đề bài có). tone = linen cho lần dùng thứ hai trong phim.",
+   "vars": {
+    "kicker": "Lời của bếp",
+    "text": "Món ngon|cần *thời gian*",
+    "sign": "bếp trưởng nhà hàng",
+    "tone": "slate"
+   },
+   "slots": [
+    "vòng tròn Ø 1300 ló lên từ mép dưới (món chụp từ trên xuống)"
+   ],
+   "sample": [
+    3
+   ]
+  },
+  {
+   "id": "dat-ban",
+   "name_vi": "Khung kết – thẻ đặt bàn",
+   "roles": [
+    "cta"
+   ],
+   "media": 1,
+   "slots": [
+    "vòng tròn Ø 900 ló lên dưới thẻ (món đẹp nhất)"
+   ],
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Lời mời đặt bàn / đặt tiệc cuối phim: thẻ đặt bàn với lời mời, dòng in nghiêng, các khung giờ (chỉ giờ có trong đề bài; pick = ô được chọn), lời kêu gọi trên dải nghệ; logo và liên hệ tự lấy từ thương hiệu.",
+   "vars": {
+    "kicker": "Đặt bàn",
+    "title": "Giữ một bàn|*cho tối nay*",
+    "sub": "phòng riêng cho tiệc từ mười khách",
+    "slots": "18:00;19:00;20:30",
+    "pick": 2,
+    "cta": "Nhắn tin giữ bàn"
+   },
+   "sample": [
+    1
+   ]
+  }
+ ],
+ "signatures": [
+  {
+   "id": "thuc-don-len-ban",
+   "name_vi": "Thực đơn đặt lên bàn",
+   "desc_vi": "Tấm thực đơn trượt lên mặt bàn, từng món hiện ra đúng lúc được nhắc.",
+   "scenes": [
+    "thuc-don"
+   ]
+  },
+  {
+   "id": "anh-nen",
+   "name_vi": "Ánh nến thở",
+   "desc_vi": "Quầng sáng nến phập phồng nhẹ, cảnh như vừa được thắp nến.",
+   "scenes": [
+    "mo-dia",
+    "thuc-don",
+    "ba-dia",
+    "so",
+    "loi-moi",
+    "dat-ban"
+   ]
+  },
+  {
+   "id": "quay-buffet",
+   "name_vi": "Quầy buffet trượt qua",
+   "desc_vi": "Những đĩa món ăn trên quầy buffet lần lượt trượt qua khung.",
+   "scenes": [
+    "quay-buffet"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "hype",
+  "name_vi": "Sôi động",
+  "write": "Câu rất ngắn, nhiều năng lượng, kêu gọi rõ; dành cho khuyến mãi, sự kiện, thể thao.",
+  "genre": "quang-cao-dich-vu"
+ }
+}

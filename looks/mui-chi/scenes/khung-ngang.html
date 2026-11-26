@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  khung-ngang (Mũi chỉ) – ẢNH NGANG THẤY TRỌN: ảnh ngang nguyên vẹn (không cắt) nằm trên tấm cotton kem mép răng cưa ở nửa trên,
+  mũi chỉ denim khâu quanh ảnh (kim nằm lại cuối đường). Nền là chính ảnh ấy phủ kín khung, «in lên vải denim» (lớp denim phủ
+  tối) – nên cả khung có hình, kể cả phần dưới. Dưới tấm ảnh: ruy băng dòng nhỏ + tiêu đề Faustina màu kem.
+  Ảnh: 1 – dùng hai lần (ô 0: 960×640 thấy trọn; nền: cùng ảnh phủ khung). Biến: kicker, title (| xuống dòng, *nhấn*)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ (ruy băng)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kn-tint { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(28, 46, 80, .86) 0%, rgba(22, 36, 64, .84) 46%, rgba(22, 36, 64, .8) 62%, rgba(22, 36, 64, .5) 74%, rgba(14, 24, 44, .35) 100%); }
+      .kn-tex { position: absolute; inset: 0; pointer-events: none; opacity: .4; mix-blend-mode: multiply; }
+      .kn-matw { left: 24px; top: 150px; width: 1032px; height: 752px; transform-origin: 50% 50%; }
+      .kn-mat { position: absolute; inset: 0; }
+      .kn-ph { left: 60px; top: 56px; width: 912px; height: 608px; }
+      .kn-fx { position: absolute; inset: 0; pointer-events: none; }
+      .kn-txt { position: absolute; left: 96px; top: 936px; width: 888px; }
+      .kn-ribw { left: 66px; top: 116px; z-index: 3; }
+      .kn-t { font-size: 124px; width: 888px; }
+    </style>
+    <div class="ck-stage mc-denim mc-on-dark">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="kn-tint"></div>
+      <div class="kn-tex mc-denim-flat"></div>
+      <div class="mc-sh kn-matw">
+        <div class="kn-mat mc-cotton-flat">
+          <div class="ck-photo kn-ph" data-slot="0"></div>
+          <div class="kn-fx"></div>
+        </div>
+      </div>
+      <div class="mc-rib-w kn-ribw"><span class="mc-rib kn-rib" data-t="kicker"></span></div>
+      <div class="kn-txt">
+        <div class="mc-t kn-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        MC.pinked(s.$(".kn-mat"), 1032, 752, "trbl", 9, 24);
+        const t = s.$(".kn-t");
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        if (!s.v.kicker) s.$(".kn-ribw").style.display = "none";
+        const mh = 300;
+        MC.ready(s, function () { if (s.v.title) MC.fit(t, 888, 72, mh, 124); if (s.v.kicker) MC.shrink(s.$(".kn-rib"), 860, 28); });
+        if (s.v.title) tU = MC.wrap(t, tU, 888, 72, mh, 124);
+        MC.sew(s, s.$(".kn-fx"), MC.rect(30, 28, 972, 696, 8), s.at(0.05), { w: 1032, h: 752, dur: 2.4, dash: [24, 14], width: 6, ease: "power1.inOut" });
+        s.tl.fromTo(s.$(".kn-matw"), { y: 30, rotation: -2.4 }, { y: 0, rotation: -1, duration: 1.0, ease: "power3.out" }, s.at(-0.3));
+        let tt = s.at(0.1);
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".kn-rib"), tt, { dir: "right", dur: 0.6 }); tt += 0.25; }
+        if (tU.length) CK.rise(s.tl, tU, tt, { dur: 0.9, stagger: 0.13 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

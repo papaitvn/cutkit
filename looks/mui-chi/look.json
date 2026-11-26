@@ -1,0 +1,498 @@
+{
+ "id": "mui-chi",
+ "name_vi": "Mũi chỉ",
+ "tagline_vi": "Bàn may của một xưởng nhỏ: vải lanh mộc, denim chéo go, cotton kem; ảnh là những mảnh vải được khâu lên bằng mũi chỉ denim tự chạy (kim dẫn đầu), khung thêu gỗ, ruy băng gân, khuy áo bốn lỗ, thẻ treo giá, kim gút ghim ảnh.",
+ "industries": [
+  "education/non-academic-training-hobbies",
+  "home-improvement/home-decor",
+  "life-services/gifts-and-flowers",
+  "news-and-entertainment/culture-and-art",
+  "apparel-and-accessories/other-apparel-and-accessories",
+  "business-services/individual-entrepreneurship"
+ ],
+ "keywords": [
+  "mũi chỉ",
+  "may vá",
+  "may tay",
+  "đồ may tay",
+  "khâu tay",
+  "thêu tay",
+  "thêu",
+  "tranh thêu",
+  "khung thêu",
+  "thêu chữ thập",
+  "đồ thêu",
+  "đan len",
+  "móc len",
+  "đồ len handmade",
+  "khăn len",
+  "may đo",
+  "xưởng may nhỏ",
+  "tiệm may",
+  "vải lanh",
+  "vải linen",
+  "túi vải",
+  "túi tote",
+  "gốm thủ công",
+  "gốm vẽ tay",
+  "nặn gốm",
+  "làm gốm",
+  "lớp làm gốm",
+  "bàn xoay gốm",
+  "xưởng gốm",
+  "workshop gốm",
+  "lớp học làm",
+  "lớp thủ công",
+  "workshop thủ công",
+  "lớp học thêu",
+  "lớp học may",
+  "lớp đan len",
+  "lớp cắm hoa",
+  "cắm hoa",
+  "hoa khô",
+  "hoa vải",
+  "quà handmade",
+  "quà tự làm",
+  "đồ handmade",
+  "hàng handmade",
+  "đồ thủ công mỹ nghệ",
+  "đồ làm thủ công",
+  "nghề thủ công",
+  "embroidery",
+  "sewing",
+  "knitting",
+  "crochet",
+  "pottery",
+  "ceramics class",
+  "pottery class",
+  "craft class",
+  "craft workshop",
+  "handmade gifts",
+  "handcrafted",
+  "quilting",
+  "patchwork",
+  "linen",
+  "tailor",
+  "tiệm gốm",
+  "đồ thủ công",
+  "handmade",
+  "làm tay"
+ ],
+ "energy": 2,
+ "feel_vi": [
+  "mộc mạc",
+  "tỉ mỉ",
+  "ấm tay",
+  "chậm rãi",
+  "chân thật"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi dồn dập",
+  "công nghệ",
+  "tài chính",
+  "thể thao mạnh",
+  "đêm nhạc"
+ ],
+ "fonts": {
+  "display": "Faustina 500–700, nghiêng cho chữ nhấn (OFL) – tiêu đề, con số, câu trích; chữ «thêu» sa-tanh",
+  "body": "Andika 400/700 (OFL) – chữ đọc, nhãn ruy băng in hoa, phụ đề",
+  "hand": "Oooh Baby (OFL) – CHỈ ghi chú viết tay ngắn (tên người nói, dòng ghi trên thẻ / trên vải)"
+ },
+ "palette": {
+  "linen": "#d4c9b3",
+  "cotton": "#f1eadb",
+  "accent": "#34558b",
+  "denim-d": "#233b63",
+  "accent-light": "#c9d6ec",
+  "cream": "#f6efe0",
+  "ink": "#2b2620",
+  "ink-2": "#4f463b",
+  "wood": "#c99b62"
+ },
+ "palette_note_vi": "Denim #34558b là màu nhấn DUY NHẤT: sợi chỉ khâu, ruy băng gân, nền vải denim, chữ nhấn nghiêng. Chữ nhỏ nhấn trên lanh dùng denim sẫm #233b63 (6,8:1 trên lanh, 9,3:1 trên cotton); chữ nhấn lớn denim #34558b trên cotton 6,2:1; trên denim / ảnh tối dùng chỉ xanh nhạt #c9d6ec hoặc kem #f6efe0. Gỗ khung thêu, đồng khoen, bạc kim là chất liệu, không phải màu nhấn. Không đỏ, không cam, không kraft.",
+ "motion_vi": "Chậm, chắc, bằng tay: MŨI CHỈ tự khâu theo đường (kim bạc dẫn đầu, đi trọn rồi nằm lại hoặc rời đi), mảnh vải / ảnh được đặt xuống bàn hơi nghiêng có bóng đổ, thẻ treo đung đưa nhẹ rồi đứng yên, chữ trồi lên sau mặt nạ, chữ thêu lộ từ trái sang phải như mũi kim đi qua, khuy áo xoay nhẹ vào chỗ. Không rung, không nảy, không chớp.",
+ "pace": {
+  "shot_len_s": [
+   2.8,
+   5.0
+  ],
+  "note_vi": "Mở bằng khau-vien (ảnh đẹp) hoặc khung-theu (câu mở bằng chữ); khau-vien tối đa một lần mỗi phim. Đan nền: lanh – denim – ảnh – cotton; không dùng một kiểu cảnh hai lần liền."
+ },
+ "transitions": {
+  "default": "dissolve",
+  "kinds": {
+   "dissolve": {
+    "pre": 0.6,
+    "name_vi": "Hoà tan"
+   },
+   "mc-rang": {
+    "pre": 0.7,
+    "name_vi": "Cắt kéo răng cưa (mép zíc-zắc quét ngang)"
+   },
+   "mc-trai": {
+    "pre": 0.8,
+    "name_vi": "Trải vải (cuộn denim lăn từ trên xuống)"
+   },
+   "wipe-right": {
+    "pre": 0.7,
+    "name_vi": "Kéo sang phải"
+   },
+   "cut": {
+    "pre": 0
+   }
+  },
+  "note_vi": "Mặc định hoà tan. «mc-rang» khi sang một ý mới (danh sách, so sánh); «mc-trai» vào khung kết hoặc cảnh chữ thêu."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "fade",
+  "note_vi": "Andika đậm 52 px, hiện dịu. Trên ảnh / denim: chữ kem có bóng mềm, từ khoá xanh chỉ nhạt; trên lanh / cotton: chữ nâu đen, từ khoá denim sẫm. 3–5 từ khoá cả phim."
+ },
+ "music_vi": [
+  "acoustic mộc, guitar gảy ngón, 70–95 bpm",
+  "piano nhẹ + tiếng lách cách của kéo / máy may rất khẽ",
+  "không EDM, không trống mạnh"
+ ],
+ "fx": {},
+ "scenes": [
+  {
+   "id": "khau-vien",
+   "name_vi": "Khâu viền ảnh",
+   "roles": [
+    "hook",
+    "chapter",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "CẢNH CHỮ KÝ – câu mở dẫn bằng ảnh: ảnh thật lớn trên tấm cotton kem mép răng cưa gần kín khung, mũi chỉ denim tự khâu quanh ảnh (kim dẫn đầu, đi trọn bốn cạnh). Tiêu đề kem lớn trên phần tối của ảnh, một đường chỉ chạy dưới tiêu đề. Một lần mỗi phim.",
+   "vars": {
+    "kicker": "Xưởng thêu nhỏ",
+    "title": "Mỗi bó hoa|*buộc bằng tay*",
+    "sub": "Gói giấy, thắt dây, ghi thiệp – từng bó một"
+   },
+   "sample": [
+    6
+   ],
+   "slots": [
+    "920×1752 (dọc, gần kín khung) – chủ thể ở nửa trên; nửa dưới có bóng tối cho chữ"
+   ]
+  },
+  {
+   "id": "khung-theu",
+   "name_vi": "Khung thêu",
+   "roles": [
+    "hook",
+    "chapter",
+    "payoff"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Câu mở DẪN BẰNG CHỮ: khung thêu gỗ lớn căng cotton kem, tiêu đề được THÊU bằng chỉ denim (chữ sa-tanh) hiện từng dòng, vòng mũi chỉ chạy quanh mép khung; ảnh lớn tràn nửa dưới. Câu ngắn 2–6 chữ mỗi dòng.",
+   "vars": {
+    "kicker": "từ tay mình",
+    "title": "Thêu chậm|*mới đẹp*"
+   },
+   "sample": [
+    4
+   ],
+   "slots": [
+    "1100×930 (ngang / vuông, nửa dưới khung, khung thêu đè mép trên ~120 px) – chủ thể giữa dưới"
+   ]
+  },
+  {
+   "id": "toan-anh",
+   "name_vi": "Ảnh tràn khung, nhãn dệt",
+   "roles": [
+    "label",
+    "proof",
+    "locate",
+    "person"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Ảnh / clip đẹp nhất phủ kín khung; nhãn dệt cotton (như nhãn may trong áo) được khâu lên góc trên mang tiêu đề lớn. Hợp với cảnh tay đang làm, xưởng, quầy hàng.",
+   "vars": {
+    "kicker": "Bàn xoay buổi sáng",
+    "title": "Đất mềm|*theo tay người*"
+   },
+   "sample": [
+    0
+   ],
+   "slots": [
+    "1080×1920 (phủ khung) – tay / chủ thể ở giữa, tránh góc trên trái (nhãn)"
+   ]
+  },
+  {
+   "id": "ghim-anh",
+   "name_vi": "Ảnh ghim trên vải denim",
+   "roles": [
+    "label",
+    "term",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Một chi tiết / một món đồ: nền denim, tiêu đề kem ở trên với đường chỉ tự khâu dưới tiêu đề, ảnh dọc lớn mép răng cưa ghim hai kim gút, tràn gần đáy.",
+   "vars": {
+    "kicker": "Góc chỉ màu",
+    "title": "Mỗi cuộn chỉ|*một sắc riêng*",
+    "sub": "Chọn màu ngay tại bàn"
+   },
+   "sample": [
+    3
+   ],
+   "slots": [
+    "912×(950–1300) (dọc, dưới khối chữ tới y 1856) – chủ thể ở nửa trên"
+   ]
+  },
+  {
+   "id": "khung-ngang",
+   "name_vi": "Ảnh ngang khâu khung",
+   "roles": [
+    "locate",
+    "label",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Ảnh NGANG thấy TRỌN (không cắt): nằm trên tấm cotton mép răng cưa ở nửa trên, mũi chỉ khâu quanh; cả khung phía sau là chính ảnh ấy «in trên vải denim». Tiêu đề kem dưới tấm ảnh. Dùng cho toàn cảnh xưởng, bàn làm việc, gian hàng.",
+   "vars": {
+    "kicker": "Bàn làm việc",
+    "title": "Cả xưởng hoa|*trên một mặt bàn*"
+   },
+   "sample": [
+    5
+   ],
+   "slots": [
+    "912×608 (ngang 3:2 – thấy trọn); cùng ảnh phủ kín nền"
+   ]
+  },
+  {
+   "id": "mieng-ghep",
+   "name_vi": "Ba mảnh ghép",
+   "roles": [
+    "list",
+    "proof",
+    "label"
+   ],
+   "media": 3,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Ba thứ / ba góc như một tấm chăn vá: một mảnh ảnh lớn trên, hai mảnh dưới, đường may denim dọc chỗ ghép, ruy băng gân bản to khâu ngang mang tiêu đề; mỗi mảnh một nhãn ngắn.",
+   "vars": {
+    "title": "Ba món *đang làm*",
+    "a": "Tranh thêu",
+    "b": "Chỉ cotton",
+    "c": "Gốm mộc"
+   },
+   "sample": [
+    7,
+    8,
+    1
+   ],
+   "slots": [
+    "1036×~800 (ngang, nửa trên)",
+    "507×~900 (dọc, dưới trái)",
+    "507×~900 (dọc, dưới phải)"
+   ]
+  },
+  {
+   "id": "the-treo",
+   "name_vi": "Thẻ treo giá / số",
+   "roles": [
+    "stat",
+    "label"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Con số thật hoặc GIÁ (chỉ từ đề bài): thẻ treo cotton cỡ lớn treo bằng chỉ denim từ kim gút, khẽ đung đưa; số Faustina rất lớn đếm lên, đơn vị nghiêng, dòng giải thích, ghi chú viết tay; ảnh sản phẩm lớn tràn đáy.",
+   "vars": {
+    "kicker": "Khăn tay thêu tên",
+    "value": "180.000",
+    "unit": "đ",
+    "label": "một chiếc, thêu *theo tên bạn*",
+    "note": "xong trong ba ngày"
+   },
+   "sample": [
+    2
+   ],
+   "slots": [
+    "1120×840 (ngang, nửa dưới khung) – chủ thể ở giữa"
+   ]
+  },
+  {
+   "id": "khuy-ao",
+   "name_vi": "Danh sách khuy áo",
+   "roles": [
+    "list"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Danh sách 2–6 dòng (bước làm, thứ mang theo, điều được học): mảnh cotton lớn ghim trên denim, mỗi dòng mở bằng một khuy áo bốn lỗ khâu chỉ chéo, giữa các dòng là đường mũi chỉ. Dòng «chính ~ phụ» cho thêm một dòng nhỏ. Ảnh lớn dưới mảnh vải.",
+   "vars": {
+    "kicker": "Buổi học đầu",
+    "title": "Một buổi *thêu tay*",
+    "items": "Chọn vải và chỉ ~ có sẵn ở lớp|Học năm mũi cơ bản|Thêu xong một khung nhỏ ~ mang về nhà"
+   },
+   "sample": [
+    7
+   ],
+   "slots": [
+    "1120×820 (ngang, dưới khung, mảnh vải đè mép trên ~60 px)"
+   ]
+  },
+  {
+   "id": "truoc-sau",
+   "name_vi": "Hai mảnh may ghép (trước – sau)",
+   "roles": [
+    "compare",
+    "proof"
+   ],
+   "media": 2,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "So sánh / trước – sau: hai ảnh dọc cao trọn khung cạnh nhau, giữa là dải ruy băng denim, kim khâu dọc đường ghép và mảnh phải được may vào theo kim; nhãn dệt Faustina lớn trên mỗi mảnh.",
+   "vars": {
+    "a": "Đất thô",
+    "b": "Ra lò",
+    "sa": "nặn và phơi",
+    "sb": "phủ men, nung"
+   },
+   "sample": [
+    1,
+    9
+   ],
+   "slots": [
+    "532×1920 (dọc, nửa trái)",
+    "532×1920 (dọc, nửa phải)"
+   ]
+  },
+  {
+   "id": "chu-theu",
+   "name_vi": "Chữ thêu chiếm khung",
+   "roles": [
+    "turn",
+    "payoff",
+    "quote"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu bước ngoặt / câu chốt: cả khung là vải denim, câu chốt THÊU bằng chỉ kem cỡ rất lớn hiện từng dòng, đường mũi chỉ tự khâu dưới dòng cuối, gấu vải khâu quanh khung. Lời đọc nói đúng câu này (cap off).",
+   "vars": {
+    "lines": "Không món nào|giống nhau,|*vì làm tay*",
+    "note": "và đó là điều hay"
+   },
+   "slots": []
+  },
+  {
+   "id": "loi-khach",
+   "name_vi": "Lời khách trên khăn tay",
+   "roles": [
+    "quote",
+    "person",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Lời khách / lời người thợ: ảnh phủ khung, khăn tay cotton mép răng cưa có gấu khâu mũi chỉ mang câu nói Faustina nghiêng, tên viết tay, vai trò. Tên, vai trò, câu nói chỉ lấy từ đề bài.",
+   "vars": {
+    "quote": "Mua một lần,|giờ tháng nào|*cũng ghé xem đồ mới*",
+    "name": "Cô Ngân",
+    "role": "khách quen của xưởng"
+   },
+   "sample": [
+    8
+   ],
+   "slots": [
+    "1080×1920 (phủ khung) – phần dưới (y > 1150) lộ rõ"
+   ]
+  },
+  {
+   "id": "ket",
+   "name_vi": "Nhãn dệt khung kết",
+   "roles": [
+    "cta"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Khung kết: nhãn dệt cotton thật lớn khâu lên bàn lanh (mũi chỉ chạy quanh, kim nằm lại), logo, tiêu đề, dòng phụ, lời mời trên ruy băng denim bản to, liên hệ từ thương hiệu; ba khuy áo khâu chỉ ở chân nhãn.",
+   "vars": {
+    "kicker": "Xưởng thêu nhỏ",
+    "title": "Ghé lớp|*thêu thử một buổi*",
+    "sub": "Có sẵn vải, chỉ, khung – chỉ cần mang theo tay",
+    "cta": "Nhắn tin giữ chỗ"
+   },
+   "slots": []
+  }
+ ],
+ "signatures": [
+  {
+   "id": "kim-khau-vien",
+   "name_vi": "Kim khâu đường viền",
+   "desc_vi": "Cây kim chạy khâu từng mũi chỉ quanh ảnh, nhãn hay đường may.",
+   "scenes": [
+    "khau-vien",
+    "khung-theu",
+    "toan-anh",
+    "ghim-anh",
+    "khung-ngang",
+    "mieng-ghep",
+    "the-treo",
+    "khuy-ao",
+    "truoc-sau",
+    "chu-theu",
+    "loi-khach",
+    "ket"
+   ]
+  },
+  {
+   "id": "khuy-ao",
+   "name_vi": "Khuy áo làm gạch đầu dòng",
+   "desc_vi": "Những chiếc khuy áo được khâu vào, bật ra và xoay nhẹ làm dấu đầu dòng.",
+   "scenes": [
+    "khuy-ao",
+    "ket"
+   ]
+  },
+  {
+   "id": "vai-ghim-khung-theu",
+   "name_vi": "Mép vải răng cưa, ghim và khung thêu",
+   "desc_vi": "Mép vải cắt răng cưa, kim ghim và vòng khung thêu bao quanh nội dung.",
+   "scenes": [
+    "khau-vien",
+    "khung-theu",
+    "ghim-anh",
+    "khung-ngang",
+    "the-treo",
+    "khuy-ao",
+    "loi-khach"
+   ]
+  },
+  {
+   "id": "cuon-vai-jean",
+   "name_vi": "Cuộn vải jean",
+   "desc_vi": "Cảnh mới được trải xuống như một cuộn vải jean lăn từ trên xuống – dùng khi vào khung kết hoặc chữ thêu.",
+   "scenes": [
+    "ket",
+    "chu-theu"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "presenter",
+  "name_vi": "Giới thiệu",
+  "write": "Câu ngắn, thông tin rõ ràng, đi thẳng vào điểm mạnh và con số; giọng cao, nói nhanh như người giới thiệu sản phẩm/dự án – không kể chuyện.",
+  "genre": "gioi-thieu"
+ }
+}

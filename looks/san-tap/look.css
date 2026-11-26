@@ -1,0 +1,100 @@
+/* Phong cách «Sân tập» – phòng gym, huấn luyện viên, yoga / pilates, võ, nhảy, câu lạc bộ chạy, sân bóng / cầu lông / pickleball,
+   lớp bơi, đồ thể thao. Truyền hình thể thao lai áp phích tập luyện:
+   ảnh ĐEN TRẮNG tương phản cao + MỘT màu volt (vàng chanh) + trắng; chữ League Gothic in hoa rất hẹp, rất to, cố ý bị mép khung
+   cắt hoặc đi SAU dải ảnh; đồng hồ bấm giờ chạy số; bảng điểm; vạch sân dày (đường thẳng + vòng tròn giữa sân – không cắt xéo).
+   Màu chỉ là mảng phẳng: khối volt đặc hoặc lớp phủ volt kiểu duotone (multiply) – không gradient. */
+@font-face { font-family: "ST Display"; font-style: normal; font-weight: 100 900; font-stretch: 75% 100%; src: url("fonts/LeagueGothic.ttf"); }
+@font-face { font-family: "ST Body"; font-style: normal; font-weight: 500; src: url("fonts/BeVietnamPro-Medium.ttf"); }
+@font-face { font-family: "ST Body"; font-style: normal; font-weight: 700; src: url("fonts/BeVietnamPro-Bold.ttf"); }
+@font-face { font-family: "ST Body"; font-style: normal; font-weight: 800; src: url("fonts/BeVietnamPro-ExtraBold.ttf"); }
+
+:root {
+  --ck-bg: #0a0b0b;
+  --ck-ink: #f5f5f0;
+  --ck-black: #0a0b0b;
+  --ck-coal: #1a1d1e;            /* ô bảng điểm, vòng nền đồng hồ */
+  --ck-coal-2: #2c3031;
+  --ck-white: #f5f5f0;
+  --ck-accent: #c5ff12;          /* volt – khối màu và chữ nhấn trên nền đen (15:1) */
+  --ck-accent-light: #c5ff12;
+  --ck-on-accent: #0a0b0b;       /* chữ trên khối volt */
+  --ck-muted: #a3a8a3;           /* chữ phụ trên nền đen (≥ 7:1) */
+  --ck-font-display: "ST Display", sans-serif;
+  --ck-font-body: "ST Body", sans-serif;
+  /* phụ đề */
+  --ck-cap-font: "ST Body", sans-serif;
+  --ck-cap-weight: 800;
+  --ck-cap-size: 54px;
+  --ck-cap-track: 0;
+  --ck-cap-on-photo: #ffffff;
+  --ck-cap-on-paper: #0a0b0b;
+  --ck-cap-key: #c5ff12;
+  --ck-cap-key-dark: #0a0b0b;
+  /* từ khoá quanh người nói */
+  --ck-kw-bg: #c5ff12;
+  --ck-kw-ink: #0a0b0b;
+  --ck-kw-weight: 400;
+  --ck-kw-size: 128px;
+  --ck-kw-case: uppercase;
+}
+
+/* Lớp nền của phong cách (st-t, st-tab, st-b, st-q, st-dim, st-line…) viết trong :where() – độ ưu tiên 0 – để lớp riêng của từng
+   cảnh (một class) luôn ghi đè được, bất kể thứ tự nạp CSS. */
+/* ---------- ảnh ---------- */
+/* ảnh đen trắng tương phản cao (không làm mờ) */
+.st-bw .ck-img, .st-bw .ck-vid { filter: grayscale(1) contrast(1.32) brightness(.97); }
+.st-fill { position: absolute; inset: 0; }
+/* lớp tối PHẲNG trên ảnh (không gradient) */
+:where(.st-dim) { position: absolute; inset: 0; background: #0a0b0b; opacity: .6; pointer-events: none; }
+/* lớp phủ volt kiểu duotone: trắng → volt, đen giữ đen */
+.st-duo { position: absolute; inset: 0; background: var(--ck-accent); mix-blend-mode: multiply; pointer-events: none; }
+
+/* ---------- chữ ---------- */
+/* dòng của CK.text có lề âm bị gộp – dòng thứ hai trở đi bù lại để bước dòng = đúng line-height */
+.st-t .ck-m-line + .ck-m-line, .st-q .ck-m-line + .ck-m-line, .st-b .ck-m-line + .ck-m-line { margin-top: -.62em; }
+/* tiêu đề: League Gothic in hoa, rất hẹp, rất to */
+:where(.st-t) { display: flow-root; font-family: var(--ck-font-display); font-weight: 400; font-stretch: 100%; text-transform: uppercase; line-height: 1.02;
+  letter-spacing: .004em; color: var(--ck-white); font-kerning: normal; }
+:where(.st-t) .ck-em { color: var(--ck-accent); }
+/* chữ «đập vào» từ cỡ lớn không bị mặt nạ cắt (chỉ khi không đổi hiệu ứng chữ theo yêu cầu) */
+.st-open .ck-m { overflow: visible; }
+.st-nowrap { white-space: nowrap; }
+/* chữ đề: in hoa đậm trên THẺ chữ nhật volt (không bo tròn, không gạch màu phía trên) */
+:where(.st-tab) { display: inline-block; background: var(--ck-accent); color: var(--ck-on-accent); font-family: var(--ck-font-display); font-weight: 400;
+  font-size: 84px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+/* đệm viết ở độ ưu tiên thường: trang dựng có reset «* { padding: 0 }» thắng :where(). Cảnh muốn đổi đệm thì viết .st-tab.<lớp riêng> */
+.st-tab { padding: 15px 28px 9px; }
+.st-tab-k { background: var(--ck-black); color: var(--ck-white); }
+.st-tab-w { background: var(--ck-white); color: var(--ck-black); }
+/* chữ đọc: Be Vietnam Pro */
+:where(.st-b) { font-family: var(--ck-font-body); font-weight: 700; font-size: 38px; line-height: 1.3; color: var(--ck-white); }
+:where(.st-q) { display: flow-root; font-family: var(--ck-font-body); font-weight: 800; line-height: 1.24; letter-spacing: -.012em; color: var(--ck-white); }
+:where(.st-q) .ck-em { color: var(--ck-accent); }
+/* chữ số đồng hồ / bảng điểm: mỗi chữ số một ô rộng bằng nhau để số chạy không giật ngang */
+.st-dg { display: inline-block; width: .372em; text-align: center; }
+.st-dg-c { width: .19em; }
+
+/* ---------- vạch sân ---------- */
+:where(.st-line) { position: absolute; background: var(--ck-white); height: 10px; }
+:where(.st-line-v) { position: absolute; background: var(--ck-white); width: 10px; }
+:where(.st-court) { position: absolute; pointer-events: none; overflow: visible; }
+:where(.st-court) * { fill: none; stroke: var(--ck-white); stroke-width: 12; stroke-linecap: butt; }
+.st-court-k * { stroke: var(--ck-black); }
+.st-flash { position: absolute; inset: 0; background: #ffffff; pointer-events: none; z-index: 30; opacity: 0; }
+
+/* ---------- phụ đề: Be Vietnam Pro 800, trắng trên dải đen chữ nhật sát chữ; từ khoá màu volt ---------- */
+.ck-cap { line-height: 1.5; }
+.ck-cap .ck-cap-in { padding: 6px 18px 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ck-cap[data-tone="light"] { text-shadow: none; }
+.ck-cap[data-tone="light"] .ck-cap-in { background: rgba(10, 11, 11, .94); }
+.ck-cap[data-tone="light"] .ck-key { color: var(--ck-cap-key); }
+/* trên nền volt / trắng: chữ đen đặt thẳng, từ khoá là khối đen chữ volt */
+.ck-cap[data-tone="dark"] { text-shadow: none; }
+.ck-cap[data-tone="dark"] .ck-cap-in { background: none; }
+.ck-cap[data-tone="dark"] .ck-key { color: var(--ck-accent); background: var(--ck-black); padding: 2px 12px 4px; }
+
+/* ---------- người nói trước camera (cảnh dùng chung nguoi-noi) ---------- */
+.ck-kw-t { font-stretch: 100%; letter-spacing: .01em; line-height: 1.0; padding: .1em .2em .04em; }
+.ck-plate { background: var(--ck-black); color: var(--ck-white); padding: 16px 34px 18px 30px; border-left: 16px solid var(--ck-accent); }
+.ck-plate-name { font-size: 76px; line-height: 1.04; text-transform: uppercase; letter-spacing: .01em; }
+.ck-plate-role { font-weight: 700; font-size: 32px; color: var(--ck-accent); opacity: 1; }

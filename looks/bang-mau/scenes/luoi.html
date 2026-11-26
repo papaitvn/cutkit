@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  luoi (Bảng mẫu) – BA ẢNH TRÊN BÀN MẪU: trên mặt bàn gỗ sồi, một tấm bìa giấy mang tiêu đề nằm trên cùng, rồi ba ảnh in (hai ảnh
+  ngang cạnh nhau, một ảnh lớn tràn đáy) xen một mẫu vật, xếp thành lưới như bảng ghim của người thiết kế; mỗi ảnh hạ xuống đúng lúc
+  được nhắc, nhãn tên viết nghiêng. Phụ đề chữ sáng trên hai ảnh giữa.
+  Biến: kicker, title, a, b, c (nhãn ba ảnh), mat (mẫu vật ở góc dưới), at (3 mốc giây). Ảnh: 3.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"a","type":"string","label":"Nhãn ảnh 1","default":""},
+  {"id":"b","type":"string","label":"Nhãn ảnh 2","default":""},
+  {"id":"c","type":"string","label":"Nhãn ảnh 3","default":""},
+  {"id":"mat","type":"string","label":"Mẫu vật (mã)","default":"nhung"},
+  {"id":"at","type":"string","label":"Mốc giây từng ảnh","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .lu-card { position: absolute; left: 44px; top: 130px; width: 992px; padding: 50px 56px 64px; }
+      .lu-t { position: relative; margin-top: 20px; width: 860px; font-size: 112px; }
+      .lu-p1 { left: 44px; top: 690px; width: 486px; height: 620px; }
+      .lu-p2 { left: 550px; top: 690px; width: 486px; height: 620px; }
+      .lu-p3 { left: 330px; top: 1350px; width: 750px; height: 620px; }
+      .lu-lab { left: 30px; top: 34px; }
+    </style>
+    <div class="ck-stage bm-oak">
+      <div class="bm-print lu-p3"><div class="ck-photo" data-slot="2"></div><div class="bm-tag lu-lab"><div class="bm-name" data-t="c" data-fitw="560"></div></div></div>
+      <div class="bm-print lu-p1"><div class="ck-photo" data-slot="0"></div><div class="bm-shade-b"></div><div class="bm-tag lu-lab"><div class="bm-name" data-t="a" data-fitw="380"></div></div></div>
+      <div class="bm-print lu-p2"><div class="ck-photo" data-slot="1"></div><div class="bm-shade-b"></div><div class="bm-tag lu-lab"><div class="bm-name" data-t="b" data-fitw="380"></div></div></div>
+      <div class="lu-card bm-sheet">
+        <div class="bm-k lu-k" data-t="kicker" data-fitw="860"></div>
+        <div class="bm-t lu-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), t = s.$(".lu-t"), card = s.$(".lu-card");
+        const sw = BM.sw(st, s.v.mat || "nhung", "left:-40px;top:1380px;width:420px;height:600px", false);
+        st.insertBefore(sw, st.firstChild);
+        const ts = BM.times(s.v.at, 3, 0.35, 0.4);
+        BM.lay(s.tl, card, s.at(-0.4), { r: -0.6, dur: 0.9 });
+        BM.lay(s.tl, sw, s.at(-0.3), { r: 3, dur: 0.9 });
+        /* ảnh dưới phụ đề (p1, p2) có mặt ngay từ khung đầu – chỉ ảnh 3 hạ xuống sau */
+        BM.rot(s.tl, s.$(".lu-p1"), -1.2); BM.rot(s.tl, s.$(".lu-p2"), 1.0);
+        s.$$(".lu-p1 .bm-tag, .lu-p2 .bm-tag").forEach(function (g, i) { CK.wipe(s.tl, g, s.at(ts[i]), { dir: "right", dur: 0.5 }); });
+        BM.lay(s.tl, s.$(".lu-p3"), s.at(ts[2]), { r: -1.6, dur: 1.0, from: { y: -100 } });
+        ["a", "b", "c"].forEach(function (k, i) { if (!s.v[k]) s.$$(".lu-lab")[[1, 2, 0][i]].style.display = "none"; });
+        BM.build(s, function () {
+          if (s.v.kicker) CK.wipe(s.tl, s.$(".lu-k"), s.at(0), { dir: "right", dur: 0.6 }); else s.$(".lu-k").style.display = "none";
+          if (s.v.title) { const u = BM.flow(t, s.v.title, 880, s.v.kicker ? 330 : 400, 116, 72); CK.rise(s.tl, u, s.at(0.05), { dur: 0.9, stagger: 0.12 }); } else t.style.display = "none";
+          /* ảnh 1–2 bắt đầu ngay dưới tấm bìa (tấm bìa vừa chữ) */
+          const y = Math.min(690, 130 + card.offsetHeight + 34), h = 1310 - y;
+          s.$$(".lu-p1, .lu-p2").forEach(function (p) { p.style.top = y + "px"; p.style.height = Math.max(620, h) + "px"; });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

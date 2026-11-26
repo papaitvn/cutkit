@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  toan-san (Sân tập) – TOÀN CẢNH SÂN / PHÒNG TẬP: nền đen; tiêu đề in hoa lớn ở trên; ảnh NGANG hiện TRỌN (1080×720, tỉ lệ 3:2,
+  không cắt mất hai bên), đen trắng, kẹp giữa hai vạch sân trắng dày; nửa dưới là MẶT SÂN volt phẳng với vạch đen dày tự vẽ
+  (đường giữa sân + vòng tròn giữa sân). Hợp ảnh toàn cảnh sân, phòng tập, hồ bơi, mặt tiền.
+  Ảnh: 1 (ngang). Biến: kicker, title (1–2 dòng), calm
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Thẻ chữ đề (ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"calm","type":"string","label":"Giọng êm (1 = không đập, không rung)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ts-head { position: absolute; left: 90px; width: 900px; top: 176px; height: 400px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
+      .st-tab.ts-k { position: absolute; left: 0; top: 610px; padding-left: 90px; z-index: 3; }
+      .ts-title { width: 900px; font-size: 230px; line-height: 1.0; }
+      .ts-r1 { left: 0; top: 600px; width: 1080px; }
+      .ts-plate { position: absolute; left: 0; top: 610px; width: 1080px; height: 720px; overflow: hidden; background: #000; }
+      .ts-r2 { left: 0; top: 1330px; width: 1080px; }
+      .ts-field { position: absolute; left: 0; top: 1340px; width: 1080px; height: 580px; background: var(--ck-accent); overflow: hidden; }
+      .ts-court { left: 0; top: 0; width: 1080px; height: 580px; }
+      .ts-court * { stroke-width: 14; }
+    </style>
+    <div class="ck-stage">
+      <div class="ts-head">
+        <div class="st-t ts-title"></div>
+      </div>
+      <div class="ts-plate"><div class="st-fill st-bw ts-pz"><div class="ck-photo ck-full" data-slot="0"></div></div></div>
+      <div class="st-line ts-r1" data-layout-ignore></div>
+      <div class="st-line ts-r2" data-layout-ignore></div>
+      <div class="st-tab ts-k" data-t="kicker"></div>
+      <div class="ts-field" data-layout-ignore>
+        <svg class="st-court st-court-k ts-court" viewBox="0 0 1080 580">
+          <line class="ts-c1" x1="540" y1="0" x2="540" y2="580" pathLength="1" />
+          <circle class="ts-c2" cx="540" cy="310" r="190" pathLength="1" transform="rotate(-90 540 310)" />
+          <line class="ts-c3" x1="0" y1="310" x2="150" y2="310" pathLength="1" />
+          <line class="ts-c3" x1="1080" y1="310" x2="930" y2="310" pathLength="1" />
+        </svg>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const K = ST.kit(s), v = s.v, title = s.$(".ts-title");
+        const lines = v.title ? CK.text(title, v.title, "line") : [];
+        K.open(title);
+        ST.ready(s, function () { ST.tab(s.$(".ts-k"), 990); ST.fit(title, 900, 84, 400, 230); });
+        K.line(s.$(".ts-r1"), s.at(-0.25), { origin: "0% 50%", dur: 0.4 });
+        K.line(s.$(".ts-r2"), s.at(-0.15), { origin: "100% 50%", dur: 0.4 });
+        const t0 = s.at(0.1);
+        lines.forEach(function (u, i) { K.slam(u, t0 + i * 0.2, { from: 1.5, dur: 0.14, origin: "0% 60%" }); });
+        K.punch(s.$(".ts-pz"), t0 + 0.14, 0.06);
+        if (v.kicker) K.flag(s.$(".ts-k"), t0 + 0.4, { color: "var(--ck-white)", dur: 0.14, out: 0.2 });
+        /* vạch sân tự vẽ trên mặt sân volt */
+        CK.draw(s.tl, s.$(".ts-c1"), s.at(-0.1), { dur: K.calm ? 1.2 : 0.5, ease: "power3.out" });
+        CK.draw(s.tl, s.$(".ts-c2"), s.at(0.25), { dur: K.calm ? 1.6 : 0.9, ease: "power2.inOut" });
+        CK.draw(s.tl, s.$$(".ts-c3"), s.at(0.5), { dur: 0.5, ease: "power3.out", stagger: 0 });
+        CK.drift(s.tl, s.$(".ts-court"), s.D, { s0: 1, s: 1.05 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

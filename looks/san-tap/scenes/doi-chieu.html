@@ -1,0 +1,104 @@
+<!doctype html>
+<!--
+  doi-chieu (Sân tập) – HAI MỐC ĐỐI CHIẾU («Tuần 1 / Tuần 8», «Trước / Sau», «Sáng / Tối»): nền đen, tiêu đề in hoa ở trên; hai
+  cột ảnh dọc đen trắng chạy tới đáy khung, vạch giữa sân trắng dày ngăn đôi. Cột trái có thẻ đen + dòng kết quả trên băng đen;
+  cột phải còn «tắt đèn» tới giây «gap» thì một mảng volt phất ngang qua, ảnh bật sáng, thẻ volt + dòng kết quả trên băng volt.
+  CHỮ KẾT QUẢ (ta, tb) CHỈ LẤY TỪ ĐỀ BÀI – thành tích tập (số giây, số cái, quãng đường), không ghi cân nặng / số đo cơ thể,
+  không hứa thay đổi vóc dáng. Ảnh: 2 (dọc 535×1450). Biến: title, a, b (tên hai mốc), ta, tb (kết quả từng mốc), gap, calm
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Tên mốc trái","default":"Trước"},
+  {"id":"b","type":"string","label":"Tên mốc phải","default":"Sau"},
+  {"id":"ta","type":"string","label":"Kết quả mốc trái (chỉ từ đề bài)","default":""},
+  {"id":"tb","type":"string","label":"Kết quả mốc phải (chỉ từ đề bài)","default":""},
+  {"id":"gap","type":"number","label":"Giây cột phải bật sáng (lúc lời nói mốc thứ hai)","default":1.3},
+  {"id":"calm","type":"string","label":"Giọng êm (1 = không đập, không rung)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .dc-head { position: absolute; left: 90px; top: 176px; width: 900px; height: 270px; display: flex; flex-direction: column; justify-content: flex-end; }
+      .dc-title { width: 900px; font-size: 176px; line-height: 1.0; }
+      .dc-r { left: 0; top: 462px; width: 1080px; }
+      .dc-col { position: absolute; top: 472px; height: 1448px; width: 535px; overflow: hidden; background: #000; }
+      .dc-ca { left: 0; } .dc-cb { left: 545px; }
+      .dc-mid { left: 535px; top: 472px; height: 1448px; }
+      .dc-veil { position: absolute; inset: 0; background: #0a0b0b; }
+      .dc-ca .dc-veil { opacity: .42; } .dc-cb .dc-veil { opacity: .7; }
+      .dc-wash { position: absolute; inset: 0; background: var(--ck-accent); }
+      .st-tab.dc-tab { position: absolute; left: 0; top: 0; font-size: 92px; padding: 18px 30px 10px 28px; }
+      .dc-ca .st-tab.dc-tab { padding-left: 90px; }
+      .dc-res { position: absolute; left: 0; bottom: 772px; max-width: 445px; padding: 16px 22px 8px 28px; }
+      .dc-notitle .dc-col, .dc-notitle .dc-mid { top: 0; height: 1920px; } .dc-notitle .dc-head, .dc-notitle .dc-r { display: none; }
+      .dc-notitle .st-tab.dc-tab { top: 190px; }
+      .dc-ca .dc-res { background: var(--ck-black); padding-left: 90px; max-width: 507px; }
+      .dc-cb .dc-res { background: var(--ck-accent); }
+      .dc-rt { font-size: 92px; line-height: 1; white-space: nowrap; }
+      .dc-cb .dc-rt { color: var(--ck-on-accent); }
+    </style>
+    <div class="ck-stage">
+      <div class="dc-head"><div class="st-t dc-title"></div></div>
+      <div class="st-line dc-r" data-layout-ignore></div>
+      <div class="dc-col dc-ca">
+        <div class="st-fill st-bw dc-pz"><div class="ck-photo ck-full" data-slot="0"></div></div><div class="dc-veil" data-layout-ignore></div>
+        <div class="st-tab st-tab-k dc-tab" data-t="a"></div>
+        <div class="dc-res"><div class="st-t dc-rt"></div></div>
+      </div>
+      <div class="dc-col dc-cb">
+        <div class="st-fill st-bw dc-pz"><div class="ck-photo ck-full" data-slot="1"></div></div><div class="dc-veil" data-layout-ignore></div>
+        <div class="dc-wash" data-layout-ignore></div>
+        <div class="st-tab dc-tab" data-t="b"></div>
+        <div class="dc-res"><div class="st-t dc-rt"></div></div>
+      </div>
+      <div class="st-line-v dc-mid" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const K = ST.kit(s), v = s.v, title = s.$(".dc-title"), ca = s.$(".dc-ca"), cb = s.$(".dc-cb");
+        const lines = v.title ? CK.text(title, v.title, "line") : [];
+        if (!v.title) s.$(".ck-stage").classList.add("dc-notitle");
+        K.open(title);
+        const res = [[ca, v.ta], [cb, v.tb]].map(function (x) {
+          const box = x[0].querySelector(".dc-res"), t = x[0].querySelector(".dc-rt");
+          if (!x[1]) { box.style.display = "none"; return null; }
+          const keep = CK._cur; CK._cur = null; CK.text(t, x[1], "line"); CK._cur = keep;   /* dòng kết quả lộ ra nhờ cờ phất của hộp – không nhận hiệu ứng chữ */
+          return { box: box, t: t };
+        });
+        ST.ready(s, function () {
+          ST.fit(title, 900, 84, 270, 176); ST.tab(ca.querySelector(".dc-tab"), 525, 50); ST.tab(cb.querySelector(".dc-tab"), 445, 50);
+          res.forEach(function (r, i) { if (r) ST.wrap(r.t, null, i ? 392 : 396, 60, 0, 92); });
+        });
+        const g = Math.min(Math.max(0.5, Number(v.gap) || 1.3), Math.max(0.6, s.d - 0.5)), tg = s.at(g);
+        K.line(s.$(".dc-r"), s.at(-0.25), { dur: 0.4 });
+        K.line(s.$(".dc-mid"), s.at(-0.15), { axis: "y", origin: "50% 0%", dur: 0.5 });
+        lines.forEach(function (u, i) { K.slam(u, s.at(0.05 + i * 0.18), { from: 1.5, dur: 0.14, origin: "0% 60%" }); });
+        /* mốc trái */
+        if (v.a) K.slam(ca.querySelector(".dc-tab"), s.at(0.3), { from: 1.3, dur: 0.12, origin: "0% 0%" });
+        if (res[0]) K.flag(res[0].box, s.at(0.5), { color: "var(--ck-white)" });
+        /* mốc phải: mảng volt phất qua, ảnh bật sáng */
+        const wash = cb.querySelector(".dc-wash"), veil = cb.querySelector(".dc-veil");
+        if (K.calm) { s.tl.set(wash, { opacity: 0 }, 0); K.veil(veil, tg); }
+        else {
+          s.tl.fromTo(wash, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.16, ease: "power3.in" }, tg - 0.16);
+          s.tl.set(veil, { opacity: 0 }, tg);
+          s.tl.fromTo(wash, { scaleX: 1, transformOrigin: "100% 50%" }, { scaleX: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, tg);
+        }
+        K.punch(cb.querySelector(".dc-pz"), tg, 0.09);
+        if (v.b) K.slam(cb.querySelector(".dc-tab"), tg + 0.1, { from: 1.3, dur: 0.12, origin: "0% 0%" });
+        if (res[1]) K.flag(res[1].box, tg + 0.26, { color: "var(--ck-black)" });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

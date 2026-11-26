@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  so (Bàn tiệc) – SỐ LIỆU: trên mặt đá slate, một con số rất lớn màu nghệ (sức chứa sảnh, số món buffet, số bàn, năm mở cửa –
+  chỉ số có trong đề bài) đếm lên dưới quầng nến; đơn vị in nghiêng, một dòng giải thích. Nửa dưới là ẢNH (sảnh tiệc, quầy
+  buffet, bàn đã dọn) trồi lên từ mép dưới và tan vào mặt đá ở mép trên – số và ảnh là một khung. Ảnh: 1.
+  Biến: kicker, value («1.250», «4,8», «120»), unit, note
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"value","type":"string","label":"Con số (chỉ từ đề bài)","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị","default":""},
+  {"id":"note","type":"string","label":"Dòng giải thích (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .so-stage { --gx: 50%; --gy: 24%; }
+      .so-glow { left: -260px; top: 40px; width: 1600px; height: 1000px; }
+      .so-shot { position: absolute; left: 0; top: 1000px; width: 1080px; height: 920px;
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .85) 20%, #000 30%);
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .85) 20%, #000 30%); }
+      .so-shot .ck-photo { inset: 0; }
+      .so-head { position: absolute; left: 90px; top: 200px; width: 900px; text-align: center; }
+      .so-num { font-size: 360px; color: var(--ck-accent); text-shadow: 0 0 90px rgba(224, 161, 0, .28); margin-top: 10px; }
+      .so-unit { font-size: 104px; color: #f6efe2; margin-top: 6px; }
+      .so-note { font-size: 54px; color: #d8cfbf; margin-top: 18px; }
+      .so-note .ck-em { color: var(--ck-accent); }
+    </style>
+    <div class="ck-stage bt-slate so-stage">
+      <div class="bt-glow so-glow"></div>
+      <div class="so-shot"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="so-head">
+        <div class="bt-k so-k" data-t="kicker"></div>
+        <div class="bt-num so-num"></div>
+        <div class="bt-it so-unit" data-t="unit"></div>
+        <div class="bt-it so-note"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const num = s.$(".so-num"), note = s.$(".so-note"), shot = s.$(".so-shot");
+        const nu = s.v.note ? CK.text(note, s.v.note, "line") : [];
+        if (!s.v.note) note.style.display = "none";
+        const p = BT.num(s.v.value);
+        num.textContent = p.final;
+        BT.ready(s, function () {
+          num.style.fontSize = "360px"; num.textContent = p.final;
+          let fs = 360; while (fs > 160 && num.scrollWidth > 900) { fs -= 8; num.style.fontSize = fs + "px"; }
+          if (s.v.unit) BT.fit(s.$(".so-unit"), 900, 60, 0, 104);
+          if (s.v.note) BT.fit(note, 900, 40, 2 * 54 * 1.2, 54);
+          const bottom = 200 + s.$(".so-head").offsetHeight;
+          const top = Math.max(940, Math.min(1120, bottom - 60));
+          shot.style.top = top + "px"; shot.style.height = (1920 - top) + "px";
+        });
+        BT.breathe(s.tl, s.$(".so-glow"), s.D);
+        s.tl.fromTo(shot, { y: 90 }, { y: 0, duration: 1.1, ease: "power3.out" }, s.at(-0.35));
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".so-k"), s.at(-0.05), { dir: "center-x", dur: 0.6 });
+        CK.fade(s.tl, num, s.at(0.0), { dur: 0.25 });
+        BT.count(s.tl, num, s.v.value, s.at(0.0), Math.min(1.8, Math.max(1.0, s.d * 0.45)));
+        if (s.v.unit) CK.wipe(s.tl, s.$(".so-unit"), s.at(0.6), { dir: "right", dur: 0.6 });
+        if (nu.length) BT.print(s.tl, nu, s.at(0.9), { dur: 0.6, stagger: 0.16 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

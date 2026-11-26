@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  bang-son (Bảng mẫu) – MẢNG SƠN THỬ TRÊN TƯỜNG: như người thợ sơn thử màu ngay trên tường vữa – 2–4 mảng sơn lớn được lăn lên từng
+  mảng một (từ trên xuống, đúng lúc được nhắc), tên màu viết nghiêng ngay trên mỗi mảng + mã nhỏ. Ít màu thì mảng cao, tràn đáy khung.
+  Biến: kicker, title, colors (#mã;#mã…), names (tên màu), codes (mã màu – chỉ từ đề bài), at. Ảnh: 0.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"colors","type":"string","label":"Màu sơn (#mã;#mã…)","default":"#7d8f5a;#d9cdb6"},
+  {"id":"names","type":"string","label":"Tên màu","default":""},
+  {"id":"codes","type":"string","label":"Mã màu","default":""},
+  {"id":"at","type":"string","label":"Mốc giây từng mảng","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bs-head { position: absolute; left: 90px; top: 168px; width: 900px; }
+      .bs-t { position: relative; margin-top: 20px; width: 900px; font-size: 110px; }
+      .bs-wall { position: absolute; inset: 0; }
+      .bs-p { position: absolute; }
+      .bs-lab { position: absolute; left: 0; top: 0; }
+      .bs-nm { font-size: 58px; }
+      .bs-code { margin-top: 6px; }
+    </style>
+    <div class="ck-stage bm-plaster">
+      <div class="bs-wall"></div>
+      <div class="bs-head"><div class="bm-k bs-k" data-t="kicker" data-fitw="900"></div><div class="bm-t bs-t"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const wall = s.$(".bs-wall"), t = s.$(".bs-t");
+        const cols = BM.list(s.v.colors || "#7d8f5a;#d9cdb6").filter(BM.isPaint).slice(0, 4), names = BM.list(s.v.names), codes = BM.list(s.v.codes);
+        if (!cols.length) cols.push(BM.OLIVE);
+        const n = cols.length, ts = BM.times(s.v.at, n, -0.25, 0.4);
+        BM.build(s, function () {
+          wall.textContent = "";
+          if (s.v.kicker) CK.wipe(s.tl, s.$(".bs-k"), s.at(-0.1), { dir: "right", dur: 0.6 }); else s.$(".bs-k").style.display = "none";
+          if (s.v.title) { const u = BM.flow(t, s.v.title, 900, s.v.kicker ? 230 : 300, 116, 72); CK.rise(s.tl, u, s.at(0.0), { dur: 0.9, stagger: 0.12 }); } else t.style.display = "none";
+          const y0 = 168 + s.$(".bs-head").offsetHeight + 50;
+          /* ô lưới: 1–2 màu một hàng tràn đáy; 3–4 màu hai hàng (hàng dưới tràn đáy) */
+          const cells = [];
+          if (n <= 2) { const w = n === 1 ? 900 : 440; for (let i = 0; i < n; i++) cells.push([90 + i * (w + 20), y0, w, 1960 - y0]); }
+          else { const hA = Math.round((1330 - y0) * 0.62); const y1 = y0 + hA + 26;
+            cells.push([90, y0, 440, hA], [550, y0, 440, hA]);
+            if (n === 3) cells.push([90, y1, 900, 1960 - y1]); else cells.push([90, y1, 440, 1960 - y1], [550, y1, 440, 1960 - y1]); }
+          cells.forEach(function (c, i) {
+            const p = BM.div(wall, "bs-p bm-paint", "left:" + c[0] + "px;top:" + c[1] + "px;width:" + c[2] + "px;height:" + c[3] + "px;--c:" + cols[i]);
+            /* mép lăn sơn hơi răng cưa ở hai cạnh dưới / phải (tất định) */
+            p.style.clipPath = "polygon(0 0, 100% 0, 100% 97%, 99.2% 98.4%, 100% 99.4%, 97% 100%, 60% 99.3%, 30% 100%, 1% 99.5%, 0 100%)";
+            const lab = BM.div(p, "bs-lab", "left:28px;top:24px;padding:14px 22px 16px;background:rgba(248,245,239,.94)");
+            if (names[i]) { const nm = BM.div(lab, "bm-name bs-nm"); nm.textContent = names[i]; BM.shrink(nm, c[2] - 100, 34, 58); }
+            if (codes[i]) { const cd = BM.div(lab, "bm-code bs-code"); cd.textContent = codes[i]; BM.shrink(cd, c[2] - 100, 28, 32); }
+            if (!names[i] && !codes[i]) lab.style.display = "none";
+            const at = i < 2 || n === 3 ? s.at(ts[i]) : s.at(ts[i]);
+            s.tl.fromTo(p, { clipPath: "polygon(0 0, 100% 0, 100% 0%, 99.2% 0%, 100% 0%, 97% 0%, 60% 0%, 30% 0%, 1% 0%, 0 0%)" },
+              { clipPath: p.style.clipPath, duration: 0.95, ease: "power2.inOut" }, at);
+            CK.wipe(s.tl, lab, at + 0.55, { dir: "right", dur: 0.5 });
+          });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

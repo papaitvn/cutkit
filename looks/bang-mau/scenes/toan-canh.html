@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  toan-canh (Bảng mẫu) – ẢNH PHỦ KHUNG + TẤM VỮA MẪU: ảnh căn phòng (dọc) phủ kín khung, máy đẩy chậm; một tấm mẫu vữa trát dày có
+  mép gỗ sồi trượt vào từ mép trái mang tiêu đề lớn. Phụ đề chữ sáng trên ảnh ở dưới.
+  Biến: kicker, title, sub. Ảnh: 1 (dọc 1080×1920, chủ thể ở nửa dưới).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tc-pan { position: absolute; left: -10px; top: 150px; width: 900px; padding: 54px 70px 58px 100px; }
+      .tc-edge { position: absolute; left: 0; right: 0; bottom: -26px; height: 26px; }
+      .tc-t { position: relative; margin-top: 22px; width: 730px; font-size: 118px; }
+      .tc-sub { position: relative; margin-top: 26px; width: 730px; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="bm-shade-b"></div>
+      <div class="tc-pan bm-sw bm-thick bm-plastersw">
+        <div class="bm-k tc-k" data-t="kicker" data-fitw="730"></div>
+        <div class="bm-t tc-t"></div>
+        <div class="bm-body tc-sub"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const pan = s.$(".tc-pan"), t = s.$(".tc-t"), sub = s.$(".tc-sub");
+        pan.style.overflow = "visible";
+        BM.div(pan, "tc-edge bm-oaksw", "position:absolute;left:0;right:0;bottom:-26px;height:26px;box-shadow:0 14px 26px rgba(0,0,0,.35)");
+        s.tl.fromTo(pan, { x: -940 }, { x: 0, duration: 1.05, ease: "power3.out" }, s.at(-0.35));
+        BM.build(s, function () {
+          let tt = s.at(0.15);
+          if (s.v.kicker) CK.wipe(s.tl, s.$(".tc-k"), tt, { dir: "right", dur: 0.6 }); else s.$(".tc-k").style.display = "none";
+          if (s.v.title) { const u = BM.flow(t, s.v.title, 730, s.v.sub ? 380 : 480, 120, 72); tt = CK.rise(s.tl, u, s.at(0.2), { dur: 0.9, stagger: 0.12 }); } else t.style.display = "none";
+          if (s.v.sub) { const u2 = BM.flow(sub, s.v.sub, 730, 170, 46, 34); CK.fade(s.tl, u2, tt - 0.5, { dur: 0.6, stagger: 0.08 }); } else sub.style.display = "none";
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

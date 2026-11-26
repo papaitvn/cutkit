@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  ba-den (Trung thu) – BA ĐÈN TRÒN: một sào tre ngang dưới tiêu đề treo ba chiếc đèn tròn so le (ảnh trong lòng đèn, vành trăng,
+  nắp cam); từng chiếc hạ xuống và đung đưa một lần đúng lúc được nói (at); nhãn dưới mỗi đèn thay phụ đề. Chân khung là một vầng
+  trăng lớn đang lên sau dải hoạ tiết.
+  Ảnh: 3. Biến: kicker, title, a, b, c (nhãn ngắn), at (giây "0.2;0.8;1.4")
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Nhãn đèn trái","default":""},
+  {"id":"b","type":"string","label":"Nhãn đèn giữa","default":""},
+  {"id":"c","type":"string","label":"Nhãn đèn phải","default":""},
+  {"id":"at","type":"string","label":"Giây hiện từng đèn (a;b;c)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bd-head { position: absolute; left: 96px; top: 184px; width: 888px; }
+      .bd-k { margin-bottom: 14px; }
+      .bd-title { font-size: 100px; }
+      .bd-pole { position: absolute; left: 50px; top: 452px; width: 980px; height: 14px; border-radius: 7px; background: linear-gradient(#e2c07a, #9c7a3c); z-index: 4; }
+      .bd-moon { left: -110px; top: 1480px; width: 1300px; height: 1300px; }
+      .bd-band { top: 1720px; height: 200px; }
+      .bd-l { position: absolute; width: 360px; transform-origin: 50% 0; z-index: 3; }
+      .bd-str { position: absolute; left: 178px; top: 0; width: 4px; background: #c9a35a; }
+      .bd-capr { position: absolute; left: 130px; width: 100px; height: 30px; background: linear-gradient(#ffa54a, #d9661a); border: 3px solid #fbe7a6; }
+      .bd-win { position: absolute; left: 0; width: 360px; height: 360px; }
+      .bd-lab { position: absolute; width: 440px; text-align: center; z-index: 6; }
+      .bd-lab span { display: inline-block; background: var(--ck-accent); color: var(--ck-night); font-family: var(--ck-font-display); font-size: 50px; line-height: 1.1; padding: 12px 26px 16px; white-space: nowrap; }
+    </style>
+    <div class="ck-stage tt-sky">
+      <div class="tt-moon bd-moon" data-layout-ignore></div>
+      <div class="tt-band bd-band" data-layout-ignore></div>
+      <div class="bd-head"><div class="tt-k bd-k" data-t="kicker"></div><div class="tt-t bd-title"></div></div>
+      <div class="bd-pole" data-layout-ignore></div>
+      <div class="bd-l bd-la" style="left:70px;top:459px;height:900px">
+        <div class="bd-str" style="height:400px"></div><div class="bd-capr" style="top:386px"></div>
+        <div class="tt-moonwin bd-win" style="top:414px"><div class="ck-photo" data-slot="0"></div></div>
+      </div>
+      <div class="bd-l bd-lb" style="left:360px;top:459px;height:600px">
+        <div class="bd-str" style="height:66px"></div><div class="bd-capr" style="top:52px"></div>
+        <div class="tt-moonwin bd-win" style="top:80px"><div class="ck-photo" data-slot="1"></div></div>
+      </div>
+      <div class="bd-l bd-lc" style="left:650px;top:459px;height:900px">
+        <div class="bd-str" style="height:400px"></div><div class="bd-capr" style="top:386px"></div>
+        <div class="tt-moonwin bd-win" style="top:414px"><div class="ck-photo" data-slot="2"></div></div>
+      </div>
+      <div class="bd-lab bd-laba" style="left:30px;top:1196px"><span data-t="a"></span></div>
+      <div class="bd-lab bd-labb" style="left:320px;top:862px"><span data-t="b"></span></div>
+      <div class="bd-lab bd-labc" style="left:610px;top:1196px"><span data-t="c"></span></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".bd-title"); let lines = CK.text(title, s.v.title, "line");
+        lines = TT.wrap(title, lines, 888, 64, 150);
+        TT.ready(s, function () {
+          TT.fit(title, 888, 64, 150);
+          s.$$(".bd-lab span").forEach(function (l) { l.style.fontSize = ""; let fs = 50; while (fs > 34 && l.offsetWidth > 430) { fs -= 2; l.style.fontSize = fs + "px"; } });
+        });
+        const T = TT.times(s.v.at, 3, 0.2, 0.6);
+        const Ls = [s.$(".bd-la"), s.$(".bd-lb"), s.$(".bd-lc")], labs = [s.$(".bd-laba"), s.$(".bd-labb"), s.$(".bd-labc")];
+        TT.rise(s.tl, s.$(".bd-moon"), s.at(-0.3), { from: 300, s0: 0.9, dur: 2.0 });
+        CK.grow(s.tl, s.$(".bd-pole"), s.at(-0.3), { dur: 0.7, origin: "50% 50%" });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".bd-k"), s.at(0.0), { dir: "right", dur: 0.6 });
+        CK.rise(s.tl, lines, s.at(0.05), { dur: 0.9, stagger: 0.12 });
+        Ls.forEach(function (L, i) {
+          const t = s.at(T[i]);
+          s.tl.fromTo(L, { clipPath: "inset(-40px -90px 100% -90px)" }, { clipPath: "inset(-40px -90px -90px -90px)", duration: 0.7, ease: "power2.out" }, t - 0.1);
+          s.tl.fromTo(L, { y: -60 }, { y: 0, duration: 0.7, ease: "power2.out" }, t - 0.1);
+          TT.swing(s.tl, L, t + 0.3, { amp: i === 1 ? -7 : 8, dur: 2.0 });
+          if (s.v[["a", "b", "c"][i]]) CK.wipe(s.tl, labs[i], t + 0.35, { dir: "center-x", dur: 0.6 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

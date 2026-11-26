@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  so (Tạp chí sang) – MỘT CON SỐ THẬT: trang giấy ngà, con số serif khổng lồ màu đồng đếm lên, đơn vị in hoa bên cạnh, một dòng
+  serif nghiêng giải thích; nửa dưới khung là dải ảnh tràn tới đáy. Chỉ dùng số khách đưa (DAT-01) – không làm tròn, không thêm.
+  Ảnh: 1. Biến: kicker, value (số), prefix, unit, label (*nhấn*)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"value","type":"string","label":"Con số","default":"5"},
+  {"id":"prefix","type":"string","label":"Trước số","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị (in hoa, ngắn)","default":"PHÚT"},
+  {"id":"label","type":"string","label":"Dòng giải thích (*nhấn*)","default":"đi bộ ra *bờ sông*"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .so-k { position: absolute; left: 96px; top: 200px; }
+      .so-r1 { position: absolute; left: 96px; top: 258px; width: 888px; }
+      .so-row { position: absolute; left: 96px; top: 290px; width: 888px; height: 430px; display: flex; align-items: flex-end; gap: 34px; }
+      .so-num { font-family: var(--ck-font-display); font-weight: 500; font-size: 440px; line-height: .86; color: var(--ck-accent); white-space: nowrap; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+      .so-unit { font-family: var(--ck-font-body); font-weight: 600; font-size: 46px; letter-spacing: .3em; color: var(--ck-coal); padding-bottom: 46px; white-space: nowrap; }
+      .so-label { position: absolute; left: 96px; top: 760px; width: 888px; font-family: var(--ck-font-display); font-weight: 500; font-size: 92px; line-height: 1.08; color: var(--ck-coal); }
+      .so-label .ck-em { font-style: italic; color: var(--ck-accent); }
+      .so-band { position: absolute; left: 0; top: 1000px; width: 1080px; height: 920px; overflow: hidden; }
+      .so-band .ck-photo { inset: 0; }
+      .so-shade { position: absolute; left: 0; right: 0; top: 0; height: 46%; background: linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,0)); }
+    </style>
+    <div class="ck-stage tc-paper">
+      <div class="tc-kicker so-k" data-t="kicker"></div>
+      <div class="tc-rule so-r1"></div>
+      <div class="so-row"><div class="so-num"></div><div class="so-unit" data-t="unit"></div></div>
+      <div class="so-label"></div>
+      <div class="so-band"><div class="ck-photo" data-slot="0"></div><div class="so-shade" data-layout-ignore></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const num = s.$(".so-num"), raw = String(s.v.value == null ? "" : s.v.value).trim(), pre = s.v.prefix || "", m = raw.match(/^(\d+)$/);
+        num.textContent = pre + raw;
+        let fs = 440; const unitW = s.v.unit ? s.$(".so-unit").offsetWidth + 34 : 0;
+        while (fs > 160 && num.offsetWidth > 888 - unitW) { fs -= 14; num.style.fontSize = fs + "px"; }
+        const lab = s.$(".so-label"); const lines = CK.text(lab, s.v.label, "line"); CK.fit(lab, 888, 60, 220);
+        CK.grow(s.tl, s.$(".so-r1"), s.at(0), { dur: 1.0 });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".so-k"), s.at(0.05), { dur: 0.7 });
+        CK.wipe(s.tl, num, s.at(0.1), { dir: "up", dur: 0.9, ease: "power3.out" });
+        if (m) CK.count(s.tl, num, 0, Number(m[1]), s.at(0.1), Math.min(1.4, 0.6 + Number(m[1]) * 0.01), (x) => pre + CK.num(Math.round(x), 0, "."));
+        if (s.v.unit) CK.wipe(s.tl, s.$(".so-unit"), s.at(0.7), { dir: "right", dur: 0.7 });
+        CK.rise(s.tl, lines, s.at(0.8), { dur: 1.0, stagger: 0.14 });
+        CK.wipe(s.tl, s.$(".so-band"), s.at(0.15), { dir: "up", dur: 1.25 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

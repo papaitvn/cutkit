@@ -1,0 +1,95 @@
+/* Phong cách «Tiệm nhỏ» – cà phê đặc sản, tiệm bánh, cửa tiệm nhỏ có gu.
+   Bảng thực đơn in: giấy trắng ngà, nâu espresso, MỘT màu nhấn đất nung dịu; chữ in nổi (Literata, chữ hoa nhỏ giãn rộng)
+   + chữ viết tay gọn gàng (Patrick Hand) như ghi chú trên hoá đơn. Tờ hoá đơn in từng dòng, thẻ tích điểm đóng dấu,
+   thực đơn in (không bảng phấn), ảnh cận cảnh trong khung chữ nhật trơn. Chậm, êm, không nảy. */
+@font-face { font-family: "TN Serif"; font-style: normal; font-weight: 200 900; src: url("fonts/Literata.ttf"); }
+@font-face { font-family: "TN Serif"; font-style: italic; font-weight: 200 900; src: url("fonts/Literata-Italic.ttf"); }
+@font-face { font-family: "TN Hand"; font-style: normal; font-weight: 400; src: url("fonts/PatrickHand.ttf"); }
+
+:root {
+  --ck-bg: #f3ede3;
+  --ck-ink: #2b1d16;
+  --ck-paper: #f3ede3;          /* giấy thực đơn trắng ngà */
+  --ck-paper-2: #fbf8f2;        /* giấy hoá đơn, trắng hơn */
+  --ck-card: #ebe2d3;           /* bìa thẻ */
+  --ck-esp: #2b1d16;            /* nâu espresso */
+  --ck-esp-2: #3a281f;
+  --ck-crema: #c9a27e;          /* chỉ dùng cho hình vẽ (lớp crema), không cho chữ */
+  --ck-accent: #a14d33;         /* đất nung dịu – trên giấy (4,9:1) */
+  --ck-accent-light: #db8f70;   /* đất nung trên nền espresso / ảnh (6:1) */
+  --ck-muted: #6f5f53;          /* chữ phụ trên giấy (5,6:1) */
+  --ck-font-display: "TN Serif", serif;
+  --ck-font-body: "TN Serif", serif;
+  --ck-font-hand: "TN Hand", cursive;
+  /* phụ đề */
+  --ck-cap-font: "TN Serif", serif;
+  --ck-cap-weight: 600;
+  --ck-cap-size: 48px;
+  --ck-cap-track: 0;
+  --ck-cap-on-photo: #fbf8f2;
+  --ck-cap-on-paper: #2b1d16;
+  --ck-cap-key: #e8a487;
+  --ck-cap-key-dark: #a14d33;
+  /* từ khoá quanh người nói (nguoi-noi) */
+  --ck-kw-bg: #2b1d16;
+  --ck-kw-ink: #fbf8f2;
+  --ck-kw-weight: 600;
+  --ck-kw-size: 84px;
+  --ck-kw-case: none;
+}
+
+/* ---------- nền ---------- */
+.tn-paper { color: var(--ck-esp); background:
+    radial-gradient(130% 70% at 50% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 62%),
+    radial-gradient(120% 60% at 50% 105%, rgba(110, 74, 50, .16), rgba(110, 74, 50, 0) 70%),
+    repeating-linear-gradient(91deg, rgba(90, 60, 40, .018) 0 2px, rgba(0, 0, 0, 0) 2px 7px),
+    var(--ck-paper); }
+.tn-esp { color: var(--ck-paper-2); background:
+    radial-gradient(110% 60% at 50% 22%, rgba(219, 143, 112, .12), rgba(219, 143, 112, 0) 62%),
+    radial-gradient(140% 70% at 50% 110%, rgba(0, 0, 0, .45), rgba(0, 0, 0, 0) 70%),
+    repeating-linear-gradient(178deg, rgba(255, 255, 255, .018) 0 3px, rgba(0, 0, 0, 0) 3px 11px),
+    var(--ck-esp); }
+
+/* ---------- chữ ---------- */
+/* chữ in nổi: chữ hoa nhỏ giãn rộng, đè nhẹ vào giấy */
+.tn-k { font-family: var(--ck-font-display); font-weight: 600; font-size: 42px; line-height: 1.2; letter-spacing: .16em;
+  font-variant-caps: all-small-caps; font-variant-numeric: lining-nums; color: var(--ck-accent); white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
+.tn-esp .tn-k, .tn-on-dark .tn-k { color: var(--ck-accent-light); text-shadow: 0 -1px 0 rgba(0, 0, 0, .5); }
+.tn-t { font-family: var(--ck-font-display); font-weight: 600; font-variation-settings: "opsz" 72; line-height: 1.1;
+  letter-spacing: -.012em; font-variant-numeric: lining-nums; color: var(--ck-esp); }
+.tn-t .ck-em { font-style: italic; font-weight: 500; color: var(--ck-accent); }
+.tn-esp .tn-t, .tn-on-dark .tn-t { color: var(--ck-paper-2); }
+.tn-esp .tn-t .ck-em, .tn-on-dark .tn-t .ck-em { color: var(--ck-accent-light); }
+/* bước dòng = đúng line-height kể cả khi chữ tách theo dòng (lề âm của .ck-m-line gộp lại) */
+.tn-t .ck-m-line + .ck-m-line, .tn-q .ck-m-line + .ck-m-line, .tn-h .ck-m-line + .ck-m-line { margin-top: -.62em; }
+.tn-h { font-family: var(--ck-font-hand); font-weight: 400; font-size: 54px; line-height: 1.12; color: var(--ck-accent); }
+.tn-esp .tn-h, .tn-on-dark .tn-h { color: var(--ck-accent-light); }
+.tn-body { font-family: var(--ck-font-body); font-weight: 500; font-size: 36px; line-height: 1.35; color: var(--ck-muted); }
+.tn-esp .tn-body { color: #e9ddd0; }
+
+/* đường kẻ đôi kiểu thực đơn in (dày + mảnh) – trải hết bề rộng khối, không phải gạch ngắn */
+.tn-rule2 { height: 9px; border-top: 3px solid currentColor; border-bottom: 1px solid currentColor; opacity: .85; }
+.tn-dots { border-bottom: 3px dotted currentColor; opacity: .55; }
+
+/* ảnh cận cảnh trong khung chữ nhật trơn */
+.tn-pic { position: absolute; overflow: hidden; background: #1a120d; }
+.tn-pic .ck-photo { inset: 0; }
+.tn-paper .tn-pic { box-shadow: 0 18px 40px rgba(60, 38, 24, .18); }
+
+/* giấy hoá đơn có mép răng cưa (TN.zig đặt clip-path) */
+.tn-slip { background: linear-gradient(to bottom, #fffdf8, var(--ck-paper-2) 40%, #f4efe5); color: var(--ck-esp); }
+
+/* phụ đề: serif đậm vừa; trên ảnh / nền tối là dải espresso chữ nhật sát chữ */
+.ck-cap[data-tone="light"] { text-shadow: none; }
+.ck-cap[data-tone="light"] .ck-cap-in { background: rgba(43, 29, 22, .9); padding: 4px 18px 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.42; }
+.ck-cap .ck-key { font-style: italic; font-weight: 600; }
+.ck-kw-t { letter-spacing: -.01em; }
+.ck-plate-name { font-family: var(--ck-font-display); }
+.ck-plate-role { font-family: var(--ck-font-hand); font-size: 36px; opacity: 1; }
+
+/* giấy sáng đặt trên mặt bàn espresso (hoá đơn, tấm thực đơn): chữ trở lại màu mực */
+.tn-esp .tn-paper .tn-t, .tn-esp .tn-slip .tn-t { color: var(--ck-esp); }
+.tn-esp .tn-paper .tn-t .ck-em, .tn-esp .tn-slip .tn-t .ck-em { color: var(--ck-accent); }
+.tn-esp .tn-paper .tn-k, .tn-esp .tn-slip .tn-k { color: var(--ck-accent); text-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
+.tn-esp .tn-paper .tn-h, .tn-esp .tn-slip .tn-h { color: var(--ck-accent); }

@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  bam-gio (Sân tập) – BẤM GIỜ MỞ PHIM: ảnh đen trắng phủ khung, nửa trên làm tối phẳng, dải dưới cùng phủ volt duotone; đồng hồ bấm giờ khổng lồ «00:45.00» đập
+  vào, tới giây «go» thì chớp một lần và đồng hồ CHẠY NGƯỢC đúng giờ thật (thanh volt bên dưới vơi dần); tiêu đề in hoa từng
+  dòng đập vào, dòng cuối đập đúng lúc đồng hồ chạy. Dùng cho câu mở kiểu «45 giây. Bắt đầu.» – số giây là số trong lời đọc.
+  Ảnh: 1. Biến: seconds (số giây), kicker, title ("dòng 1|*dòng chốt*" – dòng cuối vào ở giây go), go, calm
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"seconds","type":"string","label":"Số giây trên đồng hồ (số có trong lời đọc)","default":""},
+  {"id":"kicker","type":"string","label":"Chữ đề trên thẻ (ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*) – dòng cuối vào lúc đồng hồ chạy","default":""},
+  {"id":"go","type":"number","label":"Giây đồng hồ bắt đầu chạy (từ lúc cảnh vào)","default":1.1},
+  {"id":"calm","type":"string","label":"Giọng êm (1 = không đập, không chớp)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bg-dim { inset: 0 0 580px 0; opacity: .7; }
+      .bg-duo { inset: 1340px 0 0 0; }   /* dải ảnh dưới cùng: phủ volt kiểu duotone (trắng → volt, đen giữ đen) */
+      .bg-k { position: absolute; left: 90px; top: 172px; }
+      .bg-clock { position: absolute; left: 90px; top: 252px; width: 900px; font-size: 436px; line-height: 1; white-space: nowrap; }
+      .bg-clock .st-ck-cs { font-size: .42em; color: var(--ck-accent); }
+      .bg-track { position: absolute; left: 90px; top: 668px; width: 900px; height: 28px; background: var(--ck-coal-2); }
+      .bg-fill { position: absolute; inset: 0; background: var(--ck-accent); }
+      .bg-title { position: absolute; left: 90px; top: 730px; width: 900px; font-size: 270px; }
+      .bg-line { left: 0; top: 1335px; width: 1080px; }
+    </style>
+    <div class="ck-stage">
+      <div class="st-fill st-bw bg-pz"><div class="ck-photo ck-full" data-slot="0"></div></div>
+      <div class="st-dim bg-dim" data-layout-ignore></div>
+      <div class="st-duo bg-duo" data-layout-ignore></div>
+      <div class="st-line bg-line" data-layout-ignore></div>
+      <div class="st-tab bg-k" data-t="kicker"></div>
+      <div class="st-t bg-clock"></div>
+      <div class="bg-track" data-layout-ignore><div class="bg-fill"></div></div>
+      <div class="st-t bg-title"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const K = ST.kit(s), v = s.v;
+        const host = s.$(".bg-clock"), title = s.$(".bg-title"), track = s.$(".bg-track");
+        const sec = parseFloat(String(v.seconds == null ? "" : v.seconds).replace(",", ".")), has = isFinite(sec) && sec > 0;
+        const go = Math.min(Math.max(0.2, Number(v.go) || 1.1), Math.max(0.3, s.d - 0.4)), tg = s.at(go);
+        const lines = v.title ? CK.text(title, v.title, "line") : [];
+        K.open(title);
+        if (!has) { host.style.display = "none"; track.style.display = "none"; title.style.top = "330px"; }
+        ST.ready(s, function () { ST.tab(s.$(".bg-k"), 900); ST.fit(title, 900, 96, has ? 580 : 900, 270); });
+        if (has) {
+          const ck = ST.clock(host, { cs: true }); ck.set(sec);
+          const t1 = K.slam(host, s.at(0.03), { from: 1.45, dur: 0.16 });
+          CK.wipe(s.tl, track, t1, { dir: "right", dur: K.calm ? 0.8 : 0.3, ease: "power3.out" });
+          /* tới «go»: đồng hồ chạy ngược đúng giờ thật, thanh volt vơi theo */
+          const run = Math.max(0.2, s.D - tg), end = Math.max(0, sec - run);
+          ST.run(s.tl, ck, sec, end, tg, Math.min(run, sec), "none");
+          s.tl.fromTo(s.$(".bg-fill"), { scaleX: 1, transformOrigin: "0% 50%" }, { scaleX: end / sec, duration: Math.min(run, sec), ease: "none" }, tg);
+          K.shake(host, tg, 16);
+        }
+        K.flash(tg, 0.8); K.punch(s.$(".bg-pz"), tg, 0.07);
+        if (v.kicker) K.slam(s.$(".bg-k"), s.at(0.2), { from: 1.25, dur: 0.12, origin: "0% 50%" });
+        lines.forEach(function (u, i) {
+          const last = i === lines.length - 1 && lines.length > 1;
+          K.slam(u, last ? tg : Math.min(s.at(0.34 + i * 0.24), tg - 0.12), { from: 1.5, dur: 0.14, origin: "0% 60%" });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<!--
+  thiep (Ngày vui) – THIỆP HẸN NGÀY (cảnh chữ ký thứ hai): trên nền nhung đỏ rượu, phong bì hồng phấn trượt lên, tấm thiệp trắng
+  ngà rút ra khỏi phong bì; trên thiệp: ảnh in nhỏ, chữ đề viết tay, tên hai người viết tay, thứ + ngày lớn, giờ / nơi; sáp
+  niêm phong đỏ rượu trên phong bì. Dùng khi lời đọc nói NGÀY của sự kiện (cưới, đính hôn, khai trương, tiệc) hoặc làm khung
+  mời cuối phim. Ngày, giờ, nơi, tên CHỈ lấy từ đề bài (DAT-01). Ảnh: 1 (ngang, chủ thể giữa).
+  Biến: kicker, names, day (vd Thứ Bảy), date (vd 12.12.2026), detail (giờ · nơi; | xuống dòng)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề viết tay","default":""},
+  {"id":"names","type":"string","label":"Tên hai người – chỉ từ đề bài","default":""},
+  {"id":"day","type":"string","label":"Thứ (vd Thứ Bảy)","default":""},
+  {"id":"date","type":"string","label":"Ngày (vd 12.12.2026)","default":""},
+  {"id":"detail","type":"string","label":"Giờ · nơi (| xuống dòng)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .th-env { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .th-flap { position: absolute; left: 40px; top: 930px; width: 1000px; height: 300px; background: #d6aaa2; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+      .th-back { position: absolute; left: 40px; top: 1220px; width: 1000px; height: 760px; background: #c99b93; }
+      .th-card { position: absolute; left: 110px; top: 176px; width: 860px; height: 1100px; background: #fcf8f2;
+        box-shadow: 0 18px 40px rgba(40, 6, 14, .35); }
+      .th-ph { position: absolute; left: 34px; top: 34px; width: 792px; height: 372px; overflow: hidden; }
+      .th-ph .ck-photo { inset: 0; }
+      .th-body { position: absolute; left: 50px; top: 424px; width: 760px; height: 600px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .th-n { font-size: 108px; margin-top: 4px; }
+      .th-sep { position: relative; width: 60px; height: 92px; margin: 10px 0 4px; }
+      .th-sep .nv-press { left: 0; top: 0; width: 60px; height: 92px; }
+      .th-day { margin-top: 8px; color: #6e5a55; }
+      .th-date { font-family: var(--ck-font-display); font-weight: 500; font-size: 112px; line-height: 1.18; color: var(--ck-ink); white-space: nowrap; font-variant-numeric: lining-nums; letter-spacing: .01em; }
+      .th-det { margin-top: 10px; font-size: 36px; }
+      .th-pocket { position: absolute; left: 40px; top: 1220px; width: 1000px; height: 760px; background: linear-gradient(to bottom, #efd8d2, #e6c8c1);
+        clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%); }
+      .th-pk2 { position: absolute; left: 40px; top: 1220px; width: 1000px; height: 760px; background: rgba(120, 50, 50, .07);
+        clip-path: polygon(0 0, 50% 46%, 0 100%); }
+      .th-seal { left: 465px; top: 1494px; }
+      .th-f1 { left: -60px; top: -70px; width: 300px; height: 600px; }
+      .th-f2 { left: 860px; top: 40px; width: 240px; height: 480px; }
+    </style>
+    <div class="ck-stage nv-wine">
+      <div class="nv-press th-f1" data-kind="fern" data-tone="wine" data-r="160"></div>
+      <div class="nv-press th-f2" data-kind="euca" data-tone="wine" data-r="-150"></div>
+      <div class="th-cam" style="position:absolute;inset:0">
+      <div class="th-env">
+        <div class="th-flap"></div>
+        <div class="th-back"></div>
+        <div class="th-card">
+          <div class="th-ph"><div class="ck-photo" data-slot="0"></div></div>
+          <div class="th-body">
+            <div class="nv-k th-k" data-t="kicker"></div>
+            <div class="nv-name th-n" data-t="names"></div>
+            <div class="th-sep"><div class="nv-press" data-kind="flower" data-r="0"></div></div>
+            <div class="nv-caps th-day" data-t="day"></div>
+            <div class="th-date"></div>
+            <div class="nv-body th-det" data-t="detail"></div>
+          </div>
+        </div>
+        <div class="th-pocket"></div>
+        <div class="th-pk2"></div>
+        <div class="nv-seal th-seal"><div class="nv-press" data-kind="flower" data-tone="cream" data-r="0"></div></div>
+      </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        NV.press(s);
+        const date = s.$(".th-date"); const dl = s.v.date ? CK.text(date, s.v.date, "line") : [];
+        if (!s.v.date) date.style.display = "none";
+        const hasN = !!s.v.names;
+        NV.ready(s, function () {
+          if (hasN) NV.shrink(s.$(".th-n"), 760, 64);
+          if (s.v.date) NV.fit(date, 760, 60);
+          if (s.v.kicker) NV.shrink(s.$(".th-k"), 760, 40);
+        });
+        /* phong bì trượt lên ngay trong lúc chuyển cảnh, thiệp rút ra khỏi phong bì */
+        s.tl.fromTo(s.$(".th-env"), { y: 620 }, { y: 0, duration: 1.3, ease: "power2.out" }, s.at(-0.4));
+        s.tl.fromTo(s.$(".th-card"), { y: 1080 }, { y: 0, duration: 1.6, ease: "power2.inOut" }, s.at(-0.1));
+        s.tl.fromTo(s.$(".th-seal"), { scale: 1.12, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: "power2.out" }, s.at(0.5));
+        NV.sweep(s.tl, s.$(".th-card"), s.at(1.9), { dur: 2.2, a: 0.42 });
+        let t = s.at(0.95);
+        if (s.v.kicker) { NV.write(s.tl, s.$(".th-k"), t, { dur: 0.8 }); t += 0.3; }
+        if (hasN) { NV.write(s.tl, s.$(".th-n"), t, { dur: 1.1 }); t += 0.6; }
+        CK.fade(s.tl, s.$(".th-sep"), t, { dur: 0.6 });
+        if (s.v.day) CK.fade(s.tl, s.$(".th-day"), t + 0.1, { dur: 0.6 });
+        if (dl.length) NV.ink(s.tl, dl, t + 0.25, { dur: 0.9 });
+        if (s.v.detail) CK.fade(s.tl, s.$(".th-det"), t + 0.75, { dur: 0.7 });
+        NV.pressIn(s.tl, s.$$(".th-f1, .th-f2"), s.at(0), s.D, { stagger: 0.3 });
+        s.tl.fromTo(s.$(".th-cam"), { scale: 1, transformOrigin: "50% 36%" }, { scale: 1.05, duration: s.D, ease: "sine.inOut" }, 0);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

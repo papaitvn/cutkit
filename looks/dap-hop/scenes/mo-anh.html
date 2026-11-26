@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  mo-anh (Đập hộp) – MỞ BẰNG ẢNH / CLIP: cảnh quay điện thoại (tay mở hộp, sản phẩm trên tay) phủ kín khung, phía trên phủ tối nhẹ. Mỗi dòng tiêu đề in trên một dải băng keo dán chéo, dải được
+  kéo ra từ cuộn. Sản phẩm nằm trong ảnh nên lộ ngay từ khung đầu. Ảnh: 1.
+  Biến: kicker, title, pos (top | mid), disclose
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề trên mẩu băng keo nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"pos","type":"string","label":"Vị trí tiêu đề (top | mid)","default":"top"},
+  {"id":"disclose","type":"string","label":"Nhãn tiếp thị liên kết (trống = ẩn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ma-wall { position: absolute; inset: 0; pointer-events: none; }
+      .ma-shade { position: absolute; inset: 0; pointer-events: none; }
+      .ma-in { position: absolute; left: 66px; top: 150px; width: 948px; height: 1680px; pointer-events: none;
+        box-shadow: inset 0 40px 60px rgba(20, 10, 0, .45), inset 22px 0 40px rgba(20, 10, 0, .28), inset -22px 0 40px rgba(20, 10, 0, .35); }
+      .ma-title { position: absolute; left: 90px; width: 760px; font-size: 116px; z-index: 6; transform-origin: 0% 50%; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="ck-shade-t" style="height:46%"></div>
+      <div class="dh-t dh-tl ma-title"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), title = s.$(".ma-title");
+        const kick = s.v.kicker ? DH.tape(st, { x: 90, y: 0, w: 360, h: 66, rot: 2, seed: 9, z: 7 }) : null;
+        if (kick) { kick.text.className = "dh-tape-t dh-k"; kick.text.style.cssText = "position:absolute;left:30px;top:13px"; kick.text.textContent = s.v.kicker; }
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = DH.wrap(title, lines, 700, 72, 520, 116);
+        DH.ready(s, function () {
+          if (s.v.title) DH.fit(title, 700, 72, 520, 116);
+          if (kick) DH.resize(kick, Math.min(700, kick.text.offsetWidth + 60), 66);
+          const top0 = s.v.pos === "mid" ? Math.max(300, 820 - title.offsetHeight / 2) : (kick ? 370 : 300);
+          title.style.top = top0 + "px";
+          if (kick) kick.el.style.top = (top0 - 92) + "px";
+        });
+        gsap.set(title, { rotation: -2.2 });
+        DH.disclose(s);
+        if (kick) DH.lay(s.tl, kick, s.at(0.0), { dur: 0.3 });
+        /* mỗi dòng là một dải băng: kéo ra từ cuộn (mặt nạ trái → phải), không mờ */
+        lines.forEach(function (u, i) {
+          s.tl.fromTo(u.parentNode, { clipPath: "inset(-40px 100% -40px -10px)" }, { clipPath: "inset(-40px -10px -40px -10px)", duration: 0.38, ease: "power2.out" }, s.at(0.12 + i * 0.16));
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

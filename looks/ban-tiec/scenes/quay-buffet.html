@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  quay-buffet (Bàn tiệc) – QUẦY BUFFET / MÂM TIỆC: khăn trải bàn vải lanh nhìn từ trên xuống, hai hàng đĩa thật (Ø 560) trôi
+  chậm ngang qua khung theo hai chiều ngược nhau như đi dọc quầy buffet; hàng trên mang tên món in nghiêng trên thẻ giấy dưới
+  mỗi đĩa. Ba ảnh lặp lại thành dải liền. Ảnh: 3 (món chụp từ trên xuống).
+  Biến: kicker, title, items (tên ba món, ngăn bằng ;), speed (px mỗi giây, mặc định 70)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Tên ba món (ngăn bằng ;)","default":""},
+  {"id":"speed","type":"number","label":"Tốc độ trôi (px/giây)","default":70},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .qb-stage { --gx: 50%; --gy: 40%; }
+      .qb-head { position: absolute; left: 90px; top: 190px; width: 900px; }
+      .qb-k { margin-bottom: 14px; }
+      .qb-title { font-size: 120px; }
+      .qb-row { position: absolute; left: 0; height: 700px; width: 4600px; }
+      .qb-r1 { top: 540px; }
+      .qb-r2 { top: 1360px; }
+      .qb-cell { position: absolute; top: 0; width: 640px; height: 700px; }
+      .qb-cell .bt-dish { left: 20px; top: 0; width: 600px; height: 600px; }
+      .qb-cell .bt-tag { left: 50%; top: 590px; }
+      .qb-cell .bt-tag .bt-it { font-size: 52px; font-weight: 600; }
+    </style>
+    <div class="ck-stage bt-linen qb-stage">
+      <div class="qb-row qb-r2"></div>
+      <div class="qb-row qb-r1"></div>
+      <div class="qb-head">
+        <div class="bt-k qb-k" data-t="kicker"></div>
+        <div class="bt-t qb-title"></div>
+      </div>
+      <div style="display:none">
+        <div class="ck-photo" data-slot="0"></div><div class="ck-photo" data-slot="1"></div><div class="ck-photo" data-slot="2"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".qb-title"), r1 = s.$(".qb-r1"), r2 = s.$(".qb-r2");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        const names = BT.list(s.v.items).slice(0, 3);
+        /* ba ô ảnh mẫu (ẩn) → nhân bản thành dải đĩa; bộ dựng đã điền <img>/<video> vào từng ô */
+        const src = [0, 1, 2].map((i) => s.$('[data-slot="' + i + '"]'));
+        const cells = [];
+        const make = function (row, i, label) {
+          const c = document.createElement("div"); c.className = "qb-cell"; c.style.left = (i * 640) + "px"; row.appendChild(c);
+          const d = document.createElement("div"); d.className = "bt-dish"; c.appendChild(d);
+          const inn = document.createElement("div"); inn.className = "bt-dish-in"; d.appendChild(inn);
+          const ph = src[i % 3].cloneNode(true); ph.removeAttribute("data-slot"); inn.appendChild(ph);
+          const m = ph.querySelector("video"); if (m) { m.muted = true; }
+          if (label && names[i % 3]) {
+            const t = document.createElement("div"); t.className = "bt-tag"; c.appendChild(t);
+            const e = document.createElement("div"); e.className = "bt-it"; t.appendChild(e); cells.push({ t: t, e: e, u: CK.text(e, names[i % 3], "line"), i: i });
+          }
+        };
+        for (let i = 0; i < 7; i++) { make(r1, i, true); make(r2, i, false); }
+        BT.ready(s, function () {
+          lines = BT.wrap(title, lines, 900, 72, 2 * 120 * 1.04, 120);
+          cells.forEach(function (c) { BT.fit(c.e, 480, 36, 0, 52); c.t.style.marginLeft = (-c.t.offsetWidth / 2) + "px"; });
+        });
+        const sp = Number(s.v.speed) || 70, D = s.D;
+        s.tl.fromTo(r1, { x: -40 }, { x: -40 - sp * D, duration: D, ease: "none" }, 0);
+        s.tl.fromTo(r2, { x: -320 - 640 * 2 }, { x: -320 - 640 * 2 + sp * 0.8 * D, duration: D, ease: "none" }, 0);
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".qb-k"), s.at(-0.1), { dir: "right", dur: 0.55 });
+        BT.print(s.tl, lines, s.at(0.0), { dur: 0.7, stagger: 0.2 });
+        cells.forEach(function (c) { BT.print(s.tl, c.u, s.at(0.5 + (c.i % 3) * 0.25), { dur: 0.5 }); });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

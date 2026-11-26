@@ -1,0 +1,10 @@
+{
+  "_doc": "Cảnh dùng chung cho MỌI phong cách (tệp ở looks/_kit/scenes/). Chúng lấy màu, phông của phong cách đang dùng qua token và các lớp .ck-kw-t / .ck-plate trong look.css. \"repeatable\": true = được đứng liền nhau (vd các đoạn nói nối nhau) – không tính vào luật «không dùng một kiểu cảnh hai lần liền».",
+  "scenes": [
+    {"id": "nguoi-noi", "name_vi": "Người nói trước camera", "roles": ["person", "hook", "label", "proof", "quote"], "media": 1,
+     "slots": ["cả khung 1080×1920 – clip người nói (mặt ở giữa-trên); tiếng gốc đi theo film.json › voice"],
+     "cap": "low", "capTone": "light", "repeatable": true,
+     "use_vi": "Đoạn người nói đứng trước camera: giữ tiếng gốc, vài từ khoá bật quanh người nói đúng lúc được nói, phụ đề từng chữ. Hai đoạn liền nhau của cùng một người thì đổi zoom (1 ↔ 1.12) để chỗ cắt có chủ ý.",
+     "vars": {"words": "khác biệt|lịch sử", "at": "0.8;2.2", "zoom": 1, "punch": "1", "name": "", "role": ""}}
+  ]
+}

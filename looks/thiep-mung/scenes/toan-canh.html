@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  toan-canh (Thiệp mừng) – ẢNH NGANG THẤY TRỌN: trên giấy cotton, chữ đề và tiêu đề Petrona nghiêng lớn ở trên; một tấm ảnh in viền
+  cotton mép xé (tỉ lệ 3:2, không cắt hai bên) được đặt xuống, mép dưới cắm vào một phong bì hồng đặc đã mở (lớp lót hoa văn, con dấu
+  in chìm). Dùng cho ảnh ngang cần thấy trọn: cửa tiệm ngày khai trương, cả nhóm khách, bàn tiệc, quầy hàng.
+  Biến: kicker, title (| xuống dòng, *nhấn* = hồng sẫm). Ảnh: 1 (ngang 3:2).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tc-fx { position: absolute; inset: 0; pointer-events: none; }
+      .tc-k { position: absolute; left: 100px; right: 100px; top: 170px; text-align: center; }
+      .tc-t { position: absolute; left: 70px; right: 70px; top: 230px; text-align: center; font-size: 140px; }
+      .tc-pc { left: 40px; top: 600px; width: 1000px; height: 683px; }
+            .tc-env { position: absolute; left: -20px; top: 1150px; width: 1120px; height: 800px; }
+      .tc-env > div { position: absolute; inset: 0; }
+      .tc-e-liner { clip-path: polygon(0 200px, 560px 0, 1120px 200px); }
+      .tc-e-in { clip-path: polygon(0 200px, 1120px 200px, 1120px 800px, 0 800px); background: var(--tm-rose-3); }
+      .tc-e-front { clip-path: polygon(0 280px, 560px 460px, 1120px 280px, 1120px 800px, 0 800px); background: var(--tm-rose); }
+      .tc-e-side { clip-path: polygon(0 280px, 560px 460px, 0 800px); background: rgba(120, 10, 45, .12); }
+      .tc-env .tc-seal { inset: auto; left: 475px; top: 500px; }
+    </style>
+    <div class="ck-stage tm-cream">
+      <div class="tm-k tc-k" data-t="kicker"></div>
+      <div class="tm-t tc-t"></div>
+      <div class="tc-env tc-env-b"><div class="tm-liner tc-e-liner"></div><div class="tc-e-in"></div></div>
+      <div class="tm-photo-card tc-pc"><div class="tm-pic"><div class="ck-photo" data-slot="0"></div></div></div>
+      <div class="tc-env tc-env-f"><div class="tc-e-front"></div><div class="tc-e-side"></div><div class="tm-seal tc-seal"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const t = s.$(".tc-t");
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        const lay = function () {
+          t.style.top = (s.v.kicker ? 230 : 180) + "px";
+          if (s.v.title) TM.fit(t, 940, 60, 340, 140);
+        };
+        TM.ready(s, lay);
+        if (s.v.title) { tU = TM.wrap(t, tU, 940, 60, 340, 140); lay(); }
+        /* ảnh in mép xé đặt xuống ngay khi vào cảnh (chưa bao giờ trống) */
+        const pc = TM.print(s.$(".tc-pc"), 71, 8);
+        s.tl.fromTo(pc, { scale: 1.06, rotation: 2.5, y: -30 }, { scale: 1, rotation: -1.4, y: 0, duration: 1.2, ease: "power3.out" }, s.at(-0.35));
+        s.tl.fromTo(s.$$(".tc-env"), { y: 80 }, { y: 0, duration: 1.2, ease: "power3.out" }, s.at(-0.35));
+        let tt = s.at(0.15);
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".tc-k"), tt, { dir: "center-x", dur: 0.6 }); tt += 0.2; }
+        if (tU.length) CK.rise(s.tl, tU, tt, { dur: 0.9, stagger: 0.14 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

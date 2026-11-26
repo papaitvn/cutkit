@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  toan-khung (Xếp hạng) – CHỮ CHIẾM KHUNG: nền vàng gameshow, tia sáng xoay chậm, câu bước ngoặt / câu chốt bằng Bungee rất lớn
+  (110–200 px, co cho vừa), từng dòng ĐẬP xuống; chữ đề nhỏ phía trên. tone = teal cho lần dùng thứ hai (nền mòng két, chữ vàng).
+  Ảnh: 0. Biến: kicker, text, tone
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"text","type":"string","label":"Câu chiếm khung (| xuống dòng, *nhấn*)","default":""},
+  {"id":"tone","type":"string","label":"Nền (gold / teal)","default":"gold"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tk-k { position: absolute; left: 90px; top: 300px; width: 900px; font-size: 48px; }
+      #root .tk-text .ck-m-line + .ck-m-line { margin-top: -.5em; }
+      .tk-text { position: absolute; left: 90px; top: 400px; width: 900px; font-size: 200px; line-height: 1.04; }
+      .xh-gold .tk-k { color: var(--ck-teal-d); } .xh-gold .tk-text { color: var(--ck-teal-d); }
+      .xh-teal .tk-k { color: var(--ck-accent); } .xh-teal .tk-text { color: #fff; }
+      .xh-teal .tk-text .ck-em { color: var(--ck-accent); background: none; }
+    </style>
+    <div class="ck-stage xh-gold">
+      <div class="tk-rh" style="position:absolute;inset:0;overflow:hidden"></div>
+      <div class="xh-k tk-k"></div>
+      <div class="xh-t tk-text"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), text = s.$(".tk-text"), k = s.$(".tk-k");
+        const teal = String(s.v.tone || "").toLowerCase() === "teal";
+        if (teal) { st.classList.remove("xh-gold"); st.classList.add("xh-teal"); }
+        XH.rays(s, s.$(".tk-rh"), 540, 820, teal ? "" : "on-gold");
+        const ku = s.v.kicker ? CK.text(k, s.v.kicker, "line") : [];
+        let tu = CK.text(text, s.v.text, "line"); tu = XH.wrap(text, tu, 900, 96, 860, 200);
+        /* bảng chữ gameshow: mỗi dòng phóng tới khi rộng đúng 900 px (tối đa 300 px), cả khối ≤ 940 px cao. Đo bằng canvas
+           (không phụ thuộc cảnh đang hiện hay ẩn lúc dựng) */
+        const cv = document.createElement("canvas").getContext("2d");
+        const wOf = function (txt, px) { cv.font = '400 ' + px + 'px "XH Bungee", sans-serif'; return cv.measureText(String(txt).toUpperCase()).width * 1.005; };
+        const layout = function () {
+          const ms = Array.from(text.querySelectorAll(".ck-m-line"));
+          let sizes;
+          if (ms.length) sizes = ms.map(function (m) { const t = m.textContent.trim(); const w = wOf(t, 100); return w > 0 ? Math.min(300, 100 * 900 / w) : 160; });
+          else { /* hiệu ứng chữ theo từ / chữ cái: các dòng nằm giữa các <br> */
+            const lines = String(text.getAttribute("data-ck-text") || "").replace(/\*/g, "").split("|");
+            const w = Math.max.apply(null, lines.map(function (t) { return wOf(t.trim(), 100); }).concat([1]));
+            const f = Math.min(240, 100 * 900 / w); sizes = lines.map(function () { return f; });
+            text.style.fontSize = f + "px";
+          }
+          let H = sizes.reduce(function (a, b) { return a + b * 1.08; }, 0);
+          if (H > 940) { const k = 940 / H; sizes = sizes.map(function (x) { return x * k; }); H = 940; }
+          if (ms.length) ms.forEach(function (m, i) { m.style.fontSize = sizes[i] + "px"; });
+          const kh = s.v.kicker ? 80 : 0;
+          const top = Math.max(230 + kh, Math.round(760 - H / 2));
+          text.style.top = top + "px"; k.style.top = (top - kh) + "px";
+        };
+        XH.ready(s, layout);
+        /* hiệu ứng chữ có tên (fx) dựng lại dòng SAU hàm này – chạy lại bố cục ngay sau khi cảnh dựng xong (vi tác vụ, tất định) */
+        Promise.resolve().then(layout);
+        if (ku.length) CK.rise(s.tl, ku, s.at(-0.2), { dur: 0.45 });
+        tu.forEach(function (u, i) { CK.slam(s.tl, u, s.at(-0.1) + i * 0.22, { from: 2.1, dur: 0.28, shake: i === tu.length - 1 }); });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

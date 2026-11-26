@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  mo-man (Xếp hạng) – MỞ MÀN: bảng đèn gameshow chiếm khung trên – chữ «TOP» và con số N vàng nổi khối ĐẬP xuống giữa viền
+  bóng đèn chạy vòng, tia sáng xoay chậm phía sau; tên bảng xếp hạng trên dải mòng két đậm; ảnh / clip phủ phần dưới tới mép.
+  Ảnh: 1. Biến: kicker, top (chữ trước số, mặc định «Top»), n (số mục – lấy từ đề bài), title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ (vd BẢNG XẾP HẠNG)","default":""},
+  {"id":"top","type":"string","label":"Chữ trước số","default":"Top"},
+  {"id":"n","type":"string","label":"Số mục (vd 5)","default":""},
+  {"id":"title","type":"string","label":"Tên bảng xếp hạng (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .mm-ph { position: absolute; left: 0; top: 1060px; width: 1080px; height: 860px; overflow: hidden; }
+      .mm-ph .ck-photo { inset: 0; }
+      .mm-k { position: absolute; left: 90px; width: 900px; top: 190px; text-align: center; color: var(--ck-accent); }
+      .mm-board { position: absolute; left: 90px; top: 268px; width: 900px; height: 760px; background: var(--ck-teal-d); overflow: hidden; }
+      .mm-top { position: absolute; left: 0; width: 900px; top: 56px; text-align: center; font-size: 150px; color: #fff; }
+      .mm-n { position: absolute; left: 0; width: 900px; top: 210px; text-align: center; font-size: 520px; color: var(--ck-accent); }
+      .mm-slab { position: absolute; left: 0; top: 1040px; width: 1080px; background: var(--ck-teal-d); padding: 30px 90px 34px; }
+      .mm-title { font-size: 104px; color: #fff; text-align: left; }
+    </style>
+    <div class="ck-stage xh-teal">
+      <div class="mm-ph"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="mm-rays-host" style="position:absolute;left:0;top:0;width:1080px;height:1060px;overflow:hidden"></div>
+      <div class="xh-k mm-k"></div>
+      <div class="mm-board"><div class="mm-bh" style="position:absolute;inset:0"></div>
+        <div class="xh-t mm-top"></div>
+        <div class="xh-num xh-3d-g mm-n"></div>
+      </div>
+      <div class="mm-slab"><div class="xh-t mm-title"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), board = s.$(".mm-board"), n = s.$(".mm-n"), topEl = s.$(".mm-top"), slab = s.$(".mm-slab"), title = s.$(".mm-title");
+        const ku = s.v.kicker ? CK.text(s.$(".mm-k"), s.v.kicker, "line") : [];
+        const tu = s.v.top ? CK.text(topEl, s.v.top, "line") : [];
+        const nv = document.createElement("span"); nv.textContent = String(s.v.n || "").trim(); n.textContent = ""; n.appendChild(nv);
+        let lines = CK.text(title, s.v.title, "line"); lines = XH.wrap(title, lines, 900, 60, 250, 104);
+        if (!s.v.title) slab.style.display = "none";
+        XH.ready(s, function () {
+          XH.fit(title, 900, 60, 250, 104);
+          let fs = 560; n.style.fontSize = fs + "px"; while (fs > 200 && nv.offsetWidth > 820) { fs *= 0.94; n.style.fontSize = fs + "px"; }
+          if (!s.v.top) n.style.top = (380 - fs * 0.5) + "px"; else n.style.top = (480 - fs * 0.52) + "px";
+          const sh = s.v.title ? slab.offsetHeight : 0;
+          slab.style.top = Math.min(1040, 1330 - sh) + "px";
+          s.$(".mm-ph").style.top = (Math.min(1040, 1330 - sh) + 20) + "px";
+          s.$(".mm-ph").style.height = (1920 - Math.min(1040, 1330 - sh) - 20) + "px";
+        });
+        XH.bulbs(s, board, 22, 22, 856, 716, { gap: 62, size: 22, t0: s.at(0.3) });
+        CK.wipe(s.tl, board, s.at(-0.3), { dir: "center-y", dur: 0.4, ease: "expo.out" });
+        if (ku.length) CK.rise(s.tl, ku, s.at(-0.1), { dur: 0.5 });
+        if (tu.length) CK.rise(s.tl, tu, s.at(0.0), { dur: 0.5 });
+        const t1 = CK.slam(s.tl, n, s.at(0.15), { from: 2.6, dur: 0.32 });
+        XH.flash(s, t1, 0.55);
+        XH.glint(s, board, t1 + 1.2, { every: 2.8, a: 0.12 });
+        XH.sparks(s, st, [[180, 520, 1], [900, 430, 1.3], [860, 930, 0.8], [230, 900, 1.1]], t1, "gold");
+        if (s.v.title) { CK.wipe(s.tl, slab, s.at(-0.3), { dir: "right", dur: 0.45, ease: "expo.out" }); CK.rise(s.tl, lines, s.at(0.35), { dur: 0.6, stagger: 0.1 }); }
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  so (Ngày vui) – MỘT CON SỐ THẬT: trên vải lanh, con số serif rất lớn màu đỏ rượu đếm lên, đơn vị nghiêng bên cạnh, một dòng
+  giải thích (chữ nhấn viết tay); nửa dưới là tấm ảnh in đặt xuống, hoa ép ở đáy. Chỉ số khách đưa (số cặp đôi đã chụp, số năm
+  làm nghề, số khách mời…) – không làm tròn, không thêm (DAT-01). Ảnh: 1 (ngang).
+  Biến: kicker, value («1.250», «4,8», «12»), prefix, suffix, unit, label ("dòng|*nhấn*")
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề viết tay","default":""},
+  {"id":"value","type":"string","label":"Con số","default":""},
+  {"id":"prefix","type":"string","label":"Trước số","default":""},
+  {"id":"suffix","type":"string","label":"Sau số (vd +, %)","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị (ngắn)","default":""},
+  {"id":"label","type":"string","label":"Dòng giải thích (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .so-k { position: absolute; left: 90px; top: 178px; }
+      .so-row { position: absolute; left: 90px; top: 236px; width: 900px; height: 340px; display: flex; align-items: baseline; gap: 26px; white-space: nowrap; }
+      .so-num { font-family: var(--ck-font-display); font-weight: 500; font-size: 330px; line-height: 1; color: var(--ck-accent); letter-spacing: -.02em; font-variant-numeric: lining-nums; white-space: nowrap; }
+      .so-num .so-ps { font-size: .42em; letter-spacing: 0; }
+      .so-unit { font-family: var(--ck-font-display); font-style: italic; font-weight: 500; font-size: 72px; color: var(--ck-ink); white-space: nowrap; }
+      .so-l { position: absolute; left: 90px; top: 600px; width: 900px; font-size: 76px; }
+      .so-p { left: 70px; top: 850px; width: 940px; height: 960px; }
+      .so-f1 { left: 820px; top: 700px; width: 230px; height: 460px; }
+      .so-f2 { left: -20px; top: 1560px; width: 230px; height: 460px; }
+    </style>
+    <div class="ck-stage nv-linen">
+      <div class="nv-k so-k" data-t="kicker"></div>
+      <div class="so-row"><div class="so-num"><span class="so-pre"></span><span class="so-v"></span><span class="so-ps"></span></div><div class="so-unit" data-t="unit"></div></div>
+      <div class="nv-t so-l"></div>
+      <div class="nv-press so-f1" data-kind="euca" data-r="-30"></div>
+      <div class="nv-print so-p" data-r="1.4"><div class="nv-pic"><div class="ck-photo" data-slot="0"></div></div></div>
+      <div class="nv-press so-f2" data-kind="breath" data-r="-24"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        NV.press(s);
+        const num = s.$(".so-num"), v = s.$(".so-v");
+        s.$(".so-pre").textContent = s.v.prefix || ""; s.$(".so-ps").textContent = s.v.suffix || "";
+        const p = NV.num(s.v.value); v.textContent = p.final;
+        const l = s.$(".so-l"); let lines = s.v.label ? CK.text(l, s.v.label, "line") : [];
+        if (!s.v.label) l.style.display = "none";
+        NV.ready(s, function () {
+          num.style.fontSize = ""; let fs = 330; const uw = s.v.unit ? s.$(".so-unit").offsetWidth + 26 : 0;
+          v.textContent = p.final;
+          while (fs > 140 && num.offsetWidth > 900 - uw) { fs -= 10; num.style.fontSize = fs + "px"; }
+          if (s.v.label) NV.fit(l, 900, 60, 200, 76);
+        });
+        if (s.v.label) lines = NV.wrap(l, lines, 900, 60, 200, 76);
+        NV.lay(s.tl, s.$(".so-p"), s.at(-0.35), { dr: 3 });
+        NV.sweep(s.tl, s.$(".so-p .nv-pic"), s.at(1.2), { dur: 2.4 });
+        if (s.v.kicker) NV.write(s.tl, s.$(".so-k"), s.at(0), { dur: 0.8 });
+        CK.wipe(s.tl, num, s.at(0.15), { dir: "right", dur: 1.0, ease: "power2.inOut" });
+        if (p.ok) NV.count(s.tl, v, s.v.value, s.at(0.15), Math.min(1.8, 0.9 + p.to * 0.004));
+        if (s.v.unit) CK.fade(s.tl, s.$(".so-unit"), s.at(0.9), { dur: 0.7 });
+        NV.ink(s.tl, lines, s.at(1.0), { dur: 1.0, stagger: 0.22 });
+        NV.pressIn(s.tl, s.$$(".nv-press"), s.at(0.2), s.D, { stagger: 0.15 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

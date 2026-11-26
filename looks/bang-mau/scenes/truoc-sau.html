@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  truoc-sau (Bảng mẫu) – TRƯỚC / SAU MỘT CĂN PHÒNG: ảnh «trước» phủ kín khung; đúng lúc ý thứ hai được nói (gap) ảnh «sau» kéo lên
+  từ đáy khung tới quá nửa, mép trên là một thanh gỗ sồi dày như tấm mẫu được kéo ngang qua. Mỗi nửa một nhãn giấy: chữ «Trước» /
+  «Sau» in lớn + một dòng viết nghiêng.
+  Biến: ta, tb (chữ nhãn, mặc định Trước / Sau), a, b (dòng mô tả), gap (giây). Ảnh: 2 (dọc hoặc ngang – ô trên ~1080×860,
+  ô dưới 1080×1060).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"ta","type":"string","label":"Nhãn trên","default":"Trước"},
+  {"id":"tb","type":"string","label":"Nhãn dưới","default":"Sau"},
+  {"id":"a","type":"string","label":"Mô tả trước","default":""},
+  {"id":"b","type":"string","label":"Mô tả sau","default":""},
+  {"id":"gap","type":"number","label":"Giây ảnh sau kéo lên","default":1.2},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ts-a { left: 0; top: 0; width: 1080px; height: 1920px; }
+      .ts-bw { position: absolute; left: 0; top: 860px; width: 1080px; height: 1060px; }
+      .ts-b { left: 0; top: 0; width: 1080px; height: 1060px; }
+      .ts-edge { position: absolute; left: -10px; top: -30px; width: 1100px; height: 34px; }
+      .ts-tag { left: 90px; padding: 18px 30px 22px; }
+      .ts-l { font-family: "BM Sans", sans-serif; font-weight: 600; font-size: 84px; line-height: 1; color: #23241e; }
+      .ts-d { margin-top: 10px; font-size: 48px; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ts-a" data-slot="0"></div>
+      <div class="ts-bw"><div class="ck-photo ts-b" data-slot="1"></div></div>
+      <div class="bm-shade-b"></div>
+      <div class="bm-tag ts-tag ts-ta" style="top:168px"><div class="ts-l" data-t="ta"></div><div class="bm-name ts-d" data-t="a" data-fitw="760"></div></div>
+      <div class="bm-tag ts-tag ts-tb" style="top:910px"><div class="ts-l" data-t="tb"></div><div class="bm-name ts-d" data-t="b" data-fitw="760"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const bw = s.$(".ts-bw"), ta = s.$(".ts-ta"), tb = s.$(".ts-tb");
+        const edge = BM.div(bw, "ts-edge bm-oaksw bm-sw bm-thick", "position:absolute;left:-10px;top:-30px;width:1100px;height:34px");
+        const g = s.at(Number(s.v.gap) || 1.2);
+        s.tl.fromTo(bw, { y: 1100 }, { y: 0, duration: 1.1, ease: "power3.inOut" }, g);
+        CK.wipe(s.tl, ta, s.at(-0.1), { dir: "right", dur: 0.6 });
+        CK.wipe(s.tl, tb, g + 0.8, { dir: "right", dur: 0.6 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

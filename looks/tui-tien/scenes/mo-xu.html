@@ -1,0 +1,87 @@
+<!doctype html>
+<!--
+  mo-xu (Túi tiền) – MỞ BẰNG CHỮ: tiêu đề cỡ chiếm khung trên phông chụp sáng; một ĐỒNG XU KHỔNG LỒ (mép khía, vành nổi, mặt
+  vàng có ánh đèn, độ dày thấy được) lăn vào từ mép phải rồi đứng lại ở nửa dưới khung, tràn khỏi mép dưới. Không ảnh.
+  Biến: kicker, title, mark (chữ khắc ngắn trên mặt xu – tuỳ chọn)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"mark","type":"string","label":"Chữ khắc trên đồng xu (ngắn, tuỳ chọn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .mx-head { position: absolute; left: 90px; top: 190px; width: 900px; z-index: 5; }
+      .mx-k { color: var(--ck-accent-ink); margin-bottom: 16px; }
+      .mx-title { width: 900px; font-size: 136px; color: var(--ck-ink); }
+      .mx-shadow { position: absolute; left: 0; top: 1800px; width: 1240px; height: 220px; z-index: 1; }
+      .mx-coin { position: absolute; left: 0; top: 0; width: 1000px; height: 1000px; z-index: 2; }
+      .mx-coin .tt-flat { left: 0; top: 0; }
+      .mx-coin .mx-mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; z-index: 3;
+        font-family: var(--ck-font-display); font-weight: 800; font-size: 170px; line-height: .95; color: #7a500e; letter-spacing: -.01em;
+        text-shadow: -2px -3px 0 rgba(255, 246, 210, .8), 3px 4px 4px rgba(90, 55, 5, .45); padding: 0 200px; }
+      .mx-coin > div { position: absolute; border-radius: 50%; }
+      .mx-edge { left: 0; top: 34px; width: 100%; height: 100%;
+        background: repeating-conic-gradient(from 0deg, #7a520f 0deg 1.2deg, #b8862a 1.2deg 2.4deg); box-shadow: 0 10px 30px rgba(40, 25, 5, .35); }
+      .mx-edge::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(60, 35, 0, .55) 100%); }
+      .mx-face { left: 0; top: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at 36% 30%, #fff3c2 0%, #f6d36c 20%, #e4b043 46%, #c88f2a 72%, #a06e19 100%); }
+      .mx-rot { left: 0; top: 0; width: 100%; height: 100%; }
+      .mx-knurl { position: absolute; inset: 0; border-radius: 50%;
+        background: repeating-conic-gradient(from 0deg, rgba(90, 58, 8, .55) 0deg 1.1deg, rgba(255, 236, 170, .35) 1.1deg 2.2deg);
+        -webkit-mask: radial-gradient(circle, transparent 0 calc(50% - 26px), #000 calc(50% - 25px)); mask: radial-gradient(circle, transparent 0 calc(50% - 26px), #000 calc(50% - 25px)); }
+      .mx-rim { position: absolute; inset: 26px; border-radius: 50%;
+        box-shadow: inset 0 0 0 30px rgba(255, 233, 160, .55), inset 0 0 0 34px rgba(140, 92, 18, .7), inset 0 10px 18px rgba(255, 250, 220, .5), inset 0 -10px 18px rgba(90, 58, 8, .45); }
+      .mx-ring { position: absolute; inset: 150px; border-radius: 50%; box-shadow: 0 0 0 6px rgba(150, 100, 20, .55), 0 0 0 9px rgba(255, 240, 190, .45); }
+      .mx-mark { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;
+        font-family: var(--ck-font-display); font-weight: 800; font-size: 150px; line-height: .95; color: #6e470c; letter-spacing: -.01em;
+        text-shadow: 0 3px 0 rgba(255, 244, 205, .75), 0 -2px 0 rgba(90, 55, 5, .45); padding: 0 220px; }
+      .mx-shine { left: 0; top: 0; width: 100%; height: 100%;
+        background: radial-gradient(ellipse 46% 30% at 34% 24%, rgba(255, 255, 240, .55) 0%, rgba(255, 255, 240, 0) 70%),
+                    linear-gradient(135deg, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, .18) 56%, rgba(255, 255, 255, 0) 62%); }
+    </style>
+    <div class="ck-stage tt-sweep">
+      <div class="tt-shadow mx-shadow"></div>
+      <div class="mx-coin"></div>
+      <div class="mx-head">
+        <div class="tt-k mx-k" data-t="kicker"></div>
+        <div class="tt-big mx-title"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".mx-title"), head = s.$(".mx-head"), coin = s.$(".mx-coin"), sh = s.$(".mx-shadow");
+        const fc = TT.flat(coin, 0, 0, 1000, "", 2), rot = fc;
+        const mark = TT.div(fc, "mx-mark", ""); if (s.v.mark) CK.rich(mark, s.v.mark);
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = TT.wrap(title, lines, 900, 80, 560, 136);
+        TT.ready(s, function () {
+          if (s.v.title) TT.fit(title, 900, 80, 560, 136);
+          if (s.v.mark) { mark.style.fontSize = ""; let fs = 190; mark.style.fontSize = fs + "px"; while (fs > 70 && mark.scrollWidth > 1000) { fs -= 6; mark.style.fontSize = fs + "px"; } }
+          const hb = head.offsetHeight, top = Math.max(660, Math.min(900, 190 + hb + 70));
+          coin.style.left = "40px"; coin.style.top = top + "px";
+          sh.style.top = Math.min(1860, top + 960) + "px"; sh.style.left = "-40px";
+        });
+        /* lăn vào từ phải: trượt + quay mặt (ánh đèn đứng yên), dừng êm */
+        s.tl.fromTo(coin, { x: 1150 }, { x: 0, duration: 1.05, ease: "power3.out" }, s.at(-0.3));
+        s.tl.fromTo(rot, { rotation: 330 }, { rotation: -8, duration: 1.05, ease: "power3.out" }, s.at(-0.3));
+        s.tl.fromTo(rot, { rotation: -8 }, { rotation: 0, duration: Math.max(0.6, s.d - 0.9), ease: "sine.inOut", immediateRender: false }, s.at(0.75));
+        s.tl.fromTo(sh, { x: 1150 }, { x: 0, duration: 1.05, ease: "power3.out" }, s.at(-0.3));
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".mx-k"), s.at(-0.2), { dir: "right", dur: 0.5 });
+        TT.lines(s.tl, lines, s.at(-0.15), { dur: 0.65, stagger: 0.11 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  cau-chot (Đập hộp) – CHỮ CHIẾM KHUNG (câu chốt / bước ngoặt / cảm nhận): một tấm màng xốp hơi trải trên mặt thùng carton, giữ
+  bằng hai mẩu băng keo; câu chốt in cỡ chiếm khung bằng mực nâu đen, chữ nhấn nằm trên một mẩu băng keo. Không ảnh.
+  Biến: kicker, lines (| xuống dòng, *nhấn*), who (người nói – trống = ẩn), disclose
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề trên mẩu băng keo","default":""},
+  {"id":"lines","type":"string","label":"Câu chốt (| xuống dòng, *nhấn*)","default":""},
+  {"id":"who","type":"string","label":"Người nói (trống = ẩn)","default":""},
+  {"id":"disclose","type":"string","label":"Nhãn tiếp thị liên kết (trống = ẩn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cc-sheet { position: absolute; left: -60px; top: 118px; width: 1220px; height: 1960px; z-index: 1;
+        box-shadow: 0 -6px 18px rgba(40, 20, 0, .28), inset 0 2px 0 rgba(255, 255, 255, .7); }
+      .cc-lines { position: absolute; left: 90px; width: 760px; font-size: 180px; color: var(--ck-ink); z-index: 5; }
+      .cc-who { position: absolute; left: 90px; width: 750px; font-size: 44px; font-weight: 650; color: var(--dh-muted); z-index: 5; }
+    </style>
+    <div class="ck-stage dh-card">
+      <div class="cc-sheet dh-bubble"></div>
+      <div class="dh-t cc-lines"></div>
+      <div class="dh-b cc-who" data-t="who"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), el = s.$(".cc-lines"), who = s.$(".cc-who"), sheet = s.$(".cc-sheet");
+        gsap.set(sheet, { rotation: -1.6, transformOrigin: "0% 0%" });
+        const t1 = DH.tape(st, { x: 40, y: 70, w: 300, h: 96, rot: -24, seed: 91, z: 6 });
+        const t2 = DH.tape(st, { x: 760, y: 150, w: 340, h: 96, rot: 18, seed: 92, z: 6 });
+        const kick = s.v.kicker ? DH.tape(st, { x: 90, y: 0, w: 360, h: 66, rot: -2, seed: 93, z: 7 }) : null;
+        if (kick) { kick.text.className = "dh-tape-t dh-k"; kick.text.style.cssText = "position:absolute;left:30px;top:13px"; kick.text.textContent = s.v.kicker; }
+        let lines = s.v.lines ? CK.text(el, s.v.lines, "line") : [];
+        if (s.v.lines) lines = DH.wrap(el, lines, 750, 100, 1050, 180);
+        DH.ready(s, function () {
+          if (s.v.lines) DH.fit(el, 750, 100, 1050, 180);
+          if (kick) DH.resize(kick, Math.min(740, kick.text.offsetWidth + 60), 66);
+          const hh = el.offsetHeight + (s.v.who ? 90 : 0) + (kick ? 100 : 0);
+          const top = Math.max(300, Math.round(860 - hh / 2));
+          if (kick) kick.el.style.top = top + "px";
+          el.style.top = (top + (kick ? 100 : 0)) + "px";
+          who.style.top = (top + (kick ? 100 : 0) + el.offsetHeight + 34) + "px";
+        });
+        DH.disclose(s);
+        DH.lay(s.tl, t1, s.at(-0.25), { dur: 0.25 }); DH.lay(s.tl, t2, s.at(-0.15), { dur: 0.25 });
+        if (kick) DH.lay(s.tl, kick, s.at(0.0), { dur: 0.3 });
+        DH.lines(s.tl, lines, s.at(0.08), { dur: 0.7, stagger: 0.12 });
+        if (s.v.who) CK.wipe(s.tl, who, s.at(0.5 + lines.length * 0.12), { dir: "right", dur: 0.45 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

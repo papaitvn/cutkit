@@ -1,0 +1,443 @@
+{
+ "id": "xep-hang",
+ "name_vi": "Xếp hạng",
+ "tagline_vi": "Gameshow xếp hạng trên nền xanh mòng két đậm: khối «HẠNG» vàng đập xuống chiếm khung, con số lăn ngược tới đúng hạng, viền bóng đèn chạy vòng, thang hạng leo dần, bục nhận giải, đua thanh và dải «VÌ SAO» dưới mỗi mục.",
+ "industries": [
+  "news-and-entertainment/other-news-and-entertainment",
+  "news-and-entertainment/lifestyle-news",
+  "news-and-entertainment/food-and-cooking",
+  "news-and-entertainment/tourist-information",
+  "news-and-entertainment/e-commerce-information",
+  "news-and-entertainment/tv-variety-shows"
+ ],
+ "keywords": [
+  "xếp hạng",
+  "bảng xếp hạng",
+  "top 3",
+  "top 5",
+  "top 7",
+  "top 10",
+  "top những",
+  "đáng thử",
+  "quán đáng thử",
+  "món đáng thử",
+  "chỗ đáng đi",
+  "đáng mua nhất",
+  "đáng xem nhất",
+  "đứng đầu",
+  "hạng nhất",
+  "top 1",
+  "quán ngon nhất",
+  "bình chọn",
+  "lượt bình chọn",
+  "so sánh các lựa chọn",
+  "đối đầu",
+  "cái nào hơn",
+  "đánh giá xếp hạng",
+  "review top",
+  "danh sách top",
+  "kể tên top",
+  "ranking",
+  "top list",
+  "top ten",
+  "countdown",
+  "listicle",
+  "best of",
+  "versus"
+ ],
+ "energy": 3,
+ "feel_vi": [
+  "hồi hộp",
+  "vui",
+  "có nhịp",
+  "rõ thứ bậc",
+  "kịch tính kiểu gameshow"
+ ],
+ "avoid_for_vi": [
+  "tin buồn, chia buồn",
+  "sang trọng tĩnh lặng",
+  "pháp lý, y tế cần nghiêm túc",
+  "kể chuyện chậm một mạch"
+ ],
+ "fonts": {
+  "display": "Bungee 400 (OFL) – khối HẠNG, con số, tiêu đề, tên mục (in hoa khối, chữ số nổi khối bằng bóng đặc)",
+  "body": "Be Vietnam Pro 500/800/900 (OFL) – chỉ là chữ đọc: lý do, tên trong đua thanh / thang hạng, phụ đề",
+  "note": "Tilt Warp (ứng viên trong kế hoạch) thiếu chữ «đ» nên không dùng; Kanit không dùng (để dành cho phong cách khác)."
+ },
+ "palette": {
+  "teal": "#0b4f5c",
+  "teal-d": "#06343d",
+  "teal-l": "#157182",
+  "cream": "#fff6dc",
+  "accent": "#ffcf33",
+  "gold-d": "#c99a12",
+  "ink": "#ffffff"
+ },
+ "palette_note_vi": "Màu nhấn DUY NHẤT là vàng gameshow `accent` #ffcf33 (khối hạng, thẻ «Hạng n», con số, bóng đèn, dải nhãn VÌ SAO). Mọi thứ khác là các sắc của chính nền mòng két (teal-d, teal-l) và kem. gold-d chỉ là mặt bên / bóng khối của vàng. Chữ trắng trên teal 9:1, vàng trên teal 6:1, teal-d trên vàng 9:1.",
+ "motion_vi": "Năng lượng 3 kiểu gameshow: khối và huy hiệu ĐẬP xuống (expo.in rồi rung nhẹ), con số LĂN NGƯỢC như máy quay số rồi dừng; đúng lúc chốt hạng thì loé kem một nhịp + tia lấp lánh bốn cánh + bóng đèn bắt đầu chạy vòng. Thang hạng leo từ dưới lên; bục mọc từ mép dưới, ảnh rơi xuống đứng trên bục; thanh đua dài ra cùng số đếm. Tia sáng nền xoay rất chậm. Loé / lấp lánh chỉ ở khoảnh khắc chốt (VIS-01), không ở mọi cảnh.",
+ "pace": {
+  "shot_len_s": [
+   2.4,
+   4.5
+  ],
+  "note_vi": "Mở bằng mo-man (Top N) → mỗi mục một cảnh, đếm ngược từ hạng cuối tới Hạng 1: xen hang (khối hạng chiếm khung – chữ ký, 1–2 lần cho hạng quan trọng, nhất là Hạng 1) với hang-anh / man-hinh cho các hạng còn lại; thang hoặc buc-nhan-giai để tổng kết; dua-so khi có số thật; doi-dau khi chỉ hai lựa chọn; toan-khung cho câu chốt; ket."
+ },
+ "transitions": {
+  "default": "cut",
+  "kinds": {
+   "cut": {
+    "pre": 0
+   },
+   "xh-man": {
+    "pre": 0.55,
+    "name_vi": "Tấm vàng kéo lên như màn gameshow"
+   },
+   "xh-lat": {
+    "pre": 0.5,
+    "name_vi": "Lật vào như tấm bảng xoay"
+   },
+   "dissolve": {
+    "pre": 0.4
+   }
+  },
+  "note_vi": "Mặc định cắt thẳng – mỗi cảnh tự đập / lăn vào. «xh-man» trước một hạng mới quan trọng (Hạng 1, Hạng 2) hoặc trước bục nhận giải; «xh-lat» giữa hai mục liền nhau. 2–4 lần chuyển cảnh có hình mỗi phim."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "none",
+  "note_vi": "Be Vietnam Pro 800, 54 px, chữ trắng trên dải mòng két đậm sát chữ, từ khoá vàng. capTone dark (nền kem): chữ mòng két đậm trên dải kem, từ khoá trên nền vàng. Đổi cụm tức thì."
+ },
+ "music_vi": [
+  "gameshow-upbeat",
+  "nhạc gameshow vui, nhịp 110–128 bpm, có trống dồn (drum roll) trước mỗi lần chốt hạng và tiếng «ting» / kèn ngắn khi số dừng; không EDM nặng"
+ ],
+ "scenes": [
+  {
+   "id": "mo-man",
+   "name_vi": "Mở màn – bảng đèn TOP N",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "slots": [
+    "dải dưới 1080×~620 – ảnh / clip món, nơi, sản phẩm tiêu biểu (ngang hoặc dọc)"
+   ],
+   "use_vi": "Câu mở của mọi bảng xếp hạng: «Top 5 …». Số N lấy từ đề bài; title là tên bảng xếp hạng (1–2 dòng). Chữ đã nói đúng câu → cap off.",
+   "vars": {
+    "kicker": "Bảng xếp hạng",
+    "top": "Top",
+    "n": "5",
+    "title": "Quán *đáng thử*|quanh phố cũ"
+   },
+   "sample": [
+    5
+   ]
+  },
+  {
+   "id": "hang",
+   "name_vi": "Khối hạng – con số lăn ngược (chữ ký)",
+   "roles": [
+    "hook",
+    "label",
+    "list",
+    "chapter"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "slots": [
+    "nửa dưới 1080×~1000 – ảnh / clip của mục (chủ thể ở giữa-trên của ô)"
+   ],
+   "use_vi": "KHOẢNH KHẮC CHỮ KÝ: khối «HẠNG» vàng đập xuống chiếm nửa khung, con số lăn ngược rồi dừng đúng hạng, loé + lấp lánh; tên mục + dải VÌ SAO; ảnh tới mép dưới. Dùng cho Hạng 1 và 1–2 hạng quan trọng (không mọi hạng). Câu đọc là «Hạng 3: … vì …» → cap off.",
+   "vars": {
+    "rank": "1",
+    "label": "Hạng",
+    "name": "Bún chả *than hoa*",
+    "why": "Thịt nướng tại chỗ, nước chấm *pha mỗi sáng*",
+    "whyLabel": "Vì sao"
+   },
+   "sample": [
+    0
+   ]
+  },
+  {
+   "id": "hang-anh",
+   "name_vi": "Mục trên ảnh phủ khung – tháp hạng",
+   "roles": [
+    "hook",
+    "label",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 1236,
+   "capTone": "light",
+   "slots": [
+    "cả khung 1080×1920 – ảnh / clip dọc của mục, chủ thể ở nửa trên (tháp hạng ở góc trên trái, tên ở 1/3 dưới)"
+   ],
+   "use_vi": "Các hạng còn lại khi ảnh đẹp: ảnh phủ khung, tháp «HẠNG n» vàng với số lăn ngắn, tên + VÌ SAO ở dưới. Câu mở bằng ảnh cũng dùng được (bỏ trống rank).",
+   "vars": {
+    "rank": "4",
+    "label": "Hạng",
+    "name": "Bánh mì|*gà nướng sả*",
+    "why": "Vỏ giòn, sốt sa tế nhà làm",
+    "whyLabel": "Vì sao"
+   },
+   "sample": [
+    3
+   ]
+  },
+  {
+   "id": "thang",
+   "name_vi": "Thang hạng leo từ dưới lên",
+   "roles": [
+    "list",
+    "chapter",
+    "payoff"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "slots": [
+    "cả khung 1080×1920 – ảnh / clip (thường của Hạng 1), lộ ra ở phần dưới"
+   ],
+   "use_vi": "Tổng kết cả bảng: 2–7 mục, items viết từ Hạng 1 xuống; các bậc hiện từ hạng cuối leo lên, khung vàng leo theo, Hạng 1 bật vàng. at = giây hiện từng bậc (từ dưới lên) khớp lời đọc.",
+   "vars": {
+    "title": "Cả bảng|*xếp hạng*",
+    "items": "Bún chả than hoa|Bánh xèo miền Tây|Phở bò tái|Bánh mì gà nướng|Gỏi cuốn tôm",
+    "label": "Hạng",
+    "gap": 0.35
+   },
+   "sample": [
+    0
+   ]
+  },
+  {
+   "id": "buc-nhan-giai",
+   "name_vi": "Bục nhận giải top 3",
+   "roles": [
+    "list",
+    "compare",
+    "payoff"
+   ],
+   "media": 3,
+   "cap": "off",
+   "capTone": "dark",
+   "slots": [
+    "cột giữa 356×~1500 (dọc, chủ thể ở phần trên) – Hạng 1",
+    "cột trái 356×~1360 (dọc) – Hạng 2",
+    "cột phải 356×~1280 (dọc) – Hạng 3"
+   ],
+   "use_vi": "Ba hạng đầu: ba ẢNH là ba cột bục (Hạng 1 cao nhất, ở giữa), mọc lên lần lượt Hạng 3 → Hạng 2 → Hạng 1 (at); trên đỉnh mỗi cột là tấm «HẠNG n», tên ngay dưới; Hạng 1 loé sáng. Ảnh 0 = Hạng 1, ảnh 1 = Hạng 2, ảnh 2 = Hạng 3. Tên ngắn (2 dòng × ≤ 2–3 chữ).",
+   "vars": {
+    "title": "Ba quán|*đứng đầu*",
+    "a": "Bún chả|than hoa",
+    "b": "Bánh xèo|miền Tây",
+    "c": "Phở bò|tái",
+    "label": "Hạng"
+   },
+   "sample": [
+    0,
+    8,
+    2
+   ]
+  },
+  {
+   "id": "dua-so",
+   "name_vi": "Đua thanh theo số thật",
+   "roles": [
+    "stat",
+    "compare",
+    "list"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "slots": [
+    "dải dưới 1080×580 – ảnh / clip của mục dẫn đầu"
+   ],
+   "use_vi": "Khi xếp hạng theo SỐ THẬT (lượt bình chọn, điểm, giá): 2–7 thanh đua dài ra cùng số đếm; mục lớn nhất lên đầu, nhận thẻ «Hạng 1». items: «Tên: số» nối bằng |. Số chỉ lấy từ đề bài.",
+   "vars": {
+    "title": "Lượt *bình chọn*",
+    "items": "Bún chả than hoa: 1.250|Bánh xèo miền Tây: 980|Phở bò tái: 760|Bánh mì gà nướng: 540",
+    "unit": "phiếu",
+    "label": "Hạng"
+   },
+   "sample": [
+    0
+   ]
+  },
+  {
+   "id": "con-so",
+   "name_vi": "Con số trên ảnh",
+   "roles": [
+    "stat",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 1236,
+   "capTone": "light",
+   "slots": [
+    "cả khung 1080×1920 – ảnh / clip làm nền (phủ mòng két đậm)"
+   ],
+   "use_vi": "Một con số THẬT trong bảng xếp hạng (số quán đã thử, số phiếu, giá) – vàng nổi khối, đếm lên rồi chốt; đơn vị trên thẻ vàng.",
+   "vars": {
+    "kicker": "Trước khi chọn",
+    "value": "32",
+    "prefix": "",
+    "suffix": "",
+    "unit": "quán đã thử",
+    "label": "trong ba tuần,|chỉ *năm quán* vào bảng"
+   },
+   "sample": [
+    6
+   ]
+  },
+  {
+   "id": "doi-dau",
+   "name_vi": "Đối đầu hai lựa chọn",
+   "roles": [
+    "compare",
+    "proof"
+   ],
+   "media": 2,
+   "cap": "off",
+   "capTone": "light",
+   "slots": [
+    "nửa trên 1080×950 (ngang hoặc dọc)",
+    "nửa dưới 1080×950 (ngang hoặc dọc)"
+   ],
+   "use_vi": "Hai lựa chọn đặt cạnh nhau (A hay B): huy hiệu VS đập xuống giữa; winner = a | b để bên thắng nhận thẻ «Hạng 1», bên kia tối đi; để trống khi chỉ so sánh.",
+   "vars": {
+    "a": "Bánh xèo",
+    "aNote": "Giòn rụm, *nhiều rau*",
+    "b": "Phở bò",
+    "bNote": "Nước dùng trong, *thơm quế hồi*",
+    "vs": "VS",
+    "winner": "a",
+    "label": "Hạng"
+   },
+   "sample": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "man-hinh",
+   "name_vi": "Màn hình sân khấu – ảnh ngang thấy trọn",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 1256,
+   "capTone": "light",
+   "slots": [
+    "1000×625 (ngang 16:10 – thấy trọn)"
+   ],
+   "use_vi": "Ảnh / clip NGANG cần thấy trọn (không gian quán, toàn cảnh nơi chốn) trên màn hình lớn có viền bóng đèn; thẻ «Hạng n» tuỳ chọn; dải VÌ SAO dưới màn hình.",
+   "vars": {
+    "kicker": "Món cuốn đáng thử",
+    "title": "Gỏi cuốn|*tôm tươi*",
+    "rank": "5",
+    "label": "Hạng",
+    "why": "Cuốn tại bàn, rau hái trong ngày",
+    "whyLabel": "Vì sao"
+   },
+   "sample": [
+    7
+   ]
+  },
+  {
+   "id": "toan-khung",
+   "name_vi": "Chữ chiếm khung – từng dòng đập xuống",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu bước ngoặt / câu chốt 1–4 dòng ngắn («Và hạng nhất là…»). tone = teal cho lần dùng thứ hai (capTone đổi thành light).",
+   "vars": {
+    "kicker": "Và hạng nhất là",
+    "text": "Quán nhỏ|*không biển hiệu*",
+    "tone": "gold"
+   }
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết – bạn chọn hạng mấy",
+   "roles": [
+    "cta"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "slots": [
+    "dải dưới 1080×~900 – ảnh / clip, viền bóng đèn ở mép trên"
+   ],
+   "use_vi": "Lời mời cuối: câu hỏi cho người xem + lời kêu gọi trên khối mòng két chữ vàng; logo và liên hệ tự lấy từ thương hiệu (không gõ tay).",
+   "vars": {
+    "title": "Bạn chọn|*hạng mấy?*",
+    "sub": "Bảng xếp hạng mới mỗi thứ Sáu",
+    "cta": "Bình luận quán của bạn"
+   },
+   "sample": [
+    9
+   ]
+  }
+ ],
+ "signatures": [
+  {
+   "id": "cuon-so-hang",
+   "name_vi": "Cuộn số lăn tới hạng",
+   "desc_vi": "Cột số lăn ngược như máy quay số, chậm dần rồi dừng đúng thứ hạng.",
+   "scenes": [
+    "hang",
+    "hang-anh"
+   ]
+  },
+  {
+   "id": "bong-den-chay",
+   "name_vi": "Viền bóng đèn chạy",
+   "desc_vi": "Viền bóng đèn sân khấu quanh khung sáng chạy vòng theo ba nhóm.",
+   "scenes": [
+    "mo-man",
+    "hang",
+    "hang-anh",
+    "man-hinh",
+    "ket"
+   ]
+  },
+  {
+   "id": "tia-sang-xoay",
+   "name_vi": "Tia sáng xoay chậm",
+   "desc_vi": "Những tia sáng xoay rất chậm phía sau nội dung.",
+   "scenes": [
+    "hang",
+    "buc-nhan-giai",
+    "toan-khung"
+   ]
+  },
+  {
+   "id": "buc-nhan-giai",
+   "name_vi": "Bục nhận giải và bảng chữ",
+   "desc_vi": "Các cột bục mọc lên, biển hạng đập xuống, hạng nhất loé sáng kèm tia lửa; hoặc bảng chữ gameshow mỗi dòng chữ kín ngang.",
+   "scenes": [
+    "buc-nhan-giai",
+    "toan-khung"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "lively",
+  "name_vi": "Vui tươi",
+  "write": "Thân thiện, vui, như nói với bạn bè; nhịp vừa nhanh.",
+  "genre": "review"
+ }
+}

@@ -1,0 +1,12 @@
+Ảnh mẫu của phong cách «Mũi chỉ» – tệp — tiêu đề — tác giả — giấy phép — URL (Wikimedia Commons; thu về cạnh dài ≤ 1920 px)
+01-ban-xoay.jpg — Making pottery (Unsplash) — Jared Sluyter — CC0 — https://commons.wikimedia.org/wiki/File:Making_pottery_(Unsplash).jpg
+02-gom-dat-nung.jpg — Handmade Terracotta Ceramics (Unsplash) — Igor Ovsyannykov — CC0 — https://commons.wikimedia.org/wiki/File:Handmade_Terracotta_Ceramics_(Unsplash).jpg
+03-may-vai.jpg — Seamstress at work (Unsplash) — Kris Atomic — CC0 — https://commons.wikimedia.org/wiki/File:Seamstress_at_work_(Unsplash).jpg
+04-ro-chi.jpg — Sewing Supplies (Unsplash) — Igor Ovsyannykov — CC0 — https://commons.wikimedia.org/wiki/File:Sewing_Supplies_(Unsplash).jpg
+05-khung-theu-ban.jpg — Giulia Bertelli 2016-06-22 (Unsplash) — Giulia Bertelli — CC0 — https://commons.wikimedia.org/wiki/File:Giulia_Bertelli_2016-06-22_(Unsplash).jpg
+06-ban-hoa.jpg — Table at the florist's (Unsplash) — rawpixel.com — CC0 — https://commons.wikimedia.org/wiki/File:Table_at_the_florist%27s_(Unsplash).jpg
+07-bo-hoa.jpg — Paper-wrapped bouquet (Unsplash) — Lizzie (amianyuhua) — CC0 — https://commons.wikimedia.org/wiki/File:Paper-wrapped_bouquet_(Unsplash).jpg
+08-khung-theu.jpg — Feather Stitch Green, Blue, and Grey Embroidery Hoop Art. Hand Embroidered. — Hey Paul Studios — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Feather_Stitch_Green,_Blue,_and_Grey_Embroidery_Hoop_Art._Hand_Embroidered._(8355465843).jpg
+09-cuon-chi.jpg — Market yarn (Unsplash) — Julian Mora — CC0 — https://commons.wikimedia.org/wiki/File:Market_yarn_(Unsplash).jpg
+10-binh-gom.jpg — Large ceramic bottles (Unsplash) — Jessica Ruscello — CC0 — https://commons.wikimedia.org/wiki/File:Large_ceramic_bottles_(Unsplash).jpg
+Vân vải trong img/ (linen.jpg, denim.jpg, cotton.jpg) do phong cách tự sinh bằng mã (không lấy từ nguồn ngoài).

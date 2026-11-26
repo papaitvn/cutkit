@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  so (Bảng mẫu) – CON SỐ TRÊN TẤM ĐÁ MẪU: trên sàn gỗ xương cá, một tấm mẫu terrazzo dày đặt xuống; con số thật đếm lên cỡ cực lớn
+  trên mặt đá, đơn vị viết nghiêng, dòng giải thích; một ảnh in (công trình / căn phòng đã làm) nằm đè mép dưới tấm đá, tràn đáy khung.
+  Chỉ số có trong đề bài; giữ đúng «1.250», «4,8».
+  Biến: kicker, value, prefix, suffix (đơn vị), title (dòng giải thích). Ảnh: 1 (ngang, ô 860×760).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"value","type":"string","label":"Con số","default":""},
+  {"id":"prefix","type":"string","label":"Chữ trước số","default":""},
+  {"id":"suffix","type":"string","label":"Đơn vị","default":""},
+  {"id":"title","type":"string","label":"Dòng giải thích","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .so-slab { left: 50px; top: 130px; width: 980px; height: 1080px; }
+      .so-in { position: absolute; left: 60px; right: 60px; top: 56px; }
+      .so-num { display: flex; align-items: baseline; gap: 18px; margin-top: 10px; white-space: nowrap; }
+      .so-v { font-family: "BM Sans", sans-serif; font-weight: 600; font-size: 330px; line-height: .9; letter-spacing: -.035em; color: #23241e; }
+      .so-pre { font-family: "BM Sans", sans-serif; font-weight: 500; font-size: 90px; color: #23241e; }
+      .so-suf { font-family: "BM Sans", sans-serif; font-style: normal; font-weight: 500; font-size: 84px; color: #4e5a34; }
+      .so-wash { position: absolute; inset: 0; background: linear-gradient(rgba(242, 238, 230, .62), rgba(242, 238, 230, .5)); }
+      .so-t { position: relative; margin-top: 34px; width: 860px; font-size: 76px; }
+      .so-pr { left: 110px; top: 1150px; width: 900px; height: 800px; }
+    </style>
+    <div class="ck-stage bm-parquet">
+      <div class="bm-print so-pr"><div class="ck-photo" data-slot="0"></div><div class="bm-shade-b" style="height:78%"></div></div>
+      <div class="bm-sw bm-thick bm-terrazzo so-slab">
+        <div class="so-wash"></div><div class="so-in">
+          <div class="bm-k so-k" data-t="kicker" data-fitw="860" style="color:#3c3d35"></div>
+          <div class="so-num"><span class="so-pre"></span><span class="so-v"></span><span class="bm-name so-suf"></span></div>
+          <div class="bm-t so-t"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const slab = s.$(".so-slab"), num = s.$(".so-num"), v = s.$(".so-v"), pre = s.$(".so-pre"), suf = s.$(".so-suf"), t = s.$(".so-t");
+        BM.rot(s.tl, s.$(".so-pr"), 1.4);
+        BM.lay(s.tl, slab, s.at(-0.4), { r: -1.0, dur: 1.0, from: { y: -90 }, dr: 3 });
+        if (s.v.prefix) pre.textContent = s.v.prefix; else pre.style.display = "none";
+        if (s.v.suffix) suf.textContent = s.v.suffix; else suf.style.display = "none";
+        if (!s.v.kicker) s.$(".so-k").style.display = "none";
+        BM.build(s, function () {
+          v.textContent = BM.num(s.v.value).final || "";
+          v.style.fontSize = "330px";
+          const wide = function () { return num.scrollWidth; };
+          let fs = 330, g = 60; while (g-- > 0 && wide() > 860 && fs > 120) { fs *= 0.95; v.style.fontSize = fs + "px"; pre.style.fontSize = Math.max(44, fs * 0.28) + "px"; suf.style.fontSize = Math.max(44, fs * 0.26) + "px"; }
+          if (s.v.value) BM.count(s.tl, v, s.v.value, s.at(0.1), 1.8);
+          CK.wipe(s.tl, num, s.at(0.0), { dir: "up", dur: 0.7 });
+          if (s.v.kicker) CK.wipe(s.tl, s.$(".so-k"), s.at(-0.05), { dir: "right", dur: 0.6 });
+          if (s.v.title) { const u = BM.flow(t, s.v.title, 860, 1050 - 56 - 60 - num.offsetHeight - 60, 80, 48); CK.rise(s.tl, u, s.at(0.5), { dur: 0.9, stagger: 0.1 }); } else t.style.display = "none";
+          const h = Math.max(700, Math.min(1080, s.$(".so-in").offsetHeight + 56 + 80));
+          slab.style.height = h + "px"; const pr = s.$(".so-pr"); pr.style.top = (130 + h - 70) + "px"; pr.style.height = (1960 - (130 + h - 70)) + "px";
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

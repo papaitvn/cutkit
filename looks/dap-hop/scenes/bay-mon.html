@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  bay-mon (Đập hộp) – BA MÓN BÀY RA: trên mặt carton sóng, ba tấm ảnh (từng món / từng góc sản phẩm) trượt lên từ mép dưới khung
+  như được rút ra khỏi thùng, nằm so le trái – phải – trái, mỗi tấm có tên dán trên một mẩu băng keo. Ảnh lớn, bố cục nhiều ảnh.
+  Ảnh: 3 (ngang hợp nhất). Biến: title, names (tên|tên|tên – trống = không nhãn), disclose
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"names","type":"string","label":"Tên ba món (| hoặc ;)","default":""},
+  {"id":"disclose","type":"string","label":"Nhãn tiếp thị liên kết (trống = ẩn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bm-title { position: absolute; left: 90px; top: 250px; width: 750px; font-size: 112px; color: var(--ck-ink); z-index: 9; }
+      .bm-card { position: absolute; width: 700px; height: 500px; padding: 18px; background: #faf7f1;
+        box-shadow: 0 2px 0 rgba(255, 255, 255, .6) inset, 0 18px 30px rgba(50, 25, 0, .38), 0 4px 8px rgba(50, 25, 0, .3); }
+      .bm-card .bm-ph { position: relative; width: 664px; height: 464px; overflow: hidden; }
+      .bm-card .ck-photo { inset: 0; }
+      .bm-c1 { left: 40px; top: 470px; z-index: 3; }
+      .bm-c2 { left: 350px; top: 860px; z-index: 4; }
+      .bm-c3 { left: 60px; top: 1250px; z-index: 5; }
+      .bm-lab { position: absolute; font-family: var(--ck-font-display); font-weight: 900; font-variation-settings: "VOLM" 100; font-size: 64px; line-height: 1; white-space: nowrap; }
+    </style>
+    <div class="ck-stage dh-card">
+      <div class="dh-t bm-title"></div>
+      <div class="bm-card bm-c1"><div class="bm-ph"><div class="ck-photo" data-slot="0"></div></div></div>
+      <div class="bm-card bm-c2"><div class="bm-ph"><div class="ck-photo" data-slot="1"></div></div></div>
+      <div class="bm-card bm-c3"><div class="bm-ph"><div class="ck-photo" data-slot="2"></div></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), title = s.$(".bm-title"), cards = [s.$(".bm-c1"), s.$(".bm-c2"), s.$(".bm-c3")];
+        const names = DH.list(s.v.names), rots = [-2.6, 2.1, -1.4];
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = DH.wrap(title, lines, 750, 72, 210, 112);
+        /* nhãn: mẩu băng keo dán chéo ở góc trên trái mỗi tấm – chữ luôn trong x ≤ 840, y ≤ 1470 */
+        const labs = cards.map(function (c, i) {
+          if (!names[i]) return null;
+          const tp = DH.tape(st, { x: 0, y: 0, w: 300, h: 92, rot: i === 1 ? -3 : 2.5, seed: 31 + i, z: 10 });
+          tp.text.className = "dh-tape-t bm-lab"; tp.text.style.cssText = "position:absolute;left:30px;top:15px"; tp.text.textContent = names[i];
+          return tp;
+        });
+        DH.ready(s, function () {
+          if (s.v.title) DH.fit(title, 750, 72, 210, 112);
+          /* tấm đầu bắt đầu dưới tiêu đề (chừa chỗ cho nhãn băng keo), ba tấm cách đều tới mép dưới */
+          const c0 = s.v.title ? 250 + title.offsetHeight + 105 : 330, gapY = Math.max(330, Math.min(400, (1840 - 500 - c0) / 2));
+          cards.forEach(function (c, i) { c.style.top = Math.round(c0 + i * gapY) + "px"; });
+          labs.forEach(function (tp, i) {
+            if (!tp) return;
+            let fs = 64; tp.text.style.fontSize = fs + "px";
+            while (fs > 40 && tp.text.offsetWidth > 560) { fs -= 2; tp.text.style.fontSize = fs + "px"; }
+            const w = tp.text.offsetWidth + 64, h = Math.round(fs * 1.45);
+            DH.resize(tp, w, h); tp.text.style.top = Math.round((h - fs) / 2 - 2) + "px";
+            const c = cards[i], cx = parseFloat(c.style.left || getComputedStyle(c).left), cy = parseFloat(c.style.top || getComputedStyle(c).top);
+            tp.el.style.left = Math.min(840 - w, cx + (i === 1 ? -20 : 30)) + "px"; tp.el.style.top = (cy - h * 0.45) + "px";
+          });
+        });
+        DH.disclose(s);
+        DH.lines(s.tl, lines, s.at(-0.1), { dur: 0.6, stagger: 0.1 });
+        cards.forEach(function (c, i) {
+          const t = s.at(-0.25 + i * 0.22);
+          s.tl.fromTo(c, { y: 1500 - i * 120, rotation: rots[i] * -2.5 }, { y: 0, rotation: rots[i], duration: 0.75, ease: "power3.out" }, t);
+          if (labs[i]) DH.lay(s.tl, labs[i], t + 0.55, { dur: 0.3 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

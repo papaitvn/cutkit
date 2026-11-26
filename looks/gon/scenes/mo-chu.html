@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  mo-chu (Gọn) – MỞ BẰNG CHỮ: trang giấy, tiêu đề rất lớn sát lề trái (2–3 dòng), một dòng phụ nhỏ. Thanh màu nhấn mọc ngang
+  hết bề rộng cột, rồi «buông xuống» thành tấm che và rút lên – ảnh lộ ra bên dưới, tràn mép phải và đáy khung; thanh nằm lại
+  trên mép ảnh. Dùng cho câu mở khi câu chữ mạnh hơn ảnh, hoặc mở một phần lớn.
+  Ảnh: 1. Biến: kicker, index (nhãn phần ở góc phải, viết bằng chữ: "Phần 1"), title ("dòng 1|dòng *nhấn*"), sub
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa nhỏ)","default":""},
+  {"id":"index","type":"string","label":"Nhãn phần ở góc phải (viết bằng chữ: Phần 1)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .mc-k { position: absolute; left: 90px; top: 184px; }
+      .mc-idx { position: absolute; right: 90px; top: 184px; margin-right: 0; padding-right: 0; letter-spacing: .15em; color: var(--ck-ink); }
+      .mc-title { position: absolute; left: 84px; top: 244px; width: 906px; font-size: 190px; }
+      .mc-sub { position: absolute; left: 90px; top: 700px; width: 860px; }
+      .mc-bar { left: 90px; top: 956px; width: 990px; height: 44px; }
+      .mc-cell { left: 90px; top: 1000px; width: 990px; height: 920px; }
+    </style>
+    <div class="ck-stage">
+      <div class="gn-k mc-k" data-t="kicker"></div>
+      <div class="gn-k mc-idx" data-t="index"></div>
+      <div class="gn-h mc-title"></div>
+      <div class="gn-b mc-sub" data-t="sub"></div>
+      <div class="gn-cell mc-cell"><div class="ck-photo" data-slot="0"></div><div class="gn-cover mc-cover" data-layout-ignore></div></div>
+      <div class="gn-bar mc-bar" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".mc-title"), sub = s.$(".mc-sub"), bar = s.$(".mc-bar"), cell = s.$(".mc-cell");
+        const y0 = (s.v.kicker || s.v.index) ? 244 : 190;
+        let lines = CK.text(title, s.v.title, "line");
+        lines = GN.wrap(title, lines, 900, 96, 610);
+        GN.ready(s, function () {
+          GN.fit(title, 900, 96, 610);
+          title.style.top = y0 + "px";
+          const tb = y0 + GN.high(title);
+          sub.style.top = (tb + 30) + "px";
+          const sb = s.v.sub ? tb + 30 + sub.offsetHeight : tb;
+          const top = Math.max(860, Math.min(1190, sb + 96));                    /* ảnh chiếm phần còn lại, luôn tới đáy khung */
+          bar.style.top = (top - 44) + "px"; cell.style.top = top + "px"; cell.style.height = (1920 - top) + "px";
+        });
+        CK.grow(s.tl, bar, s.at(-0.3), { dur: 0.6, ease: "power3.inOut" });
+        GN.reveal(s.tl, s.$(".mc-cell .ck-photo"), s.$(".mc-cover"), s.at(0.22), { axis: "y", d1: 0.36, d2: 0.62, back: true });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".mc-k"), s.at(-0.3), { dur: 0.4 });
+        if (s.v.index) CK.fade(s.tl, s.$(".mc-idx"), s.at(-0.2), { dur: 0.4 });
+        GN.lines(s.tl, lines, s.at(-0.25), { dur: 0.6, stagger: 0.1 });
+        if (s.v.sub) CK.fade(s.tl, sub, s.at(0.75), { dur: 0.45 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

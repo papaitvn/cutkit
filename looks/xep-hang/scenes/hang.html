@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  hang (Xếp hạng) – KHỐI HẠNG (khoảnh khắc chữ ký): khối VÀNG rộng hết khung chiếm nửa trên ĐẬP xuống, chữ «HẠNG» và con số
+  lăn NGƯỢC như máy quay số (hạng+6 … hạng) rồi dừng đúng hạng – loé sáng, tia lấp lánh, viền bóng đèn bắt đầu chạy.
+  Dưới khối: tên mục trên dải mòng két đậm, dải «VÌ SAO», ảnh / clip của mục phủ tới mép dưới.
+  Ảnh: 1. Biến: rank (hạng – số), label (chữ trên số, mặc định «Hạng»), name, why, whyLabel, steps (số nấc lăn)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"rank","type":"string","label":"Hạng (số, vd 3)","default":""},
+  {"id":"label","type":"string","label":"Chữ trên số","default":"Hạng"},
+  {"id":"name","type":"string","label":"Tên mục (| xuống dòng, *nhấn*)","default":""},
+  {"id":"why","type":"string","label":"Vì sao (một câu ngắn, *nhấn*)","default":""},
+  {"id":"whyLabel","type":"string","label":"Nhãn dải lý do","default":"Vì sao"},
+  {"id":"steps","type":"number","label":"Số nấc con số lăn","default":6},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .hg-ph { position: absolute; left: 0; top: 900px; width: 1080px; height: 1020px; overflow: hidden; }
+      .hg-ph .ck-photo { inset: 0; }
+      .hg-block { position: absolute; left: 0; top: 0; width: 1080px; height: 980px; background: var(--ck-accent); overflow: hidden; }
+      .hg-edge { position: absolute; left: 0; bottom: 0; width: 1080px; height: 26px; background: var(--ck-gold-d); }
+      .hg-lab { position: absolute; left: 90px; width: 900px; top: 196px; text-align: center; font-size: 150px; color: var(--ck-teal-d); }
+      .hg-reel { position: absolute; left: 40px; width: 1000px; top: 330px; height: 1.1em; overflow: hidden; text-align: center; font-size: 560px; color: var(--ck-teal); }
+      .hg-name { position: absolute; left: 0; top: 980px; width: 1080px; background: var(--ck-teal-d); padding: 26px 90px 26px; }
+      .hg-namet { font-size: 92px; color: #fff; }
+    </style>
+    <div class="ck-stage xh-teal">
+      <div class="hg-ph"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="hg-block">
+        <div class="hg-rh" style="position:absolute;inset:0"></div>
+        <div class="xh-t hg-lab"></div>
+        <div class="xh-num xh-3d-g hg-reel"></div>
+        <div class="hg-edge"></div>
+      </div>
+      <div class="hg-name"><div class="xh-t hg-namet"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), block = s.$(".hg-block"), reel = s.$(".hg-reel"), nameBox = s.$(".hg-name"), namet = s.$(".hg-namet");
+        XH.rays(s, s.$(".hg-rh"), 540, 640, "on-gold");
+        const lu = CK.text(s.$(".hg-lab"), String(s.v.label == null ? "" : s.v.label), "line");
+        const rank = String(s.v.rank || "").trim();
+        let nu = s.v.name ? CK.text(namet, s.v.name, "line") : [];
+        if (s.v.name) nu = XH.wrap(namet, nu, 900, 52, 210, 92); else nameBox.style.display = "none";
+        const why = XH.why(s, st, 1140);
+        XH.ready(s, function () {
+          if (s.v.name) XH.fit(namet, 900, 52, 210, 92);
+          /* con số: hạng có 3 chữ số thì nhỏ lại cho vừa khối */
+          const len = Math.max(1, rank.length); const fs = len >= 3 ? 330 : len === 2 ? 470 : 560;
+          reel.style.fontSize = fs + "px"; reel.style.top = (360 + (560 - fs) * 0.55) + "px";
+          const nh = s.v.name ? nameBox.offsetHeight : 0, wh = why ? why.offsetHeight : 0;
+          const top = Math.min(980, 1330 - nh - wh);
+          block.style.height = top + "px"; nameBox.style.top = top + "px";
+          if (why) why.style.top = (top + nh) + "px";
+          s.$(".hg-ph").style.top = (top - 60) + "px"; s.$(".hg-ph").style.height = (1920 - top + 60) + "px";
+          if (top < 980) { s.$(".hg-lab").style.top = (196 - (980 - top) * 0.35) + "px"; reel.style.top = (parseFloat(reel.style.top) - (980 - top) * 0.6) + "px"; }
+        });
+        XH.bulbs(s, block, 40, 40, 1000, 800, { cls: "on-gold", gap: 64, size: 24, sides: "lrt", t0: s.at(1.2) });
+        /* khối đập xuống */
+        const t1 = CK.slam(s.tl, block, s.at(-0.2), { from: 1.9, dur: 0.32 });
+        CK.rise(s.tl, lu, t1 - 0.05, { dur: 0.45 });
+        const tStop = rank ? XH.reel(s, reel, rank, t1 - 0.02, { steps: Math.max(1, Math.min(12, Number(s.v.steps) || 6)), dur: 1.15 }) : t1;
+        if (rank) {
+          XH.flash(s, tStop, 0.6);
+          s.tl.fromTo(reel, { scale: 1.12 }, { scale: 1, duration: 0.45, ease: "back.out(3)", immediateRender: false }, tStop);
+          XH.sparks(s, st, [[170, 470, 1.2], [920, 380, 1.5], [880, 800, 0.9], [210, 820, 1], [560, 150, 0.7]], tStop + 0.02);
+        }
+        if (s.v.name) { CK.wipe(s.tl, nameBox, tStop + 0.05, { dir: "right", dur: 0.4, ease: "expo.out" }); CK.rise(s.tl, nu, tStop + 0.2, { dur: 0.55, stagger: 0.08 }); }
+        XH.whyIn(s, why, tStop + 0.45);
+        XH.glint(s, block, tStop + 1.6, { every: 2.8 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

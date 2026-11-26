@@ -1,0 +1,475 @@
+{
+ "id": "bang-mau",
+ "name_vi": "Bảng mẫu",
+ "tagline_vi": "Bảng mẫu của người thiết kế nội thất: mẫu vật liệu THẬT (gỗ sồi, óc chó, sàn xương cá, nhung gân, lanh, đá travertine, terrazzo) có độ dày và bóng đổ được đặt xuống từng tấm, thẻ màu sơn có tên, mảng sơn thử trên tường vữa, ảnh căn phòng lớn cạnh ba mẫu của nó, trước / sau một căn phòng, danh sách đồ cần mua.",
+ "industries": [
+  "home-improvement/furniture",
+  "home-improvement/interior-design-and-decorating-services",
+  "home-improvement/home-decor",
+  "home-improvement/other-home-improvement"
+ ],
+ "keywords": [
+  "nội thất",
+  "đồ nội thất",
+  "thiết kế nội thất",
+  "thi công nội thất",
+  "nội thất gỗ",
+  "showroom nội thất",
+  "xưởng nội thất",
+  "sofa",
+  "ghế sofa",
+  "bàn ghế",
+  "bàn ăn",
+  "giường",
+  "tủ bếp",
+  "tủ quần áo",
+  "kệ tivi",
+  "hoàn thiện nhà",
+  "hoàn thiện nội thất",
+  "cải tạo nhà",
+  "sửa nhà",
+  "làm mới phòng",
+  "cải tạo phòng",
+  "sơn nhà",
+  "sơn tường",
+  "sơn nội thất",
+  "màu sơn",
+  "bảng màu sơn",
+  "đại lý sơn",
+  "sàn gỗ",
+  "lát sàn",
+  "sàn nhựa",
+  "sàn gỗ công nghiệp",
+  "gạch ốp lát",
+  "đá ốp",
+  "terrazzo",
+  "rèm cửa",
+  "rèm vải",
+  "may rèm",
+  "giấy dán tường",
+  "thảm trải sàn",
+  "đồ trang trí",
+  "trang trí nhà",
+  "decor",
+  "đồ decor",
+  "decor phòng",
+  "phong cách tối giản",
+  "furniture",
+  "furniture store",
+  "interior design",
+  "interior designer",
+  "home decor",
+  "home renovation",
+  "paint colors",
+  "wall paint",
+  "flooring",
+  "wood flooring",
+  "curtains",
+  "upholstery",
+  "sample board",
+  "mood board"
+ ],
+ "energy": 1,
+ "feel_vi": [
+  "tinh tế",
+  "ấm",
+  "chạm được",
+  "điềm tĩnh",
+  "có gu"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi dồn dập",
+  "ẩm thực",
+  "công nghệ",
+  "giải trí sôi động",
+  "trẻ em",
+  "bất động sản bán dự án"
+ ],
+ "fonts": {
+  "display": "League Spartan 500/600 (OFL) – hình học kiểu Futura / Jost: tiêu đề, con số, tên món, nhãn in hoa giãn",
+  "names": "Spectral 400 nghiêng (OFL, Production Type) – tên vật liệu, tên màu sơn, nhãn ảnh, *chữ nhấn*",
+  "note": "Jost, Urbanist, Outfit, Sora, Figtree, Kumbh Sans, Albert Sans đều thiếu dấu tiếng Việt (ơ ư ộ ẫ…); Encode Sans bỏ vì «Bản tin» dùng Encode Sans Condensed; Questrial chỉ có một độ đậm. Chưa phong cách nào dùng League Spartan hay Spectral."
+ },
+ "palette": {
+  "plaster": "#eee9e0",
+  "paper": "#f8f5ef",
+  "ink": "#23241e",
+  "ink2": "#55564c",
+  "accent": "#7d8f5a",
+  "accent-deep": "#4e5a34",
+  "accent-light": "#cfdab0",
+  "oak": "#b8884f",
+  "walnut": "#4a3426"
+ },
+ "palette_note_vi": "Ô liu #7d8f5a là màu nhấn DUY NHẤT: mảng sơn, vải nhung gân, gạch dưới chữ nhấn, mảng lời mời, dải sơn chuyển cảnh. Ô liu không đủ tương phản cho CHỮ (3,6:1 với trắng, 2,9:1 trên vữa) nên chữ ô liu trên nền sáng dùng sắc đậm #4e5a34 (6,1:1), trên gỗ tối dùng #cfdab0. Còn lại là chất liệu thật: vữa trắng, giấy, gỗ sồi, óc chó, sàn xương cá, đá, lanh – có ánh sáng góc trên trái và bóng đổ. Không đỏ, không cam.",
+ "motion_vi": "Chậm, chắc tay như người thiết kế bày bảng mẫu: mỗi mẫu vật được ĐẶT xuống (hạ từ hơi cao, xoay nhẹ, nằm yên kèm bóng đổ) lần lượt; ảnh căn phòng in viền trắng hạ xuống sau cùng; mảng sơn LĂN từ trên xuống; chữ trồi sau mặt nạ, nhãn tên quét mở. Không rung / nảy / chớp.",
+ "pace": {
+  "shot_len_s": [
+   3.2,
+   5.5
+  ],
+  "note_vi": "Mở bằng bang (chữ ký: mẫu vật đặt xuống rồi ảnh phòng tới – 1 lần mỗi phim) hoặc chip; giữa phim đan ảnh (toan-canh, ba-mau, luoi, vat-lieu, truoc-sau) với chất liệu (danh-sach, bang-son, so); câu chốt bằng cau; kết bằng ket. Không dùng một kiểu cảnh hai lần liền."
+ },
+ "transitions": {
+  "default": "bm-dat",
+  "kinds": {
+   "bm-dat": {
+    "pre": 0.6,
+    "name_vi": "Đặt tấm mẫu (khung mới hạ xuống, xoay nhẹ rồi nằm phẳng)"
+   },
+   "bm-son": {
+    "pre": 0.7,
+    "name_vi": "Lượt sơn (dải sơn ô liu lăn từ dưới lên, cảnh mới lộ sau dải)"
+   },
+   "dissolve": {
+    "pre": 0.5,
+    "name_vi": "Hoà tan"
+   },
+   "cut": {
+    "pre": 0
+   }
+  },
+  "note_vi": "Mặc định «bm-dat». «bm-son» khi sang một phần mới hoặc vào chip / bang-son / cau – 2–3 lần mỗi phim; hoà tan giữa hai cảnh ảnh; cắt thẳng khi hai câu nối sát."
+ },
+ "fx": {
+  "text": "all",
+  "note_vi": "Chữ chính dựng qua BM.flow / CK.text (look.js) nên mọi hiệu ứng chữ có tên (film.json › fx.text) thay được cách vào; truoc-sau chỉ có nhãn nên giữ nguyên."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "fade",
+  "note_vi": "League Spartan 500, 56 px, hiện dịu. Trên ảnh: chữ trắng ngà có bóng, từ khoá ô liu nhạt. Trên vữa / giấy: mực đen, từ khoá ô liu đậm. 3–5 từ khoá cả phim."
+ },
+ "music_vi": [
+  "piano / guitar mộc 70–90 bpm, ấm và thoáng",
+  "tiếng gỗ đặt xuống bàn, tiếng vải, tiếng con lăn sơn làm sfx – nhẹ"
+ ],
+ "scenes": [
+  {
+   "id": "bang",
+   "name_vi": "Bảng mẫu (chữ ký)",
+   "roles": [
+    "hook",
+    "proof",
+    "chapter"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "CẢNH CHỮ KÝ – câu mở / giới thiệu một căn phòng: sáu mẫu vật thật (mã trong mats: go-soi · oc-cho · san-go · nhung · lanh · boucle · travertine · terrazzo · day · vua · #màu sơn) đặt xuống bảng vữa từng tấm phủ kín khung, bốn tấm đầu có nhãn tên; rồi ẢNH CĂN PHÒNG in viền trắng hạ xuống phủ gần hết khung (at = giây). Tiêu đề lớn trên cùng. 1 lần mỗi phim; cho cảnh 5–8 s để thấy cả hai nhịp.",
+   "vars": {
+    "kicker": "Phòng khách nhà phố",
+    "title": "Bốn chất liệu,|*một căn phòng*",
+    "mats": "go-soi;#7d8f5a;nhung;travertine;lanh;terrazzo",
+    "names": "Gỗ sồi;Ô liu sương;Nhung gân;Travertine",
+    "at": 2.0
+   },
+   "sample": [
+    3
+   ],
+   "slots": [
+    "940×1114 (gần vuông hơi dọc, ảnh in giữa khung – ảnh ngang mất hai mép)"
+   ]
+  },
+  {
+   "id": "chip",
+   "name_vi": "Thẻ màu sơn khổng lồ",
+   "roles": [
+    "hook",
+    "chapter",
+    "term",
+    "label"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu mở bằng chữ / mở một phần / giới thiệu MỘT màu: quạt màu xoè trên bàn gỗ, thẻ màu gần kín khung: mảng sơn lăn xuống (mau = #mã, trống thì ô liu), tên màu viết nghiêng + mã (chỉ từ đề bài), tiêu đề lớn, năm sắc độ của màu đó ở chân thẻ.",
+   "vars": {
+    "kicker": "Màu của mùa này",
+    "title": "Tường xanh *ô liu*|cho phòng khách",
+    "name": "Ô liu sương",
+    "code": "Mẫu 0742",
+    "mau": "#7d8f5a"
+   },
+   "slots": []
+  },
+  {
+   "id": "toan-canh",
+   "name_vi": "Ảnh phủ khung + tấm vữa mẫu",
+   "roles": [
+    "hook",
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Ảnh dọc đẹp nhất của căn phòng / món đồ phủ kín khung; tấm mẫu vữa trát dày mép gỗ trượt vào từ trái mang tiêu đề lớn. Phụ đề chữ sáng trên ảnh ở dưới.",
+   "vars": {
+    "kicker": "Góc đọc sách",
+    "title": "Sofa da bò|*màu bơ sữa*",
+    "sub": "Bọc tay, đường may kép"
+   },
+   "sample": [
+    2
+   ],
+   "slots": [
+    "cả khung 1080×1920 (dọc) – góc trên trái bị tấm vữa che tới ~y 640"
+   ]
+  },
+  {
+   "id": "ba-mau",
+   "name_vi": "Ảnh phòng + ba mẫu của nó",
+   "roles": [
+    "proof",
+    "list",
+    "label"
+   ],
+   "media": 1,
+   "cap": 1000,
+   "capTone": "light",
+   "use_vi": "Một căn phòng và ba vật liệu / màu làm nên nó: ảnh in thấy TRỌN khung ngang 3:2, dưới là ba mẫu vật lớn đặt xuống đúng lúc được nhắc (at), mỗi tấm một nhãn tên. Dùng cho ảnh ngang cần thấy trọn.",
+   "vars": {
+    "kicker": "Phòng ngủ trên gác",
+    "title": "Ba thứ làm *nên phòng*",
+    "mats": "go-soi;lanh;#7d8f5a",
+    "names": "Gỗ sồi ghép;Lanh mộc;Sơn ô liu",
+    "at": ""
+   },
+   "sample": [
+    6
+   ],
+   "slots": [
+    "944×630 (ngang 3:2 – ảnh ngang thấy TRỌN)"
+   ]
+  },
+  {
+   "id": "luoi",
+   "name_vi": "Ba ảnh trên bàn mẫu",
+   "roles": [
+    "list",
+    "proof",
+    "label"
+   ],
+   "media": 3,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Ba góc / ba món / ba công trình trong một câu: tấm bìa tiêu đề trên bàn gỗ sồi, hai ảnh in cạnh nhau rồi một ảnh lớn tràn đáy hạ xuống (at), một mẫu vật lót góc; nhãn tên viết nghiêng trên từng ảnh.",
+   "vars": {
+    "kicker": "Một bộ sưu tập",
+    "title": "Ba góc *dễ sống*",
+    "a": "Ghế đọc sách",
+    "b": "Bàn ăn sồi",
+    "c": "Kệ sách âm tường",
+    "mat": "nhung",
+    "at": ""
+   },
+   "sample": [
+    1,
+    8,
+    9
+   ],
+   "slots": [
+    "450×584 (gần vuông, hơi dọc)",
+    "450×584 (gần vuông, hơi dọc)",
+    "714×584 (ngang, tràn đáy khung)"
+   ]
+  },
+  {
+   "id": "vat-lieu",
+   "name_vi": "Mẫu vật liệu cận cảnh",
+   "roles": [
+    "term",
+    "label",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 820,
+   "capTone": "light",
+   "use_vi": "Giới thiệu MỘT chất liệu / màu / món: ảnh món đồ phủ nửa trên, tấm mẫu vật cỡ lớn (mat: mã hoặc #màu) đặt chéo đè nửa dưới, nhãn giấy mang tên vật liệu lớn + đặc tính (chỉ từ đề bài).",
+   "vars": {
+    "kicker": "Đầu giường bọc nệm",
+    "name": "Nhung gân ô liu",
+    "spec": "Vải dày, ít bám bụi, giặt được",
+    "mat": "nhung"
+   },
+   "sample": [
+    7
+   ],
+   "slots": [
+    "1080×1130 (nửa trên khung, gần vuông – chủ thể ở giữa / trên)"
+   ]
+  },
+  {
+   "id": "danh-sach",
+   "name_vi": "Danh sách đồ cần mua",
+   "roles": [
+    "list"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "2–6 món / hạng mục / vật tư: tờ danh sách trên bàn óc chó, mỗi dòng một mẫu vật thật (mats) + tên món lớn + ghi chú nghiêng («Tên: ghi chú»), hiện đúng lúc được nhắc (at); ít món thì dòng cao, chữ to. Chân tờ là xấp mẫu vật.",
+   "vars": {
+    "kicker": "Phòng khách 20 m²",
+    "title": "Cần chuẩn bị *gì?*",
+    "items": "Sàn gỗ sồi: 20 m², lát xương cá|Sofa nhung gân: ba chỗ ngồi|Bàn trà đá: mặt travertine|Rèm lanh: hai lớp, chống nắng",
+    "mats": "san-go;nhung;travertine;lanh",
+    "at": ""
+   },
+   "slots": []
+  },
+  {
+   "id": "bang-son",
+   "name_vi": "Mảng sơn thử trên tường",
+   "roles": [
+    "list",
+    "compare",
+    "label"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "2–4 màu sơn để chọn / so: mảng sơn lớn LĂN lên tường vữa từng mảng (at), tên màu nghiêng + mã trên mỗi mảng. Màu, tên, mã chỉ từ đề bài.",
+   "vars": {
+    "kicker": "Thử màu tại chỗ",
+    "title": "Ấm hay *mát?*",
+    "colors": "#7d8f5a;#d9cdb6;#b98f6a",
+    "names": "Ô liu sương;Kem lụa;Đất nung nhạt",
+    "codes": "Mẫu 0742;Mẫu 0118;Mẫu 0365",
+    "at": ""
+   },
+   "slots": []
+  },
+  {
+   "id": "so",
+   "name_vi": "Con số trên tấm đá mẫu",
+   "roles": [
+    "stat",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Một số thật (m² đã lát, số công trình, số năm, số ngày thi công): tấm terrazzo dày trên sàn xương cá, con số đếm lên cỡ cực lớn, đơn vị nghiêng, dòng giải thích; ảnh in công trình đè mép dưới, tràn đáy. Giữ đúng «1.250», «4,8».",
+   "vars": {
+    "kicker": "Năm nay",
+    "value": "1.250",
+    "prefix": "",
+    "suffix": "m²",
+    "title": "sàn gỗ đã lát *tận tay*"
+   },
+   "sample": [
+    5
+   ],
+   "slots": [
+    "860×(700–1080) (ngang, nửa dưới khung)"
+   ]
+  },
+  {
+   "id": "truoc-sau",
+   "name_vi": "Trước / sau một căn phòng",
+   "roles": [
+    "compare",
+    "proof"
+   ],
+   "media": 2,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "«Trước / sau» cải tạo, sơn lại, thay rèm / sàn: ảnh «trước» phủ khung, đúng lúc ý thứ hai được nói (gap) ảnh «sau» kéo lên từ đáy tới quá nửa với mép là thanh gỗ sồi; nhãn giấy «Trước» / «Sau» + dòng mô tả.",
+   "vars": {
+    "ta": "Trước",
+    "tb": "Sau",
+    "a": "Phòng trống, tường trắng",
+    "b": "Sàn gỗ, bàn ăn sồi",
+    "gap": 1.2
+   },
+   "sample": [
+    0,
+    8
+   ],
+   "slots": [
+    "1080×860 thấy được (ảnh phủ khung, nửa dưới bị ảnh sau che)",
+    "1080×1060 (gần vuông, nửa dưới khung)"
+   ]
+  },
+  {
+   "id": "cau",
+   "name_vi": "Câu chiếm khung trên vách óc chó",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu chốt / bước ngoặt / lời khách: chữ trắng ngà cỡ chiếm khung trên vách gỗ óc chó, *nhấn* nghiêng ô liu nhạt, tên người nói (chỉ từ đề bài); kệ gỗ sồi dưới chân với hàng mẫu vật dựng lên.",
+   "vars": {
+    "kicker": "",
+    "text": "Nhà đẹp|là nhà|*chạm vào thấy ấm*",
+    "by": "",
+    "mats": "nhung;travertine;lanh;terrazzo"
+   },
+   "slots": []
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết – bộ mẫu mang tới nhà",
+   "roles": [
+    "cta"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Kết: logo, tiêu đề lớn, dòng phụ, lời mời trên mảng sơn ô liu, liên hệ từ thương hiệu; nửa dưới là xấp mẫu vật xoè ra đặt xuống từng tấm.",
+   "vars": {
+    "kicker": "Tư vấn tại nhà",
+    "title": "Mang bảng mẫu|*tới tận nhà bạn*",
+    "sub": "Chọn màu, chọn gỗ ngay trong phòng của bạn",
+    "cta": "Nhắn tin hẹn lịch",
+    "logo": ""
+   },
+   "slots": []
+  }
+ ],
+ "signatures": [
+  {
+   "id": "dat-mau-vat-lieu",
+   "name_vi": "Đặt mẫu vật liệu lên bảng",
+   "desc_vi": "Từng mẫu vật liệu thật được đặt lần lượt lên bảng phối màu.",
+   "scenes": [
+    "bang",
+    "ba-mau",
+    "luoi",
+    "vat-lieu",
+    "danh-sach",
+    "cau",
+    "ket"
+   ]
+  },
+  {
+   "id": "quat-mau-son",
+   "name_vi": "Quạt mẫu sơn và dải sắc độ",
+   "desc_vi": "Quạt thẻ màu sơn xoè ra và dải sắc độ đậm nhạt từ một màu.",
+   "scenes": [
+    "chip"
+   ]
+  },
+  {
+   "id": "con-lan-son",
+   "name_vi": "Con lăn sơn",
+   "desc_vi": "Các mảng màu được lăn sơn lên, mép sơn còn lởm chởm.",
+   "scenes": [
+    "bang-son"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "presenter",
+  "name_vi": "Giới thiệu",
+  "write": "Câu ngắn, thông tin rõ ràng, đi thẳng vào điểm mạnh và con số; giọng cao, nói nhanh như người giới thiệu sản phẩm/dự án – không kể chuyện.",
+  "genre": "quang-cao-dich-vu"
+ }
+}

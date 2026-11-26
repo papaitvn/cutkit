@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  ket (Sân tập) – KHUNG KẾT: ảnh đen trắng phủ khung làm tối phẳng; logo (nếu thương hiệu có), thẻ volt, tiêu đề in hoa lớn đập
+  từng dòng, dòng phụ; rồi BĂNG MỜI HÀNH ĐỘNG màu volt chạy hết bề ngang phất vào («NHẮN TIN TẬP THỬ» + mũi tên đen nhích nhẹ);
+  liên hệ bên dưới. Liên hệ và logo CHỈ lấy từ thương hiệu (window.CK_BRAND / biến logo) – không gõ tay (DAT-01). Đáy khung: nửa
+  vòng tròn giữa sân nét trắng. Ảnh: 1. Biến: kicker, title, sub, cta, calm
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Thẻ chữ đề (ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"cta","type":"string","label":"Lời mời hành động (ngắn)","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"calm","type":"string","label":"Giọng êm (1 = không đập, không rung)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-dim { opacity: .68; }
+      .kt-head { position: absolute; left: 90px; top: 180px; width: 900px; height: 690px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
+      .kt-logo { height: 104px; max-width: 520px; object-fit: contain; object-position: left center; margin-bottom: auto; }
+      .kt-k { margin-bottom: 14px; }
+      .kt-title { width: 900px; font-size: 250px; line-height: 1.0; }
+      .kt-sub { margin-top: 6px; width: 900px; }
+      .kt-cta { position: absolute; left: 0; top: 904px; width: 1080px; height: 168px; background: var(--ck-accent); display: flex; align-items: center; padding: .0em 90px 0; }
+      .kt-ct { font-size: 124px; line-height: 1; color: var(--ck-on-accent); white-space: nowrap; padding-top: .07em; }
+      .kt-arrow { margin-left: 30px; width: 62px; height: 76px; background: var(--ck-black); clip-path: polygon(0 0, 100% 50%, 0 100%); flex: 0 0 auto; }
+      .kt-contact { position: absolute; left: 90px; top: 1096px; width: 900px; font-weight: 800; font-size: 38px; letter-spacing: .01em; }
+      .kt-court { left: 0; top: 1400px; width: 1080px; height: 520px; }
+    </style>
+    <div class="ck-stage">
+      <div class="st-fill st-bw kt-pz"><div class="ck-photo ck-full" data-slot="0"></div></div>
+      <div class="st-dim kt-dim" data-layout-ignore></div>
+      <svg class="st-court kt-court" viewBox="0 0 1080 520" data-layout-ignore>
+        <circle class="kt-c" cx="540" cy="520" r="330" pathLength="1" transform="rotate(180 540 520)" />
+        <line class="kt-c" x1="540" y1="190" x2="540" y2="0" pathLength="1" />
+      </svg>
+      <div class="kt-head">
+        <img class="kt-logo" alt="" src="" />
+        <div class="st-tab kt-k" data-t="kicker"></div>
+        <div class="st-t kt-title"></div>
+        <div class="st-b kt-sub" data-t="sub"></div>
+      </div>
+      <div class="kt-cta"><div class="st-t kt-ct" data-t="cta"></div><div class="kt-arrow"></div></div>
+      <div class="st-b kt-contact"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const K = ST.kit(s), v = s.v, B = window.CK_BRAND || {}, c = B.contact || {};
+        const logo = s.$(".kt-logo"), title = s.$(".kt-title"), cta = s.$(".kt-cta"), ct = s.$(".kt-ct"), contact = s.$(".kt-contact");
+        if (v.logo) logo.src = v.logo; else logo.style.display = "none";
+        const line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("   ·   ");
+        if (line) contact.textContent = line; else contact.style.display = "none";
+        if (!v.cta) { cta.style.display = "none"; contact.style.top = "930px"; }
+        const lines = v.title ? CK.text(title, v.title, "line") : [];
+        K.open(title);
+        ST.ready(s, function () {
+          ST.tab(s.$(".kt-k"), 900);
+          ST.fit(title, 900, 96, 690 - (v.logo ? 150 : 0) - (v.kicker ? 100 : 0) - (v.sub ? 70 : 0), 250);
+          if (v.cta) { let fs = 124, g = 40; ct.style.fontSize = fs + "px"; while (g-- > 0 && fs > 72 && ct.offsetWidth > 800) { fs -= 4; ct.style.fontSize = fs + "px"; } }
+        });
+        CK.draw(s.tl, s.$$(".kt-c"), s.at(0.1), { dur: K.calm ? 1.6 : 1.0, ease: "power2.inOut", stagger: 0.3 });
+        if (v.logo) CK.fade(s.tl, logo, s.at(0.05), { dur: 0.5 });
+        if (v.kicker) K.slam(s.$(".kt-k"), s.at(0.08), { from: 1.25, dur: 0.12, origin: "0% 50%" });
+        let t = s.at(0.14);
+        lines.forEach(function (u, i) { t = K.slam(u, s.at(0.14 + i * 0.2), { from: 1.5, dur: 0.14, origin: "0% 60%" }); });
+        K.punch(s.$(".kt-pz"), s.at(0.28), 0.06);
+        if (v.sub) CK.wipe(s.tl, s.$(".kt-sub"), t + 0.12, { dir: "right", dur: 0.45, ease: "power3.out" });
+        if (v.cta) {
+          const tc = t + 0.34;
+          K.flag(cta, tc, { color: "var(--ck-white)", dur: 0.22, out: 0.3 });
+          K.shake(cta, tc + 0.22, 14);
+          s.tl.fromTo(s.$(".kt-arrow"), { x: 0 }, { x: 22, duration: 0.42, ease: "sine.inOut", repeat: 5, yoyo: true }, tc + 0.6);
+        }
+        if (line) CK.wipe(s.tl, contact, t + 0.8, { dir: "right", dur: 0.45, ease: "power3.out" });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

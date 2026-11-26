@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  mo-dia (Bàn tiệc) – MỞ BẰNG ẢNH: mặt đá slate lúc tối, một ĐĨA rất lớn chụp từ trên xuống (vòng sáng Ø 1200, tràn hai mép
+  và mép dưới) vừa được đặt xuống bàn, quầng nến ấm sau đĩa. Tên món / câu mở in ra ở phía trên; giá (tuỳ chọn) trên thẻ
+  slate viền nghệ đặt chéo ở mép đĩa. Ảnh: 1 (ảnh món chụp từ trên xuống – tâm khung vào giữa đĩa).
+  Biến: kicker, title (| xuống dòng, *nhấn*), price
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"price","type":"string","label":"Giá (tuỳ chọn, chỉ từ đề bài)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .md-stage { --gx: 50%; --gy: 64%; }
+      .md-glow { left: -260px; top: 560px; width: 1600px; height: 1400px; }
+      .md-dish { left: -70px; top: 650px; width: 1220px; height: 1220px; }
+      .md-head { position: absolute; left: 90px; top: 196px; width: 900px; }
+      .md-k { margin-bottom: 18px; }
+      .md-title { font-size: 150px; color: #f6efe2; }
+      .md-price { right: 74px; top: 640px; }
+      .md-price .bt-num { font-size: 74px; color: #f2c24c; }
+    </style>
+    <div class="ck-stage bt-slate md-stage">
+      <div class="bt-glow md-glow"></div>
+      <div class="bt-dish md-dish"><div class="bt-dish-in"><div class="ck-photo" data-slot="0"></div></div></div>
+      <div class="md-head">
+        <div class="bt-k md-k" data-t="kicker"></div>
+        <div class="bt-t md-title"></div>
+      </div>
+      <div class="bt-plaque md-price"><div class="bt-num"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".md-title"), dish = s.$(".md-dish"), price = s.$(".md-price");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.price) s.$(".md-price .bt-num").textContent = s.v.price; else price.style.display = "none";
+        BT.ready(s, function () {
+          lines = BT.wrap(title, lines, 900, 84, 3 * 150 * 1.04 * 0.94, 150);
+          const head = s.$(".md-head"), bottom = 196 + head.offsetHeight;
+          price.style.top = Math.max(600, Math.min(760, bottom + 40)) + "px";
+        });
+        BT.breathe(s.tl, s.$(".md-glow"), s.D);
+        BT.lay(s.tl, dish, s.at(-0.35), { y: 110, rot: 10, scale: 1.07, dur: 1.2 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".md-k"), s.at(0.05), { dir: "right", dur: 0.6 });
+        BT.print(s.tl, lines, s.at(0.15), { dur: 0.7, stagger: 0.22 });
+        if (s.v.price) BT.lay(s.tl, price, s.at(0.9), { x: 60, y: -30, rot: 6, rot1: -3, scale: 1.1, dur: 0.7, fade: true });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

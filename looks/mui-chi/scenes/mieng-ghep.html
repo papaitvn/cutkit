@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  mieng-ghep (Mũi chỉ) – BA ẢNH GHÉP NHƯ TẤM CHĂN VÁ (patchwork): một mảnh ảnh lớn phía trên, hai mảnh dưới, ghép trên nền lanh;
+  đường may denim chạy dọc mọi đường ghép; một dải ruy băng gân denim bản to khâu ngang chỗ ghép mang tiêu đề màu kem. Mỗi mảnh có
+  một nhãn ruy băng nhỏ.
+  Ảnh: 3 (ô 0: 1036×800 ngang; ô 1, 2: 507×920 dọc). Biến: title, a, b, c (nhãn từng mảnh)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (trên dải ruy băng)","default":""},
+  {"id":"a","type":"string","label":"Nhãn ảnh 1","default":""},
+  {"id":"b","type":"string","label":"Nhãn ảnh 2","default":""},
+  {"id":"c","type":"string","label":"Nhãn ảnh 3","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .mg-a { left: 22px; top: -20px; width: 1036px; height: 830px; }
+      .mg-b { left: 22px; top: 1000px; width: 507px; height: 940px; }
+      .mg-c { left: 551px; top: 1000px; width: 507px; height: 940px; }
+      .mg-shade { position: absolute; left: 0; right: 0; top: 1060px; bottom: 0; pointer-events: none;
+        background: linear-gradient(to bottom, rgba(20, 15, 9, 0) 0%, rgba(20, 15, 9, .6) 22%, rgba(20, 15, 9, .66) 50%, rgba(20, 15, 9, .3) 100%); }
+      .mg-band { position: absolute; left: -20px; width: 1120px; top: 780px; min-height: 150px; display: flex; align-items: center; justify-content: center;
+        filter: drop-shadow(0 10px 12px rgba(40, 28, 12, .4)); }
+      .mg-bandin { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 35%, rgba(0, 0, 0, .22)),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 3px, rgba(0, 0, 0, .12) 3px 6px), #34558b; }
+      .mg-t { position: relative; font-size: 96px; width: 900px; text-align: center; padding: 34px 0 38px; }
+      .mg-fx { position: absolute; inset: 0; pointer-events: none; }
+      .mg-lab { position: absolute; }
+      .mg-lab .mc-rib { font-size: 34px; }
+    </style>
+    <div class="ck-stage mc-linen">
+      <div class="ck-photo mg-a" data-slot="0"></div>
+      <div class="ck-photo mg-b" data-slot="1"></div>
+      <div class="ck-photo mg-c" data-slot="2"></div>
+      <div class="mg-shade"></div>
+      <div class="mg-fx"></div>
+      <div class="mg-band"><div class="mg-bandin"></div><div class="mg-bfx" style="position:absolute;inset:0"></div><div class="mc-t mc-light mg-t"></div></div>
+      <div class="mc-rib-w mg-lab mg-la" style="left:58px;top:190px"><span class="mc-rib" data-t="a"></span></div>
+      <div class="mc-rib-w mg-lab mg-lb" style="left:58px;top:1040px"><span class="mc-rib" data-t="b"></span></div>
+      <div class="mc-rib-w mg-lab mg-lc" style="left:587px;top:1040px"><span class="mc-rib" data-t="c"></span></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const t = s.$(".mg-t"), band = s.$(".mg-band");
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        ["a", "b", "c"].forEach(function (k) { if (!s.v[k]) s.$(".mg-l" + k).style.display = "none"; });
+        let seam = null, bandSew = [];
+        /* dải ruy băng: tâm ở y 905; ảnh dưới bắt đầu ngay dưới dải */
+        const place = function () {
+          const h = Math.max(150, band.offsetHeight), top = Math.round(905 - h / 2), bot = top + h;
+          band.style.top = top + "px";
+          ["b", "c"].forEach(function (k) { const p = s.$(".mg-" + k); p.style.top = (bot + 22) + "px"; p.style.height = (1940 - bot - 22) + "px"; s.$(".mg-l" + k).style.top = (bot + 58) + "px"; });
+          s.$(".mg-a").style.height = (top + 28) + "px";
+          s.$(".mg-shade").style.top = (bot + 40) + "px";
+          return { top: top, bot: bot, h: h };
+        };
+        MC.ready(s, function () { if (s.v.title) MC.fit(t, 900, 72, 240, 96); ["a", "b", "c"].forEach(function (k) { if (s.v[k]) MC.shrink(s.$(".mg-l" + k + " .mc-rib"), k === "a" ? 900 : 420, 28); }); const g = place();
+          if (seam) seam.update("M540 " + (g.bot + 22) + " L540 1930", 1080, 1920);
+          bandSew.forEach(function (b, i) { b.update("M0 " + (i ? g.h - 16 : 16) + " L1120 " + (i ? g.h - 16 : 16), 1120, g.h); }); });
+        if (s.v.title) tU = MC.wrap(t, tU, 900, 72, 240, 96);
+        const g = place();
+        /* đường may dọc chỗ ghép hai mảnh dưới + mũi chỉ kem dọc hai mép ruy băng */
+        seam = MC.sew(s, s.$(".mg-fx"), "M540 " + (g.bot + 22) + " L540 1930", s.at(0.2), { dur: 1.4, dash: [22, 13], width: 6, park: false });
+        const bf = s.$(".mg-bfx");
+        bandSew = [16, g.h - 16].map(function (y, i) { return MC.sew(s, bf, "M0 " + y + " L1120 " + y, s.at(0.05 + i * 0.25), { w: 1120, h: g.h, dur: 1.6, dash: [20, 12], width: 4.5, color: "#efe6d2", needle: false }); });
+        s.tl.fromTo(s.$(".mg-a"), { y: -40 }, { y: 0, duration: 0.9, ease: "power3.out" }, s.at(-0.35));
+        s.tl.fromTo([s.$(".mg-b"), s.$(".mg-c")], { y: 50 }, { y: 0, duration: 0.9, ease: "power3.out", stagger: 0.1 }, s.at(-0.35));
+        CK.wipe(s.tl, band, s.at(-0.1), { dir: "right", dur: 0.7 });
+        if (tU.length) CK.rise(s.tl, tU, s.at(0.35), { dur: 0.9, stagger: 0.13 });
+        ["a", "b", "c"].forEach(function (k, i) { if (s.v[k]) CK.wipe(s.tl, s.$(".mg-l" + k + " .mc-rib"), s.at(0.55 + i * 0.18), { dir: "right", dur: 0.55 }); });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

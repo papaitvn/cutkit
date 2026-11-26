@@ -1,0 +1,138 @@
+<!doctype html>
+<!--
+  phong-bi (Thiệp mừng) – CẢNH CHỮ KÝ: mặt sau một phong bì hồng nắp vuông phủ kín khung; dòng «gửi tới» in chìm trên nắp; nắp lật
+  VỀ PHÍA MÁY (mũi nắp lao tới máy, to gấp ba, tràn khung) rồi ngửa lên mép trên để lộ lớp lót hoa văn; tấm thiệp cotton dày mép
+  xé trồi lên khỏi phong bì mang lời mừng Petrona nghiêng thật lớn; túi phong bì chỉ còn dải đáy với con dấu in chìm viền nhũ.
+  Dùng cho câu mở (khai trương, sinh nhật, 8/3, 20/10, 20/11, tri ân khách hàng).
+  Biến: to (dòng gửi tới trên nắp), kicker (dòng nhỏ trên thiệp), title (lời mừng, | xuống dòng, *nhấn* = hồng), sub. Ảnh: 0.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"to","type":"string","label":"Dòng gửi tới trên nắp phong bì","default":""},
+  {"id":"kicker","type":"string","label":"Dòng nhỏ trên thiệp","default":""},
+  {"id":"title","type":"string","label":"Lời mừng","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .pb-cam { position: absolute; inset: 0; transform-origin: 50% 40%; }
+      .pb-env { position: absolute; left: -60px; top: 120px; width: 1200px; height: 1900px; perspective: 2300px; perspective-origin: 600px -560px; }
+      .pb-in { position: absolute; left: 0; top: 0; width: 1200px; height: 1900px;
+        background: linear-gradient(to bottom, #7d1636 0%, #a8264c 30%, #c93159 100%); box-shadow: inset 0 40px 80px rgba(40, 0, 15, .45); }
+      .pb-card { position: absolute; left: 110px; top: 1320px; width: 980px; height: 1440px; filter: drop-shadow(0 22px 26px rgba(50, 0, 20, .45)); }
+      .pb-cin { position: absolute; left: 0; top: 0; width: 980px; height: 1440px; }
+      .pb-frame { left: 44px; top: 44px; right: 44px; bottom: 44px; }
+      .pb-k { position: absolute; left: 50px; right: 50px; top: 96px; text-align: center; }
+      .pb-t { position: absolute; left: 60px; right: 60px; top: 170px; text-align: center; font-size: 220px; }
+      .pb-sub { position: absolute; left: 70px; right: 70px; text-align: center; font-size: 50px; font-style: italic; color: var(--ck-muted); }
+      .pb-pocket { position: absolute; left: 0; top: 150px; width: 1200px; height: 1900px; pointer-events: none; }
+      .pb-pocket > div { position: absolute; inset: 0; }
+      .pb-p0 { background: linear-gradient(to bottom, #f0567a, #ec5177); clip-path: polygon(0 1300px, 1200px 1300px, 1200px 1900px, 0 1900px); }
+      .pb-pl { background: linear-gradient(100deg, rgba(120, 10, 45, .16), rgba(120, 10, 45, .02)); clip-path: polygon(0 1300px, 600px 1640px, 0 1900px); }
+      .pb-pr { background: linear-gradient(260deg, rgba(120, 10, 45, .16), rgba(120, 10, 45, .02)); clip-path: polygon(1200px 1300px, 600px 1640px, 1200px 1900px); }
+      .pb-pbs { background: rgba(110, 10, 40, .2); clip-path: polygon(0 1900px, 600px 1592px, 1200px 1900px); }
+      .pb-pb { background: linear-gradient(to bottom, #f4678a, #f0567a 40%); clip-path: polygon(0 1900px, 600px 1612px, 1200px 1900px); }
+      .pb-lip { background: linear-gradient(to bottom, rgba(110, 10, 40, .28), rgba(110, 10, 40, 0)); clip-path: polygon(0 1300px, 1200px 1300px, 1200px 1330px, 0 1330px); }
+      .pb-flap-sh { position: absolute; left: 0; top: 0; width: 1200px; height: 1710px; background: linear-gradient(to bottom, rgba(90, 0, 30, 0) 80%, rgba(90, 0, 30, .38));
+        clip-path: polygon(0 0, 1200px 0, 1200px 1480px, 600px 1684px, 0 1480px); }
+      .pb-flap { position: absolute; left: 0; top: 0; width: 1200px; height: 1650px; transform-style: preserve-3d; transform-origin: 50% 0%; }
+      .pb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+      .pb-front { clip-path: polygon(0 0, 1200px 0, 1200px 1460px, 600px 1650px, 0 1460px);
+        background: radial-gradient(70% 50% at 50% 35%, rgba(255, 255, 255, .17), rgba(255, 255, 255, 0) 70%),
+          repeating-radial-gradient(circle at 40% 30%, rgba(255, 255, 255, .035) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+          linear-gradient(to bottom, #f25e81, #f0567a 50%, #e84d75); }
+      .pb-back { transform: rotateX(180deg); clip-path: polygon(0 1650px, 1200px 1650px, 1200px 190px, 600px 0, 0 190px);
+        background: radial-gradient(80% 50% at 50% 70%, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 70%),
+          radial-gradient(circle at 50% 50%, rgba(240, 86, 122, .9) 0 7px, rgba(0, 0, 0, 0) 8px) 0 0 / 64px 64px,
+          radial-gradient(circle at 50% 50%, rgba(196, 148, 56, .8) 0 3px, rgba(0, 0, 0, 0) 4px) 32px 32px / 64px 64px,
+          repeating-linear-gradient(45deg, rgba(196, 148, 56, .35) 0 1px, rgba(0, 0, 0, 0) 1px 45px),
+          repeating-linear-gradient(-45deg, rgba(196, 148, 56, .35) 0 1px, rgba(0, 0, 0, 0) 1px 45px), #fbefe9; }
+      .pb-to { position: absolute; left: 200px; width: 800px; top: 1080px; text-align: center; font-family: "TM Serif", serif; font-style: italic; font-weight: 400; font-size: 64px; letter-spacing: .3em; text-transform: uppercase;
+        color: #c9395f; text-shadow: -2px -2px 1px rgba(120, 10, 40, .45), 2px 2px 1px rgba(255, 190, 205, .55); }
+      .pb-pocket .pb-seal { inset: auto; left: 515px; top: 1340px; }
+      .pb-fx { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+    </style>
+    <div class="ck-stage tm-cotton">
+      <div class="pb-cam">
+        <div class="pb-env">
+          <div class="pb-in"></div>
+          <div class="pb-card">
+            <div class="tm-cotton pb-cin">
+              <div class="tm-deboss pb-frame"></div>
+              <div class="tm-k pb-k" data-t="kicker"></div>
+              <div class="tm-t pb-t"></div>
+              <div class="tm-body pb-sub"></div>
+            </div>
+          </div>
+          <div class="pb-pocket"><div class="pb-p0"></div><div class="pb-pl"></div><div class="pb-pr"></div><div class="pb-pbs"></div><div class="pb-pb"></div><div class="pb-lip"></div><div class="tm-seal pb-seal"></div></div>
+          <div class="pb-flap-sh"></div>
+          <div class="pb-flap">
+            <div class="pb-face pb-front"><div class="pb-to"></div></div>
+            <div class="pb-face pb-back"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const front = s.$(".pb-front"), pocket = s.$(".pb-pocket");
+        /* nét nhũ vàng: viền nắp + mép túi + mép nếp dưới */
+        const sv = TM.svg(front, 0, 0, 1200, 1650), g = TM.foilGrad(sv);
+        TM.path(sv, "M3 1150 L3 1458 L600 1647 L1197 1458 L1197 1150", g, 2);
+        TM.deckle(s.$(".pb-cin"), 980, 1440, 17, 6);
+        const to = s.$(".pb-to"), title = s.$(".pb-t"), sub = s.$(".pb-sub");
+        const toU = s.v.to ? CK.text(to, s.v.to, "line") : [];
+        let tU = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        const sU = s.v.sub ? CK.text(sub, s.v.sub, "line") : [];
+        if (!s.v.to) to.style.display = "none";
+        if (!s.v.title) title.style.display = "none";
+        if (!s.v.sub) sub.style.display = "none";
+        const lay = function () {
+          if (s.v.to) TM.shrink(to, 760, 40);
+          if (s.v.title) TM.fit(title, 860, 80, 760, 220);
+          if (s.v.sub) TM.fit(sub, 780, 34, 140, 50);
+          /* khối chữ căn giữa phần thiệp nhìn thấy (y 0–1110 của thiệp, trên miệng túi phong bì) */
+          const kh = s.v.kicker ? 90 : 0, th = s.v.title ? title.offsetHeight : 0, sh = s.v.sub ? sub.offsetHeight + 16 : 0;
+          const top = Math.max(90, Math.round((1190 - kh - th - sh) / 2));
+          s.$(".pb-k").style.top = top + "px";
+          title.style.top = (top + kh) + "px";
+          sub.style.top = (top + kh + th + 16) + "px";
+        };
+        TM.ready(s, lay);
+        if (s.v.title) { tU = TM.wrap(title, tU, 860, 80, 760, 220); lay(); }
+        /* máy đẩy rất chậm vào phong bì suốt cảnh */
+        s.tl.fromTo(s.$(".pb-cam"), { scale: 1 }, { scale: 1.04, duration: s.D, ease: "sine.inOut" }, 0);
+        if (toU.length) CK.fade(s.tl, toU, s.at(-0.45), { dur: 0.6 });
+        /* NẮP MỞ VỀ PHÍA MÁY: máy nhìn hơi từ trên xuống (perspective-origin trên mép khung) nên mũi nắp lao tới máy, to gấp
+           hai – ba và quét xuống tràn cả khung, rồi lật qua để lộ lớp lót và nằm ngửa trên mép trên */
+        /* cảnh ngắn (< 3,4 s) thì cả động tác nén lại cho kịp chữ, không bao giờ nhanh hơn 0,55 lần */
+        const k = Math.max(0.55, Math.min(1, (s.d - 0.2) / 3.2));
+        const t0 = s.at(0.4 * k);
+        const flap = s.$(".pb-flap");
+        /* ba nhịp: nhấc nắp (0–55°) · nắp phủ kín khung khi lao qua máy (55–100°, chậm lại) · lật nằm ngửa (100–180°) */
+        s.tl.fromTo(flap, { rotationX: 0 }, { rotationX: 55, duration: 0.5 * k, ease: "sine.in" }, t0);
+        s.tl.fromTo(flap, { rotationX: 55 }, { rotationX: 100, duration: 0.5 * k, ease: "none", immediateRender: false }, t0 + 0.5 * k);
+        s.tl.fromTo(flap, { rotationX: 100 }, { rotationX: 180, duration: 0.45 * k, ease: "power2.out", immediateRender: false }, t0 + 1.0 * k);
+        s.tl.fromTo(s.$(".pb-flap-sh"), { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "sine.out" }, t0);
+        /* thiệp trồi lên khỏi phong bì */
+        s.tl.fromTo(s.$(".pb-card"), { y: 0 }, { y: -1220, duration: 1.3 * k, ease: "expo.out" }, t0 + 1.0 * k);
+        let tt = t0 + 1.5 * k;
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".pb-k"), tt, { dir: "center-x", dur: 0.6 * k }); tt += 0.25 * k; }
+        if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 1.0 * k, stagger: 0.16 * k });
+        if (sU.length) CK.rise(s.tl, sU, tt - 0.3, { dur: 0.8, stagger: 0.1 });
+
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

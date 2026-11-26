@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  ket (Bảng mẫu) – KHUNG KẾT: trên tường vữa, logo, chữ đề, tiêu đề lớn, dòng phụ; lời mời in trên một mảng sơn ô liu chữ nhật (không
+  phải nút bấm); liên hệ lấy từ thương hiệu (brand.json) – không gõ tay. Nửa dưới khung là xấp mẫu vật thật (gỗ, nhung gân, đá,
+  lanh, terrazzo) xoè ra như bộ mẫu mang tới tận nhà, đặt xuống từng tấm.
+  Biến: kicker, title, sub, cta, logo. Ảnh: 0.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"cta","type":"string","label":"Lời mời","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-in { position: absolute; left: 90px; top: 168px; width: 900px; }
+      .kt-logo { display: block; height: 110px; max-width: 420px; object-fit: contain; margin-bottom: 36px; }
+      .kt-t { position: relative; margin-top: 22px; width: 900px; font-size: 132px; }
+      .kt-sub { position: relative; margin-top: 28px; width: 860px; }
+      .kt-cta { position: relative; display: inline-block; margin-top: 44px; padding: 26px 40px 30px; --c: #7d8f5a; }
+      .kt-ctt { font-family: "BM Sans", sans-serif; font-weight: 600; font-size: 64px; line-height: 1.05; color: #15170f; white-space: nowrap; }
+      .kt-ct { position: relative; margin-top: 30px; font-size: 42px; white-space: nowrap; color: #23241e; }
+      .kt-fan { position: absolute; inset: 0; }
+    </style>
+    <div class="ck-stage bm-plaster">
+      <div class="kt-fan"></div>
+      <div class="kt-in">
+        <img class="kt-logo" alt="" src="" />
+        <div class="bm-k kt-k" data-t="kicker" data-fitw="900"></div>
+        <div class="bm-t kt-t"></div>
+        <div class="bm-body kt-sub"></div>
+        <div class="kt-cta bm-sw bm-paint"><div class="kt-ctt"></div></div>
+        <div class="bm-body kt-ct"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = window.CK_BRAND || {}, logo = s.$(".kt-logo"), t = s.$(".kt-t"), sub = s.$(".kt-sub"), cta = s.$(".kt-cta"), ctt = s.$(".kt-ctt"), ct = s.$(".kt-ct"), fan = s.$(".kt-fan");
+        if (s.v.logo) logo.src = s.v.logo; else logo.style.display = "none";
+        if (!s.v.kicker) s.$(".kt-k").style.display = "none";
+        const cc = B.contact || {}, line = [cc.phone || cc.hotline, cc.website || cc.web].filter(Boolean).join("   ·   ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        if (s.v.cta) ctt.textContent = s.v.cta; else cta.style.display = "none";
+        /* xấp mẫu vật xoè từ góc dưới */
+        const F = [["oc-cho", -20, 1430, 560, 640, -14], ["travertine", 150, 1420, 520, 640, -6], ["nhung", 330, 1400, 520, 660, 3], ["lanh", 520, 1430, 520, 640, 10], ["terrazzo", 680, 1480, 520, 600, 18]];
+        F.forEach(function (f, i) { const e = BM.sw(fan, f[0], "left:" + f[1] + "px;top:" + f[2] + "px;width:" + f[3] + "px;height:" + f[4] + "px", i % 2 === 0); BM.lay(s.tl, e, s.at(-0.35) + i * 0.15, { r: f[5], dur: 0.9, from: { y: 120 } }); });
+        BM.build(s, function () {
+          let tt = s.at(0.0);
+          if (s.v.logo) CK.fade(s.tl, logo, s.at(0), { dur: 0.6 });
+          if (s.v.kicker) CK.wipe(s.tl, s.$(".kt-k"), s.at(0), { dir: "right", dur: 0.6 });
+          const room = 1250 - 168 - (s.v.logo ? 146 : 0) - (s.v.kicker ? 64 : 0) - (s.v.sub ? 150 : 0) - (s.v.cta ? 170 : 0) - (line ? 80 : 0);
+          if (s.v.title) { const u = BM.flow(t, s.v.title, 900, Math.max(160, Math.min(520, room)), 140, 72); tt = CK.rise(s.tl, u, s.at(0.1), { dur: 0.9, stagger: 0.12 }); } else t.style.display = "none";
+          if (s.v.sub) { const u2 = BM.flow(sub, s.v.sub, 860, 120, 46, 34); CK.fade(s.tl, u2, tt - 0.5, { dur: 0.6 }); } else sub.style.display = "none";
+          if (s.v.cta) { BM.shrink(ctt, 820, 40, 64); BM.lay(s.tl, cta, tt - 0.2, { r: -0.6, dur: 0.8, from: { y: -30 } }); }
+          if (line) { BM.shrink(ct, 900, 30, 42); CK.fade(s.tl, ct, tt + 0.2, { dur: 0.6 }); }
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,466 @@
+{
+ "id": "tiem-toc",
+ "name_vi": "Tiệm tóc",
+ "tagline_vi": "Tiệm cắt tóc thật: cột đèn xoay trong ống kính nắp crôm, gương viền crôm, gạch men trắng, ghế da huyết dụ, bảng giá sơn xanh – và cây lược chải từ «trước» sang «sau».",
+ "industries": [
+  "life-services/beauty-and-personal-care",
+  "beauty-and-personal-care/haircare",
+  "beauty-and-personal-care/wig-and-hair-styling",
+  "beauty-and-personal-care/other-beauty-and-personal-care",
+  "life-services/other-life-services"
+ ],
+ "keywords": [
+  "tiệm tóc",
+  "tiệm cắt tóc",
+  "cắt tóc",
+  "cắt tóc nam",
+  "hớt tóc",
+  "tiệm hớt tóc",
+  "barber",
+  "barbershop",
+  "barber shop",
+  "thợ cắt tóc",
+  "salon tóc",
+  "hair salon",
+  "tóc nam",
+  "kiểu tóc",
+  "kiểu tóc nam",
+  "tóc fade",
+  "fade",
+  "undercut",
+  "uốn tóc",
+  "nhuộm tóc",
+  "uốn nhuộm",
+  "làm tóc",
+  "tiệm làm tóc",
+  "tóc nữ",
+  "duỗi tóc",
+  "cạo râu",
+  "tỉa râu",
+  "cạo mặt",
+  "gội đầu",
+  "tiệm nail",
+  "nail",
+  "làm nail",
+  "móng tay",
+  "móng gel",
+  "sơn gel",
+  "làm móng",
+  "nail salon",
+  "nail art",
+  "vẽ móng",
+  "tiệm xăm",
+  "xăm hình",
+  "hình xăm",
+  "xăm nghệ thuật",
+  "tattoo",
+  "tattoo studio",
+  "haircut",
+  "men's haircut",
+  "hairstyle",
+  "beard trim",
+  "shave"
+ ],
+ "energy": 2,
+ "feel_vi": [
+  "sắc",
+  "tự tin",
+  "gọn gàng",
+  "đúng kiểu",
+  "có tay nghề",
+  "mới tinh"
+ ],
+ "avoid_for_vi": [
+  "spa thư giãn",
+  "dưỡng da",
+  "mỹ phẩm",
+  "bản tin",
+  "thông báo chính thức",
+  "món ăn",
+  "trẻ em"
+ ],
+ "fonts": {
+  "display": "Truculenta 750–850, trục rộng 78–84 %, opsz 60–72 (OFL, Omnibus-Type) – tiêu đề cỡ chiếm khung, tên dịch vụ, nhãn in hoa giãn kiểu nhãn kem cạo râu cũ (rộng 112 %)",
+  "numerals": "Bevan 400 (OFL, Vernon Adams) – slab đậm kiểu nhãn cũ: con số, giá tiền, giờ trên thẻ hẹn, dấu ngoặc câu nói",
+  "body": "Be Vietnam Pro 500/800 (OFL) – chỉ là chữ đọc: dòng phụ, vai trò, liên hệ, phụ đề",
+  "note": "Smooch Sans đã thuộc «Đường phố». Đã soát mọi looks/*/look.json: chưa phong cách nào dùng Truculenta hay Bevan; cả hai qua kiểm dấu chồng Ẫ Ộ Ữ Ề và có ₫. Hepta Slab cũng đủ dấu nhưng quá «sách»."
+ },
+ "palette": {
+  "blue": "#1d4e9e",
+  "blue-d": "#12356f",
+  "blue-l": "#bcd3ff",
+  "red": "#c8312e",
+  "cream": "#f4ecdc",
+  "cream-d": "#e3d6bd",
+  "ink": "#1a1a1e",
+  "leather": "#5e211b",
+  "accent": "#1d4e9e"
+ },
+ "palette_note_vi": "Màu nhấn DUY NHẤT là xanh tiệm tóc `accent` #1d4e9e (tường ván sơn, bảng giá, khối chữ, biển men). Đỏ #c8312e CHỈ xuất hiện trong sọc của cột đèn và dải sọc – không bao giờ là chữ hay khối. Kem là men / giấy; da huyết dụ, crôm, gạch men trắng là chất liệu, không phải màu nhấn. Chữ nhấn: đổi màu (xanh trên kem, xanh nhạt trên xanh / ảnh tối) hoặc khối kem sau CẢ dòng – không bao giờ vạch ngang qua chữ. film.palette / brandAccent đổi `accent` thì đổi cả `blue` (giữ chữ kem ≥ 4,5:1).",
+ "motion_vi": "Sắc, dứt khoát, năng lượng 2–3: chữ trượt ra từ sau mép (expo.out, dừng gọn), biển men đập vào và nảy một nhịp rất nhỏ, gương mở từ dưới lên, vệt bóng gương lướt qua một lần. Cột đèn xoay đều suốt cảnh (sọc trôi lên). CHỮ KÝ: cây lược đen chải từ trên xuống hết khung – phía trên răng lược là hình «sau», mép lộ răng cưa như tóc vừa chải; dùng 1–2 lần mỗi phim (cảnh chai-luot, chuyển cảnh tt-luoc). Không rung cả khung, không chớp.",
+ "pace": {
+  "shot_len_s": [
+   2.0,
+   4.2
+  ],
+  "note_vi": "Nhịp tiệm đông khách nhưng gọn: mở bằng coc-xoay (chữ) hoặc guong (ảnh), xen cảnh ảnh (toan-khung, khung-ngang, ba-ghe) với cảnh đồ vật (bang-gia, so-dem, dat-lich); chai-luot là cao trào – cho nó 3,5–5 s; chữ chiếm khung tối đa 2 lần (lần hai tone = xanh). Kết bằng ket."
+ },
+ "transitions": {
+  "default": "cut",
+  "kinds": {
+   "cut": {
+    "pre": 0
+   },
+   "tt-soc": {
+    "pre": 0.5,
+    "name_vi": "Dải sọc cột đèn quét từ dưới lên"
+   },
+   "tt-luoc": {
+    "pre": 0.6,
+    "name_vi": "Cây lược chải từ trên xuống"
+   },
+   "wipe-right": {
+    "pre": 0.4
+   }
+  },
+  "note_vi": "Mặc định cắt thẳng – mỗi cảnh tự mở bằng mép trượt của nó. «tt-soc» khi sang phần mới (bảng giá, đặt lịch, khung kết); «tt-luoc» trước cảnh «sau» / kết quả – không dùng liền ngay trước hoặc sau chai-luot. Mỗi phim 2–4 lần chuyển cảnh có hình."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "none",
+  "note_vi": "Be Vietnam Pro 800, 54 px: chữ kem trên dải xanh tiệm tóc sát chữ (góc vuông), từ khoá xanh nhạt. capTone dark: chữ xanh trên dải kem, từ khoá kem trên khối xanh. Đổi cụm tức thì; 3–6 từ khoá cả phim."
+ },
+ "music_vi": [
+  "barbershop-groove",
+  "nhạc nền tiệm tóc: hip-hop / boom-bap nhẹ hoặc soul-funk 88–100 bpm, tiếng kéo / tông-đơ chỉ ở 1–2 chỗ đổi cảnh; không EDM gắt, không nhạc spa"
+ ],
+ "scenes": [
+  {
+   "id": "coc-xoay",
+   "name_vi": "Cột đèn xoay – mở bằng chữ",
+   "roles": [
+    "hook",
+    "chapter",
+    "payoff"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "slots": [
+    "cột phải 666×≥880 (dọc – trong gương viền crôm, ăn xuống đáy khung)"
+   ],
+   "use_vi": "Câu mở bằng chữ cho tiệm tóc / barber: cột đèn xoay thật chạy hết chiều cao khung bên trái, tiêu đề kem rất lớn bên phải, ảnh dọc trong gương. Tiêu đề 2–4 dòng ngắn; dòng có *chữ nhấn* nằm trên khối kem.",
+   "vars": {
+    "kicker": "Tiệm cắt tóc nam",
+    "title": "Đầu gọn|*trong 30 phút*",
+    "sub": "Cắt, cạo, gội – một ghế, một thợ"
+   },
+   "sample": [
+    1
+   ]
+  },
+  {
+   "id": "guong",
+   "name_vi": "Trong gương – mở bằng ảnh",
+   "roles": [
+    "hook",
+    "label",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 1196,
+   "capTone": "light",
+   "slots": [
+    "gần cả khung 984×1836 (dọc – trong gương viền crôm; chủ thể ở nửa trên)"
+   ],
+   "use_vi": "Câu mở bằng hình: kiểu tóc / bộ móng / hình xăm đẹp nhất nằm trong tấm gương của tiệm, vệt bóng gương lướt qua; tiêu đề mỗi dòng một khối xanh sơn. Kicker là chữ trên biển men nhỏ.",
+   "vars": {
+    "kicker": "Kiểu mới tuần này",
+    "title": "Fade thấp|*nét vẽ tay*"
+   },
+   "sample": [
+    4
+   ]
+  },
+  {
+   "id": "toan-khung",
+   "name_vi": "Ảnh phủ khung + nhãn kem cạo râu",
+   "roles": [
+    "label",
+    "locate",
+    "chapter"
+   ],
+   "media": 1,
+   "cap": 1214,
+   "capTone": "light",
+   "slots": [
+    "cả khung 1080×1920 – ảnh / clip, chủ thể ở nửa trên (nhãn chiếm khoảng y 600–1150)"
+   ],
+   "use_vi": "Một nơi, một dịch vụ, một chi tiết của tiệm trên ảnh phủ khung; nhãn men kem kiểu hộp kem cạo râu cũ đập vào nửa dưới với tiêu đề xanh lớn.",
+   "vars": {
+    "kicker": "Từ năm đầu mở tiệm",
+    "title": "Cột đèn này|*vẫn quay* mỗi sáng",
+    "sub": "Bật đèn là tiệm mở cửa"
+   },
+   "sample": [
+    0
+   ]
+  },
+  {
+   "id": "khung-ngang",
+   "name_vi": "Ảnh ngang trọn trong gương",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 1256,
+   "capTone": "light",
+   "slots": [
+    "988×651 (ngang 3:2 – thấy trọn; cùng ảnh đó làm nền nhuộm xanh)"
+   ],
+   "use_vi": "Ảnh / clip NGANG cần thấy trọn (cả gian tiệm, bàn làm móng, hai thợ cùng làm) – nằm nguyên trong tấm gương viền crôm; chính ảnh đó phóng lớn, nhuộm xanh làm nền. Nhãn ngắn ghim ở góc gương.",
+   "vars": {
+    "title": "Bàn móng|*sáng đèn* cả ngày",
+    "label": "Hơn trăm màu sơn"
+   },
+   "sample": [
+    6
+   ]
+  },
+  {
+   "id": "ba-ghe",
+   "name_vi": "Ba gương trên tường gạch men",
+   "roles": [
+    "label",
+    "list",
+    "proof"
+   ],
+   "media": 3,
+   "cap": 1250,
+   "capTone": "light",
+   "slots": [
+    "gương trái 542×≥1300 (dọc)",
+    "gương phải trên 368×426 (gần vuông)",
+    "gương phải dưới 368×≥800 (dọc)"
+   ],
+   "use_vi": "Ba dịch vụ / ba thợ / ba góc của tiệm trong một câu: ba gương viền crôm trên tường gạch men trắng, biển xanh tên từng thứ bật ra đúng lúc được nhắc (at).",
+   "vars": {
+    "title": "Một tiệm,|*ba tay nghề*",
+    "a": "Làm móng",
+    "b": "Xăm hình",
+    "c": "Cắt tóc",
+    "at": "0.2;0.7;1.2"
+   },
+   "sample": [
+    5,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "bang-gia",
+   "name_vi": "Bảng giá sơn xanh",
+   "roles": [
+    "list",
+    "term",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 1236,
+   "capTone": "light",
+   "slots": [
+    "dải dưới 1080×740 – ảnh / clip của tiệm (ngang hoặc dọc, chủ thể ở giữa)"
+   ],
+   "use_vi": "Bảng giá / danh sách dịch vụ 2–6 dòng «Tên – Giá» (giá chỉ lấy từ đề bài; bỏ giá thì chỉ còn tên). Mỗi dòng hiện ra đúng lúc được đọc (at / gap).",
+   "vars": {
+    "kicker": "Tiệm tóc nam",
+    "title": "Bảng giá",
+    "items": "Cắt tóc nam – 120K|Cắt + gội – 150K|Cạo mặt, tỉa râu – 80K|Uốn con sâu – 350K",
+    "gap": 0.35
+   },
+   "sample": [
+    8
+   ]
+  },
+  {
+   "id": "so-dem",
+   "name_vi": "Con số trên tường gạch men",
+   "roles": [
+    "stat",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 1236,
+   "capTone": "light",
+   "slots": [
+    "dải dưới 1080×~760 – ảnh / clip dưới kệ crôm"
+   ],
+   "use_vi": "Một con số THẬT (lượt cắt, năm mở tiệm, số thợ, điểm đánh giá) đếm lên bằng chữ slab xanh trên tường gạch men; đơn vị và dòng giải nghĩa bên dưới. Không bịa, không làm tròn.",
+   "vars": {
+    "kicker": "Mỗi tháng",
+    "value": "1.250",
+    "prefix": "",
+    "suffix": "",
+    "unit": "lượt cắt",
+    "label": "khách quay lại|*giữ đúng kiểu cũ*"
+   },
+   "sample": [
+    0
+   ]
+  },
+  {
+   "id": "cau-chot",
+   "name_vi": "Chữ chiếm khung trên gương",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu bước ngoặt / câu chốt 2–4 dòng ngắn viết trên tấm gương tối viền crôm, từng dòng được gạt ra từ trái. tone = xanh cho lần dùng thứ hai.",
+   "vars": {
+    "kicker": "",
+    "text": "Tóc đẹp|không cần *cầu kỳ*.|Cần đúng tay.",
+    "tone": "guong"
+   }
+  },
+  {
+   "id": "chai-luot",
+   "name_vi": "Lược chải từ trước sang sau",
+   "roles": [
+    "compare",
+    "proof",
+    "turn"
+   ],
+   "media": 2,
+   "cap": 1196,
+   "capTone": "light",
+   "slots": [
+    "cả khung 1080×1920 – ảnh TRƯỚC (đầu / tay ở giữa)",
+    "cả khung 1080×1920 – ảnh SAU (cùng khung hình với ảnh trước thì đẹp nhất)"
+   ],
+   "use_vi": "CHỮ KÝ của phong cách: kiểu tóc / bộ móng / hình xăm trước và sau. Cây lược chải hết khung để lộ ảnh sau; ảnh trước thu vào gương cầm tay ở góc. Đặt gap = giây câu nói chuyển sang «sau». Cho cảnh 3,5–5 s.",
+   "vars": {
+    "a": "Trước",
+    "b": "Sau",
+    "note": "Fade thấp, *gáy gọn*",
+    "gap": 0.5
+   },
+   "sample": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "dat-lich",
+   "name_vi": "Thẻ hẹn giờ trên da ghế",
+   "roles": [
+    "list",
+    "cta",
+    "locate"
+   ],
+   "media": 1,
+   "cap": 1236,
+   "capTone": "light",
+   "slots": [
+    "dải dưới 1080×1060 – ảnh / clip của tiệm (ghế, gian tiệm)"
+   ],
+   "use_vi": "Lịch còn trống / đặt lịch: thẻ hẹn in xanh trên giấy kem đặt trên da ghế, 2–6 ô giờ hiện ra, ô được giữ đổ xanh với chữ «Đã giữ». Giờ chỉ lấy từ đề bài.",
+   "vars": {
+    "kicker": "Đặt lịch",
+    "title": "Thứ Bảy|*còn ba ghế*",
+    "slots": "9:00|10:30|14:00|16:30",
+    "pick": 2,
+    "mark": "Đã giữ",
+    "note": "Nhắn tin để giữ giờ"
+   },
+   "sample": [
+    1
+   ]
+  },
+  {
+   "id": "chan-dung",
+   "name_vi": "Lời thợ / lời khách",
+   "roles": [
+    "quote",
+    "person",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "slots": [
+    "dải dưới 1080×≥960 – chân dung người nói (mặt ở nửa trên của ô)"
+   ],
+   "use_vi": "Lời của thợ hoặc khách quen: câu nói 2–4 dòng chữ kem trên tường xanh, chân dung dưới thanh crôm, biển men mang tên và vai trò. Tên, vai trò, câu nói chỉ lấy từ lời đọc / đề bài.",
+   "vars": {
+    "quote": "Mỗi đường kim|là một lần *được tin*.",
+    "name": "Anh Khoa",
+    "role": "Thợ xăm của tiệm"
+   },
+   "sample": [
+    10
+   ]
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết – biển men của tiệm",
+   "roles": [
+    "cta"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "slots": [
+    "cả khung 1080×1920 – ảnh / clip của tiệm, phủ tối nhẹ"
+   ],
+   "use_vi": "Lời mời cuối phim trên biển men lớn của tiệm (dải sọc cột đèn trôi ở đầu biển); logo và liên hệ tự lấy từ thương hiệu (không gõ tay).",
+   "vars": {
+    "title": "Ghé tiệm|*cuối tuần này*",
+    "sub": "Mở cửa từ 8 giờ sáng đến 9 giờ tối",
+    "cta": "Nhắn tin giữ ghế",
+    "logo": ""
+   },
+   "sample": [
+    8
+   ]
+  }
+ ],
+ "signatures": [
+  {
+   "id": "luoc-chai",
+   "name_vi": "Lược chải lộ «sau»",
+   "desc_vi": "Chiếc lược chải qua, phần «sau» hiện ra phía trên răng lược với mép răng cưa.",
+   "scenes": [
+    "chai-luot"
+   ]
+  },
+  {
+   "id": "cot-xoay-tiem-toc",
+   "name_vi": "Cột xoay tiệm tóc",
+   "desc_vi": "Cột sọc xoay của tiệm cắt tóc quay suốt cảnh.",
+   "scenes": [
+    "coc-xoay"
+   ]
+  },
+  {
+   "id": "guong-loang-anh",
+   "name_vi": "Gương loáng sáng",
+   "desc_vi": "Vệt sáng lướt qua mặt gương và chiếc gương cầm tay bật vào.",
+   "scenes": [
+    "guong",
+    "chai-luot"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "presenter",
+  "name_vi": "Giới thiệu",
+  "write": "Câu ngắn, thông tin rõ ràng, đi thẳng vào điểm mạnh và con số; giọng cao, nói nhanh như người giới thiệu sản phẩm/dự án – không kể chuyện.",
+  "genre": "quang-cao-dich-vu"
+ }
+}

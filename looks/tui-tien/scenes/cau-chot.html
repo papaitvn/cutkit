@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  cau-chot (Túi tiền) – CHỮ CHIẾM KHUNG (bước ngoặt / câu chốt / lời khuyên): giấy xanh lá phủ khung, câu nói cỡ lớn chữ mực,
+  từ nhấn trên khối mực chữ trắng; hai đồng xu lớn nằm ở góc dưới phải, tràn khỏi mép khung (vật thật, có bóng). Không ảnh.
+  Biến: kicker, text (2–5 dòng ngắn), by (ai nói – tuỳ chọn)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ ở trên","default":""},
+  {"id":"text","type":"string","label":"Câu chiếm khung (| xuống dòng, *nhấn*)","default":""},
+  {"id":"by","type":"string","label":"Ai nói (tuỳ chọn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cc-box { position: absolute; left: 90px; top: 220px; width: 900px; z-index: 5; }
+      .cc-k { font-family: var(--ck-font-body); font-weight: 700; font-size: 50px; line-height: 1.2; color: var(--ck-ink); margin-bottom: 26px; }
+      .cc-text { width: 900px; font-size: 168px; color: var(--ck-ink); }
+      .cc-by { margin-top: 34px; font-family: var(--ck-font-body); font-weight: 700; font-size: 44px; color: var(--ck-ink); }
+      .cc-coin { position: absolute; border-radius: 50%; z-index: 2; }
+      .cc-coin .f { position: absolute; inset: 0; border-radius: 50%;
+        background: radial-gradient(circle at 36% 30%, #fff3c2 0%, #f6d36c 20%, #e4b043 46%, #c88f2a 72%, #a06e19 100%);
+        box-shadow: inset 0 0 0 16px rgba(255, 233, 160, .55), inset 0 0 0 20px rgba(140, 92, 18, .7), inset 0 0 0 64px rgba(0, 0, 0, 0), inset 0 0 0 68px rgba(150, 100, 20, .45); }
+      .cc-coin .e { position: absolute; left: 0; top: 22px; width: 100%; height: 100%; border-radius: 50%; background: repeating-conic-gradient(#7a520f 0deg 1.2deg, #b8862a 1.2deg 2.4deg); box-shadow: 0 26px 40px rgba(20, 50, 10, .5); }
+      .cc-coin.s .f { background: radial-gradient(circle at 36% 30%, #ffffff 0%, #e6eaee 26%, #c2c9cf 58%, #959da5 100%);
+        box-shadow: inset 0 0 0 16px rgba(255, 255, 255, .6), inset 0 0 0 20px rgba(90, 100, 110, .6), inset 0 0 0 64px rgba(0, 0, 0, 0), inset 0 0 0 68px rgba(90, 100, 110, .4); }
+      .cc-coin.s .e { background: repeating-conic-gradient(#596068 0deg 1.2deg, #9aa2aa 1.2deg 2.4deg); }
+    </style>
+    <div class="ck-stage tt-leaf">
+      <div class="cc-coin s" style="left:430px;top:1440px;width:520px;height:520px"><div class="e"></div><div class="f"></div></div>
+      <div class="cc-coin" style="left:700px;top:1290px;width:600px;height:600px"><div class="e"></div><div class="f"></div></div>
+      <div class="cc-box">
+        <div class="cc-k" data-t="kicker"></div>
+        <div class="tt-big cc-text"></div>
+        <div class="cc-by" data-t="by"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const box = s.$(".cc-box"), text = s.$(".cc-text");
+        let lines = s.v.text ? CK.text(text, s.v.text, "line") : [];
+        if (s.v.text) lines = TT.wrap(text, lines, 900, 96, 880, 168);
+        TT.ready(s, function () {
+          if (s.v.text) TT.fit(text, 900, 96, 880, 168);
+          const h = box.offsetHeight; box.style.top = Math.max(200, Math.min(330, Math.round(200 + (1100 - h) / 2))) + "px";
+        });
+        const coins = s.$$(".cc-coin");
+        s.tl.fromTo(coins, { y: 700, rotation: -40 }, { y: 0, rotation: 0, duration: 0.8, ease: "power3.out", stagger: 0.1 }, s.at(-0.3));
+        s.tl.fromTo(coins, { rotation: 0 }, { rotation: 5, duration: Math.max(1, s.D - s.at(0.5)), ease: "sine.inOut", immediateRender: false }, s.at(0.5));
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".cc-k"), s.at(-0.2), { dir: "right", dur: 0.45 });
+        TT.lines(s.tl, lines, s.at(-0.1), { dur: 0.65, stagger: 0.12 });
+        if (s.v.by) CK.wipe(s.tl, s.$(".cc-by"), s.at(0.6), { dir: "right", dur: 0.45 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

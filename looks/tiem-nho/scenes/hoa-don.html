@@ -1,0 +1,137 @@
+<!doctype html>
+<!--
+  hoa-don (Tiệm nhỏ) – CẢNH KÝ HIỆU: TỜ HOÁ ĐƠN IN TỪNG DÒNG. Một tờ hoá đơn giấy trắng (mép răng cưa) chiếm gần hết khung,
+  nhô lên từ khe máy in ở y 1156: mỗi dòng in xong thì giấy đẩy lên một nấc (như máy in nhiệt thật) – chữ đề, tiêu đề lớn, từng
+  món kèm giá, dòng cộng, rồi một dòng chữ VIẾT TAY màu đất nung được viết thêm. Thân máy in espresso phủ phần dưới khung,
+  phụ đề nằm trên thân máy (chữ sáng). Món / giá chỉ ghi đúng điều đề bài, thực đơn của khách đưa (DAT-01).
+  Ảnh: 0. Biến: kicker, title, items (món;món), prices (giá;giá – bỏ trống thì không in giá), total_label, total, note (viết tay)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (tên tiệm / phiếu gọi món)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các món (cách nhau bằng ;)","default":""},
+  {"id":"prices","type":"string","label":"Giá từng món (cách nhau bằng ;)","default":""},
+  {"id":"total_label","type":"string","label":"Chữ dòng cộng","default":"Cộng"},
+  {"id":"total","type":"string","label":"Số dòng cộng","default":""},
+  {"id":"note","type":"string","label":"Dòng viết tay cuối hoá đơn","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .hd-cam { position: absolute; inset: 0; }
+      .hd-mask { position: absolute; left: 0; top: 0; width: 1080px; height: 1190px; overflow: hidden; }
+      .hd-shadow { position: absolute; left: 84px; top: 140px; width: 912px; height: 1060px; background: rgba(0, 0, 0, .38); filter: blur(22px); }
+      .hd-slip { position: absolute; left: 70px; top: 120px; width: 940px; height: 1100px; padding: 64px 76px 0; display: flex; flex-direction: column; }
+      .hd-k { text-align: center; color: var(--ck-accent); font-size: 46px; }
+      .hd-r { margin: 22px 0 26px; color: var(--ck-esp); }
+      .hd-t { text-align: center; font-size: 112px; }
+      .hd-d { margin: 30px 0 22px; color: var(--ck-esp); }
+      .hd-row { display: flex; align-items: baseline; gap: 16px; font-family: var(--ck-font-body); font-weight: 500; font-size: 52px; line-height: 1.42; color: var(--ck-esp); white-space: nowrap; }
+      .hd-name { overflow: hidden; text-overflow: clip; }
+      .hd-lead { flex: 1 1 auto; min-width: 30px; border-bottom: 3px dotted rgba(43, 29, 22, .45); transform: translateY(-10px); }
+      .hd-price { font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+      .hd-tot { display: flex; align-items: baseline; justify-content: space-between; font-family: var(--ck-font-display); font-weight: 700; font-size: 58px; color: var(--ck-esp); }
+      .hd-tot .hd-tv { color: var(--ck-accent); font-variant-numeric: lining-nums tabular-nums; }
+      .hd-tl { font-variant-caps: all-small-caps; letter-spacing: .14em; }
+      .hd-note { margin-top: 24px; text-align: center; font-size: 68px; transform: rotate(-2deg); }
+      /* máy in */
+      .hd-pr { position: absolute; left: 0; top: 1174px; width: 1080px; height: 780px;
+        background: linear-gradient(to bottom, #4c372c 0, #33241c 40px, #2b1d16 120px, #20150f 100%); box-shadow: 0 -10px 30px rgba(0, 0, 0, .35); }
+      .hd-slot { position: absolute; left: 50px; top: 10px; width: 980px; height: 12px; background: #120b07; }
+      .hd-tear { position: absolute; left: 40px; top: -6px; width: 1000px; height: 22px; background: linear-gradient(#9c8b7c, #6d5e52); }
+      .hd-face { position: absolute; left: 90px; top: 200px; width: 900px; height: 520px; background: linear-gradient(to bottom, #3a2920, #2f211a);
+        box-shadow: inset 0 3px 0 rgba(255, 255, 255, .05), inset 0 -4px 10px rgba(0, 0, 0, .4); }
+      .hd-stripe { position: absolute; left: 0; top: 0; width: 900px; height: 14px; background: var(--ck-accent); opacity: .85; }
+      .hd-vent { position: absolute; left: 70px; top: 120px; width: 760px; height: 300px; opacity: .6;
+        background: repeating-linear-gradient(to bottom, #150d09 0 10px, rgba(0, 0, 0, 0) 10px 34px); }
+      .hd-led { position: absolute; left: 900px; top: 130px; width: 22px; height: 22px; background: var(--ck-accent-light); box-shadow: 0 0 18px rgba(219, 143, 112, .7); }
+    </style>
+    <div class="ck-stage tn-esp">
+      <div class="hd-cam">
+        <div class="hd-mask">
+          <div class="hd-lift">
+            <div class="hd-shadow" data-layout-ignore></div>
+            <div class="hd-slip tn-slip">
+              <div class="tn-k hd-k" data-t="kicker"></div>
+              <div class="tn-rule2 hd-r"></div>
+              <div class="tn-t hd-t"></div>
+              <div class="tn-dots hd-d"></div>
+              <div class="hd-items"></div>
+              <div class="tn-dots hd-d hd-d2"></div>
+              <div class="hd-tot"><span class="hd-tl"></span><span class="hd-tv"></span></div>
+              <div class="tn-h hd-note"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hd-pr" data-layout-ignore>
+          <div class="hd-slot"></div>
+          <div class="hd-tear"></div>
+          <div class="hd-face"><div class="hd-stripe"></div><div class="hd-vent"></div></div>
+          <div class="hd-led"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const TN = window.TN, slip = s.$(".hd-slip"), lift = s.$(".hd-lift"), host = s.$(".hd-items");
+        TN.zig(s.$(".hd-tear"), { bottom: true, tooth: 20, depth: 10 });
+        /* món + giá */
+        const names = TN.list(s.v.items), prices = TN.list(s.v.prices), rows = [];
+        names.slice(0, 6).forEach(function (n, i) {
+          const r = document.createElement("div"); r.className = "hd-row";
+          const a = document.createElement("span"); a.className = "hd-name"; a.textContent = n; r.appendChild(a);
+          if (prices[i]) { const l = document.createElement("span"); l.className = "hd-lead"; r.appendChild(l);
+            const p = document.createElement("span"); p.className = "hd-price"; p.textContent = prices[i]; r.appendChild(p); }
+          host.appendChild(r); rows.push(r);
+        });
+        if (names.length > 4) rows.forEach(function (r) { r.style.fontSize = (names.length > 5 ? 42 : 46) + "px"; });
+        rows.forEach(function (r) { const a = r.querySelector(".hd-name"); let fs = parseFloat(getComputedStyle(r).fontSize), g = 30;
+          while (g-- > 0 && fs > 32 && r.scrollWidth > 789) { fs *= 0.95; r.style.fontSize = fs + "px"; } });
+        if (!names.length) { host.style.display = "none"; s.$(".hd-d2").style.display = "none"; }
+        if (s.v.total) { s.$(".hd-tl").textContent = s.v.total_label || ""; s.$(".hd-tv").textContent = s.v.total; } else s.$(".hd-tot").style.display = "none";
+        const note = s.$(".hd-note"); if (s.v.note) note.textContent = s.v.note; else note.style.display = "none";
+        if (s.v.note) { let fs = 68; while (fs > 40 && note.scrollWidth > 789) { fs -= 2; note.style.fontSize = fs + "px"; } }
+        const title = s.$(".hd-t"); let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (!s.v.title) title.style.display = "none"; else lines = TN.wrap(title, lines, 788, 64, names.length > 4 ? 220 : names.length > 3 ? 260 : 360);
+        TN.zig(slip, { top: true, tooth: 22, depth: 12 });
+        /* từng «nấc in»: đáy của mỗi đơn vị tính từ mép trên tờ giấy */
+        const off = function (el) { let y = 0, e = el; while (e && e !== slip) { y += e.offsetTop; e = e.offsetParent; } return y + el.offsetHeight; };
+        const units = [];
+        [s.$(".hd-k"), s.$(".hd-r")].forEach(function (e) { if (e.offsetHeight) units.push({ el: e, b: off(e) }); });
+        lines.forEach(function (u) { const m = u.parentNode; units.push({ el: u, b: off(m) - 8, text: true }); });
+        units.push({ el: s.$(".hd-d"), b: off(s.$(".hd-d")) });
+        rows.forEach(function (r) { units.push({ el: r, b: off(r) }); });
+        if (rows.length) units.push({ el: s.$(".hd-d2"), b: off(s.$(".hd-d2")) });
+        if (s.v.total) units.push({ el: s.$(".hd-tot"), b: off(s.$(".hd-tot")) });
+        const H = slip.offsetHeight, OUT = 1190 - 120;            /* khe máy in cách mép trên tờ giấy (khi in xong) */
+        const n = units.length, gap = Math.min(0.8, Math.max(0.12, (s.d - (s.v.note ? 2.3 : 1.4)) / Math.max(1, n)));
+        let t = s.at(-0.25), y0 = H + 20;
+        s.tl.fromTo(lift, { y: y0 }, { y: y0 - 70, duration: 0.25, ease: "power2.out" }, Math.max(0, t - 0.25));
+        let prev = y0 - 70;
+        units.forEach(function (u) {
+          const go = Math.min(prev, Math.max(0, OUT - (u.b + 26)));      /* đáy đơn vị vừa ra khỏi khe máy in */
+          s.tl.fromTo(lift, { y: prev }, { y: go, duration: Math.min(0.18, gap * 0.7), ease: "power2.out", immediateRender: false }, t);
+          if (u.text) s.tl.fromTo(u.el, { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, t);
+          prev = go; t += gap;
+        });
+        /* đẩy hết phần giấy còn lại lên, rồi dòng viết tay được viết thêm */
+        s.tl.fromTo(lift, { y: prev }, { y: 0, duration: 0.5, ease: "power2.inOut", immediateRender: false }, t);
+        if (s.v.note) TN.write(s.tl, note, t + 0.35, { cps: 28 });
+        /* máy nhích rất chậm suốt cảnh – không đứng im */
+        s.tl.fromTo(s.$(".hd-cam"), { scale: 1, transformOrigin: "50% 40%" }, { scale: 1.035, duration: s.D, ease: "sine.inOut" }, 0);
+        s.tl.fromTo(s.$(".hd-led"), { opacity: 1 }, { opacity: 0.35, duration: 0.6, ease: "sine.inOut" }, t);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

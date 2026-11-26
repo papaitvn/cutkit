@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  gio-hang (Đập hộp) – KHUNG KẾT «Bấm giỏ hàng» (affiliate): mặt thùng carton; lời kêu gọi in lớn; sản phẩm nằm trong một ô khoét
+  trên mặt thùng (mép cắt lộ lớp sóng, lót giấy lụa); rồi một MŨI TÊN BẰNG BĂNG KEO được dán từng đoạn, chỉ xuống góc dưới bên trái
+  – nơi TikTok Shop đặt nút sản phẩm / giỏ hàng. Logo và liên hệ chỉ lấy từ thương hiệu (không gõ tay). Ảnh: 1.
+  Biến: title (lời kêu gọi), sub, logo, disclose
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Lời kêu gọi (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"disclose","type":"string","label":"Nhãn tiếp thị liên kết (trống = ẩn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .gh-box { position: absolute; left: 90px; top: 262px; width: 750px; z-index: 6; }
+      .gh-logo { display: block; height: 80px; max-width: 380px; object-fit: contain; object-position: left center; margin-bottom: 22px; }
+      .gh-title { width: 750px; font-size: 150px; color: var(--ck-ink); }
+      .gh-sub { margin-top: 14px; width: 750px; font-size: 46px; color: var(--ck-ink); font-weight: 600; }
+      .gh-contact { margin-top: 10px; font-family: var(--ck-font-body); font-weight: 700; font-variation-settings: "VOLM" 0; font-size: 36px; color: var(--ck-ink); white-space: nowrap; }
+      .gh-win { position: absolute; left: 70px; width: 940px; z-index: 3; overflow: hidden;
+        box-shadow: inset 0 30px 40px rgba(40, 20, 0, .35), inset 0 -10px 20px rgba(40, 20, 0, .2); }
+      .gh-win .ck-photo { inset: 0; }
+      .gh-cut { position: absolute; left: 70px; width: 940px; z-index: 4; }
+    </style>
+    <div class="ck-stage dh-card">
+      <div class="gh-win dh-tissue"><div class="ck-photo dh-cut dh-fade-soft" data-slot="0"></div></div>
+      <div class="dh-edge gh-cut gh-ct"></div>
+      <div class="dh-edge gh-cut gh-cb"></div>
+      <div class="gh-box">
+        <img class="gh-logo" alt="" src="" />
+        <div class="dh-t gh-title"></div>
+        <div class="dh-b gh-sub" data-t="sub"></div>
+        <div class="gh-contact"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = window.CK_BRAND || {}, st = s.$(".ck-stage"), box = s.$(".gh-box"), title = s.$(".gh-title"), logo = s.$(".gh-logo");
+        const win = s.$(".gh-win"), ct = s.$(".gh-ct"), cb = s.$(".gh-cb");
+        if (s.v.logo) logo.src = s.v.logo; else logo.style.display = "none";
+        const cel = s.$(".gh-contact"), c = B.contact || {}, line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("  ·  ");
+        if (line) cel.textContent = line; else cel.style.display = "none";
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = DH.wrap(title, lines, 750, 80, 340, 150);
+        /* mũi tên băng keo: thân chéo xuống trái + hai đoạn đầu mũi tên, chỉ vào vùng nút sản phẩm (góc dưới trái) */
+        const TH = 132, tipX = 230, tipY = 1680;
+        const shaft = DH.tape(st, { x: 0, y: 0, w: 600, h: TH, seed: 71, z: 9 });
+        const h1 = DH.tape(st, { x: 0, y: 0, w: 330, h: TH, seed: 72, z: 10 });
+        const h2 = DH.tape(st, { x: 0, y: 0, w: 330, h: TH, seed: 73, z: 10 });
+        /* một đoạn băng nằm từ điểm (x0, y0) theo góc a (độ) dài len – tâm dọc của băng nằm trên đường đó */
+        const place = function (tp, x0, y0, a, len) {
+          DH.resize(tp, len, TH); tp.el.style.left = x0 + "px"; tp.el.style.top = (y0 - TH / 2) + "px";
+          gsap.set(tp.el, { rotation: a, transformOrigin: "0px " + TH / 2 + "px" });
+        };
+        const ang = 142, rad = ang * Math.PI / 180, L = 660;
+        const sx = tipX - Math.cos(rad) * L, sy = tipY - Math.sin(rad) * L;
+        place(shaft, sx, sy, ang, L);
+        /* hai cánh: bắt đầu lùi qua mũi nửa bề ngang băng (góc mũi tên kín), quay ngược thân ±34° */
+        [[h1, ang + 180 - 34], [h2, ang + 180 + 34]].forEach(function (p) {
+          const r = p[1] * Math.PI / 180, bx = tipX - Math.cos(r) * TH * 0.42, by = tipY - Math.sin(r) * TH * 0.42;
+          place(p[0], bx, by, p[1], 360);
+        });
+        DH.ready(s, function () {
+          if (s.v.title) DH.fit(title, 750, 80, 340, 150);
+          if (s.v.sub) { const sb = s.$(".gh-sub"); sb.style.whiteSpace = "nowrap"; let fs = 46; sb.style.fontSize = fs + "px"; while (fs > 34 && sb.scrollWidth > 750) { fs -= 1; sb.style.fontSize = fs + "px"; } if (sb.scrollWidth > 750) sb.style.whiteSpace = "normal"; }
+          if (line) { let fs = 36; cel.style.fontSize = ""; while (fs > 28 && cel.scrollWidth > 750) { fs -= 1; cel.style.fontSize = fs + "px"; } }
+          const wt = 262 + box.offsetHeight + 46, wb = Math.max(wt + 400, 1300);
+          win.style.top = wt + "px"; win.style.height = (wb - wt) + "px";
+          ct.style.top = (wt - 13) + "px"; cb.style.top = (wb - 13) + "px";
+        });
+        DH.disclose(s);
+        s.tl.fromTo(win, { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power3.inOut" }, s.at(-0.3));
+        s.tl.fromTo([ct, cb], { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, s.at(-0.3));
+        if (s.v.logo) CK.fade(s.tl, logo, s.at(0.1), { dur: 0.4 });
+        DH.lines(s.tl, lines, s.at(0.05), { dur: 0.6, stagger: 0.1 });
+        if (s.v.sub) CK.wipe(s.tl, s.$(".gh-sub"), s.at(0.5), { dir: "right", dur: 0.45 });
+        if (line) CK.wipe(s.tl, cel, s.at(0.65), { dir: "right", dur: 0.45 });
+        const ta = s.at(Math.min(0.9, Math.max(0.4, s.d - 2.2)));
+        DH.lay(s.tl, shaft, ta, { dur: 0.42, ease: "power2.in" });
+        DH.lay(s.tl, h1, ta + 0.42, { dur: 0.2 });
+        DH.lay(s.tl, h2, ta + 0.55, { dur: 0.2 });
+        /* mũi tên nhấp nhẹ về phía nút giỏ hàng (một lần, không lặp vô tận) */
+        const grp = [shaft.el, h1.el, h2.el];
+        s.tl.fromTo(grp, { x: 0, y: 0 }, { x: -22, y: 16, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 3 }, ta + 0.9);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

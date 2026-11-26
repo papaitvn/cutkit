@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  doi (Bàn tiệc) – SO SÁNH HAI LỰA CHỌN: set trưa / set tối, buffet / gọi món, bàn hai người / bàn tiệc. Hai ảnh trên – dưới,
+  giữa là một dải mặt đá slate mang chữ nối in nghiêng («hay», «và»). Mỗi ảnh một thẻ slate viền nghệ mang tên lựa chọn.
+  Cả hai ảnh có mặt từ đầu; ảnh dưới đang trong bóng tối, đúng lúc lời nói tới ý thứ hai (gap) thì «được thắp đèn» và thẻ
+  của nó in ra. Ảnh: 2. Biến: a, b, mid, gap
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"a","type":"string","label":"Lựa chọn 1","default":""},
+  {"id":"b","type":"string","label":"Lựa chọn 2","default":""},
+  {"id":"mid","type":"string","label":"Chữ nối ở giữa","default":"hay"},
+  {"id":"gap","type":"number","label":"Giây tới ý thứ hai","default":1.3},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .dd-a, .dd-b { position: absolute; left: 0; width: 1080px; overflow: hidden; }
+      .dd-a { top: 0; height: 900px; }
+      .dd-b { top: 1012px; height: 908px; }
+      .dd-a .ck-photo, .dd-b .ck-photo { inset: 0; }
+      .dd-shade-a { position: absolute; left: 0; right: 0; top: 0; height: 520px; pointer-events: none; background: linear-gradient(to bottom, rgba(18, 20, 23, .62), rgba(18, 20, 23, 0)); }
+      .dd-dim { position: absolute; inset: 0; background: rgba(14, 16, 18, .6); pointer-events: none; }
+      .dd-band { position: absolute; left: 0; width: 1080px; top: 900px; height: 112px; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 0 0 3px rgba(224, 161, 0, .0), 0 -18px 40px rgba(0, 0, 0, .45), 0 18px 40px rgba(0, 0, 0, .45); }
+      .dd-band::before, .dd-band::after { content: ""; position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, rgba(224, 161, 0, 0), #e0a100 20%, #e0a100 80%, rgba(224, 161, 0, 0)); }
+      .dd-band::before { top: 0; } .dd-band::after { bottom: 0; }
+      .dd-mid { font-size: 80px; color: var(--ck-accent); }
+      .dd-ta { left: 90px; top: 200px; }
+      .dd-tb { left: 90px; top: 1052px; }
+      .dd-tag .bt-t { font-size: 84px; color: #f6efe2; }
+    </style>
+    <div class="ck-stage bt-slate">
+      <div class="dd-a"><div class="ck-photo" data-slot="0"></div><div class="dd-shade-a"></div></div>
+      <div class="dd-b"><div class="ck-photo" data-slot="1"></div><div class="dd-dim"></div></div>
+      <div class="dd-band bt-slate"><div class="bt-it dd-mid"></div></div>
+      <div class="bt-plaque dd-tag dd-ta"><div class="bt-t"></div></div>
+      <div class="bt-plaque dd-tag dd-tb"><div class="bt-t"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const ta = s.$(".dd-ta"), tb = s.$(".dd-tb"), ea = ta.querySelector(".bt-t"), eb = tb.querySelector(".bt-t"), mid = s.$(".dd-mid");
+        const ua = s.v.a ? CK.text(ea, s.v.a, "line") : [], ub = s.v.b ? CK.text(eb, s.v.b, "line") : [];
+        const um = s.v.mid ? CK.text(mid, s.v.mid, "line") : [];
+        if (!s.v.a) ta.style.display = "none"; if (!s.v.b) tb.style.display = "none";
+        BT.ready(s, function () { if (s.v.a) BT.fit(ea, 830, 52, 0, 84); if (s.v.b) BT.fit(eb, 830, 52, 0, 84); });
+        const g = Math.max(0.4, Number(s.v.gap) || 1.3);
+        CK.grow(s.tl, s.$(".dd-band"), s.at(-0.35), { origin: "50% 50%", dur: 0.8 });
+        if (s.v.a) { BT.lay(s.tl, ta, s.at(0.0), { x: -60, y: 0, rot: -3, rot1: 0, scale: 1.05, dur: 0.6, fade: true }); BT.print(s.tl, ua, s.at(0.15), { dur: 0.6 }); }
+        BT.print(s.tl, um, s.at(g - 0.45), { dur: 0.5 });
+        s.tl.fromTo(s.$(".dd-dim"), { opacity: 1 }, { opacity: 0, duration: 0.8, ease: "power2.inOut" }, s.at(g - 0.2));
+        if (s.v.b) { BT.lay(s.tl, tb, s.at(g), { x: -60, y: 0, rot: 3, rot1: 0, scale: 1.05, dur: 0.6, fade: true }); BT.print(s.tl, ub, s.at(g + 0.15), { dur: 0.6 }); }
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

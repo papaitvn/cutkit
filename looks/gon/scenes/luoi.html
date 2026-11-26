@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  luoi (Gọn) – LƯỚI BA ẢNH: trang giấy, tiêu đề ở trên; hai ô ảnh nhỏ đứng cạnh nhau trên lưới (lề rộng hai bên), ô thứ ba lớn
+  tràn mép phải và đáy khung. Mỗi ô có một dòng tên đặt TRÊN ô (như chú thích trong sách ảnh), từng ô mở bằng tấm màu nhấn đúng
+  lúc ý đó được nói (at); thanh màu nhấn trượt vào cùng hàng với tên ô thứ ba. Ba việc / ba món / ba nơi trong một câu.
+  Tên ô thay phụ đề (bỏ tên thì đặt cap cho cảnh trong film.json).
+  Ảnh: 3. Biến: kicker, title, a, b, c (tên từng ô), at ("-0.35;0.3;0.9" giây từng ô)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa nhỏ)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Tên ô 1 (nhỏ, trái)","default":""},
+  {"id":"b","type":"string","label":"Tên ô 2 (nhỏ, phải)","default":""},
+  {"id":"c","type":"string","label":"Tên ô 3 (lớn, dưới)","default":""},
+  {"id":"at","type":"string","label":"Giây từng ô (a;b;c)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .lu-k { position: absolute; left: 90px; top: 180px; }
+      .lu-title { position: absolute; left: 87px; top: 232px; width: 903px; font-size: 104px; }
+      .lu-l { position: absolute; font-family: var(--ck-font-display); font-weight: 800; font-size: 42px; line-height: 1.2; letter-spacing: -.022em; white-space: nowrap; color: var(--ck-ink);
+        padding: .3em .1em .12em 0; margin: -.3em -.1em -.12em 0; }
+      .lu-la { left: 90px; top: 508px; } .lu-lb { left: 550px; top: 508px; } .lu-lc { left: 90px; top: 1012px; }
+      .lu-a { left: 90px; top: 568px; width: 440px; height: 400px; }
+      .lu-b { left: 550px; top: 568px; width: 440px; height: 400px; }
+      .lu-c { left: 90px; top: 1072px; width: 990px; height: 848px; }
+      .lu-bar { left: 550px; top: 1010px; width: 530px; height: 44px; }
+    </style>
+    <div class="ck-stage">
+      <div class="gn-k lu-k" data-t="kicker"></div>
+      <div class="gn-h lu-title"></div>
+      <div class="lu-l lu-la" data-t="a"></div>
+      <div class="lu-l lu-lb" data-t="b"></div>
+      <div class="lu-l lu-lc" data-t="c"></div>
+      <div class="gn-cell lu-a"><div class="ck-photo" data-slot="0"></div><div class="gn-cover" data-layout-ignore></div></div>
+      <div class="gn-cell lu-b"><div class="ck-photo" data-slot="1"></div><div class="gn-cover" data-layout-ignore></div></div>
+      <div class="gn-cell lu-c"><div class="ck-photo" data-slot="2"></div><div class="gn-cover" data-layout-ignore></div></div>
+      <div class="gn-bar lu-bar" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".lu-title"), bar = s.$(".lu-bar");
+        const y0 = s.v.kicker ? 232 : 184;
+        let lines = CK.text(title, s.v.title, "line");
+        lines = GN.wrap(title, lines, 900, 72, 224);
+        const n = lines.length > 1 ? 2 : 1, hasAB = !!(s.v.a || s.v.b), hasC = !!s.v.c;
+        /* lưới đi theo số dòng tiêu đề: tiêu đề một dòng thì các ô dâng lên, ô lớn cao thêm */
+        const yL = y0 + n * 112 + 52, yT = yL + (hasAB ? 60 : 0), yL2 = yT + 400 + 44, yC = yL2 + (hasC ? 60 : 0);
+        title.style.top = y0 + "px";
+        s.$(".lu-la").style.top = yL + "px"; s.$(".lu-lb").style.top = yL + "px"; s.$(".lu-lc").style.top = yL2 + "px";
+        s.$(".lu-a").style.top = yT + "px"; s.$(".lu-b").style.top = yT + "px";
+        s.$(".lu-c").style.top = yC + "px"; s.$(".lu-c").style.height = (1920 - yC) + "px";
+        bar.style.top = (hasC ? yL2 + 3 : yL2 - 30) + "px";
+        GN.ready(s, function () { GN.fit(title, 900, 72, n * 112); });
+        const at = GN.times(s.v.at, 3, -0.35, 0.6), cells = [s.$(".lu-a"), s.$(".lu-b"), s.$(".lu-c")], labs = [s.$(".lu-la"), s.$(".lu-lb"), s.$(".lu-lc")];
+        if (s.v.kicker) CK.fade(s.tl, s.$(".lu-k"), s.at(-0.3), { dur: 0.4 });
+        GN.lines(s.tl, lines, s.at(-0.25), { dur: 0.55, stagger: 0.1 });
+        cells.forEach(function (c, i) {
+          GN.reveal(s.tl, c.querySelector(".ck-photo"), c.querySelector(".gn-cover"), s.at(at[i]), { axis: i === 2 ? "y" : "x", d1: 0.3, d2: 0.5 });
+          if (!labs[i].classList.contains("ck-empty")) GN.open(s.tl, labs[i], s.at(at[i] + 0.2), { dir: "right", dur: 0.45 });
+        });
+        s.tl.fromTo(bar, { x: 540 }, { x: 0, duration: 0.55, ease: "power3.inOut" }, s.at(at[2] - 0.25));
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

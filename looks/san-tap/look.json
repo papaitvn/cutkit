@@ -1,0 +1,494 @@
+{
+ "id": "san-tap",
+ "name_vi": "Sân tập",
+ "tagline_vi": "Truyền hình thể thao lai áp phích tập luyện: ảnh đen trắng tương phản cao, một màu volt, chữ in hoa rất hẹp rất to bị khung cắt, đồng hồ bấm giờ chạy số, bảng điểm, vạch sân dày.",
+ "industries": [
+  "sports-and-outdoor",
+  "sports-and-outdoor/sports-and-equipment",
+  "sports-and-outdoor/outdoor-equipment",
+  "life-services/exercise-and-fitness",
+  "news-and-entertainment/sports-and-fitness",
+  "health/dietary-supplements"
+ ],
+ "keywords": [
+  "phòng tập",
+  "phòng gym",
+  "tập gym",
+  "gym",
+  "thể hình",
+  "tập thể hình",
+  "huấn luyện viên",
+  "huấn luyện viên cá nhân",
+  "PT cá nhân",
+  "tập thử",
+  "thẻ tập",
+  "hội viên phòng tập",
+  "lớp yoga",
+  "phòng tập yoga",
+  "yoga",
+  "pilates",
+  "giãn cơ",
+  "zumba",
+  "aerobic",
+  "lớp nhảy",
+  "dạy nhảy",
+  "nhảy hiện đại",
+  "võ thuật",
+  "lớp võ",
+  "boxing",
+  "kickboxing",
+  "muay thái",
+  "taekwondo",
+  "karate",
+  "chạy bộ",
+  "câu lạc bộ chạy",
+  "giải chạy",
+  "marathon",
+  "sân bóng",
+  "sân bóng đá",
+  "sân cỏ nhân tạo",
+  "bóng đá phủi",
+  "sân cầu lông",
+  "cầu lông",
+  "sân pickleball",
+  "pickleball",
+  "sân tennis",
+  "bóng rổ",
+  "bóng chuyền",
+  "lớp bơi",
+  "dạy bơi",
+  "học bơi",
+  "lớp bơi người lớn",
+  "thể thao",
+  "đồ thể thao",
+  "quần áo thể thao",
+  "giày chạy bộ",
+  "giày thể thao",
+  "dụng cụ tập",
+  "thực phẩm bổ sung",
+  "whey protein",
+  "tập luyện",
+  "bài tập thể lực",
+  "giáo án tập",
+  "lịch tập",
+  "calisthenics",
+  "crossfit",
+  "hiit",
+  "fitness",
+  "workout",
+  "personal trainer",
+  "training plan",
+  "yoga studio",
+  "pilates studio",
+  "martial arts",
+  "dance class",
+  "running club",
+  "football pitch",
+  "badminton court",
+  "pickleball court",
+  "swimming lesson",
+  "sportswear",
+  "sports shop",
+  "supplements"
+ ],
+ "energy": 3,
+ "feel_vi": [
+  "mạnh",
+  "dứt khoát",
+  "khoẻ khoắn",
+  "đúng nhịp",
+  "quyết tâm",
+  "năng động"
+ ],
+ "avoid_for_vi": [
+  "phòng khám",
+  "bệnh viện",
+  "spa",
+  "mỹ phẩm",
+  "ẩm thực",
+  "bất động sản",
+  "tang lễ"
+ ],
+ "avoid_note_vi": "Không dùng cho lời hứa thay đổi vóc dáng («giảm 10 kg trong 1 tháng», ảnh trước / sau về cơ thể): phong cách này chỉ nói về việc tập, lịch tập, thành tích tập và lời mời tập thử. Số liệu (bang-diem, hiep, bam-gio) và chữ kết quả (doi-chieu) chỉ lấy từ đề bài / lời đọc. Spa, chăm sóc da → «Dịu nhẹ»; phòng khám, vật lý trị liệu → «Phòng khám».",
+ "fonts": {
+  "display": "League Gothic – trục rộng 75–100 (OFL)",
+  "body": "Be Vietnam Pro 500/700/800 (OFL)"
+ },
+ "palette": {
+  "black": "#0a0b0b",
+  "coal": "#1a1d1e",
+  "coal-2": "#2c3031",
+  "white": "#f5f5f0",
+  "accent": "#c5ff12",
+  "accent-light": "#c5ff12",
+  "on-accent": "#0a0b0b",
+  "muted": "#a3a8a3"
+ },
+ "palette_note_vi": "Chỉ MỘT màu: `accent` (volt) vừa là khối màu (chữ đen `on-accent` trên nó) vừa là chữ nhấn trên nền đen. film.palette / brandAccent thay `accent` thì phải là màu SÁNG (chữ đen đọc được trên nó ≥ 4,5:1 – cam sáng, vàng, xanh ngọc sáng, hồng sáng) và thay luôn `accent-light`, `kw-bg`, `cap-key` cùng giá trị. Lớp yoga / pilates muốn dịu hơn: đổi `accent` sang màu nhạt (vd #d9f2c4, #ffd9a8) và dùng giọng êm (calm). Ảnh luôn đen trắng – đừng thêm màu thứ hai.",
+ "motion_vi": "Cắt đúng nhịp. Chữ ĐẬP vào từ cỡ lớn (0,15 s, dừng cứng) hoặc bật từng chữ; khối volt phất ngang như cờ trọng tài rồi rút đi để lộ băng chữ; vạch sân quét ra; đồng hồ chạy số; ảnh nhích vào 6–8 % ở mỗi cú đập. Rung / chớp trắng chỉ MỘT lần mỗi cảnh, ở đúng khoảnh khắc đáng nhấn (số dừng, dòng chốt, đồng hồ bắt đầu chạy). Giọng êm (biến calm = \"1\" trên cảnh): mọi cú đập thành hiện tại chỗ / quét mở chậm, không rung, không chớp – cho yoga, pilates, giãn cơ, lớp người lớn tuổi.",
+ "pace": {
+  "shot_len_s": [
+   1.4,
+   3.2
+  ],
+  "note_vi": "Một ý một cảnh, đổi cảnh ở phách mạnh của nhạc; không dùng một kiểu cảnh hai lần liền; sau hai cảnh nền đen / volt phải có một cảnh ảnh phủ khung (phat-song, chu-lon, bang-diem). Cảnh có «at» / «gap» / «go» đặt theo mốc lời đọc. GIỌNG ÊM cho phòng yoga, pilates, lớp giãn cơ: ghi \"calm\": \"1\" trên MỌI cảnh, dùng chuyển cảnh «dissolve» hoặc «st-lan» (không «st-giat», «st-whip», «flash»), cảnh dài 2,6–4,5 s, ưu tiên phat-song, toan-san, ba-bai, lich-tuan, loi-hlv, doi-chieu; bam-gio / hiep chỉ khi lời có nhắc số giây; phụ đề ghi captions.anim = \"fade\"."
+ },
+ "transitions": {
+  "default": "cut",
+  "kinds": {
+   "cut": {
+    "pre": 0
+   },
+   "st-whip": {
+    "pre": 0.26,
+    "name_vi": "Quất ngang, mép volt dẫn đầu"
+   },
+   "st-lan": {
+    "pre": 0.5,
+    "name_vi": "Bốn làn chạy volt phất qua"
+   },
+   "st-giat": {
+    "pre": 0.2,
+    "name_vi": "Cắt giật ba nhịp"
+   },
+   "dissolve": {
+    "pre": 0.5
+   }
+  },
+  "note_vi": "Mặc định cắt thẳng đúng nhịp (cảnh nào cũng tự đập vào). «st-whip» giữa hai cảnh ảnh cùng một mạch; «st-lan» khi đổi phần (như cờ trọng tài phất); «st-giat» ngay trước cảnh số liệu hoặc câu chốt – tối đa 2 lần mỗi phim; «dissolve» chỉ cho giọng êm. Mỗi phim 3–5 chuyển cảnh riêng, còn lại cắt thẳng."
+ },
+ "captions": {
+  "mode": "word",
+  "anim": "pop",
+  "note_vi": "Be Vietnam Pro 800, 54 px, chữ trắng trên dải đen chữ nhật sát chữ (không bo tròn), từng chữ sáng lên đúng lúc được nói; từ khoá màu volt. Trên nền volt (capTone dark): chữ đen đặt thẳng, từ khoá là khối đen chữ volt. Cụm 2–4 chữ; 3–6 từ khoá cả phim. Giọng êm: anim = fade."
+ },
+ "music_vi": [
+  "trap / phonk nhịp rõ (không lời)",
+  "drum & bass nhẹ, trống dứt khoát",
+  "hip-hop instrumental 90–100 bpm",
+  "giọng êm: lo-fi / ambient nhịp chậm"
+ ],
+ "scenes": [
+  {
+   "id": "chu-lon",
+   "name_vi": "Chữ khổng lồ sau lưng",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu mở trên ảnh người tập đẹp nhất (ảnh dọc, người ở giữa): MỘT từ in hoa khổng lồ màu volt bị khung cắt, đi SAU dải ảnh sáng có người tập; băng trắng mang câu mở. «word» là một từ ngắn có trong lời đọc (KHOẺ, BỀN, ĐỀU, CHẠY…); «band» chỉnh hai mép dải ảnh cho ôm đúng người. Giọng êm: thêm \"calm\": \"1\".",
+   "vars": {
+    "word": "KHOẺ",
+    "kicker": "Lớp sáng 6 giờ",
+    "title": "Tập đúng|từ *buổi đầu*",
+    "band": "38;80"
+   },
+   "sample": [
+    0
+   ],
+   "slots": [
+    "cả khung 1080×1920 (dọc) – người tập ở giữa, đầu và vai trong vùng y 250–860"
+   ]
+  },
+  {
+   "id": "bam-gio",
+   "name_vi": "Bấm giờ mở phim",
+   "roles": [
+    "hook",
+    "stat"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu mở có một khoảng thời gian («45 giây. Bắt đầu.», «Một phút plank»): đồng hồ khổng lồ đập vào, tới giây «go» thì chớp một lần và chạy ngược đúng giờ thật. Số giây là số trong lời đọc – không bịa. Giọng êm: thêm \"calm\": \"1\".",
+   "vars": {
+    "seconds": "45",
+    "kicker": "Thử thách plank",
+    "title": "45 giây.|*Bắt đầu.*",
+    "go": 1.1
+   },
+   "sample": [
+    3
+   ],
+   "slots": [
+    "cả khung 1080×1920 – nửa trên bị làm tối 70 %, dải y 1340–1920 giữ sáng (chi tiết tay, giày, sàn)"
+   ]
+  },
+  {
+   "id": "phat-song",
+   "name_vi": "Ảnh phủ khung + bảng chữ truyền hình",
+   "roles": [
+    "label",
+    "locate",
+    "term"
+   ],
+   "media": 1,
+   "cap": 1230,
+   "capTone": "light",
+   "use_vi": "Một ảnh mạnh phủ kín khung, một ý một bảng chữ ở 1/3 dưới (thẻ volt + băng đen chạy hết bề ngang). Thẻ volt ghi chữ đề hoặc «Bài 1», «Hiệp 2» (không ghi số trơn). «bottom» nâng / hạ bảng chữ để không che mặt, tay. Giọng êm: thêm \"calm\": \"1\".",
+   "vars": {
+    "kicker": "Pickleball",
+    "title": "Sân trong nhà|*mưa vẫn chơi*",
+    "sub": "Đặt sân theo giờ, có đèn tới khuya",
+    "bottom": 1160
+   },
+   "sample": [
+    1
+   ],
+   "slots": [
+    "cả khung 1080×1920 (dọc) – bảng chữ che vùng y 700–1160; phụ đề nằm trên ảnh ở y 1230"
+   ]
+  },
+  {
+   "id": "toan-san",
+   "name_vi": "Toàn cảnh sân / phòng tập",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "cap": 1150,
+   "capTone": "light",
+   "use_vi": "Ảnh NGANG cần thấy TRỌN (toàn cảnh sân, phòng tập, hồ bơi, mặt tiền) – không cắt mất hai bên; tiêu đề ở trên, mặt sân volt với vạch đen tự vẽ ở dưới. Giọng êm: thêm \"calm\": \"1\".",
+   "vars": {
+    "kicker": "Sân 1 – 6",
+    "title": "Sáu sân|*mở tới khuya*"
+   },
+   "sample": [
+    6
+   ],
+   "slots": [
+    "1080×720 (ngang 3:2 – ảnh ngang thấy TRỌN) ở y 610–1330; phụ đề nằm trên nửa dưới ảnh"
+   ]
+  },
+  {
+   "id": "ba-bai",
+   "name_vi": "Ba bài tập",
+   "roles": [
+    "list",
+    "label"
+   ],
+   "media": 3,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Ba bài / ba động tác / ba trạm trong một câu: ba dải ảnh ngang, dải nào được nhắc (at) thì bật sáng, bảng tên «Bài 1 – PLANK» phất ra. Nhãn thay phụ đề. «marker» đổi được thành «Động tác», «Trạm», «Lớp». Giọng êm: thêm \"calm\": \"1\".",
+   "vars": {
+    "marker": "Bài",
+    "a": "Deadlift",
+    "b": "Plank",
+    "c": "Giãn cơ",
+    "at": "0.2;1.0;1.8"
+   },
+   "sample": [
+    4,
+    5,
+    9
+   ],
+   "slots": [
+    "1080×600 (ngang)",
+    "1080×580 (ngang)",
+    "1080×740 (ngang) – nhãn ở mép trên từng dải, chủ thể ở giữa-dưới"
+   ]
+  },
+  {
+   "id": "hiep",
+   "name_vi": "Đồng hồ hiệp tập",
+   "roles": [
+    "term",
+    "label",
+    "stat"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu nói về nhịp tập có số giây và số hiệp («hiệp 3 trên 5, mỗi hiệp 45 giây»): vòng đồng hồ volt chạy tới đúng số giây, vạch đếm hiệp. «unit» đổi thành «Vòng», «Lượt», «Set». Số chỉ lấy từ lời đọc / đề bài. Giọng êm: thêm \"calm\": \"1\".",
+   "vars": {
+    "unit": "Hiệp",
+    "now": "3",
+    "total": "5",
+    "seconds": "45",
+    "of": "60",
+    "label": "45 giây tập|*15 giây nghỉ*"
+   },
+   "slots": []
+  },
+  {
+   "id": "bang-diem",
+   "name_vi": "Bảng điểm",
+   "roles": [
+    "stat",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "MỘT con số thật khách đưa (số hội viên, số buổi, số sân, số năm, số phút) đếm lên trong các ô số của bảng điểm, chớp một lần khi dừng. Số CHỈ lấy từ đề bài / lời đọc – không làm tròn, không tự thêm; không dùng cho cân nặng giảm hay số đo cơ thể. Giọng êm: thêm \"calm\": \"1\".",
+   "vars": {
+    "kicker": "Sau một năm mở cửa",
+    "value": "120",
+    "unit": "hội viên",
+    "label": "đang tập|*mỗi tuần*"
+   },
+   "sample": [
+    5
+   ],
+   "slots": [
+    "cả khung 1080×1920 – bảng điểm che vùng y 520–1320, ảnh còn thấy ở dải trên và dải dưới"
+   ]
+  },
+  {
+   "id": "lich-tuan",
+   "name_vi": "Lịch tập trong tuần",
+   "roles": [
+    "list",
+    "label"
+   ],
+   "media": 1,
+   "cap": 1210,
+   "capTone": "light",
+   "use_vi": "Lịch tập / lịch lớp theo ngày (3–6 dòng «Thứ 2: Chân – mông»): mỗi dòng phất ra đúng lúc được nhắc (at), ngày «Nghỉ» tự chuyển xám, bảy ô tuần ở đáy sáng theo. Lịch chỉ lấy từ đề bài. Dòng không có «:» tự thành «Buổi 1», «Buổi 2». Giọng êm: thêm \"calm\": \"1\".",
+   "vars": {
+    "kicker": "Người mới",
+    "title": "Tuần đầu|*ba buổi*",
+    "rows": "Thứ 2: Chân – mông|Thứ 4: Lưng – tay|Thứ 6: Toàn thân|Chủ nhật: Nghỉ"
+   },
+   "sample": [
+    2
+   ],
+   "slots": [
+    "dải 340×1920 (rất dọc) bên phải – chỉ thấy một dải dọc: đặt tâm khung x đúng người tập"
+   ]
+  },
+  {
+   "id": "doi-chieu",
+   "name_vi": "Hai mốc đối chiếu",
+   "roles": [
+    "compare",
+    "proof"
+   ],
+   "media": 2,
+   "cap": 1210,
+   "capTone": "light",
+   "use_vi": "Hai mốc của cùng một việc tập («Tuần 1 / Tuần 8», «Buổi 1 / Buổi 12», «Sáng / Tối»): cột phải bật sáng ở giây «gap». CHỮ KẾT QUẢ (ta, tb) CHỈ LẤY TỪ ĐỀ BÀI và chỉ nói thành tích tập (số giây, số cái, quãng đường, độ dẻo) – không cân nặng, không số đo, không hứa thay đổi vóc dáng; đề bài không cho kết quả thì để trống. Giọng êm: thêm \"calm\": \"1\".",
+   "vars": {
+    "title": "Cùng một lớp|*sau tám tuần*",
+    "a": "Tuần 1",
+    "b": "Tuần 8",
+    "ta": "Cúi tới gối",
+    "tb": "Chạm sàn",
+    "gap": 1.3
+   },
+   "sample": [
+    8,
+    9
+   ],
+   "slots": [
+    "535×1448 (dọc)",
+    "535×1448 (dọc) – chủ thể ở giữa cột; phụ đề nằm trên hai ảnh"
+   ]
+  },
+  {
+   "id": "ba-nhip",
+   "name_vi": "Ba nhịp chiếm khung",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu bước ngoặt / câu chốt, 2–4 dòng ngắn: cả khung volt, mỗi dòng tự giãn cho rộng bằng khung và đập vào một nhịp (at); dòng viết trọn trong *…* là dòng chốt (băng đen, chớp một lần). Tối đa 2 lần mỗi phim. Giọng êm: thêm \"calm\": \"1\".",
+   "vars": {
+    "kicker": "",
+    "lines": "Không cần|tập nhiều.|*Cần tập đều.*",
+    "at": ""
+   },
+   "slots": []
+  },
+  {
+   "id": "loi-hlv",
+   "name_vi": "Lời huấn luyện viên / hội viên",
+   "roles": [
+    "quote",
+    "proof",
+    "person"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Một câu nói thật của huấn luyện viên hoặc hội viên (2–4 dòng) dưới ảnh người nói. Tên và vai trò chỉ ghi khi đề bài cho – mặc định trống; không tự đặt tên, không viết hộ lời khen. Giọng êm: thêm \"calm\": \"1\".",
+   "vars": {
+    "quote": "Tuần đầu, bạn chỉ cần|đến đủ *ba buổi*.|Phần còn lại để tôi lo.",
+    "name": "Anh Tuấn",
+    "role": "Huấn luyện viên"
+   },
+   "sample": [
+    7
+   ],
+   "slots": [
+    "1080×740 (ngang) ở nửa trên – mặt người nói ở giữa-trên"
+   ]
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết",
+   "roles": [
+    "cta"
+   ],
+   "media": 1,
+   "cap": 1210,
+   "capTone": "light",
+   "use_vi": "Lời mời cuối phim: tiêu đề lớn, băng volt mời hành động («Nhắn tin tập thử»). Logo và liên hệ tự lấy từ thương hiệu – không gõ tay số điện thoại, địa chỉ. Giọng êm: thêm \"calm\": \"1\".",
+   "vars": {
+    "kicker": "Tập thử một buổi",
+    "title": "Hẹn bạn|*ở sân tập*",
+    "sub": "Lớp sáng 6 giờ · lớp tối 7 giờ",
+    "cta": "Nhắn tin tập thử"
+   },
+   "sample": [
+    4
+   ],
+   "slots": [
+    "cả khung 1080×1920, bị làm tối 68 %"
+   ]
+  }
+ ],
+ "signatures": [
+  {
+   "id": "dong-ho-bam-gio",
+   "name_vi": "Đồng hồ bấm giờ",
+   "desc_vi": "Đồng hồ bấm giờ chạy số như trên sân thi đấu.",
+   "scenes": [
+    "bam-gio",
+    "hiep"
+   ]
+  },
+  {
+   "id": "bang-ty-so",
+   "name_vi": "Bảng tỷ số",
+   "desc_vi": "Các ô số trên bảng tỷ số lật hiện con số.",
+   "scenes": [
+    "bang-diem"
+   ]
+  },
+  {
+   "id": "vach-san-tu-ve",
+   "name_vi": "Vạch sân tự vẽ",
+   "desc_vi": "Các đường kẻ sân thể thao tự vẽ ra trên khung.",
+   "scenes": [
+    "toan-san"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "hype",
+  "name_vi": "Sôi động",
+  "write": "Câu rất ngắn, nhiều năng lượng, kêu gọi rõ; dành cho khuyến mãi, sự kiện, thể thao.",
+  "genre": "quang-cao-dich-vu"
+ }
+}

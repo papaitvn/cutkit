@@ -1,0 +1,108 @@
+<!doctype html>
+<!--
+  chu-ky (Hồ sơ) – CẢNH CHỮ KÝ «KÝ TÊN»: trang văn bản phủ khung (đè lên mép hai tờ phía dưới, thấy gỗ bàn ở đáy). Câu cam kết /
+  câu chốt in cỡ chiếm khung (IBM Plex Serif, *ô điền tay* viết bằng bút xanh); dưới là ô ký: nhãn in, đường ký, và CHỮ KÝ ĐƯỢC KÝ
+  ngay trên đường – lộ dần theo đầu bút ướt chạy từ trái sang phải, kết bằng một nét hất; tên đánh máy và vai trò dưới đường ký.
+  Máy đẩy rất chậm về phía chữ ký. Dùng cho câu chốt / cam kết / bước ngoặt (1 lần mỗi phim).
+  Biến: kicker, text (| xuống dòng, *ô điền tay*), label (nhãn ô ký), sign (chữ ký – để trống thì ký bằng name), name (tên đánh máy –
+  chỉ từ đề bài), role, at (giây bắt đầu ký). Ảnh: 0.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"text","type":"string","label":"Câu chốt","default":""},
+  {"id":"label","type":"string","label":"Nhãn ô ký","default":""},
+  {"id":"sign","type":"string","label":"Chữ ký","default":""},
+  {"id":"name","type":"string","label":"Tên người ký – chỉ từ đề bài","default":""},
+  {"id":"role","type":"string","label":"Vai trò","default":""},
+  {"id":"at","type":"number","label":"Giây bắt đầu ký","default":0},
+  {"id":"dur","type":"number","label":"Thời lượng","default":5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ck-cam2 { position: absolute; inset: 0; }
+      .ck-under { position: absolute; }
+      .ck-pg { position: absolute; left: -14px; top: -30px; width: 1108px; height: 1830px; }
+      .ck-k { position: absolute; left: 100px; top: 210px; }
+      .ck-t { position: absolute; left: 100px; width: 880px; top: 290px; font-size: 150px; }
+      .ck-lab { position: absolute; left: 100px; }
+      .ck-line { left: 100px; width: 880px; }
+      .ck-sg { position: absolute; left: 90px; font-size: 360px; }
+      .ck-name { position: absolute; left: 100px; font-size: 52px; font-weight: 600; white-space: nowrap; }
+      .ck-role { position: absolute; left: 100px; }
+    </style>
+    <div class="ck-stage hs-desk">
+      <div class="ck-cam2">
+        <div class="ck-under hs-sheet" style="left:30px;top:-40px;width:1030px;height:1888px;transform:rotate(1.6deg)"></div>
+        <div class="ck-under hs-sheet" style="left:6px;top:-40px;width:1060px;height:1862px;transform:rotate(-.9deg)"></div>
+        <div class="ck-pg hs-sheet">
+          <div class="hs-lab ck-k" data-t="kicker" data-fitw="880"></div>
+          <div class="hs-t ck-t"></div>
+          <div class="hs-lab ck-lab"></div>
+          <div class="hs-line ck-line"></div>
+          <div class="hs-sign ck-sg"></div>
+          <div class="hs-type ck-name"></div>
+          <div class="hs-lab ck-role"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const pg = s.$(".ck-pg"), t = s.$(".ck-t"), lab = s.$(".ck-lab"), line = s.$(".ck-line"), sg = s.$(".ck-sg"), nm = s.$(".ck-name"), rl = s.$(".ck-role");
+        const signTxt = String(s.v.sign || s.v.name || "").replace(/[*|]/g, " ").trim();
+        if (!s.v.kicker) s.$(".ck-k").style.display = "none";
+        if (s.v.label) lab.textContent = String(s.v.label).replace(/[*|]/g, " "); else lab.style.display = "none";
+        if (signTxt) sg.textContent = signTxt; else sg.style.display = "none";
+        if (s.v.name) nm.textContent = String(s.v.name).replace(/[*|]/g, " "); else nm.style.display = "none";
+        if (s.v.role) rl.textContent = String(s.v.role).replace(/[*|]/g, " "); else rl.style.display = "none";
+        if (!s.v.text) t.style.display = "none";
+        const signHost = HS.div(pg, "position:absolute;inset:0;pointer-events:none");
+        const LY = 1400;                                   /* đường ký */
+        line.style.top = LY + "px";
+        lab.style.top = (LY - 380) + "px";
+        nm.style.top = (LY + 52) + "px";
+        rl.style.top = (LY + 128) + "px";
+        /* máy đẩy chậm về phía chữ ký */
+        s.tl.fromTo(s.$(".ck-cam2"), { scale: 1 }, { scale: 1.06, transformOrigin: "45% 70%", duration: s.D, ease: "sine.inOut" }, 0);
+        CK.grow(s.tl, line, s.at(0.1), { dur: 0.8 });
+        if (s.v.label) CK.fade(s.tl, lab, s.at(0.2), { dur: 0.5 });
+        HS.build(s, function () {
+          signHost.textContent = "";
+          const top = s.v.kicker ? 290 : 220, tBot = LY - 400 - (s.v.label ? 30 : 0);
+          let tU = [], inks = [];
+          if (s.v.text) {
+            const tries = [200, 180, 164, 150, 136, 122, 110];
+            for (let k = 0; k < tries.length; k++) {
+              tU = HS.flow(t, s.v.text, 880, tBot - top, tries[k], 76);
+              if (HS.fs(t) >= tries[k] - 0.5 && t.offsetHeight <= tBot - top) break;
+            }
+            inks = HS.fills(t);
+            t.style.top = (top + Math.max(0, (tBot - top - t.offsetHeight) * 0.4)) + "px";
+          }
+          if (signTxt) { sg.style.fontSize = "360px"; HS.shrink(sg, 900, 140); sg.style.top = (LY - sg.offsetHeight * 0.8) + "px"; }
+          if (s.v.name) HS.shrink(nm, 880, 34);
+          if (s.v.role) HS.shrink(rl, 880, 28);
+          let tt = s.at(0.0);
+          if (s.v.kicker) { CK.wipe(s.tl, s.$(".ck-k"), tt, { dir: "right", dur: 0.6 }); tt += 0.12; }
+          if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 0.8, stagger: 0.1 });
+          tt = HS.writeFills(s.tl, inks, tt - 0.45, { k: 0.8 });
+          const ta = Number(s.v.at) > 0 ? s.at(Number(s.v.at)) : tt - 0.1;
+          let end = ta;
+          if (signTxt) end = HS.sign(s, signHost, sg, ta, { dur: Math.max(1.0, Math.min(2.0, signTxt.length * 0.12)), seed: 21 }).end;
+          if (s.v.name) CK.wipe(s.tl, nm, ta + 0.5, { dir: "right", dur: 0.6 });
+          if (s.v.role) CK.fade(s.tl, rl, ta + 0.7, { dur: 0.5 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

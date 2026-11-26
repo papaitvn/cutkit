@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  hu-tien (Túi tiền) – KHOẢNH KHẮC CHỮ KÝ / SỐ LIỆU: một hũ thuỷ tinh to gần kín khung trên phông chụp sáng; từng đồng xu rơi
+  qua miệng hũ, đống xu dâng lên, con số trên nhãn giấy dán thân hũ đếm lên CÙNG NHỊP với số đồng đã rơi. Không ảnh.
+  Biến: kicker, title, value (con số thật từ đề bài – «3.000.000», «12», «2,5»), unit (đơn vị / ý nghĩa của số), level (mức đầy 0..1)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"value","type":"string","label":"Con số (chỉ lấy từ đề bài)","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị / ý nghĩa của con số","default":""},
+  {"id":"level","type":"number","label":"Mức đầy của hũ (0–1)","default":0.84},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ht-head { position: absolute; left: 90px; top: 176px; width: 900px; z-index: 5; }
+      .ht-k { color: var(--ck-accent-ink); margin-bottom: 14px; }
+      .ht-title { width: 900px; font-size: 108px; color: var(--ck-ink); }
+      .ht-jarhost { position: absolute; inset: 0; z-index: 2; }
+      .ht-label { position: absolute; z-index: 3; padding: 34px 40px 36px; text-align: center; }
+      .ht-num { font-size: 200px; color: var(--ck-ink); }
+      .ht-unit { margin-top: 18px; font-family: var(--ck-font-body); font-weight: 600; font-size: 46px; line-height: 1.2; color: var(--tt-muted); }
+    </style>
+    <div class="ck-stage tt-sweep">
+      <div class="ht-jarhost"></div>
+      <div class="ht-head">
+        <div class="tt-k ht-k" data-t="kicker"></div>
+        <div class="tt-t ht-title"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".ht-title"), head = s.$(".ht-head"), host = s.$(".ht-jarhost");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = TT.wrap(title, lines, 900, 72, 240, 108);
+        const hb = s.v.title || s.v.kicker ? head.offsetHeight : 0;
+        const y = Math.max(420, Math.min(560, 176 + hb + 110));
+        const jar = TT.jar(host, { x: 100, y: y, w: 880, h: 1876 - y, neck: 0.62 });
+        const coins = TT.pile(jar, { level: Number(s.v.level) || 0.84, seed: 11, d: Math.round(880 / 5.6) });
+        /* nhãn giấy: giữa thân hũ, trong vùng chữ an toàn (≤ 1320) */
+        const p = TT.val(s.v.value);
+        let numEl = null, lab = null;
+        if (s.v.value || s.v.unit) {
+          lab = TT.div(jar.el, "tt-label ht-label", "");
+          const nm = TT.div(lab, "tt-num ht-num", ""); numEl = TT.bigNum(nm, p);
+          if (s.v.unit) { const u = TT.div(lab, "ht-unit", ""); u.textContent = s.v.unit; }
+          if (!s.v.value) nm.style.display = "none";
+          TT.ready(s, function () {
+            TT.shrink(nm, 700, 90, 200);
+            const lw = Math.min(800, Math.max(520, lab.offsetWidth)); lab.style.width = lw + "px"; lab.style.left = ((jar.w - lw) / 2) + "px";
+            const top = Math.min(1316 - jar.y - lab.offsetHeight, jar.nh + Math.round(jar.bh * 0.3));
+            lab.style.top = top + "px";
+          });
+        }
+        TT.lines(s.tl, lines, s.at(-0.2), { dur: 0.6, stagger: 0.1 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".ht-k"), s.at(-0.2), { dir: "right", dur: 0.5 });
+        /* đồng xu rơi rải đều – dài theo cảnh (cảnh 12 s thì xu rơi gần hết cảnh) */
+        const t0 = s.at(0.05), t1 = s.at(Math.max(1.6, s.d * 0.72 - 0.4));
+        const end = TT.drop(s.tl, coins, t0, t1, { from: -(jar.nh + 90) });
+        if (numEl && p.ok) TT.count(s.tl, numEl, p, t0, end - t0, "none");
+        if (lab) CK.wipe(s.tl, lab, s.at(-0.2), { dir: "right", dur: 0.5, ease: "power3.out" });
+        CK.drift(s.tl, jar.el, s.D, { s0: 1, s: 1.015, y0: 0, y: -6 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

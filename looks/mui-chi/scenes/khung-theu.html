@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  khung-theu (Mũi chỉ) – câu mở DẪN BẰNG CHỮ: một khung thêu gỗ lớn gần kín bề ngang, căng một mảnh cotton kem; tiêu đề được
+  THÊU bằng chỉ denim (mặt chữ là những đường chỉ sa-tanh nằm chéo) hiện ra từng dòng như đang thêu; một vòng mũi chỉ chạy quanh
+  mép trong khung. Dưới khung là ảnh thật lớn (mép trên cắt răng cưa) tràn tới đáy khung hình – nơi đặt phụ đề.
+  Ảnh: 1 (1080×900, ngang/vuông – chủ thể ở giữa dưới). Biến: kicker (dòng viết tay trên vải), title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng viết tay trên vải","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (thêu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-phw { left: -10px; top: 1010px; width: 1100px; height: 930px; }
+      .kt-phc { position: absolute; inset: 0; }
+      .kt-ph { position: absolute; inset: 0; }
+      .kt-shade { position: absolute; left: 0; right: 0; bottom: 0; top: 0; pointer-events: none;
+        background: linear-gradient(to bottom, rgba(22, 16, 10, .2) 0%, rgba(22, 16, 10, .6) 20%, rgba(22, 16, 10, .62) 45%, rgba(22, 16, 10, .3) 80%, rgba(22, 16, 10, .2) 100%); }
+      .kt-sqw { left: 36px; top: 168px; width: 1008px; height: 1000px; transform: rotate(-2.2deg); }
+      .kt-sq { position: absolute; inset: 0; }
+      .kt-in { position: absolute; left: 110px; top: 250px; width: 860px; height: 860px; border-radius: 50%; overflow: hidden; }
+      .kt-txt { position: absolute; left: 160px; top: 300px; width: 760px; height: 760px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .kt-k { font-size: 78px; color: var(--mc-denim-d); margin-bottom: 18px; white-space: nowrap; }
+      .kt-t { font-size: 172px; width: 700px; font-weight: 700; }
+    </style>
+    <div class="ck-stage mc-linen">
+      <div class="mc-sh kt-phw"><div class="kt-phc"><div class="ck-photo kt-ph" data-slot="0"></div><div class="kt-shade"></div></div></div>
+      <div class="mc-sh kt-sqw"><div class="kt-sq mc-cotton-flat"></div></div>
+      <div class="kt-in mc-cotton-flat"></div>
+      <div class="kt-in kt-light" style="background:radial-gradient(circle at 40% 30%, rgba(255,255,252,.55), rgba(255,255,252,0) 60%), radial-gradient(circle, rgba(80,60,30,0) 72%, rgba(80,60,30,.2) 100%)"></div>
+      <div class="kt-txt">
+        <div class="mc-hand kt-k" data-t="kicker"></div>
+        <div class="mc-t mc-satin kt-t"></div>
+      </div>
+      <div class="kt-fx" style="position:absolute;inset:0;pointer-events:none"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        MC.pinked(s.$(".kt-phc"), 1100, 930, "t", 10, 26);
+        MC.pinked(s.$(".kt-sq"), 1008, 1000, "trbl", 9, 24);
+        const fx = s.$(".kt-fx");
+        MC.hoop(fx, 540, 680, 430);
+        const t = s.$(".kt-t");
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        const mh = s.v.kicker ? 560 : 640;
+        MC.ready(s, function () { if (s.v.title) MC.fit(t, 690, 72, mh, 172); if (s.v.kicker) MC.shrink(s.$(".kt-k"), 600, 48); });
+        if (s.v.title) tU = MC.wrap(t, tU, 690, 72, mh, 172);
+        /* khung + vải có mặt ngay từ khung đầu; vòng mũi chỉ chạy quanh mép trong */
+        const c = 540, cy = 680, r = 392;
+        MC.sew(s, fx, "M" + c + " " + (cy + r) + " A" + r + " " + r + " 0 0 1 " + c + " " + (cy - r) + " A" + r + " " + r + " 0 0 1 " + c + " " + (cy + r), s.at(0.1), { dur: 2.4, dash: [22, 14], width: 6 });
+        let tt = s.at(0.05);
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".kt-k"), tt, { dir: "right", dur: 0.7 }); tt += 0.3; }
+        /* thêu từng dòng: lộ từ trái sang phải như mũi kim đi qua */
+        if (tU.length) CK.wipe(s.tl, tU.map((u) => u.parentNode), tt, { dir: "right", dur: 0.85, stagger: 0.32, ease: "power1.inOut" });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

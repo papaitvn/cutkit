@@ -1,0 +1,439 @@
+{
+ "id": "dap-hop",
+ "name_vi": "Đập hộp",
+ "tagline_vi": "Video mở hộp cho người làm affiliate: thùng carton thật dán băng keo nâu bị rọc dọc, hai nắp bung về phía máy, đồ trong hộp kéo ra thành từng dải băng keo có tên, sản phẩm được nâng lên vào đèn rọi – rồi thẻ sản phẩm và mũi tên băng keo chỉ vào giỏ hàng. Sản phẩm nào cũng hợp.",
+ "industries": [
+  "e-commerce-non-app/e-commerce-information"
+ ],
+ "keywords": [
+  "đập hộp",
+  "mở hộp",
+  "video đập hộp",
+  "video mở hộp",
+  "review mở hộp",
+  "đập hộp sản phẩm",
+  "mở hộp sản phẩm",
+  "đập hộp tai nghe",
+  "mở hộp đồ mới",
+  "trong hộp có gì",
+  "hàng mới về đập hộp",
+  "unboxing",
+  "unboxing video",
+  "unbox",
+  "product unboxing",
+  "affiliate",
+  "tiếp thị liên kết",
+  "video affiliate",
+  "làm affiliate",
+  "gắn giỏ hàng",
+  "giỏ hàng",
+  "bấm giỏ hàng",
+  "tiktok shop",
+  "video tiktok shop",
+  "koc",
+  "kol review",
+  "haul đập hộp",
+  "shopee affiliate",
+  "đánh giá sau khi mở hộp"
+ ],
+ "energy": 2,
+ "feel_vi": [
+  "háo hức vừa phải",
+  "thật tay",
+  "sờ được",
+  "gần gũi",
+  "đáng tin",
+  "gọn"
+ ],
+ "avoid_for_vi": [
+  "sang trọng / cao cấp tĩnh",
+  "sự kiện giảm giá lớn",
+  "tuyển dụng",
+  "thông báo doanh nghiệp",
+  "trước / sau của mỹ phẩm, thuốc, giảm cân"
+ ],
+ "fonts": {
+  "display": "Commissioner 900, trục VOLM 100 (OFL, Kostas Bartsokas) – chữ in thùng carton đậm, tròn mực: tiêu đề, tên món, giá, con số, nhãn trên băng keo",
+  "body": "Commissioner 520–800, trục VOLM 0 (OFL) – chữ đọc, điểm sản phẩm, nhãn «Có tiếp thị liên kết», phụ đề",
+  "note": "Commissioner chưa phong cách nào dùng; qua look.py check (đủ dấu chồng Ẫ Ộ Ữ Ề, có ký hiệu ₫). Đã thử Darker Grotesque (thiếu ₫), Chivo, Familjen Grotesk, Hanken Grotesk (đủ dấu nhưng không có chất «in thùng»), Rubik và Schibsted Grotesk (thiếu dấu tiếng Việt)."
+ },
+ "palette": {
+  "card": "#c69559",
+  "wall": "#a87742",
+  "tissue": "#f3eee5",
+  "night": "#1a120b",
+  "ink": "#23160a",
+  "muted": "#5a4632",
+  "accent": "#c98a3c",
+  "accent-ink": "#7a4a12",
+  "accent-light": "#e0a95c"
+ },
+ "palette_note_vi": "MỘT màu nhấn: băng keo nâu vàng `accent` #c98a3c – băng keo dán thùng, dải chữ, mẩu băng làm nhãn, mũi tên giỏ hàng, nền chữ nhấn. Trên băng keo chữ LUÔN là mực nâu đen #23160a (6:1); chữ trắng KHÔNG đặt trên băng keo (2,9:1). Chữ nhấn trên nền sáng = mực nằm trên mẩu băng keo; trên lòng hộp tối = #e0a95c (8,9:1). `accent-ink` #7a4a12 chỉ dùng trên giấy lụa / màng xốp, không dùng trên carton (2,5:1). Màu carton là màu vật liệu, không phải màu nhấn. Không đổi sang đỏ / cam.",
+ "motion_vi": "Băng keo TRẢI ra như kéo từ cuộn (mặt nạ chạy theo chiều dài, power2.out); dao rọc chạy dọc đường nối rồi hai nắp thùng BUNG về phía máy (xoay 3D quanh mép gấp); đồ trong hộp TRƯỢT ra từ mép dưới / được NÂNG lên vào đèn (power3.out), có trọng lượng. Ảnh luôn đẩy chậm. Chữ trượt ra sau mép mặt nạ hoặc được dán cùng dải băng. Không nảy, không rung, không chớp, không mờ rồi trồi lên. Mũi tên giỏ hàng nhấp nhẹ ba lần rồi đứng.",
+ "pace": {
+  "shot_len_s": [
+   2.0,
+   5.0
+  ],
+  "note_vi": "Phim 12–45 s. Mở: mo-bang (chữ ký, sản phẩm lộ trước giây 1,2) hoặc mo-anh (cảnh quay có sản phẩm) → nang-len (một lần, ngay sau mở) → trong-hop / bay-mon (đồ trong hộp) → anh-ngang / nhan-xet / so-sanh (dùng thử, cảm nhận) → so (một con số thật) → cau-chot → the-sp → gio-hang. Không dùng một kiểu cảnh hai lần liền; mo-bang và nang-len mỗi phim tối đa một lần. Nền xen kẽ: mặt carton (bay-mon, so, gio-hang, cau-chot dưới màng xốp), giấy lụa (mo-bang, trong-hop, the-sp), lòng hộp tối (nang-len), ảnh phủ khung (mo-anh, so-sanh, anh-ngang, nhan-xet)."
+ },
+ "transitions": {
+  "default": "cut",
+  "kinds": {
+   "cut": {
+    "pre": 0
+   },
+   "dh-nap": {
+    "pre": 0.8,
+    "name_vi": "Hai nắp thùng gập lại rồi bung ra"
+   },
+   "dh-bang": {
+    "pre": 0.6,
+    "name_vi": "Dải băng keo quét chéo khung"
+   },
+   "dissolve": {
+    "pre": 0.5
+   }
+  },
+  "note_vi": "Mặc định cắt thẳng – mỗi cảnh tự mở bằng đồ vật của nó. «dh-nap» trước cảnh nâng sản phẩm hoặc thẻ sản phẩm (một lần mỗi phim); «dh-bang» khi sang phần mới (từ mở hộp sang dùng thử, trước gio-hang). Mỗi phim 2–3 chuyển cảnh có hình."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "none",
+  "note_vi": "Commissioner 650 (VOLM 0), 52 px, luôn trên dải chữ nhật sát chữ: chữ trắng trên dải nâu đen (light) – từ khoá #e9b46a; chữ mực trên dải giấy lụa (dark) – từ khoá #7a4a12. Vùng phụ đề luôn trên y 1470 (nút sản phẩm TikTok Shop ở dưới). Đổi cụm tức thì; 3–6 từ khoá cả phim (tên sản phẩm, món trong hộp, cảm nhận)."
+ },
+ "music_vi": [
+  "lofi / pop nhẹ 95–115 bpm, vui vừa phải, có nhịp gõ khô – không EDM ồn",
+  "sfx: tiếng dao rọc băng keo (rẹt) đúng lúc dao chạy ở mo-bang, tiếng nắp carton bật, tiếng xé băng keo khi dải chữ trải ra (khẽ), tiếng giấy lụa sột soạt"
+ ],
+ "regulated_vi": "Affiliate theo Luật Quảng cáo 2025: người làm video chịu trách nhiệm điều mình nói. Giá, giá cũ, mã giảm, số liệu, công dụng CHỈ lấy từ đề bài, kèm ngày áp dụng giá (biến pdate); chữ mẫu khiêm tốn, chỉ mô tả cái thấy / cầm / dùng được. Bật nhãn «Có tiếp thị liên kết» (biến disclose) ở cảnh mở, thẻ sản phẩm và khung kết. Không dùng so-sanh làm «trước / sau» cho mỹ phẩm, sức khoẻ, giảm cân.",
+ "affiliate_vi": "Vùng TikTok Shop (đo lại trên điện thoại): chữ và thứ quan trọng nằm trên y 1470, không vào cột phải 240 px dưới y 360, chữ chính từ y ~250. Ảnh được tràn xuống dưới. Phong cách tự mang thẻ sản phẩm (the-sp), khung kết giỏ hàng (gio-hang) và nhãn tiếp thị liên kết (biến disclose ở mọi cảnh, DH.disclose trong look.js) vì phần dùng chung của chế độ affiliate chưa có.",
+ "scenes": [
+  {
+   "id": "mo-bang",
+   "name_vi": "Mở phim: rọc băng keo, bung nắp thùng (chữ ký)",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 1,
+   "slots": [
+    "870×840 trong lòng thùng – ảnh sản phẩm nền trắng hợp nhất (hoà vào đáy thùng dưới quầng sáng); clip mở hộp cũng được"
+   ],
+   "cap": 1330,
+   "capTone": "dark",
+   "use_vi": "Câu mở của phim mở hộp: một thùng carton thật nhìn từ trên xuống đang dán băng keo; dao rọc ngang đường nối, hai nắp lớn rồi hai nắp nhỏ bật ra, sản phẩm lộ ra trong lòng thùng trước giây 1,2. Dùng MỘT lần mỗi phim, ở đầu. Giữ được 2 s tới 10 s.",
+   "vars": {
+    "kicker": "Đập hộp",
+    "title": "Tai nghe chụp tai|*có gì* bên trong?",
+    "disclose": "Có tiếp thị liên kết"
+   },
+   "sample": [
+    1
+   ]
+  },
+  {
+   "id": "mo-anh",
+   "name_vi": "Mở phim bằng cảnh quay, tiêu đề trên băng keo",
+   "roles": [
+    "hook",
+    "label",
+    "locate"
+   ],
+   "media": 1,
+   "slots": [
+    "cả khung 1080×1920 – cảnh quay dọc tay cầm / người dùng sản phẩm (sản phẩm ở nửa dưới)"
+   ],
+   "cap": 1300,
+   "capTone": "light",
+   "use_vi": "Câu mở trên cảnh quay điện thoại có sẵn sản phẩm (tay mở hộp, người đang đeo / cầm). Mỗi dòng tiêu đề là một dải băng keo dán chéo. pos = mid khi chủ thể ở nửa trên.",
+   "vars": {
+    "kicker": "Hàng về hôm nay",
+    "title": "Đeo thử|*cả buổi chiều*|xem sao",
+    "pos": "top",
+    "disclose": "Có tiếp thị liên kết"
+   },
+   "sample": [
+    7
+   ]
+  },
+  {
+   "id": "trong-hop",
+   "name_vi": "Danh sách «Trong hộp có…» (mỗi món một dải băng keo)",
+   "roles": [
+    "list",
+    "label"
+   ],
+   "media": 1,
+   "slots": [
+    "1160 × phần dưới danh sách (450–930) – ảnh các món bày ra, nền trắng hợp nhất"
+   ],
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Liệt kê đồ trong hộp khi lời đọc kể từng món: mỗi món một dải băng keo «Món 1 …» kéo ra đúng lúc được đọc (biến at). 2–6 món; ít món thì dải và chữ lớn lên.",
+   "vars": {
+    "title": "Trong hộp *có gì?*",
+    "items": "Tai nghe chụp tai|Dây sạc USB-C|Dây âm thanh 3,5 mm|Túi vải đựng",
+    "unit": "Món"
+   },
+   "sample": [
+    1
+   ]
+  },
+  {
+   "id": "bay-mon",
+   "name_vi": "Ba món rút ra khỏi thùng (nhiều ảnh)",
+   "roles": [
+    "list",
+    "proof",
+    "compare"
+   ],
+   "media": 3,
+   "slots": [
+    "664×464 (ngang)",
+    "664×464 (ngang)",
+    "664×464 (ngang)"
+   ],
+   "cap": 1330,
+   "capTone": "light",
+   "use_vi": "Ba món / ba màu / ba góc của sản phẩm trượt lên từ mép dưới như rút ra khỏi thùng, nằm so le trên mặt carton, mỗi tấm có tên trên mẩu băng keo. Câu kể nhiều thứ cùng lúc.",
+   "vars": {
+    "title": "Ba món|*mới về* tuần này",
+    "names": "Tai nghe|Cốc sứ|Kính râm"
+   },
+   "sample": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "nang-len",
+   "name_vi": "Nâng sản phẩm vào đèn rọi (chữ ký thứ hai)",
+   "roles": [
+    "label",
+    "proof",
+    "term"
+   ],
+   "media": 1,
+   "slots": [
+    "660×660 trong quầng sáng trên miệng thùng – ảnh sản phẩm nền trắng hợp nhất"
+   ],
+   "cap": 1360,
+   "capTone": "light",
+   "use_vi": "Khoảnh khắc «đây là nó»: nền tối, một thùng carton thật mở nắp đứng dưới đèn rọi, sản phẩm được nâng lên từ trong thùng (nằm giữa vách sau và nắp trước) vào quầng sáng. Dùng một lần, ngay sau cảnh mở.",
+   "vars": {
+    "kicker": "Nhân vật chính",
+    "title": "Tai nghe|*chụp tai gập gọn*",
+    "sub": "Đệm tai mềm, gập lại bỏ túi"
+   },
+   "sample": [
+    1
+   ]
+  },
+  {
+   "id": "the-sp",
+   "name_vi": "Thẻ sản phẩm: tên, điểm, giá, mã giảm (affiliate)",
+   "roles": [
+    "proof",
+    "label",
+    "stat"
+   ],
+   "media": 1,
+   "slots": [
+    "1080 × 1000–1160 ở nửa dưới – ảnh sản phẩm nền trắng (thấy trọn, không cắt)"
+   ],
+   "cap": 1360,
+   "capTone": "dark",
+   "use_vi": "Thẻ sản phẩm trước khung kết: ảnh sản phẩm lớn, tên, 2–3 điểm, giá trên dải băng keo, giá cũ gạch ngang, mã giảm, ngày áp dụng giá. Mọi chữ, giá, mã CHỈ lấy từ đề bài; trống thì ẩn.",
+   "vars": {
+    "title": "Cốc sứ men nâu|350 ml",
+    "facts": "Men bóng, dễ rửa|Quai cầm vừa tay|Hộp có lót xốp",
+    "price": "89.000đ",
+    "old": "120.000đ",
+    "voucher": "Mã giảm 10K",
+    "pdate": "Giá ngày 26/11, có thể thay đổi",
+    "disclose": "Có tiếp thị liên kết"
+   },
+   "sample": [
+    2
+   ]
+  },
+  {
+   "id": "gio-hang",
+   "name_vi": "Khung kết «Bấm giỏ hàng» + mũi tên băng keo",
+   "roles": [
+    "cta"
+   ],
+   "media": 1,
+   "slots": [
+    "940 × 420–700 ô khoét trên mặt thùng – ảnh sản phẩm nền trắng hợp nhất"
+   ],
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Cuối phim affiliate: lời kêu gọi bấm giỏ hàng, sản phẩm trong ô khoét, mũi tên bằng băng keo chỉ xuống góc dưới trái (nút sản phẩm của TikTok Shop). Logo và liên hệ tự lấy từ thương hiệu.",
+   "vars": {
+    "title": "Bấm *giỏ hàng*|bên dưới nhé",
+    "sub": "Link sản phẩm mình để sẵn ở giỏ hàng",
+    "disclose": "Có tiếp thị liên kết"
+   },
+   "sample": [
+    1
+   ]
+  },
+  {
+   "id": "so",
+   "name_vi": "Con số in trên mặt thùng, ô khoét thấy ảnh",
+   "roles": [
+    "stat"
+   ],
+   "media": 1,
+   "slots": [
+    "1080 × 680–860 ở nửa dưới (ngang hợp nhất)"
+   ],
+   "cap": 1300,
+   "capTone": "light",
+   "use_vi": "Một con số thật từ đề bài (ngày giao, số món, khối lượng, số giờ pin…) in cỡ rất lớn trên mặt thùng, đếm lên; nửa dưới là ảnh / clip qua ô rọc.",
+   "vars": {
+    "kicker": "Giao hàng",
+    "value": "2 ngày",
+    "label": "từ lúc đặt|tới lúc *mở hộp*"
+   },
+   "sample": [
+    9
+   ]
+  },
+  {
+   "id": "cau-chot",
+   "name_vi": "Câu chốt trên màng xốp hơi (chữ chiếm khung)",
+   "roles": [
+    "payoff",
+    "turn",
+    "quote"
+   ],
+   "media": 0,
+   "slots": [],
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu chốt / bước ngoặt / kết luận cỡ chiếm khung, in trên một tấm màng xốp hơi dán trên mặt thùng. Chữ của cảnh chính là câu đang đọc.",
+   "vars": {
+    "kicker": "Chốt lại",
+    "lines": "Hộp gọn,|hàng *đúng mô tả*,|đáng chờ."
+   }
+  },
+  {
+   "id": "so-sanh",
+   "name_vi": "Hai nửa trên – dưới, dải băng keo ở giữa",
+   "roles": [
+    "compare",
+    "proof"
+   ],
+   "media": 2,
+   "slots": [
+    "1080×960 (nửa trên)",
+    "1080×960 (nửa dưới)"
+   ],
+   "cap": 1300,
+   "capTone": "light",
+   "use_vi": "So sánh hai thứ: ảnh trên shop / hàng nhận được, màu đen / màu kem, bản thường / bản lớn. Không dùng «trước / sau» cho mỹ phẩm, sức khoẻ, giảm cân.",
+   "vars": {
+    "a": "Màu đen",
+    "b": "Màu đỏ",
+    "note": "Hai màu, cùng một giá"
+   },
+   "sample": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "anh-ngang",
+   "name_vi": "Ảnh ngang thấy trọn, dán bốn góc băng keo",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "slots": [
+    "932×612 (ngang – thấy trọn); cùng ảnh phủ nền phía sau"
+   ],
+   "cap": 1380,
+   "capTone": "light",
+   "use_vi": "Cảnh quay / ảnh NGANG cần thấy trọn (sản phẩm đang dùng ngoài trời, cả bộ bày trên bàn): tấm ảnh dán bốn góc bằng băng keo, nền là chính ảnh đó phủ tối.",
+   "vars": {
+    "kicker": "Dùng thử",
+    "title": "Đi thử|*một buổi mưa*"
+   },
+   "sample": [
+    8
+   ]
+  },
+  {
+   "id": "nhan-xet",
+   "name_vi": "Cảm nhận thật trên tờ giấy lụa",
+   "roles": [
+    "quote",
+    "person",
+    "proof"
+   ],
+   "media": 1,
+   "slots": [
+    "cả khung 1080×1920 – người / tay đang dùng sản phẩm (chủ thể ở nửa dưới)"
+   ],
+   "cap": 1300,
+   "capTone": "light",
+   "use_vi": "Câu cảm nhận của người dùng (chỉ điều tự thấy: cầm, mặc, màu, mùi, cảm giác – không hứa công dụng) trên tờ giấy lụa xé mép, nền là cảnh đang dùng sản phẩm.",
+   "vars": {
+    "kicker": "Sau hai tuần",
+    "quote": "Cầm *ấm tay*,|màu men đẹp|hơn trong ảnh",
+    "who": "Mình tự mua, dùng mỗi sáng"
+   },
+   "sample": [
+    6
+   ]
+  }
+ ],
+ "signatures": [
+  {
+   "id": "bang-keo-xe",
+   "name_vi": "Dải băng keo xé",
+   "desc_vi": "Những dải băng keo mép xé tự kéo ra khắp khung, kể cả mũi tên làm bằng băng keo.",
+   "scenes": [
+    "mo-bang",
+    "mo-anh",
+    "trong-hop",
+    "bay-mon",
+    "the-sp",
+    "gio-hang",
+    "so",
+    "cau-chot",
+    "so-sanh",
+    "anh-ngang",
+    "nhan-xet"
+   ]
+  },
+  {
+   "id": "mo-nap-thung",
+   "name_vi": "Mở nắp thùng carton",
+   "desc_vi": "Dao rọc giấy rạch băng keo rồi bốn nắp thùng carton bật mở.",
+   "scenes": [
+    "mo-bang"
+   ]
+  },
+  {
+   "id": "san-pham-bay-len",
+   "name_vi": "Sản phẩm bay lên trong luồng sáng",
+   "desc_vi": "Sản phẩm nhô lên khỏi hộp vào một luồng sáng rồi lơ lửng.",
+   "scenes": [
+    "nang-len"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "review",
+  "name_vi": "Review",
+  "write": "Nhận xét thẳng, so sánh rõ từng điểm, có kết luận «hợp với ai»; nhanh, chắc, như người review sản phẩm.",
+  "genre": "review"
+ }
+}

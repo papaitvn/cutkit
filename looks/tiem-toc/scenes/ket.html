@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  ket (Tiệm tóc) – KHUNG KẾT: ảnh / clip của tiệm phủ khung; biển men kem lớn của tiệm (viền xanh đôi, dải sọc cột đèn trôi ở đầu
+  biển) mang logo, tiêu đề xanh lớn, dòng phụ, lời mời trên khối xanh và liên hệ.
+  Logo và liên hệ tự lấy từ thương hiệu (không gõ tay). Ảnh: 1. Biến: title, sub, cta, logo
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ (giờ mở cửa, lời mời)","default":""},
+  {"id":"cta","type":"string","label":"Lời mời hành động","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(6, 12, 26, .55) 0%, rgba(6, 12, 26, .35) 50%, rgba(6, 12, 26, .6) 100%); }
+      .kt-sign { left: 60px; top: 230px; width: 960px; padding: 112px 74px 64px; z-index: 4; }
+      .kt-band { position: absolute; left: 23px; right: 23px; top: 23px; height: 60px; overflow: hidden; }
+      .kt-band i { position: absolute; left: -200px; right: -200px; top: 0; bottom: 0; display: block; }
+      .kt-logo { position: relative; display: block; height: 110px; max-width: 520px; object-fit: contain; object-position: left center; margin-bottom: 24px; }
+      .kt-title { position: relative; font-size: 240px; color: var(--tt-ink); }
+      .kt-sub { position: relative; font-size: 46px; color: var(--tt-ink); margin-top: 18px; }
+      .kt-cta { position: relative; display: inline-block; margin-top: 34px; background: var(--tt-blue); padding: 18px 34px 22px; }
+      .kt-ctat { position: relative; font-size: 84px; color: var(--tt-cream); white-space: nowrap; }
+      .kt-contact { position: relative; font-size: 38px; color: var(--tt-blue); margin-top: 26px; white-space: nowrap; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="kt-shade"></div>
+      <div class="tt-enamel kt-sign">
+        <div class="kt-band"><i class="tt-stripes"></i></div>
+        <img class="kt-logo" alt="" src="" />
+        <div class="tt-d tt-on-light kt-title"></div>
+        <div class="tt-b kt-sub"></div>
+        <div class="kt-cta"><div class="tt-d kt-ctat"></div></div>
+        <div class="tt-bb kt-contact"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = window.CK_BRAND || {}, st = s.$(".ck-stage"), sign = s.$(".kt-sign"), logo = s.$(".kt-logo"), title = s.$(".kt-title"), sub = s.$(".kt-sub"), cta = s.$(".kt-cta"), ctat = s.$(".kt-ctat"), ct = s.$(".kt-contact");
+        if (s.v.logo) logo.src = s.v.logo; else logo.style.display = "none";
+        const c = B.contact || {}; const line = [c.phone || c.hotline, c.website || c.web, c.address].filter(Boolean).slice(0, 2).join("   ·   ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        TT.say(s, title, s.v.title, { w: 810, min: 150, h: 480, start: 240, floor: 72 }, function (u) { TT.lines(s.tl, u, s.at(0.0), { from: "left", dur: 0.5, stagger: 0.1 }); });
+        const su = s.v.sub ? CK.text(sub, s.v.sub, "line") : []; if (!s.v.sub) sub.style.display = "none";
+        const cu = s.v.cta ? CK.text(ctat, s.v.cta, "line") : []; if (!s.v.cta) cta.style.display = "none";
+        TT.ready(s, function () {
+          TT.relayout(s, title); if (s.v.sub) TT.fit(sub, 810, 30, 120, 46); if (s.v.cta) TT.fit(ctat, 740, 40, 0, 84);
+          if (line) { let fs = 38; ct.style.fontSize = ""; while (fs > 28 && ct.scrollWidth > 810) { fs -= 1; ct.style.fontSize = fs + "px"; } }
+          sign.style.top = Math.max(210, Math.min(330, 1280 - sign.offsetHeight)) + "px";
+        });
+        s.tl.fromTo(s.$(".kt-band i"), { x: 0 }, { x: -147 * 2, duration: s.D, ease: "none" }, 0);
+        s.tl.fromTo(sign, { yPercent: -6, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, s.at(-0.3));
+        if (s.v.logo) CK.fade(s.tl, logo, s.at(0.0), { dur: 0.35 });
+        
+        if (su.length) TT.lines(s.tl, su, s.at(0.4), { from: "left", dur: 0.45 });
+        if (cu.length) { CK.wipe(s.tl, cta, s.at(0.6), { dir: "right", dur: 0.4, ease: "expo.out" }); TT.lines(s.tl, cu, s.at(0.7), { from: "left", dur: 0.45 }); }
+        if (line) CK.wipe(s.tl, ct, s.at(0.9), { dir: "right", dur: 0.5 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

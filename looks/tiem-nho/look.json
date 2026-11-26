@@ -1,0 +1,448 @@
+{
+ "id": "tiem-nho",
+ "name_vi": "Tiệm nhỏ",
+ "tagline_vi": "Bảng thực đơn in, bình thản: giấy trắng ngà, nâu espresso, một màu đất nung dịu; chữ in nổi hoa nhỏ + chữ viết tay gọn gàng; tờ hoá đơn in từng dòng, thẻ tích điểm đóng dấu, ảnh cận cảnh trong khung chữ nhật trơn.",
+ "industries": [
+  "food-and-beverage/non-alcoholic-beverages",
+  "food-and-beverage/other-food-and-beverage",
+  "life-services/gifts-and-flowers"
+ ],
+ "keywords": [
+  "quán cà phê",
+  "cà phê",
+  "tiệm bánh",
+  "cafe",
+  "bakery",
+  "cà phê đặc sản",
+  "cà phê specialty",
+  "specialty coffee",
+  "third wave coffee",
+  "tiệm cà phê nhỏ",
+  "quán cà phê nhỏ",
+  "tiệm cà phê",
+  "tiệm nhỏ",
+  "tiệm nhỏ có gu",
+  "cửa tiệm nhỏ",
+  "pha phin giấy",
+  "phin giấy",
+  "pour over",
+  "pour-over",
+  "drip coffee",
+  "cold brew",
+  "espresso bar",
+  "rang xay",
+  "cà phê rang xay",
+  "rang mẻ nhỏ",
+  "small batch",
+  "barista",
+  "latte art",
+  "latte",
+  "tiệm bánh nhỏ",
+  "tiệm bánh ngọt",
+  "bánh nướng",
+  "bánh mới ra lò",
+  "ra lò",
+  "bánh sừng bò",
+  "croissant",
+  "bánh mì men tự nhiên",
+  "sourdough",
+  "patisserie",
+  "pastry",
+  "artisan bakery",
+  "home bakery",
+  "tiệm nến",
+  "thẻ tích điểm",
+  "khách quen",
+  "loyalty card",
+  "coffee shop",
+  "cafe nhỏ",
+  "tiệm trà",
+  "trà chiều",
+  "pha thủ công",
+  "tiệm bánh thủ công",
+  "bánh ngọt thủ công"
+ ],
+ "energy": 1,
+ "feel_vi": [
+  "nhẹ nhàng",
+  "ấm",
+  "tinh tế",
+  "có gu",
+  "thong thả",
+  "chỉn chu"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi dồn dập",
+  "giảm giá sốc",
+  "quán ăn bình dân",
+  "công nghệ",
+  "công trình"
+ ],
+ "fonts": {
+  "display": "Literata (OFL) – chữ hoa nhỏ giãn rộng cho chữ in nổi",
+  "body": "Literata (OFL)",
+  "hand": "Patrick Hand (OFL) – chữ viết tay"
+ },
+ "palette": {
+  "paper": "#f3ede3",
+  "receipt": "#fbf8f2",
+  "espresso": "#2b1d16",
+  "accent": "#a14d33",
+  "accent-light": "#db8f70",
+  "muted": "#6f5f53"
+ },
+ "motion_vi": "Chậm, êm, như bàn tay người bán: giấy được đặt xuống bàn (power3.out ~1 s), chữ in lộ ra bằng mặt nạ / quét, chữ viết tay hiện ra theo ngòi bút, dấu mực ấn xuống không nảy, máy in đẩy giấy từng nấc. Không rung, không chớp, không bật nảy.",
+ "pace": {
+  "shot_len_s": [
+   2.6,
+   5.0
+  ],
+  "note_vi": "Một ý một cảnh; hoá đơn và thẻ tích điểm cần 4–12 s để in / đóng dấu hết – cho chúng câu dài. Đổi kiểu cảnh liên tục, không dùng một kiểu hai lần liền."
+ },
+ "transitions": {
+  "default": "cut",
+  "kinds": {
+   "cut": {
+    "pre": 0,
+    "name_vi": "Cắt thẳng"
+   },
+   "dissolve": {
+    "pre": 0.5,
+    "name_vi": "Hoà tan"
+   },
+   "tn-giay": {
+    "pre": 0.8,
+    "name_vi": "Dải giấy hoá đơn kéo qua khung"
+   },
+   "tn-trang": {
+    "pre": 0.7,
+    "name_vi": "Lật trang thực đơn"
+   }
+  },
+  "note_vi": "Mặc định cắt thẳng – cảnh nào cũng tự đặt giấy / ảnh xuống. «tn-trang» (cảnh mới mở từ phải như lật trang thực đơn) khi sang một món / một góc khác; «tn-giay» (dải giấy hoá đơn răng cưa kéo từ dưới lên qua khung) trước cảnh hoá đơn, thẻ tích điểm, con số hoặc khung kết. Hoà tan giữa hai ảnh cùng một chỗ. Mỗi phim 2–4 lần chuyển cảnh có hình."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "fade",
+  "note_vi": "Literata 600, 48 px. Trên ảnh / mặt bàn espresso (capTone light): chữ giấy trên dải espresso chữ nhật sát chữ; trên giấy (dark): chữ espresso đặt thẳng. Từ khoá nghiêng màu đất nung; 3–5 từ khoá cả phim."
+ },
+ "music_vi": [
+  "warm-acoustic-human",
+  "lo-fi / jazz cà phê nhẹ",
+  "guitar mộc, piano chậm"
+ ],
+ "scenes": [
+  {
+   "id": "hoa-don",
+   "name_vi": "Tờ hoá đơn in từng dòng",
+   "roles": [
+    "hook",
+    "list",
+    "proof"
+   ],
+   "media": 0,
+   "slots": [],
+   "cap": 1226,
+   "capTone": "light",
+   "use_vi": "CẢNH KÝ HIỆU. Câu mở «sáng nay tiệm có gì», hoặc câu kể các món / một đơn hàng: tờ hoá đơn nhô lên từ máy in, mỗi món một nấc; dòng viết tay cuối hoá đơn. Cho câu dài 4–12 s. Món / giá chỉ lấy từ thực đơn khách đưa.",
+   "vars": {
+    "kicker": "Phiếu gọi món · bàn 3",
+    "title": "Sáng nay|tiệm có *gì*?",
+    "items": "Cà phê phin giấy;Bánh sừng bò bơ;Bánh mì men tự nhiên;Latte sữa tươi",
+    "prices": "45.000;38.000;65.000;55.000",
+    "total_label": "Cộng",
+    "total": "203.000",
+    "note": "Hẹn bạn sáng mai nhé!"
+   }
+  },
+  {
+   "id": "mo-anh",
+   "name_vi": "Mở bằng ảnh cận + dải thực đơn",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 1,
+   "slots": [
+    "cả khung 1080×1920 (dọc) – dải giấy che y 0–~720, chủ thể ở nửa dưới"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Câu mở trên ảnh cận đẹp nhất (ly đang pha, bánh vừa ra lò); hoặc mở một phần.",
+   "sample": [
+    1
+   ],
+   "vars": {
+    "kicker": "Tiệm nhỏ đầu hẻm",
+    "title": "Một ly|pha *thật chậm*",
+    "sub": "mỗi sáng từ 7 giờ"
+   }
+  },
+  {
+   "id": "khung-anh",
+   "name_vi": "Ảnh trong khung chữ nhật + ghi chú",
+   "roles": [
+    "label",
+    "term"
+   ],
+   "media": 1,
+   "slots": [
+    "900×1160 (dọc) – mẩu giấy ghi chú che góc trên bên phải"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Một món / một chi tiết; ghi chú viết tay ngắn kiểu chủ tiệm.",
+   "sample": [
+    2
+   ],
+   "vars": {
+    "kicker": "Ra lò lúc 6 giờ",
+    "title": "Bánh sừng bò|*bơ thật*",
+    "note": "nóng giòn,|còn thơm bơ"
+   }
+  },
+  {
+   "id": "anh-ngang",
+   "name_vi": "Ảnh ngang thấy trọn",
+   "roles": [
+    "locate",
+    "label",
+    "proof"
+   ],
+   "media": 1,
+   "slots": [
+    "900×600 (ngang 3:2 – ảnh ngang thấy TRỌN)"
+   ],
+   "cap": 1226,
+   "capTone": "light",
+   "use_vi": "Ảnh ngang cần thấy trọn: góc quán, mặt tiền, quầy, cả mẻ bánh trên khay.",
+   "sample": [
+    5
+   ],
+   "vars": {
+    "kicker": "Góc quen",
+    "title": "Chỗ ngồi|*cạnh cửa sổ*",
+    "note": "nắng sớm vào tới bàn"
+   }
+  },
+  {
+   "id": "ba-anh",
+   "name_vi": "Ba ảnh cận cảnh",
+   "roles": [
+    "list",
+    "label"
+   ],
+   "media": 3,
+   "slots": [
+    "900×560 (ngang)",
+    "440×820 (dọc)",
+    "440×820 (dọc) – phụ đề nằm trên hai ảnh dưới"
+   ],
+   "cap": 1240,
+   "capTone": "light",
+   "use_vi": "Ba món / ba góc trong một câu; nhãn từng ảnh hiện đúng lúc được nói (at).",
+   "sample": [
+    7,
+    9,
+    6
+   ],
+   "vars": {
+    "kicker": "Mỗi sáng ở tiệm",
+    "title": "Ba thứ *làm tay*",
+    "a": "Tủ bánh",
+    "b": "Latte",
+    "c": "Góc ngồi",
+    "at": "0.4;0.9;1.4"
+   }
+  },
+  {
+   "id": "thuc-don",
+   "name_vi": "Thực đơn in",
+   "roles": [
+    "list",
+    "label",
+    "compare"
+   ],
+   "media": 1,
+   "slots": [
+    "840×440 (ngang) ở đáy tấm thực đơn"
+   ],
+   "cap": 1200,
+   "capTone": "dark",
+   "use_vi": "Kể các món / bảng giá: tấm thực đơn in, một món được khoanh bút đất nung kèm ghi chú viết tay. Chỉ món / giá khách đưa.",
+   "sample": [
+    4
+   ],
+   "vars": {
+    "kicker": "Thực đơn buổi sáng",
+    "title": "Pha chậm,|*nướng mới*",
+    "items": "Phin giấy;Cold brew cam sả;Latte yến mạch;Bánh sừng bò bơ;Bánh quế",
+    "prices": "45k;55k;60k;38k;25k",
+    "pick": "2",
+    "pick_note": "món chủ tiệm mê nhất",
+    "at": ""
+   }
+  },
+  {
+   "id": "the-tich-diem",
+   "name_vi": "Thẻ tích điểm đóng dấu",
+   "roles": [
+    "proof",
+    "payoff",
+    "label"
+   ],
+   "media": 0,
+   "slots": [],
+   "cap": 1300,
+   "capTone": "dark",
+   "use_vi": "Khách quen / ưu đãi thật của tiệm (mua đủ mấy ly được mời một ly): từng ô đóng dấu ly cà phê, ô cuối là ô quà. Chỉ dùng khi tiệm có chương trình này.",
+   "vars": {
+    "kicker": "Thẻ khách quen",
+    "title": "Đủ chín dấu,|ly thứ mười *tiệm mời*",
+    "total": "10",
+    "filled": "9",
+    "gift": "tiệm mời",
+    "note": "còn một dấu nữa thôi!",
+    "at": ""
+   }
+  },
+  {
+   "id": "so",
+   "name_vi": "Một con số thật",
+   "roles": [
+    "stat",
+    "proof"
+   ],
+   "media": 1,
+   "slots": [
+    "900×930 (gần vuông, tràn đáy)"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Một số khách đưa (giờ ủ, gam mỗi mẻ, năm mở tiệm) – số đếm lên. Không bịa số.",
+   "sample": [
+    0
+   ],
+   "vars": {
+    "kicker": "Cold brew của tiệm",
+    "value": "18",
+    "prefix": "",
+    "unit": "giờ",
+    "label": "ủ lạnh *chậm rãi*",
+    "note": "pha từ tối hôm trước"
+   }
+  },
+  {
+   "id": "truoc-sau",
+   "name_vi": "Hai ảnh cạnh nhau",
+   "roles": [
+    "compare",
+    "label"
+   ],
+   "media": 2,
+   "slots": [
+    "440×1450 (rất dọc)",
+    "440×1450 (rất dọc) – mỗi ảnh chỉ thấy một dải dọc: đặt tâm khung x đúng chủ thể"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Hai lựa chọn / trước – sau / nguyên liệu – thành phẩm trong một câu; ảnh phải hiện đúng lúc vế sau được nói (gap).",
+   "sample": [
+    1,
+    9
+   ],
+   "vars": {
+    "kicker": "Chọn ly sáng nay",
+    "title": "Bạn hợp *ly nào*?",
+    "a": "Đen",
+    "b": "Sữa",
+    "sa": "phin giấy, không đường",
+    "sb": "latte sữa tươi",
+    "gap": 1.3
+   }
+  },
+  {
+   "id": "cau",
+   "name_vi": "Câu chốt chiếm khung",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "slots": [],
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu bước ngoặt, lời khách, câu chốt – tối đa 2 lần mỗi phim.",
+   "vars": {
+    "kicker": "",
+    "text": "Tiệm nhỏ thôi,|nhưng *nhớ tên*|từng khách quen",
+    "by": "— chủ tiệm"
+   }
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết danh thiếp",
+   "roles": [
+    "cta"
+   ],
+   "media": 1,
+   "slots": [
+    "1080×620 (ngang) tràn mép trên"
+   ],
+   "cap": 1288,
+   "capTone": "dark",
+   "use_vi": "Lời mời cuối phim; logo, liên hệ tự lấy từ thương hiệu.",
+   "sample": [
+    3
+   ],
+   "vars": {
+    "kicker": "Tiệm nhỏ đầu hẻm",
+    "title": "Ghé tiệm|*một sáng*",
+    "sub": "mở cửa từ 7 giờ sáng",
+    "cta": "Nhắn tiệm giữ bàn"
+   }
+  }
+ ],
+ "signatures": [
+  {
+   "id": "in-hoa-don",
+   "name_vi": "In hoá đơn",
+   "desc_vi": "Tờ hoá đơn nhỏ được in ra từng nấc răng cưa, từng dòng món hiện lên.",
+   "scenes": [
+    "hoa-don"
+   ]
+  },
+  {
+   "id": "chu-viet-tay",
+   "name_vi": "Chữ viết tay",
+   "desc_vi": "Chữ hiện ra theo từng nét như được viết bằng tay.",
+   "scenes": [
+    "hoa-don",
+    "mo-anh",
+    "khung-anh",
+    "anh-ngang",
+    "thuc-don",
+    "the-tich-diem",
+    "so",
+    "truoc-sau",
+    "cau",
+    "ket"
+   ]
+  },
+  {
+   "id": "dong-dau-the",
+   "name_vi": "Đóng dấu thẻ tích điểm",
+   "desc_vi": "Từng ô trên thẻ tích điểm được đóng dấu lần lượt.",
+   "scenes": [
+    "the-tich-diem"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "presenter",
+  "name_vi": "Giới thiệu",
+  "write": "Câu ngắn, thông tin rõ ràng, đi thẳng vào điểm mạnh và con số; giọng cao, nói nhanh như người giới thiệu sản phẩm/dự án – không kể chuyện.",
+  "genre": "gioi-thieu"
+ }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  mo-anh (Gọn) – MỞ BẰNG ẢNH: ảnh / clip phủ kín khung. Một tấm màu nhấn che hai phần năm bên trái rồi thu về thành dải dọc
+  sát mép trái, chạy suốt chiều cao khung (như gáy sách); tiêu đề trắng rất lớn ở phần ba dưới, lộ ra bằng mặt nạ quét ngang.
+  Dùng cho câu mở khi ảnh là thứ mạnh nhất. Chủ thể nên ở nửa trên khung.
+  Ảnh: 1. Biến: kicker, title ("dòng 1|dòng 2"), sub
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa nhỏ)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ma-shade { position: absolute; left: 0; right: 0; top: 520px; bottom: 0; pointer-events: none;
+        background: linear-gradient(to bottom, rgba(12, 12, 12, 0) 0px, rgba(12, 12, 12, .58) 280px, rgba(12, 12, 12, .7) 100%); }
+      .ma-box { position: absolute; left: 118px; bottom: 610px; width: 872px; display: flex; flex-direction: column; align-items: flex-start; }
+      .ma-k { margin-bottom: 20px; }
+      .ma-title { width: 872px; font-size: 176px; margin-left: -5px; }
+      .ma-box .ma-title .ck-em { color: inherit; }                           /* trên ảnh: không tô màu chữ nhấn (ảnh sáng thì thiếu tương phản) */
+      .ma-sub { margin-top: 26px; color: #ffffff; max-width: 860px; }
+      .ma-strip { left: 0; top: 0; width: 1080px; height: 1920px; }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="ma-shade" data-layout-ignore></div>
+      <div class="ma-box gn-on-dark">
+        <div class="gn-k gn-on-photo ma-k" data-t="kicker"></div>
+        <div class="gn-h ma-title"></div>
+        <div class="gn-b ma-sub" data-t="sub"></div>
+      </div>
+      <div class="gn-bar ma-strip" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".ma-title"), box = s.$(".ma-box"), shade = s.$(".ma-shade");
+        let lines = CK.text(title, s.v.title, "line");
+        lines = GN.wrap(title, lines, 866, 96, 580);
+        GN.ready(s, function () {
+          GN.fit(title, 866, 96, 580);
+          const h = box.offsetHeight || 500;
+          shade.style.top = Math.max(120, 1310 - h - 270) + "px";                /* nền đỡ luôn đủ tối phía sau cả khối chữ */
+        });
+        /* tấm màu nhấn có mặt ngay khung đầu (che 2/5 trái), rồi thu về thành dải 44 px sát mép trái */
+        s.tl.fromTo(s.$(".ma-strip"), { scaleX: 0.4, transformOrigin: "0% 50%" }, { scaleX: 44 / 1080, duration: 0.85, ease: "power3.inOut" }, s.at(-0.25));
+        if (s.v.kicker) CK.fade(s.tl, s.$(".ma-k"), s.at(0.45), { dur: 0.4 });
+        GN.lines(s.tl, lines, s.at(0.3), { dur: 0.6, stagger: 0.11 });
+        if (s.v.sub) CK.fade(s.tl, s.$(".ma-sub"), s.at(0.95), { dur: 0.45 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

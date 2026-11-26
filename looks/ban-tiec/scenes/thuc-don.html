@@ -1,0 +1,104 @@
+<!doctype html>
+<!--
+  thuc-don (Bàn tiệc) – KHOẢNH KHẮC CHỮ KÝ: tờ THỰC ĐƠN giấy dày, viền đôi nghệ đậm, gần kín khung, trượt lên mặt đá slate,
+  xoay về gần thẳng rồi nằm yên; tên set in ra, rồi TỪNG MÓN IN RA đúng lúc được đọc: «MÓN 1 – KHAI VỊ» (chữ đề) + tên món lớn.
+  Một đĩa thật (ảnh) đặt đè lên góc dưới tờ thực đơn – lấp kín phần ba dưới bằng món ăn. Số dòng = số món (2–6): ít món thì
+  chữ to, dòng cao; nhiều món thì gọn lại. Ảnh: 1.
+  Biến: kicker, title, items («Khai vị: Gỏi ngó sen tôm thịt;Súp: Súp cua bể» – tên phần: tên món; không có «:» thì chỉ ghi
+  «Món n»), label (chữ đứng trước số, mặc định «Món»), gap, at
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":"Thực đơn"},
+  {"id":"title","type":"string","label":"Tên set / tên thực đơn (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các món «phần: tên món» (ngăn bằng ; hoặc |)","default":""},
+  {"id":"label","type":"string","label":"Chữ trước số món","default":"Món"},
+  {"id":"gap","type":"number","label":"Giây giữa hai món","default":0.55},
+  {"id":"at","type":"string","label":"Giây từng món (a;b;c) – thay cho gap","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .td-stage { --gx: 60%; --gy: 30%; }
+      .td-cam { position: absolute; inset: 0; }
+      .td-glow { left: -200px; top: -120px; width: 1500px; height: 1300px; }
+      .td-card { left: 56px; top: 118px; width: 968px; height: 1900px; }
+      .td-head { position: absolute; left: 70px; top: 76px; width: 828px; text-align: center; }
+      .td-k { margin-bottom: 6px; }
+      .td-title { font-size: 124px; }
+      .td-rule { position: absolute; left: 150px; width: 668px; height: 0; border-top: 2px solid rgba(133, 92, 0, .75); border-bottom: 1px solid rgba(133, 92, 0, .45); padding-top: 5px; box-sizing: content-box; }
+      .td-rows { position: absolute; left: 70px; width: 828px; }
+      .td-row { position: absolute; left: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .td-lab { font-size: 34px; }
+      .td-name { margin-top: 8px; font-size: 92px; color: var(--ck-ink-dark); }
+      .td-dish { left: 380px; top: 1290px; width: 860px; height: 860px; }
+    </style>
+    <div class="ck-stage bt-slate td-stage"><div class="td-cam">
+      <div class="bt-glow td-glow"></div>
+      <div class="bt-card td-card">
+        <div class="td-head">
+          <div class="bt-k td-k"></div>
+          <div class="bt-t td-title"></div>
+        </div>
+        <div class="td-rule"></div>
+        <div class="td-rows"></div>
+      </div>
+      <div class="bt-dish on-dark td-dish"><div class="bt-dish-in"><div class="ck-photo" data-slot="0"></div></div></div>
+    </div></div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const card = s.$(".td-card"), host = s.$(".td-rows"), title = s.$(".td-title"), k = s.$(".td-k"), rule = s.$(".td-rule"), dish = s.$(".td-dish");
+        const ku = s.v.kicker ? CK.text(k, s.v.kicker, "line") : [];
+        let tu = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        const items = BT.list(s.v.items).slice(0, 6), n = items.length, lab = s.v.label == null ? "Món" : String(s.v.label);
+        const mk = function (cls, parent) { const e = document.createElement("div"); e.className = cls; parent.appendChild(e); return e; };
+        const rows = items.map(function (it, i) {
+          const cut = it.indexOf(":"), part = cut > 0 ? it.slice(0, cut).trim() : "", name = (cut > 0 ? it.slice(cut + 1) : it).trim();
+          const row = mk("td-row", host);
+          const l = mk("bt-k td-lab", row), nm = mk("bt-big td-name", row);
+          const lu = CK.text(l, (lab ? lab + " " + (i + 1) : "") + (part ? (lab ? " – " : "") + part : ""), "line");
+          const nu = CK.text(nm, name, "line");
+          return { row: row, l: l, nm: nm, lu: lu, nu: nu };
+        });
+        /* vùng các món: từ dưới đường kẻ tới y 1300 trên khung (đĩa nằm dưới) – toạ độ trong tờ thực đơn = khung − 118 */
+        BT.ready(s, function () {
+          tu = BT.wrap(title, tu, 828, 80, 2 * 124 * 1.04, 124);
+          const hb = 76 + s.$(".td-head").offsetHeight + 26;
+          rule.style.top = hb + "px";
+          const top = hb + 26, bottom = 1300 - 118 - 10, rh = (bottom - top) / Math.max(1, n);
+          host.style.top = top + "px"; host.style.height = (bottom - top) + "px";
+          const fs0 = Math.max(60, Math.min(124, Math.round(rh * 0.5)));
+          rows.forEach(function (r, i) {
+            r.row.style.top = (i * rh) + "px"; r.row.style.height = rh + "px";
+            BT.fit(r.nm, 790, 50, 2 * fs0 * 1.08, fs0);
+            r.l.style.fontSize = Math.max(30, Math.min(40, Math.round(fs0 * 0.36))) + "px";
+          });
+        });
+        const at = BT.times(s.v.at, n, 0.75, Number(s.v.gap) || 0.55);
+        BT.breathe(s.tl, s.$(".td-glow"), s.D);
+        /* tờ thực đơn trượt lên bàn từ phải dưới, xoay về gần thẳng */
+        BT.lay(s.tl, card, s.at(-0.45), { x: 160, y: 1100, rot: 9, rot1: -0.8, scale: 1.02, dur: 1.15 });
+        BT.lay(s.tl, dish, s.at(0.35), { x: 220, y: 260, rot: 14, scale: 1.04, dur: 1.1, fade: true });
+        BT.print(s.tl, ku, s.at(0.1), { dur: 0.5 });
+        BT.print(s.tl, tu, s.at(0.25), { dur: 0.7, stagger: 0.2 });
+        CK.wipe(s.tl, rule, s.at(0.55), { dir: "center-x", dur: 0.6 });
+        rows.forEach(function (r, i) {
+          const t = s.at(at[i]);
+          BT.print(s.tl, r.lu, t, { dur: 0.45 });
+          BT.print(s.tl, r.nu, t + 0.18, { dur: 0.7, stagger: 0.16 });
+        });
+        s.tl.fromTo(s.$(".td-cam"), { scale: 1 }, { scale: 1.025, transformOrigin: "50% 40%", duration: s.D, ease: "sine.inOut" }, 0);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

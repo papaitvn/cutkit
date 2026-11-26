@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  cua-den (Trung thu) – ẢNH TRONG ĐÈN LỒNG: ảnh nằm trong thân một chiếc đèn lồng giấy tròn khổng lồ (800×1000) có nắp cam trên /
+  dưới, nan tre mờ và quầng cam ở mép như đèn đang thắp; tua đèn rủ xuống đáy khung; cả chiếc đèn đung đưa một lần quanh móc treo.
+  Tiêu đề trên trời đêm phía trên đèn. Phụ đề nằm trên ảnh.
+  Ảnh: 1 (bầu dục dọc 800×1000 – chủ thể ở giữa). Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cd-glow { left: -160px; top: 380px; width: 1400px; height: 1400px; }
+      .cd-hang { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 400px; }
+      .cd-hook { position: absolute; left: 538px; top: 392px; width: 4px; height: 34px; background: #c9a35a; }
+      .cd-cap { position: absolute; left: 360px; width: 360px; height: 58px; background: linear-gradient(#ffa54a, #d9661a); border: 4px solid #fbe7a6; }
+      .cd-cap1 { top: 424px; } .cd-cap2 { top: 1408px; }
+      .cd-body { position: absolute; left: 140px; top: 460px; width: 800px; height: 970px; border-radius: 50%; overflow: hidden; background: #d9661a; }
+      .cd-body .ck-photo { inset: 0; }
+      .cd-lit { position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+        box-shadow: inset 0 0 0 6px rgba(255, 210, 140, .9), inset 0 0 110px 30px rgba(242, 140, 40, .75); }
+      .cd-ribs { position: absolute; inset: 0; pointer-events: none; }
+      .cd-ribs ellipse { fill: none; stroke: rgba(255, 214, 150, .42); stroke-width: 4; }
+      .cd-shade { position: absolute; left: 0; right: 0; top: 52%; bottom: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(17, 20, 58, 0), rgba(17, 20, 58, .62) 50%, rgba(17, 20, 58, .7)); }
+      .cd-tas { position: absolute; left: 490px; top: 1466px; width: 100px; height: 300px;
+        background: repeating-linear-gradient(90deg, #f28c28 0 7px, #ffb25c 7px 10px, rgba(0,0,0,0) 10px 14px);
+        clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+      .cd-knot { position: absolute; left: 512px; top: 1456px; width: 56px; height: 56px; border-radius: 50%; background: #fbe7a6; }
+      .cd-box { position: absolute; left: 96px; top: 190px; width: 888px; text-align: center; }
+      .cd-k { margin-bottom: 14px; }
+      .cd-title { font-size: 104px; }
+      .cd-pool { position: absolute; left: 90px; top: 1690px; width: 900px; height: 300px; border-radius: 50%; pointer-events: none;
+        background: radial-gradient(closest-side, rgba(255, 178, 92, .42), rgba(242, 140, 40, .16) 60%, rgba(242, 140, 40, 0) 100%); }
+    </style>
+    <div class="ck-stage tt-sky">
+      <div class="tt-glow cd-glow" data-layout-ignore></div>
+      <div class="cd-pool" data-layout-ignore></div>
+      <div class="cd-hang">
+        <div class="cd-hook" data-layout-ignore></div>
+        <div class="cd-tas" data-layout-ignore></div><div class="cd-knot" data-layout-ignore></div>
+        <div class="cd-body">
+          <div class="ck-photo" data-slot="0"></div>
+          <div class="cd-shade" data-layout-ignore></div>
+          <svg class="cd-ribs" viewBox="0 0 800 970" preserveAspectRatio="none" data-layout-ignore>
+            <ellipse cx="400" cy="485" rx="130" ry="485" /><ellipse cx="400" cy="485" rx="270" ry="485" /><ellipse cx="400" cy="485" rx="370" ry="485" />
+          </svg>
+          <div class="cd-lit" data-layout-ignore></div>
+        </div>
+        <div class="cd-cap cd-cap1" data-layout-ignore></div><div class="cd-cap cd-cap2" data-layout-ignore></div>
+      </div>
+      <div class="cd-box">
+        <div class="tt-k cd-k" data-t="kicker"></div>
+        <div class="tt-t cd-title"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".cd-title"); let lines = CK.text(title, s.v.title, "line");
+        lines = TT.wrap(title, lines, 888, 72, 170);
+        TT.ready(s, function () { TT.fit(title, 888, 72, 170); });
+        /* chiếc đèn có mặt từ khung đầu (phụ đề nằm trên ảnh trong đèn) – chỉ đung đưa một lần quanh móc */
+        s.tl.fromTo(s.$(".cd-hang"), { rotation: 3.2 }, { rotation: -1.8, duration: 0.95, ease: "sine.inOut" }, s.at(-0.3));
+        s.tl.fromTo(s.$(".cd-hang"), { rotation: -1.8 }, { rotation: 0.7, duration: 0.8, ease: "sine.inOut", immediateRender: false }, s.at(0.65));
+        s.tl.fromTo(s.$(".cd-hang"), { rotation: 0.7 }, { rotation: 0, duration: 0.7, ease: "sine.out", immediateRender: false }, s.at(1.45));
+        s.tl.fromTo(s.$(".cd-glow"), { scale: 0.85, opacity: 0.6 }, { scale: 1.05, opacity: 1, duration: s.D, ease: "sine.inOut" }, 0);
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".cd-k"), s.at(0.05), { dir: "center-x", dur: 0.7 });
+        CK.rise(s.tl, lines, s.at(0.15), { dur: 0.95, stagger: 0.14 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

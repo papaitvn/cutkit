@@ -1,0 +1,68 @@
+<!doctype html>
+<!--
+  cau (Tiệm nhỏ) – CÂU CHỐT CHIẾM KHUNG: mặt bàn espresso; chữ đề in hoa nhỏ; câu serif rất lớn màu giấy, từ nhấn nghiêng đất
+  nung; một NÉT BÚT đất nung tự vẽ gạch dưới dòng cuối; một dòng ký tên / ghi chú viết tay. Dấu ngoặc kép serif khổng lồ, mờ,
+  nằm ở phần dưới khung. Dùng cho câu bước ngoặt, lời khách, câu chốt – tối đa 2 lần mỗi phim.
+  Ảnh: 0. Biến: kicker, text (| xuống dòng, *nhấn*), by (viết tay – lời ai, chỉ ghi khi đề bài có)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"text","type":"string","label":"Câu (| xuống dòng, *nhấn*)","default":""},
+  {"id":"by","type":"string","label":"Ký tên / ghi chú viết tay","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cu-k { position: absolute; left: 90px; top: 230px; }
+      .cu-r { position: absolute; left: 90px; top: 300px; width: 900px; color: var(--ck-accent-light); }
+      .cu-t { position: absolute; left: 90px; width: 900px; top: 380px; font-size: 132px; line-height: 1.08; }
+      .cu-ul { position: absolute; left: 80px; overflow: visible; }
+      .cu-ul path { fill: none; stroke: var(--ck-accent-light); stroke-width: 7; stroke-linecap: round; }
+      .cu-by { position: absolute; left: 90px; width: 900px; font-size: 58px; }
+      .cu-q { position: absolute; left: 520px; top: 1180px; font-family: var(--ck-font-display); font-style: italic; font-weight: 700; font-size: 1100px; line-height: 1; color: var(--ck-accent-light); opacity: .16; }
+    </style>
+    <div class="ck-stage tn-esp">
+      <div class="cu-q" data-layout-ignore>”</div>
+      <div class="tn-k cu-k" data-t="kicker"></div>
+      <div class="tn-rule2 cu-r" data-layout-ignore></div>
+      <div class="tn-t cu-t"></div>
+      <div class="tn-h cu-by" data-t="by"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const TN = window.TN, t = s.$(".cu-t"), by = s.$(".cu-by");
+        if (!s.v.kicker) { t.style.top = "320px"; }
+        let lines = CK.text(t, s.v.text, "line");
+        lines = TN.wrap(t, lines, 900, 72, (s.v.by ? 760 : 860) - (s.v.kicker ? 0 : -60));
+        const fs = parseFloat(getComputedStyle(t).fontSize), lh = fs * 1.08, top = parseFloat(t.style.top || 380), bot = top + lines.length * lh;
+        /* nét bút gạch dưới dòng cuối */
+        const last = lines[lines.length - 1], w = Math.min(900, last ? last.offsetWidth : 400);
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "cu-ul");
+        svg.setAttribute("width", w + 40); svg.setAttribute("height", 40); svg.style.top = (bot - fs * 0.02) + "px";
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", "M 14 22 C " + (w * 0.3) + " 12, " + (w * 0.65) + " 30, " + (w + 22) + " 14");
+        svg.appendChild(p); s.$(".ck-stage").appendChild(svg);
+        by.style.top = (bot + 56) + "px";
+        if (s.v.by) { let nf = 58; while (nf > 40 && by.scrollWidth > 900) { nf -= 2; by.style.fontSize = nf + "px"; } }
+        if (s.v.kicker) CK.fade(s.tl, s.$(".cu-k"), s.at(-0.15), { dur: 0.6 });
+        CK.grow(s.tl, s.$(".cu-r"), s.at(-0.2), { dur: 1.0 });
+        CK.rise(s.tl, lines, s.at(0.0), { dur: 1.05, stagger: 0.16 });
+        const tEnd = s.at(0.0) + 0.9 + 0.16 * lines.length;
+        CK.draw(s.tl, p, tEnd, { dur: 0.6, ease: "power1.inOut" });
+        if (s.v.by) TN.write(s.tl, by, tEnd + 0.45, { cps: 18 });
+        s.tl.fromTo(s.$(".cu-q"), { y: 60, x: 0 }, { y: -20, x: -30, duration: s.D, ease: "sine.inOut" }, 0);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

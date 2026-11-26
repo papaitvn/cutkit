@@ -1,0 +1,108 @@
+/* Phong cách «Trung thu» – bánh trung thu, hộp quà, đèn lồng, đêm hội cho bé, ưu đãi mùa rằm tháng Tám.
+   Đêm chàm sâu, cam đèn lồng, trăng rằm vàng nhạt. Vầng trăng là vòng tròn xuyên suốt (cửa sổ ảnh / bộ đếm / khung kết);
+   đèn ông sao bằng giấy kiếng đung đưa một lần; dải hoạ tiết hộp bánh (hoa khuôn bánh + hình thoi) làm băng ngang;
+   ánh đèn là quầng sáng (gradient), không làm mờ ảnh. Chữ tiêu đề Yeseva One; nhãn / phụ đề Quicksand. */
+@font-face { font-family: "TT Display"; font-style: normal; font-weight: 400; src: url("fonts/YesevaOne-Regular.ttf"); }
+@font-face { font-family: "TT Sans"; font-style: normal; font-weight: 300 700; src: url("fonts/Quicksand[wght].ttf"); }
+
+:root {
+  --ck-bg: #1b1f4b;
+  --ck-ink: #fff4dc;             /* kem ấm – chữ trên chàm */
+  --ck-night: #1b1f4b;           /* chàm đêm */
+  --ck-night-2: #2a2f6e;         /* chàm sáng hơn – mây, mảng phụ */
+  --ck-night-deep: #11143a;
+  --ck-moon: #fbe7a6;            /* trăng rằm */
+  --ck-moon-2: #f2cb72;
+  --ck-accent: #f28c28;          /* cam đèn lồng – khối, đèn, chữ nhấn trên chàm (6,7:1) */
+  --ck-accent-light: #ffa54a;    /* cam sáng – chữ nhấn trên ảnh tối */
+  --ck-accent-deep: #9a4400;     /* cam sẫm – chữ nhấn trên trăng (5,2:1) */
+  --ck-muted: #c9c4e4;           /* tím nhạt – dòng phụ trên chàm */
+  --ck-font-display: "TT Display", serif;
+  --ck-font-body: "TT Sans", sans-serif;
+  /* phụ đề */
+  --ck-cap-font: "TT Sans", sans-serif;
+  --ck-cap-weight: 700;
+  --ck-cap-size: 52px;
+  --ck-cap-track: 0;
+  --ck-cap-on-photo: #fff4dc;
+  --ck-cap-on-paper: #1b1f4b;
+  --ck-cap-key: #ffb25c;
+  --ck-cap-key-dark: #9a4400;
+  /* từ khoá quanh người nói */
+  --ck-kw-bg: #f28c28;
+  --ck-kw-ink: #1b1f4b;
+  --ck-kw-weight: 400;
+}
+
+/* ---------- nền: trời đêm có sao (chấm cố định, không lấp lánh) ---------- */
+.tt-sky { background:
+    radial-gradient(2.5px 2.5px at 12% 9%, #fff4dc 99%, transparent), radial-gradient(2px 2px at 31% 4%, #fbe7a6 99%, transparent),
+    radial-gradient(3px 3px at 84% 7%, #fff4dc 99%, transparent), radial-gradient(2px 2px at 66% 13%, #fbe7a6 99%, transparent),
+    radial-gradient(2px 2px at 92% 22%, #fff4dc 99%, transparent), radial-gradient(2.5px 2.5px at 6% 27%, #fbe7a6 99%, transparent),
+    radial-gradient(2px 2px at 47% 19%, #fff4dc 99%, transparent), radial-gradient(2px 2px at 21% 41%, #fbe7a6 99%, transparent),
+    radial-gradient(2px 2px at 88% 46%, #fff4dc 99%, transparent), radial-gradient(2.5px 2.5px at 75% 33%, #fff4dc 99%, transparent),
+    radial-gradient(90% 55% at 50% 38%, rgba(91, 84, 170, .45), rgba(91, 84, 170, 0) 70%),
+    linear-gradient(180deg, #11143a 0%, #1b1f4b 45%, #23286a 100%);
+  color: var(--ck-ink); }
+
+/* ---------- vầng trăng ---------- */
+.tt-moon { position: absolute; border-radius: 50%;
+  background:
+    radial-gradient(14% 14% at 30% 62%, rgba(214, 170, 84, .32), rgba(214, 170, 84, 0) 100%),
+    radial-gradient(9% 9% at 68% 30%, rgba(214, 170, 84, .30), rgba(214, 170, 84, 0) 100%),
+    radial-gradient(18% 18% at 70% 70%, rgba(214, 170, 84, .22), rgba(214, 170, 84, 0) 100%),
+    radial-gradient(7% 7% at 44% 26%, rgba(214, 170, 84, .26), rgba(214, 170, 84, 0) 100%),
+    radial-gradient(circle at 40% 36%, #fff8dc 0%, #fbe7a6 46%, #f2cb72 100%);
+  box-shadow: 0 0 90px 30px rgba(251, 231, 166, .30), 0 0 260px 110px rgba(242, 140, 40, .16); }
+/* quầng trăng (vòng sáng mềm sau trăng) */
+.tt-halo { position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(251, 231, 166, .30), rgba(251, 231, 166, .10) 62%, rgba(251, 231, 166, 0) 100%); }
+/* trăng là cửa sổ ảnh: vành trăng dày ôm ảnh */
+.tt-moonwin { position: absolute; border-radius: 50%; overflow: hidden; background: var(--ck-moon);
+  box-shadow: 0 0 0 16px var(--ck-moon), 0 0 0 22px rgba(242, 203, 114, .9), 0 0 120px 50px rgba(251, 231, 166, .30), 0 0 300px 120px rgba(242, 140, 40, .16); }
+.tt-moonwin > .ck-photo { inset: 0; border-radius: 50%; }
+
+/* quầng đèn lồng (cam) */
+.tt-glow { position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 170, 80, .55), rgba(242, 140, 40, .22) 45%, rgba(242, 140, 40, 0) 100%); }
+
+/* ---------- dải hoạ tiết hộp bánh: hoa khuôn bánh 8 cánh + hình thoi, viền vàng hai mép ---------- */
+.tt-band { position: absolute; left: 0; width: 1080px; height: 150px; overflow: hidden;
+  background-color: #11143a;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><g fill='none' stroke='%23F28C28' stroke-width='4'><circle cx='75' cy='75' r='40'/><circle cx='75' cy='75' r='22' stroke='%23FBE7A6'/></g><g fill='%23F28C28'><circle cx='75' cy='31' r='7'/><circle cx='75' cy='119' r='7'/><circle cx='31' cy='75' r='7'/><circle cx='119' cy='75' r='7'/><circle cx='44' cy='44' r='7'/><circle cx='106' cy='44' r='7'/><circle cx='44' cy='106' r='7'/><circle cx='106' cy='106' r='7'/></g><circle cx='75' cy='75' r='7' fill='%23FBE7A6'/><g fill='%23FBE7A6'><path d='M0 -14L14 0L0 14L-14 0Z'/><path d='M150 -14L164 0L150 14L136 0Z'/><path d='M0 136L14 150L0 164L-14 150Z'/><path d='M150 136L164 150L150 164L136 150Z'/></g></svg>");
+  background-size: 150px 150px; background-position: 0 0; background-repeat: repeat-x;
+  border-top: 8px solid var(--ck-accent); border-bottom: 8px solid var(--ck-accent);
+  box-shadow: inset 0 6px 0 #11143a, inset 0 10px 0 var(--ck-moon), inset 0 -6px 0 #11143a, inset 0 -10px 0 var(--ck-moon); }
+.tt-band-tall { height: 300px; background-repeat: repeat; }
+/* dải hoạ tiết cam (nền cam, nét chàm) – nắp hộp quà */
+.tt-band-o { background-color: var(--ck-accent);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><g fill='none' stroke='%231B1F4B' stroke-width='4'><circle cx='75' cy='75' r='40'/><circle cx='75' cy='75' r='22'/></g><g fill='%231B1F4B'><circle cx='75' cy='31' r='7'/><circle cx='75' cy='119' r='7'/><circle cx='31' cy='75' r='7'/><circle cx='119' cy='75' r='7'/><circle cx='44' cy='44' r='7'/><circle cx='106' cy='44' r='7'/><circle cx='44' cy='106' r='7'/><circle cx='106' cy='106' r='7'/><circle cx='75' cy='75' r='7'/><path d='M0 -14L14 0L0 14L-14 0Z'/><path d='M150 -14L164 0L150 14L136 0Z'/><path d='M0 136L14 150L0 164L-14 150Z'/><path d='M150 136L164 150L150 164L136 150Z'/></g></svg>");
+  border-color: var(--ck-moon); box-shadow: none; }
+
+/* ---------- chữ ---------- */
+/* .ck-m-line có lề âm gộp nhau → dòng thứ hai trở đi nhận lề bằng tổng hai lề (bước dòng = đúng line-height) */
+.tt-t .ck-m-line + .ck-m-line, .tt-q .ck-m-line + .ck-m-line { margin-top: -.62em; }
+.tt-t { font-family: var(--ck-font-display); font-weight: 400; line-height: 1.16; letter-spacing: .005em; color: var(--ck-ink); font-variant-numeric: lining-nums; }
+.tt-t .ck-em, .tt-q .ck-em { color: var(--ck-accent); }
+.tt-on-moon, .tt-on-moon .tt-t { color: var(--ck-night); }
+.tt-on-moon .ck-em, .tt-on-moon .tt-t .ck-em { color: var(--ck-accent-deep); }
+.tt-on-photo .ck-em { color: var(--ck-accent-light); }
+.tt-q { font-family: var(--ck-font-display); font-weight: 400; line-height: 1.18; color: var(--ck-ink); }
+.tt-k { font-family: var(--ck-font-body); font-weight: 700; font-size: 34px; letter-spacing: .16em; text-transform: uppercase; color: var(--ck-moon); white-space: nowrap; line-height: 1.3; }
+.tt-on-moon .tt-k, .tt-k-dark { color: var(--ck-accent-deep); }
+.tt-body { font-family: var(--ck-font-body); font-weight: 600; font-size: 38px; line-height: 1.32; color: var(--ck-muted); }
+.tt-num { font-family: var(--ck-font-display); font-weight: 400; line-height: 1; white-space: nowrap; font-variant-numeric: lining-nums; }
+/* nền đỡ mềm cho chữ trên ảnh */
+.tt-soft { text-shadow: 0 2px 22px rgba(10, 12, 40, .85), 0 0 3px rgba(10, 12, 40, .6); }
+
+/* nhãn chữ nhật cam (góc vuông) */
+.tt-tag { display: inline-block; background: var(--ck-accent); color: var(--ck-night); font-family: var(--ck-font-body); font-weight: 700;
+  font-size: 34px; letter-spacing: .08em; text-transform: uppercase; padding: 10px 24px 12px; white-space: nowrap; }
+
+/* phụ đề */
+.ck-cap[data-tone="light"] { text-shadow: 0 2px 16px rgba(10, 12, 40, .9), 0 0 4px rgba(10, 12, 40, .7); }
+.ck-cap .ck-key { font-family: "TT Display", serif; font-weight: 400; font-size: 1.06em; }
+
+/* người nói */
+.ck-kw-t { font-family: "TT Display", serif; }
+.ck-plate { background: var(--ck-night); color: var(--ck-ink); border-left: 10px solid var(--ck-accent); }

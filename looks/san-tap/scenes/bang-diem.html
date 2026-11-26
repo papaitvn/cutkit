@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  bang-diem (Sân tập) – BẢNG ĐIỂM: ảnh đen trắng phủ khung; một BẢNG ĐIỂM đen chạy hết bề ngang nằm giữa khung (vạch trắng dày
+  trên và dưới): thẻ volt chữ đề, con số đếm lên trong các Ô SỐ (mỗi chữ số một ô, có đường xẻ ngang như bảng lật), đơn vị màu
+  volt, 1–2 dòng in hoa giải thích. Số dừng thì chớp một lần. CHỈ dùng số có trong đề bài / lời đọc (số buổi, số hội viên,
+  số phút…) – không làm tròn, không tự thêm; không dùng cho lời hứa thay đổi vóc dáng.
+  Ảnh: 1. Biến: kicker, value («120», «1.250», «4,8»), unit, label (*nhấn*), calm
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Thẻ chữ đề (ngắn)","default":""},
+  {"id":"value","type":"string","label":"Con số (đúng như đề bài: 120 · 1.250 · 4,8)","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị (ngắn)","default":""},
+  {"id":"label","type":"string","label":"Dòng giải thích (| xuống dòng, *nhấn*)","default":""},
+  {"id":"calm","type":"string","label":"Giọng êm (1 = không đập, không chớp)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bd-panel { position: absolute; left: 0; top: 520px; width: 1080px; height: 800px; background: var(--ck-black); }
+      .bd-l1 { left: 0; top: 0; width: 1080px; } .bd-l2 { left: 0; bottom: 0; width: 1080px; }
+      .bd-k { position: absolute; left: 90px; top: 44px; }
+      .bd-row { position: absolute; left: 90px; top: 150px; width: 900px; height: 350px; display: flex; align-items: flex-end; font-family: var(--ck-font-display); font-size: 360px; line-height: 1; color: var(--ck-white); white-space: nowrap; }
+      .bd-cell { position: relative; flex: 0 0 auto; width: .5em; height: .93em; margin-right: 10px; background: var(--ck-coal); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .bd-cell span { display: block; line-height: 1; }
+      .bd-cell::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; background: var(--ck-black); }
+      .bd-sep { width: .24em; }
+      .bd-unit { flex: 0 0 auto; font-size: .42em; line-height: 1; color: var(--ck-accent); text-transform: uppercase; margin-left: 18px; padding-bottom: .04em; }
+      .bd-label { position: absolute; left: 90px; top: 530px; width: 900px; font-size: 118px; }
+    </style>
+    <div class="ck-stage">
+      <div class="st-fill st-bw bd-pz"><div class="ck-photo ck-full" data-slot="0"></div></div>
+      <div class="bd-panel">
+        <div class="st-line bd-l1" data-layout-ignore></div><div class="st-line bd-l2" data-layout-ignore></div>
+        <div class="st-tab bd-k" data-t="kicker"></div>
+        <div class="bd-row"><div class="bd-unit" data-t="unit"></div></div>
+        <div class="st-t bd-label"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const K = ST.kit(s), v = s.v, row = s.$(".bd-row"), unit = s.$(".bd-unit"), label = s.$(".bd-label"), panel = s.$(".bd-panel");
+        const p = ST.num(v.value), str = p.final, cells = [];
+        Array.from(str).forEach(function (ch) {
+          const c = document.createElement("div"); c.className = "bd-cell" + (/\d/.test(ch) ? "" : " bd-sep");
+          const g = document.createElement("span"); g.textContent = ch; c.appendChild(g); row.insertBefore(c, unit); cells.push(g);
+        });
+        if (!str) row.style.display = "none";
+        const lines = v.label ? CK.text(label, v.label, "line") : [];
+        K.open(label);
+        ST.ready(s, function () {
+          let fs = 360, guard = 60; row.style.fontSize = fs + "px";
+          while (guard-- > 0 && fs > 150 && row.scrollWidth > 901) { fs -= 8; row.style.fontSize = fs + "px"; }
+          ST.tab(s.$(".bd-k"), 900); ST.fit(label, 900, 72, 240, 118);
+        });
+        K.line(s.$$(".bd-l1, .bd-l2"), s.at(-0.2), { dur: 0.4, stagger: 0.08 });
+        if (v.kicker) K.slam(s.$(".bd-k"), s.at(0.1), { from: 1.25, dur: 0.12, origin: "0% 50%" });
+        const t0 = s.at(0.18), run = p.ok && p.to > 0 ? (K.calm ? 1.3 : 0.95) : 0, t1 = t0 + run;
+        if (str) {
+          CK.wipe(s.tl, row.querySelectorAll(".bd-cell"), t0 - 0.12, { dir: "up", dur: 0.22, ease: "power3.out", stagger: 0.04 });
+          if (run) ST.board(s.tl, cells, v.value, t0, run);
+          /* số dừng: khoảnh khắc đáng nhấn của cảnh */
+          K.flash(t1, 0.7); K.shake(row, t1, 14); K.punch(s.$(".bd-pz"), t1, 0.07);
+          if (v.unit) K.slam(unit, t1, { from: 1.5, dur: 0.12, origin: "0% 100%" });
+        }
+        lines.forEach(function (u, i) { K.slam(u, t1 + 0.16 + i * 0.18, { from: 1.4, dur: 0.13, origin: "0% 60%" }); });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

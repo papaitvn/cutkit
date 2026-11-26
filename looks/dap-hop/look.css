@@ -1,0 +1,144 @@
+/* Phong cách «Đập hộp» – video affiliate mở hộp (unboxing): sản phẩm nào cũng được – son, nồi chiên, tai nghe, giày.
+   CHẤT LIỆU THẬT CỦA MỘT GÓI HÀNG: carton sóng (thớ giấy, gân sóng, mép cắt lộ lớp sóng), băng keo nâu trong (bóng, hơi
+   trong, đầu xé răng cưa), giấy lụa gói hàng nhăn có ánh sáng, màng xốp hơi, lòng hộp tối có đèn rọi.
+   MỘT màu nhấn: băng keo nâu vàng #c98a3c. Phông: Commissioner (OFL) – trục VOLM 100 cho chữ in thùng carton đậm, VOLM 0 cho chữ đọc.
+   Vùng TikTok Shop: chữ trong y 250–1470, cách trái ≥ 90 px; dưới y 360 chữ không vào cột phải 240 px (x > 840). Ảnh được tràn. */
+@font-face { font-family: "DH Commissioner"; font-weight: 100 900; font-style: oblique 0deg 12deg; src: url("fonts/Commissioner-VF.ttf"); }
+
+:root {
+  --ck-bg: #c69559;
+  --ck-ink: #23160a;            /* mực nâu đen – chữ in trên carton (6,4:1), giấy lụa (15:1), băng keo (6:1) */
+  --ck-accent: #c98a3c;         /* băng keo nâu vàng – MÀU NHẤN DUY NHẤT: băng keo, dải chữ, nhãn món, mũi tên giỏ hàng */
+  --ck-accent-ink: #7a4a12;     /* cùng sắc, đậm – chữ nhấn trên giấy lụa / màng xốp (6,5:1). KHÔNG dùng trên carton */
+  --ck-accent-light: #e0a95c;   /* chữ nhấn trên lòng hộp tối (8,9:1); hiệu ứng chữ «khối» của kit */
+  --dh-card: #c69559;
+  --dh-tissue: #f3eee5;
+  --dh-night: #1a120b;
+  --dh-muted: #5a4632;          /* chữ phụ trên giấy lụa (7,8:1) – trên carton dùng mực */
+  --ck-font-display: "DH Commissioner", sans-serif;
+  --ck-font-body: "DH Commissioner", sans-serif;
+  --ck-cap-font: "DH Commissioner", sans-serif;
+  --ck-cap-weight: 650;
+  --ck-cap-size: 52px;
+  --ck-cap-on-photo: #ffffff;
+  --ck-cap-on-paper: #23160a;
+  --ck-cap-key: #e9b46a;
+  --ck-cap-key-dark: #7a4a12;
+  --ck-kw-bg: #c98a3c;
+  --ck-kw-ink: #23160a;
+  --ck-kw-weight: 900;
+  --ck-kw-size: 96px;
+  --ck-kw-case: none;
+}
+
+/* ---------- chữ ---------- */
+.dh-t { font-family: var(--ck-font-display); font-weight: 900; font-variation-settings: "VOLM" 100, "FLAR" 0; line-height: 1.02; letter-spacing: -.012em; }
+.dh-b { font-family: var(--ck-font-body); font-weight: 520; font-variation-settings: "VOLM" 0, "FLAR" 0; line-height: 1.24; }
+.dh-k { font-family: var(--ck-font-body); font-weight: 800; font-variation-settings: "VOLM" 40; font-size: 36px; line-height: 1.2; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.dh-num { font-family: var(--ck-font-display); font-weight: 900; font-variation-settings: "VOLM" 100; line-height: .86; letter-spacing: -.035em; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.dh-num .dh-fix, .dh-num .dh-pre { font-size: .34em; letter-spacing: 0; font-weight: 850; }
+.dh-num .dh-fix { margin-left: .06em; } .dh-num .dh-pre { margin-right: .06em; }
+/* dòng CK.text: khử lề âm gộp – bước dòng đúng line-height */
+.dh-t .ck-m-line + .ck-m-line, .dh-b .ck-m-line + .ck-m-line { margin-top: -.62em; }
+/* chữ nhấn: trên nền sáng (carton, giấy lụa, màng xốp) = mực trên một mẩu băng keo dán sau chữ; trên nền tối = chữ màu băng keo sáng */
+.dh-on-light .ck-em, .dh-card .ck-em, .dh-tissue .ck-em, .dh-bubble .ck-em {
+  color: var(--ck-ink); padding: 0 .1em; margin: 0 -.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 14%, rgba(255, 246, 225, .5) 14%, rgba(255, 246, 225, .08) 26%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0) 80%, rgba(90, 45, 0, .2) 92%, rgba(0, 0, 0, 0) 92%),
+              linear-gradient(180deg, rgba(0, 0, 0, 0) 14%, var(--ck-accent) 14%, var(--ck-accent) 92%, rgba(0, 0, 0, 0) 92%); }
+.dh-night .ck-em, .dh-on-dark .ck-em { color: var(--ck-accent-light); background: none; padding: 0; margin: 0; }
+
+/* ---------- nền / chất liệu ---------- */
+/* mặt carton THẬT (ảnh chụp mặt thùng carton, img/card-face.jpg) nhuộm ấm, ánh sáng xiên từ trên trái */
+.dh-card { background:
+    radial-gradient(130% 75% at 16% 6%, rgba(255, 240, 214, .34) 0%, rgba(255, 240, 214, 0) 60%),
+    radial-gradient(120% 90% at 88% 104%, rgba(60, 32, 8, .20) 0%, rgba(60, 32, 8, 0) 62%),
+    linear-gradient(rgba(246, 196, 128, .80), rgba(240, 188, 120, .80)),
+    linear-gradient(rgba(255, 255, 255, .50), rgba(255, 255, 255, .50)),
+    url("img/card-face.jpg") center / cover no-repeat, #c69559;
+  background-blend-mode: normal, normal, multiply, screen, normal, normal; color: var(--ck-ink); }
+/* vách trong của hộp: cùng carton, tối hơn, gân sóng ngang */
+.dh-wall { background:
+    repeating-linear-gradient(0deg, rgba(255, 236, 200, .07) 0px, rgba(255, 236, 200, 0) 9px, rgba(40, 20, 0, .08) 17px, rgba(255, 236, 200, 0) 26px, rgba(255, 236, 200, .07) 34px),
+    url("img/kraft.svg"), #a87742; background-size: auto, 480px 480px, auto; }
+/* mép cắt: lộ lớp sóng giữa hai lớp giấy */
+.dh-edge { position: absolute; height: 22px; background: url("img/cut-edge.jpg") repeat-x 0 0 / 460px 22px; box-shadow: 0 2px 3px rgba(30, 15, 0, .35); }
+/* giấy lụa gói hàng, nhăn mềm */
+.dh-tissue { background: url("img/tissue.svg") center / cover no-repeat, #f3eee5; color: var(--ck-ink); }
+/* lòng hộp tối, đèn rọi từ trên xuống */
+.dh-night { background:
+    radial-gradient(60% 34% at 50% 46%, rgba(255, 226, 170, .30) 0%, rgba(255, 210, 140, .10) 55%, rgba(0, 0, 0, 0) 80%),
+    linear-gradient(180deg, #241811 0%, #1a120b 55%, #120c07 100%); color: #fff; }
+/* màng xốp hơi trải trên carton */
+.dh-bubble { background:
+    url("img/bubble.svg") 0 0 / 92px 80px,
+    radial-gradient(120% 70% at 30% 20%, rgba(255, 255, 255, .45) 0%, rgba(255, 255, 255, 0) 65%),
+    linear-gradient(rgba(236, 229, 218, .74), rgba(226, 218, 205, .74)),
+    url("img/kraft.svg"), #c69559;
+  background-size: 92px 80px, auto, auto, 480px 480px, auto; color: var(--ck-ink); }
+
+/* ---------- băng keo ---------- */
+/* .dh-tape (ngoài: bóng đổ + mặt nạ trải băng) > .dh-tape-i (trong: thân băng, đầu xé răng cưa do DH.tape đặt) */
+.dh-tape { position: absolute; filter: drop-shadow(0 3px 3px rgba(50, 25, 0, .32)); }
+.dh-tape-i { position: absolute; inset: 0; opacity: .95; background:
+    linear-gradient(180deg, rgba(255, 246, 225, .55) 0%, rgba(255, 246, 225, .12) 12%, rgba(255, 246, 225, 0) 28%, rgba(255, 246, 225, 0) 74%, rgba(90, 45, 0, .22) 100%),
+    linear-gradient(104deg, rgba(255, 255, 255, 0) 28%, rgba(255, 250, 235, .30) 40%, rgba(255, 255, 255, 0) 52%),
+    repeating-linear-gradient(0deg, rgba(255, 240, 210, .08) 0 1px, rgba(0, 0, 0, 0) 1px 6px),
+    var(--ck-accent); }
+.dh-tape.v .dh-tape-i { background:
+    linear-gradient(90deg, rgba(90, 45, 0, .2) 0%, rgba(255, 246, 225, 0) 14%, rgba(255, 246, 225, 0) 70%, rgba(255, 246, 225, .45) 92%, rgba(90, 45, 0, .2) 100%),
+    linear-gradient(196deg, rgba(255, 255, 255, 0) 30%, rgba(255, 250, 235, .26) 42%, rgba(255, 255, 255, 0) 54%),
+    repeating-linear-gradient(90deg, rgba(255, 240, 210, .08) 0 1px, rgba(0, 0, 0, 0) 1px 6px),
+    var(--ck-accent); }
+.dh-tape-t { position: relative; color: var(--ck-ink); }
+
+/* ---------- ảnh cắt nền trắng ---------- */
+/* ảnh sản phẩm nền trắng hoà vào giấy lụa / phông sáng (nhân màu), mép ảnh tan dần */
+.dh-cut { mix-blend-mode: multiply; background: transparent; }
+.dh-cut.ck-photo { background: #fff; }
+.dh-fade { -webkit-mask-image: radial-gradient(closest-side, #000 72%, rgba(0, 0, 0, 0) 100%); mask-image: radial-gradient(closest-side, #000 72%, rgba(0, 0, 0, 0) 100%); }
+.dh-fade-soft { -webkit-mask-image: radial-gradient(closest-side, #000 55%, rgba(0, 0, 0, 0) 100%); mask-image: radial-gradient(closest-side, #000 55%, rgba(0, 0, 0, 0) 100%); }
+/* bóng đổ mềm (gradient – không blur) */
+.dh-shadow { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(60, 35, 10, .40), rgba(60, 35, 10, .16) 60%, rgba(60, 35, 10, 0)); }
+
+/* ---------- nhãn «Có tiếp thị liên kết» (biến disclose) ---------- */
+.dh-disc { position: absolute; left: 90px; top: 196px; z-index: 30; padding: 7px 16px 9px; background: #fbf8f2; color: var(--ck-ink);
+  font-family: var(--ck-font-body); font-weight: 700; font-variation-settings: "VOLM" 0; font-size: 30px; line-height: 1.15; white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(35, 22, 10, .55), 0 6px 12px rgba(0, 0, 0, .22); }
+
+/* ---------- phụ đề: luôn trên dải chữ nhật sát chữ ---------- */
+.ck-cap .ck-cap-in { padding: .06em .3em .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.5; font-variation-settings: "VOLM" 0; }
+.ck-cap[data-tone="light"] { text-shadow: none; }
+.ck-cap[data-tone="light"] .ck-cap-in { background: rgba(30, 19, 9, .9); color: #fff; }
+.ck-cap[data-tone="dark"] .ck-cap-in { background: rgba(250, 246, 238, .95); color: var(--ck-ink); }
+.ck-kw-t, .ck-plate-name { font-variation-settings: "VOLM" 100; }
+
+/* ---------- chữ in trên từng dải băng keo (mỗi dòng một dải, đầu xé răng cưa) ---------- */
+.dh-tl .ck-m-line + .ck-m-line { margin-top: -.5em; }
+.dh-tl .ck-m-line > .ck-u { color: var(--ck-ink); padding: .06em .3em .1em;
+  background:
+    linear-gradient(180deg, rgba(255, 246, 225, .5) 0%, rgba(255, 246, 225, .1) 12%, rgba(255, 246, 225, 0) 28%, rgba(255, 246, 225, 0) 76%, rgba(90, 45, 0, .26) 100%),
+    linear-gradient(104deg, rgba(255, 255, 255, 0) 30%, rgba(255, 250, 235, .26) 42%, rgba(255, 255, 255, 0) 54%),
+    repeating-linear-gradient(0deg, rgba(255, 240, 210, .08) 0 1px, rgba(0, 0, 0, 0) 1px 6px),
+    var(--ck-accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 12.5%, 100% 25%, calc(100% - 8px) 37.5%, 100% 50%, calc(100% - 8px) 62.5%, 100% 75%, calc(100% - 8px) 87.5%, 100% 100%,
+    0 100%, 8px 87.5%, 0 75%, 8px 62.5%, 0 50%, 8px 37.5%, 0 25%, 8px 12.5%); }
+.dh-tl .ck-em { color: var(--ck-accent-light); background: var(--ck-ink); padding: 0 .1em; margin: 0; }
+
+/* ---------- thùng carton THẬT (ảnh chụp, cắt lớp – xem sample/SOURCES.txt) ---------- */
+/* nhìn từ trên xuống: lòng thùng + bốn nắp (rawpixel CC0) – mo-bang ghép và xoay từng nắp */
+.dh-bt { position: absolute; background-size: 100% 100%; background-repeat: no-repeat; }
+.dh-bt-int { background-image: url("img/box-top-int.png"); }
+.dh-bt-T { background-image: url("img/box-top-flapT.png"); }
+.dh-bt-B { background-image: url("img/box-top-flapB.png"); }
+.dh-bt-L { background-image: url("img/box-top-flapL.png"); }
+.dh-bt-R { background-image: url("img/box-top-flapR.png"); }
+/* nhìn chính diện: cả thùng mở nắp / phần phía trước (nắp trước + mặt trước) (HireAHelper CC BY 2.0) */
+.dh-bf { position: absolute; background-size: 100% 100%; background-repeat: no-repeat; }
+.dh-bf-all { background-image: url("img/box-front-all.png"); }
+.dh-bf-near { background-image: url("img/box-front-near.png"); }
+/* ánh đèn / tông ấm phủ đúng hình thùng (mặt nạ = chính ảnh thùng) */
+.dh-bf-tint { position: absolute; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.dh-bf-tint.all { -webkit-mask-image: url("img/box-front-all.png"); mask-image: url("img/box-front-all.png"); }
+.dh-bf-tint.near { -webkit-mask-image: url("img/box-front-near.png"); mask-image: url("img/box-front-near.png"); }
+/* mặt bàn sáng dưới thùng (phông chụp sản phẩm) */
+.dh-desk { background: radial-gradient(90% 60% at 50% 48%, #f7f3ec 0%, #ece5da 60%, #ddd3c4 100%); color: var(--ck-ink); }

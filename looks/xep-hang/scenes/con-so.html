@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  con-so (Xếp hạng) – CON SỐ TRÊN ẢNH: ảnh / clip phủ khung, phủ mòng két đậm; con số THẬT vàng nổi khối rộng gần hết khung,
+  đếm lên rồi chốt (loé + lấp lánh); đơn vị trên thẻ vàng; dòng giải nghĩa trắng. Số chỉ lấy từ đề bài (DAT-01).
+  Ảnh: 1. Biến: kicker, value, prefix, suffix, unit, label
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"value","type":"string","label":"Con số (số thật; 1.250 hoặc 4,8)","default":""},
+  {"id":"prefix","type":"string","label":"Ký hiệu trước số","default":""},
+  {"id":"suffix","type":"string","label":"Ký hiệu sau số (+, %)","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị (ngắn)","default":""},
+  {"id":"label","type":"string","label":"Giải nghĩa (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cs-plate { position: absolute; left: 0; top: 200px; width: 1000px; height: 900px; background: var(--ck-teal-d); }
+      .cs-k { position: absolute; left: 90px; top: 250px; width: 900px; color: var(--ck-accent); }
+      .cs-num { position: absolute; left: 70px; top: 380px; width: 940px; text-align: left; font-size: 400px; color: var(--ck-accent); }
+      .cs-fix { font-size: .5em; }
+      .cs-unit { position: absolute; left: 90px; top: 820px; }
+      .cs-label { position: absolute; left: 90px; top: 960px; width: 900px; font-size: 66px; color: #fff; }
+    </style>
+    <div class="ck-stage xh-teal">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="cs-plate"></div>
+      <div class="xh-k cs-k"></div>
+      <div class="xh-num xh-3d-g cs-num"><span class="cs-fix" data-t="prefix"></span><span class="cs-val"></span><span class="cs-fix" data-t="suffix"></span></div>
+      <div class="xh-tag cs-unit"><span class="cs-unitt"></span></div>
+      <div class="xh-b cs-label"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), num = s.$(".cs-num"), val = s.$(".cs-val"), unit = s.$(".cs-unit"), label = s.$(".cs-label");
+        const ku = s.v.kicker ? CK.text(s.$(".cs-k"), s.v.kicker, "line") : [];
+        let lu = CK.text(label, s.v.label, "line"); lu = XH.wrap(label, lu, 900, 40, 260, 66);
+        const uu = s.v.unit ? CK.text(s.$(".cs-unitt"), s.v.unit, "line") : [];
+        if (!s.v.unit) unit.style.display = "none";
+        const p = XH.count(s.tl, val, s.v.value, s.at(0.0), 1.2);
+        XH.ready(s, function () {
+          const keep = val.textContent; val.textContent = p.final;
+          let fs = 560; num.style.fontSize = fs + "px"; const wN = () => Array.from(num.children).reduce((a, c) => a + c.offsetWidth, 0); while (fs > 140 && wN() > 900) { fs *= 0.95; num.style.fontSize = fs + "px"; }
+          val.textContent = keep;
+          XH.fit(label, 900, 40, 260, 66);
+          if (s.v.unit) { unit.style.fontSize = "64px"; let f = 64; while (f > 34 && unit.offsetWidth > 900) { f *= 0.95; unit.style.fontSize = f + "px"; } }
+          const nb = num.offsetTop + fs * 1.0 + 30;
+          unit.style.top = nb + "px";
+          label.style.top = (nb + (s.v.unit ? unit.offsetHeight + 40 : 10)) + "px";
+          const lb = label.offsetTop + label.offsetHeight;
+          if (lb > 1180) { const d = lb - 1180; num.style.top = (num.offsetTop - d) + "px"; unit.style.top = (unit.offsetTop - d) + "px"; label.style.top = (label.offsetTop - d) + "px"; }
+          /* nền đỡ sát chữ: tấm mòng két đậm chỉ phủ khối chữ, ảnh sáng lộ ra xung quanh */
+          const kEl = s.$(".cs-k"); kEl.style.top = (num.offsetTop + fs * 0.12 - 62) + "px";
+          const right = Math.max(90 + wN(), s.v.unit ? 90 + unit.offsetWidth : 0, 90 + Math.max.apply(null, Array.from(label.querySelectorAll(".ck-m-line > .ck-u")).map((u) => u.offsetWidth).concat([0])), s.v.kicker ? 90 + Math.max.apply(null, Array.from(kEl.querySelectorAll(".ck-m-line > .ck-u")).map((u) => u.offsetWidth).concat([0])) : 0);
+          const pl = s.$(".cs-plate"), ptop = (s.v.kicker ? kEl.offsetTop : num.offsetTop + fs * 0.1) - 40;
+          pl.style.top = ptop + "px"; pl.style.width = Math.min(1080, right + 60) + "px";
+          pl.style.height = (label.offsetTop + (s.v.label ? label.offsetHeight : 0) + 44 - ptop) + "px";
+        });
+        CK.wipe(s.tl, s.$(".cs-plate"), s.at(-0.3), { dir: "right", dur: 0.42, ease: "expo.out" });
+        if (ku.length) CK.rise(s.tl, ku, s.at(-0.2), { dur: 0.5 });
+        CK.wipe(s.tl, num, s.at(-0.25), { dir: "up", dur: 0.45, ease: "expo.out" });
+        const tEnd = s.at(0.8);
+        s.tl.fromTo(num, { scale: 1.06, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(3)", immediateRender: false }, tEnd);
+        XH.sparks(s, st, [[960, 400, 1.1], [140, 360, 0.8]], tEnd, "gold");
+        if (s.v.unit) { CK.wipe(s.tl, unit, s.at(0.3), { dir: "right", dur: 0.4, ease: "expo.out" }); CK.rise(s.tl, uu, s.at(0.4), { dur: 0.45 }); }
+        CK.rise(s.tl, lu, s.at(0.55), { dur: 0.55, stagger: 0.08 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

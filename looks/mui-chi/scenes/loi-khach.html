@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  loi-khach (Mũi chỉ) – LỜI KHÁCH / CÂU TRÍCH: ảnh phủ kín khung; một chiếc khăn tay cotton kem (mép cắt răng cưa, gấu khâu mũi chỉ
+  denim chạy quanh) đặt nghiêng trên ảnh, mang câu nói Faustina nghiêng lớn, dấu ngoặc kép denim, tên người nói viết tay và vai trò.
+  Tên / vai trò / câu nói CHỈ lấy từ đề bài (DAT-01).
+  Ảnh: 1 (1080×1920, phủ khung). Biến: quote (| xuống dòng, *nhấn*), name, role
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"quote","type":"string","label":"Câu nói","default":""},
+  {"id":"name","type":"string","label":"Tên người nói","default":""},
+  {"id":"role","type":"string","label":"Vai trò","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .lk-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(20, 15, 9, .3), rgba(20, 15, 9, .2) 40%, rgba(20, 15, 9, .7) 70%, rgba(20, 15, 9, .55)); }
+      .lk-kw { left: 70px; top: 196px; width: 940px; height: 920px; transform-origin: 50% 0%; }
+      .lk-k { position: absolute; inset: 0; }
+      .lk-fx { position: absolute; inset: 0; pointer-events: none; }
+      .lk-in { position: absolute; left: 92px; right: 84px; top: 70px; bottom: 74px; display: flex; flex-direction: column; justify-content: center; }
+      .lk-qm { position: absolute; left: 66px; top: 0px; font-family: var(--ck-font-display); font-weight: 700; font-size: 230px; line-height: 1; color: var(--mc-denim); }
+      .lk-q { font-family: var(--ck-font-display); font-style: italic; font-weight: 500; font-size: 92px; line-height: 1.12; color: var(--mc-ink); width: 764px; }
+      .lk-q .ck-em { font-weight: 700; color: var(--mc-denim); }
+      .lk-who { margin-top: 30px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 22px; }
+      .lk-name { font-size: 80px; white-space: nowrap; }
+      .lk-role { font-family: var(--ck-font-body); font-size: 36px; color: var(--mc-ink-2); white-space: nowrap; }
+    </style>
+    <div class="ck-stage mc-linen">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="lk-shade"></div>
+      <div class="mc-sh lk-kw">
+        <div class="lk-k mc-cotton-flat"></div>
+        <div class="lk-fx"></div>
+        <div class="lk-qm">“</div>
+        <div class="lk-in">
+          <div class="lk-q"></div>
+          <div class="lk-who"><div class="mc-hand lk-name" data-t="name"></div><div class="lk-role" data-t="role"></div></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const q = s.$(".lk-q"), kw = s.$(".lk-kw");
+        let qU = s.v.quote ? CK.text(q, s.v.quote, "line") : [];
+        if (!s.v.quote) { q.style.display = "none"; s.$(".lk-qm").style.display = "none"; }
+        if (!s.v.name && !s.v.role) s.$(".lk-who").style.display = "none";
+        let hem = null;
+        /* khăn ôm vừa chữ: cao tối thiểu 620, tối đa 920 (đáy khăn ≤ y 1116 – phụ đề nằm dưới) */
+        const size = function () {
+          if (s.v.quote) MC.fit(q, 764, 56, 560, 92);
+          if (s.v.name) MC.shrink(s.$(".lk-name"), 760, 48);
+          const inner = s.$(".lk-in"), need = (s.v.quote ? q.offsetHeight : 0) + (s.v.name || s.v.role ? s.$(".lk-who").offsetHeight + 30 : 0) + 190;
+          const h = Math.max(620, Math.min(920, need)); kw.style.height = h + "px"; inner.style.top = "120px";
+          MC.pinked(s.$(".lk-k"), 940, h, "trbl", 9, 24);
+          if (hem) hem.update(MC.rect(30, 30, 880, h - 60, 0), 940, h);
+          return h;
+        };
+        MC.ready(s, size);
+        if (s.v.quote) qU = MC.wrap(q, qU, 764, 56, 560, 92);
+        const h = size();
+        hem = MC.sew(s, s.$(".lk-fx"), MC.rect(30, 30, 880, h - 60, 0), s.at(0.05), { w: 940, h: h, dur: 2.6, dash: [20, 12], width: 5, park: false });
+        s.tl.fromTo(kw, { y: -50, rotation: 1, opacity: 0 }, { y: 0, rotation: -1.6, opacity: 1, duration: 0.9, ease: "power3.out" }, s.at(-0.35));
+        CK.fade(s.tl, s.$(".lk-qm"), s.at(0.1), { dur: 0.5 });
+        let tt = s.at(0.05);
+        if (qU.length) tt = CK.rise(s.tl, qU, tt, { dur: 0.9, stagger: 0.13 });
+        if (s.v.name) CK.wipe(s.tl, s.$(".lk-name"), tt - 0.2, { dir: "right", dur: 0.9, ease: "power1.inOut" });
+        if (s.v.role) CK.fade(s.tl, s.$(".lk-role"), tt + 0.3, { dur: 0.5 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  nhan-xet (Đập hộp) – CẢM NHẬN THẬT: ảnh / clip người đang dùng sản phẩm phủ kín khung; nửa trên là một tờ giấy lụa gói hàng mép
+  dưới xé, được dán bằng hai mẩu băng keo; trên đó là câu cảm nhận cỡ lớn (chỉ điều người nói tự thấy – không hứa công dụng) và
+  dòng ghi ai nói / sau bao lâu. Ảnh: 1.
+  Biến: kicker, quote (| xuống dòng, *nhấn*), who, disclose
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề trên mẩu băng keo","default":""},
+  {"id":"quote","type":"string","label":"Câu cảm nhận (| xuống dòng, *nhấn*)","default":""},
+  {"id":"who","type":"string","label":"Ai nói / dùng bao lâu (trống = ẩn)","default":""},
+  {"id":"disclose","type":"string","label":"Nhãn tiếp thị liên kết (trống = ẩn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .nx-sheet { position: absolute; left: -30px; top: -40px; width: 1140px; z-index: 4;
+        filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .4)); }
+      .nx-paper { position: absolute; inset: 0; }
+      .nx-q { position: absolute; left: 120px; width: 750px; font-size: 100px; color: var(--ck-ink); z-index: 6; font-style: oblique 9deg; }
+      .nx-who { position: absolute; left: 120px; width: 750px; font-size: 40px; font-weight: 650; color: var(--dh-muted); z-index: 6; }
+    </style>
+    <div class="ck-stage" style="background:#1a120b">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="nx-sheet"><div class="nx-paper dh-tissue"></div></div>
+      <div class="dh-t nx-q dh-on-light"></div>
+      <div class="dh-b nx-who" data-t="who"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), q = s.$(".nx-q"), who = s.$(".nx-who"), sheet = s.$(".nx-sheet"), paper = s.$(".nx-paper");
+        const kick = s.v.kicker ? DH.tape(st, { x: 120, y: 0, w: 360, h: 66, rot: -2, seed: 121, z: 7 }) : null;
+        if (kick) { kick.text.className = "dh-tape-t dh-k"; kick.text.style.cssText = "position:absolute;left:30px;top:13px"; kick.text.textContent = s.v.kicker; }
+        const t1 = DH.tape(st, { x: -70, y: 0, w: 230, h: 90, rot: -34, seed: 122, z: 7 });
+        const t2 = DH.tape(st, { x: 900, y: 0, w: 230, h: 90, rot: 32, seed: 123, z: 7 });
+        let lines = s.v.quote ? CK.text(q, s.v.quote, "line") : [];
+        if (s.v.quote) lines = DH.wrap(q, lines, 740, 64, 640, 100);
+        const R = DH.rng(7);
+        DH.ready(s, function () {
+          if (s.v.quote) DH.fit(q, 740, 64, 640, 100);
+          if (kick) DH.resize(kick, Math.min(700, kick.text.offsetWidth + 60), 66);
+          const qt = kick ? 360 : 290; if (kick) kick.el.style.top = "270px"; q.style.top = qt + "px";
+          const wt = qt + (s.v.quote ? q.offsetHeight : 0) + 26; who.style.top = wt + "px";
+          const bot = Math.max(820, wt + (s.v.who ? 60 : 0) + 70), hh = bot + 40;
+          sheet.style.height = hh + "px";
+          /* mép dưới xé: răng cưa không đều (tất định) */
+          const pts = ["0px 0px", "1140px 0px"]; let x = 1140;
+          while (x > 0) { const y = hh - 10 - R() * 34; pts.push(x + "px " + y.toFixed(1) + "px"); x -= 24 + R() * 26; }
+          pts.push("0px " + (hh - 20) + "px");
+          paper.style.clipPath = "polygon(" + pts.join(",") + ")";
+          t1.el.style.top = (bot - 20) + "px"; t2.el.style.top = (bot - 110) + "px";
+        });
+        DH.disclose(s);
+        s.tl.fromTo(sheet, { yPercent: -100 }, { yPercent: 0, duration: 0.6, ease: "power3.out" }, s.at(-0.3));
+        DH.lay(s.tl, t1, s.at(0.25), { dur: 0.22 }); DH.lay(s.tl, t2, s.at(0.33), { dur: 0.22 });
+        if (kick) DH.lay(s.tl, kick, s.at(0.1), { dur: 0.3 });
+        DH.lines(s.tl, lines, s.at(0.2), { dur: 0.65, stagger: 0.11 });
+        if (s.v.who) CK.wipe(s.tl, who, s.at(0.6 + lines.length * 0.11), { dir: "right", dur: 0.45 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  chu-lon (Gọn) – CHỮ CHIẾM KHUNG: trang mực (hoặc trang giấy khi tone = paper), 2–4 dòng chữ rất lớn sát lề trái. Một dải màu
+  nhấn dày hết bề ngang khung đi từ trên xuống: nó đi qua dòng nào thì dòng đó hiện ra phía sau nó, rồi dừng ở phần ba dưới
+  của khung. Câu bước ngoặt, câu cam kết, câu chốt – tối đa 2 lần mỗi phim (lần hai tone = paper).
+  Ảnh: 0. Biến: kicker, text ("dòng 1|dòng 2|dòng *nhấn*"), tone (ink | paper)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa nhỏ)","default":""},
+  {"id":"text","type":"string","label":"Câu chữ (| xuống dòng, *nhấn*)","default":""},
+  {"id":"tone","type":"string","label":"Nền (ink|paper)","default":"ink"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cl-k { position: absolute; left: 90px; top: 184px; }
+      .cl-wrap { position: absolute; left: 84px; top: 236px; width: 912px; height: 1070px; display: flex; flex-direction: column; justify-content: center; }
+      .cl-text { font-size: 214px; line-height: 1.04; letter-spacing: -.036em; }
+      .cl-band { left: 0; top: 0; width: 1080px; height: 132px; }
+    </style>
+    <div class="ck-stage gn-ink">
+      <div class="gn-k cl-k" data-t="kicker"></div>
+      <div class="cl-wrap"><div class="gn-h cl-text"></div></div>
+      <div class="gn-bar cl-band" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        if (s.v.tone === "paper") s.$(".ck-stage").classList.remove("gn-ink");
+        const text = s.$(".cl-text"), band = s.$(".cl-band");
+        let lines = CK.text(text, s.v.text, "line");
+        lines = GN.wrap(text, lines, 900, 96, 1020);
+        GN.ready(s, function () { GN.fit(text, 900, 96, 1020); });
+        /* dải màu đi từ trên khung xuống chỗ đỗ; mỗi dòng chữ mở từ trên xuống đúng lúc dải đi ngang qua nó */
+        const y0 = -140, y1 = 1424, T0 = s.at(-0.45), dur = 1.25, ease = (p) => 1 - Math.pow(1 - p, 3);   /* = power2.out: dải vào nhanh, dừng êm – khung không trống lúc mới vào */
+        const when = function (y) { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (y0 + (y1 - y0) * ease(m) < y) lo = m; else hi = m; } return T0 + dur * lo; };
+        s.tl.fromTo(band, { y: y0 }, { y: y1, duration: dur, ease: "power2.out" }, T0);
+        s.tl.fromTo(band, { y: y1 }, { y: y1 + 40, duration: Math.max(0.6, s.D - T0 - dur), ease: "none", immediateRender: false }, T0 + dur);
+        const n = lines.length || 1, hi = GN.high(text) || n * 222, lh = hi / n, top0 = 236 + (1070 - hi) / 2;
+        lines.forEach(function (u, i) {
+          const a = when(top0 + i * lh - 66), b = when(top0 + (i + 1) * lh - 40);
+          s.tl.fromTo(u.parentNode, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: Math.max(0.08, b - a), ease: "none" }, a);
+        });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".cl-k"), s.at(-0.2), { dur: 0.4 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

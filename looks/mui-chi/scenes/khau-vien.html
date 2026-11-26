@@ -1,0 +1,77 @@
+<!doctype html>
+<!--
+  khau-vien (Mũi chỉ) – CẢNH CHỮ KÝ, câu mở dẫn bằng ảnh: một ảnh thật lớn nằm trên tấm vải cotton kem mép cắt răng cưa, trải gần
+  kín khung trên bàn vải lanh; một đường MŨI CHỈ denim tự khâu quanh ảnh (kim dẫn đầu, đi trọn bốn cạnh rồi nằm lại). Tiêu đề
+  Faustina lớn màu kem trên phần tối của ảnh, ruy băng gân ghi dòng nhỏ, một đường chỉ khâu chạy dưới tiêu đề.
+  Ảnh: 1 (924×1752, dọc – chủ thể ở nửa trên). Biến: kicker, title (| xuống dòng, *nhấn*), sub
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ (ruy băng)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kv-wrap { left: 30px; top: 34px; width: 1020px; height: 1852px; }
+      .kv-mat { position: absolute; inset: 0; }
+      .kv-ph { left: 80px; top: 84px; width: 920px; height: 1752px; }
+      .kv-shade { position: absolute; left: 80px; width: 920px; bottom: 84px; height: 1260px; pointer-events: none;
+        background: linear-gradient(to top, rgba(22, 16, 10, .9) 0%, rgba(22, 16, 10, .78) 40%, rgba(22, 16, 10, .62) 62%, rgba(22, 16, 10, .3) 82%, rgba(22, 16, 10, 0) 100%); }
+      .kv-txt { position: absolute; left: 132px; width: 836px; bottom: 620px; }
+      .kv-ul { position: relative; width: 836px; height: 22px; margin-top: 14px; }
+      .kv-rib { position: relative; margin-bottom: 34px; }
+      .kv-t { font-size: 156px; width: 836px; }
+      .kv-sub { margin-top: 30px; font-size: 44px; max-width: 820px; }
+      .kv-line { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+    <div class="ck-stage mc-linen">
+      <div class="mc-sh kv-wrap">
+        <div class="kv-mat mc-cotton-flat"></div>
+      </div>
+      <div class="ck-photo kv-ph" data-slot="0"></div>
+      <div class="kv-shade"></div>
+      <div class="kv-txt mc-on-dark">
+        <div class="mc-rib-w kv-ribw" style="position:relative"><span class="mc-rib kv-rib" data-t="kicker"></span></div>
+        <div class="mc-t kv-t"></div>
+        <div class="kv-ul"></div>
+        <div class="mc-body kv-sub" data-t="sub"></div>
+      </div>
+      <div class="kv-line"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        MC.pinked(s.$(".kv-mat"), 1020, 1852, "trbl", 9, 24);
+        const t = s.$(".kv-t");
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        if (!s.v.kicker) s.$(".kv-ribw").style.display = "none";
+        MC.ready(s, function () { if (s.v.title) MC.fit(t, 836, 76, 560, 156); if (s.v.kicker) MC.shrink(s.$(".kv-rib"), 800, 30); });
+        if (s.v.title) tU = MC.wrap(t, tU, 836, 76, 560, 156);
+        /* chữ nằm trong y 168–1330: khối chữ neo đáy ở y 1300 */
+        /* SIGNATURE: mũi chỉ khâu quanh ảnh, trong lề vải kem */
+        const host = s.$(".kv-line");
+        MC.sew(s, host, MC.rect(56, 60, 968, 1800, 14), s.at(-0.1), { dur: Math.max(2.6, Math.min(4.6, s.d * 0.42)), dash: [28, 16], width: 7, ease: "power1.inOut" });
+        /* chữ */
+        let tt = s.at(0.1);
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".kv-rib"), tt, { dir: "right", dur: 0.6 }); tt += 0.25; }
+        if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 0.95, stagger: 0.14 });
+        if (s.v.sub) CK.fade(s.tl, s.$(".kv-sub"), tt - 0.35, { dur: 0.6 });
+        /* đường chỉ dưới tiêu đề (chỉ xanh nhạt trên ảnh tối) */
+        if (tU.length) MC.sew(s, s.$(".kv-ul"), "M0 11 L836 11", tt - 0.5, { w: 836, h: 22, dur: 1.2, dash: [24, 14], width: 6, color: "#c9d6ec", thread: "#c9d6ec", park: false });
+        else s.$(".kv-ul").style.display = "none";
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

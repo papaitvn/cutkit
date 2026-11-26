@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  ket (Tiệm nhỏ) – KHUNG KẾT «DANH THIẾP CỦA TIỆM»: ảnh cận cảnh trong khung chữ nhật trơn tràn mép trên; dưới là trang giấy
+  trắng ngà in như danh thiếp: logo (nếu thương hiệu có), chữ đề in hoa nhỏ, lời mời serif lớn, một dòng viết tay, lời kêu gọi
+  in trên mảng đất nung chữ nhật, liên hệ. Dưới cùng một ly cà phê nhìn từ trên xuống ló nửa. Liên hệ CHỈ lấy từ thương hiệu
+  (window.CK_BRAND) và biến logo – không gõ tay (DAT-01).
+  Ảnh: 1 (1080×620 ngang, tràn mép trên). Biến: kicker, title, sub (viết tay), cta
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Lời mời (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng viết tay","default":""},
+  {"id":"cta","type":"string","label":"Lời kêu gọi","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ke-pic { left: 0; top: 0; width: 1080px; height: 620px; }
+      .ke-r { position: absolute; left: 0; top: 620px; width: 1080px; color: var(--ck-esp); }
+      .ke-box { position: absolute; left: 90px; width: 900px; top: 676px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .ke-logo { height: 96px; max-width: 420px; object-fit: contain; margin-bottom: 20px; }
+      .ke-k { margin-bottom: 12px; }
+      .ke-t { font-size: 100px; }
+      .ke-sub { margin-top: 14px; font-size: 54px; }
+      .ke-cta { margin-top: 30px; padding: 16px 44px 22px; background: var(--ck-accent); color: var(--ck-paper-2); font-family: var(--ck-font-display); font-weight: 600;
+        font-size: 50px; letter-spacing: .1em; font-variant-caps: all-small-caps; white-space: nowrap; }
+      .ke-contact { margin-top: 20px; font-family: var(--ck-font-body); font-weight: 500; font-size: 36px; letter-spacing: .03em; color: var(--ck-muted); font-variant-numeric: lining-nums; }
+      .ke-cup { position: absolute; left: 250px; top: 1450px; width: 580px; height: 580px; }
+    </style>
+    <div class="ck-stage tn-paper">
+      <div class="ke-cup" data-layout-ignore></div>
+      <div class="tn-pic ke-pic"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="tn-rule2 ke-r" data-layout-ignore></div>
+      <div class="ke-box">
+        <img class="ke-logo" alt="" src="" />
+        <div class="tn-k ke-k" data-t="kicker"></div>
+        <div class="tn-t ke-t"></div>
+        <div class="tn-h ke-sub" data-t="sub"></div>
+        <div class="ke-cta" data-t="cta"></div>
+        <div class="ke-contact"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const TN = window.TN, B = window.CK_BRAND || {}, logo = s.$(".ke-logo"), t = s.$(".ke-t"), box = s.$(".ke-box");
+        TN.cup(s.$(".ke-cup"), { size: 580 });
+        if (s.v.logo) logo.src = s.v.logo; else logo.style.display = "none";
+        const ct = s.$(".ke-contact"), c = B.contact || {}, line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("   ·   ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        let lines = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (lines.length) lines = TN.wrap(t, lines, 900, 60, 230); else t.style.display = "none";
+        /* cả khối phải xong trước vùng phụ đề (y ≤ 1262) */
+        let g = 20; while (g-- > 0 && box.offsetHeight > 586) { const f = parseFloat(getComputedStyle(t).fontSize); if (f <= 60) break; TN.fit(t, 900, 60, 0, f * 0.94); }
+        const cta = s.$(".ke-cta"); if (s.v.cta) { let fs = 50; while (fs > 34 && cta.offsetWidth > 900) { fs -= 2; cta.style.fontSize = fs + "px"; } }
+        s.tl.fromTo(s.$(".ke-pic"), { y: -30 }, { y: 0, duration: 1.1, ease: "power3.out" }, s.at(-0.4));
+        CK.grow(s.tl, s.$(".ke-r"), s.at(-0.2), { dur: 1.0 });
+        if (s.v.logo) CK.fade(s.tl, logo, s.at(0.0), { dur: 0.6 });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".ke-k"), s.at(0.05), { dur: 0.6 });
+        CK.rise(s.tl, lines, s.at(0.1), { dur: 1.0, stagger: 0.14 });
+        const t1 = s.at(0.1) + 0.8 + 0.14 * lines.length;
+        if (s.v.sub) TN.write(s.tl, s.$(".ke-sub"), t1, { cps: 20 });
+        if (s.v.cta) TN.press(s.tl, cta, t1 + 0.5, { from: 1.12, to: 1, rot: 0, dur: 0.4 });
+        if (line) CK.fade(s.tl, ct, t1 + 0.8, { dur: 0.6 });
+        s.tl.fromTo(s.$(".ke-cup"), { rotation: -6, y: 50 }, { rotation: 5, y: 0, duration: s.D, ease: "sine.out" }, 0);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

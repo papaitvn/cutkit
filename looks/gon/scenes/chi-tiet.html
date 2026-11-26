@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  chi-tiet (Gọn) – SẢN PHẨM / CHI TIẾT: trang giấy, tên sản phẩm ở trên, bên dưới là 2–3 thông tin trơn xếp thành cột trên lưới
+  (tên mục in hoa nhỏ, giá trị đậm), mỗi cột có một kẻ mực phía trên. Thanh màu nhấn nằm trên mép ảnh và NHẢY sang cột kế
+  đúng lúc thông tin đó được nói (at). Ảnh / clip lớn chiếm hơn nửa khung phía dưới, tràn ba mép; phụ đề nằm trên ảnh.
+  Chỉ ghi thông tin có thật (DAT-01).
+  Ảnh: 1. Biến: kicker, title, facts ("Chất liệu: Sứ|Dung tích: 180 ml|Bảo hành: 12 tháng"), at ("0.3;1.0;1.7")
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa nhỏ)","default":""},
+  {"id":"title","type":"string","label":"Tên sản phẩm / chi tiết (| xuống dòng, *nhấn*)","default":""},
+  {"id":"facts","type":"string","label":"Thông tin (Mục: giá trị|Mục: giá trị – 2 tới 3 mục)","default":""},
+  {"id":"at","type":"string","label":"Giây từng thông tin (a;b;c)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ct-cell { left: 0; top: 760px; width: 1080px; height: 1160px; }
+      .ct-k { position: absolute; left: 90px; top: 180px; }
+      .ct-title { position: absolute; left: 87px; top: 232px; width: 903px; font-size: 104px; }
+      .ct-specs { position: absolute; left: 90px; top: 500px; width: 900px; display: flex; gap: 30px; align-items: flex-start; }
+      .ct-spec { flex: 1 1 0; min-width: 0; position: relative; padding-top: 24px; }
+      .ct-spec .gn-rule { left: 0; top: 0; width: 100%; }
+      .ct-key { font-size: 28px; letter-spacing: .13em; }
+      .ct-val { margin-top: 6px; font-size: 50px; line-height: 1.1; letter-spacing: -.028em; }
+      .ct-bar { left: 90px; top: 716px; width: 280px; height: 44px; }
+    </style>
+    <div class="ck-stage">
+      <div class="gn-cell ct-cell"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="gn-k ct-k" data-t="kicker"></div>
+      <div class="gn-h ct-title"></div>
+      <div class="ct-specs"></div>
+      <div class="gn-bar ct-bar" data-layout-ignore></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".ct-title"), specs = s.$(".ct-specs"), bar = s.$(".ct-bar"), cell = s.$(".ct-cell");
+        const y0 = s.v.kicker ? 232 : 184;
+        let lines = CK.text(title, s.v.title, "line");
+        lines = GN.wrap(title, lines, 900, 72, 224);
+        const n = lines.length > 1 ? 2 : 1;
+        const facts = GN.list(s.v.facts).slice(0, 3), m = facts.length, colW = m ? Math.floor((900 - (m - 1) * 30) / m) : 900;
+        const cols = facts.map(function (f) {
+          const k = f.indexOf(":"), key = k > 0 ? f.slice(0, k).trim() : "", val = k > 0 ? f.slice(k + 1).trim() : f;
+          const col = document.createElement("div"); col.className = "ct-spec";
+          const rule = document.createElement("div"); rule.className = "gn-rule"; col.appendChild(rule);
+          const ke = document.createElement("div"); ke.className = "gn-k ct-key"; ke.textContent = key; if (!key) ke.style.display = "none"; col.appendChild(ke);
+          const ve = document.createElement("div"); ve.className = "gn-h ct-val"; col.appendChild(ve);
+          specs.appendChild(col);
+          let vu = CK.text(ve, val, "line"); vu = GN.wrap(ve, vu, colW - 6, 38, 120);
+          return { col: col, rule: rule, key: ke, val: ve, units: vu };
+        });
+        const yS = y0 + n * 112 + 52;
+        title.style.top = y0 + "px"; specs.style.top = yS + "px";
+        GN.ready(s, function () {
+          GN.fit(title, 900, 72, n * 112);
+          cols.forEach(function (c) { GN.fit(c.val, colW - 6, 38, 120); });
+          const yB = m ? yS + (specs.offsetHeight || 150) + 36 : yS;              /* thanh nằm sát mép trên của ảnh */
+          bar.style.top = yB + "px"; bar.style.width = colW + "px";
+          cell.style.top = (yB + 44) + "px"; cell.style.height = (1920 - yB - 44) + "px";
+        });
+        if (!m) bar.style.display = "none";
+        const at = GN.times(s.v.at, m, 0.3, 0.7);
+        if (s.v.kicker) CK.fade(s.tl, s.$(".ct-k"), s.at(-0.3), { dur: 0.4 });
+        GN.lines(s.tl, lines, s.at(-0.25), { dur: 0.55, stagger: 0.1 });
+        CK.grow(s.tl, cols.map((c) => c.rule), s.at(-0.3), { dur: 0.5, ease: "power3.inOut", stagger: 0.08 });
+        cols.forEach(function (c, i) {
+          const t = s.at(at[i]), x = i * (colW + 30);
+          if (i === 0) s.tl.fromTo(bar, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, Math.max(0, t - 0.3));
+          else s.tl.fromTo(bar, { x: (i - 1) * (colW + 30) }, { x: x, duration: 0.4, ease: "power3.inOut", immediateRender: false }, Math.max(0, t - 0.2));
+          CK.fade(s.tl, c.key, t, { dur: 0.35 });
+          GN.lines(s.tl, c.units, t + 0.05, { dur: 0.45, stagger: 0.08 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  mo-anh (Tiệm nhỏ) – MỞ BẰNG ẢNH CẬN CẢNH: ảnh phủ kín khung (ly, bánh, bàn tay pha chế); phía trên là một DẢI GIẤY THỰC ĐƠN
+  trắng ngà kéo xuống từ mép trên: chữ đề in hoa nhỏ, tiêu đề serif lớn, một dòng viết tay đất nung, đường kẻ đôi ở đáy dải.
+  Phụ đề nằm trên ảnh (dải espresso sát chữ).
+  Ảnh: 1 (cả khung, dọc – chủ thể ở nửa dưới). Biến: kicker, title (*nhấn*), sub (viết tay)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng viết tay","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ma-band { position: absolute; left: 0; top: 0; width: 1080px; padding: 178px 90px 0; box-shadow: 0 20px 50px rgba(30, 18, 10, .35); }
+      .ma-k { margin-bottom: 16px; }
+      .ma-t { font-size: 116px; }
+      .ma-sub { margin-top: 18px; font-size: 58px; }
+      .ma-r { margin-top: 34px; margin-bottom: 30px; color: var(--ck-esp); }
+    </style>
+    <div class="ck-stage">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="ma-band tn-paper">
+        <div class="tn-k ma-k" data-t="kicker"></div>
+        <div class="tn-t ma-t"></div>
+        <div class="tn-h ma-sub" data-t="sub"></div>
+        <div class="tn-rule2 ma-r"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const TN = window.TN, t = s.$(".ma-t");
+        let lines = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (lines.length) lines = TN.wrap(t, lines, 900, 64, 400); else t.style.display = "none";
+        const band = s.$(".ma-band");
+        CK.wipe(s.tl, band, s.at(-0.35), { dir: "down", dur: 0.9, ease: "power3.out" });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".ma-k"), s.at(0.0), { dur: 0.6 });
+        CK.rise(s.tl, lines, s.at(0.05), { dur: 1.0, stagger: 0.14 });
+        CK.grow(s.tl, s.$(".ma-r"), s.at(0.3), { dur: 0.9 });
+        if (s.v.sub) TN.write(s.tl, s.$(".ma-sub"), s.at(0.25 + 0.14 * lines.length + 0.3), { cps: 18 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

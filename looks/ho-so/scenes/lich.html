@@ -1,0 +1,126 @@
+<!doctype html>
+<!--
+  lich (Hồ sơ) – LỊCH HẠN CHÓT: một cuốn lịch bloc (lịch xé) gần kín khung trên bàn gỗ: gáy bìa cứng có hai khoen, xấp tờ lịch dày
+  thấy mép. Các tờ ngày trước lần lượt được XÉ bay lên cho tới ngày hạn (từ «from» tới «day»), con số ngày cực lớn; rồi bút xanh
+  KHOANH tròn con số và ghi chú tay bên cạnh; dưới số là tiêu đề in (hạn gì). Ngày, tháng chỉ từ đề bài.
+  Biến: month (vd «Tháng 3»), weekday (vd «Thứ Hai»), day (số ngày), from (ngày bắt đầu xé, để trống = không xé), title, note. Ảnh: 0.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"month","type":"string","label":"Tháng","default":""},
+  {"id":"weekday","type":"string","label":"Thứ","default":""},
+  {"id":"day","type":"string","label":"Ngày hạn","default":""},
+  {"id":"from","type":"string","label":"Xé từ ngày","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"note","type":"string","label":"Ghi chú viết tay","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .lc-tilt { position: absolute; left: 70px; top: 112px; width: 940px; height: 1760px; transform: rotate(-1.3deg); transform-origin: 50% 0; }
+      .lc-b { position: absolute; inset: 0; }
+      .lc-back { position: absolute; left: 0; right: 0; top: 40px; bottom: 0; border-radius: 10px; background: linear-gradient(#55585e, #3d4045);
+        box-shadow: 0 3px 4px rgba(0, 0, 0, .5), 0 30px 60px rgba(0, 0, 0, .55); }
+      .lc-stack { position: absolute; left: 24px; right: 10px; top: 150px; bottom: 6px;
+        background: repeating-linear-gradient(to bottom, #ece6d8 0 3px, #c9c1af 3px 4px); box-shadow: 0 2px 3px rgba(0, 0, 0, .35); }
+      .lc-page, .lc-tear { position: absolute; left: 24px; right: 22px; top: 150px; bottom: 26px; overflow: hidden; }
+      .lc-bind { position: absolute; left: 0; right: 0; top: 40px; height: 140px; border-radius: 10px 10px 0 0;
+        background: linear-gradient(to bottom, #43464c, #2b2d31 70%, #1f2023); box-shadow: 0 6px 10px rgba(0, 0, 0, .45); }
+      .lc-ring { position: absolute; top: 0; width: 58px; height: 120px; border-radius: 29px;
+        border: 11px solid #c7cbd1; border-bottom-color: #8c9098; box-shadow: 0 3px 4px rgba(0, 0, 0, .5); }
+      .lc-mo { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font-size: 54px; font-weight: 700; letter-spacing: .16em; }
+      .lc-wd { position: absolute; left: 0; right: 0; top: 136px; text-align: center; font-size: 40px; }
+      .lc-day { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font-family: "HS Serif", serif; font-weight: 700;
+        font-size: 600px; line-height: 1; letter-spacing: -.04em; color: #1d1f24; font-feature-settings: "lnum"; }
+      .lc-rule { position: absolute; left: 70px; right: 70px; height: 4px; background: #4a4f57; }
+      .lc-t { position: absolute; left: 70px; width: 754px; text-align: center; font-size: 96px; }
+      .lc-note { position: absolute; font-size: 62px; }
+    </style>
+    <div class="ck-stage hs-desk">
+      <div class="lc-tilt"><div class="lc-b">
+        <div class="lc-back"></div>
+        <div class="lc-stack"></div>
+        <div class="lc-page hs-paper">
+          <div class="hs-lab lc-mo"></div>
+          <div class="hs-lab lc-wd"></div>
+          <div class="lc-day"></div>
+          <div class="lc-rule"></div>
+          <div class="hs-t lc-t"></div>
+          <div class="hs-hand lc-note"></div>
+        </div>
+        <div class="lc-tears"></div>
+        <div class="lc-bind"></div>
+        <div class="lc-ring" style="left:250px"></div><div class="lc-ring" style="right:250px"></div>
+      </div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const page = s.$(".lc-page"), mo = s.$(".lc-mo"), wd = s.$(".lc-wd"), day = s.$(".lc-day"), rule = s.$(".lc-rule"), t = s.$(".lc-t"), note = s.$(".lc-note");
+        const clean = (x) => String(x == null ? "" : x).replace(/[*|]/g, " ").trim();
+        if (s.v.month) mo.textContent = clean(s.v.month); else mo.style.display = "none";
+        if (s.v.weekday) wd.textContent = clean(s.v.weekday); else wd.style.display = "none";
+        const dv = clean(s.v.day);
+        const dn = document.createElement("span");
+        if (dv) { dn.textContent = dv; day.appendChild(dn); } else day.style.display = "none";
+        if (!s.v.title) t.style.display = "none";
+        if (!s.v.note) note.style.display = "none";
+        /* tờ lịch các ngày trước (tối đa 6) để xé */
+        const d1 = parseInt(dv, 10), d0 = parseInt(clean(s.v.from), 10), tears = [];
+        if (!isNaN(d1) && !isNaN(d0) && d0 < d1) {
+          const host = s.$(".lc-tears");
+          for (let k = Math.max(d0, d1 - 6); k < d1; k++) {
+            const tp = HS.div(host, "", "lc-tear hs-paper");
+            if (s.v.month) { const m = HS.div(tp, "", "hs-lab lc-mo"); m.textContent = clean(s.v.month); }
+            const dd = HS.div(tp, "", "lc-day"); dd.textContent = String(k);
+            tears.unshift(tp);
+          }
+          tears.forEach(function (tp, i) { tp.style.zIndex = String(10 + i); });
+        }
+        const sv = HS.svg(page, 0, 0, 894, 1600);
+        const ring = dv ? HS.path(sv, "M0 0", HS.PEN, 12) : null;
+        s.tl.fromTo(s.$(".lc-b"), { y: 120 }, { y: 0, duration: 1.2, ease: "power3.out" }, s.at(-0.45));
+        /* xé từng tờ: tờ lật lên quanh gáy rồi bay đi */
+        let tr = s.at(0.0);
+        tears.forEach(function (tp, i) {
+          s.tl.fromTo(tp, { rotationX: 0, y: 0, rotation: 0, opacity: 1, transformPerspective: 1600, transformOrigin: "50% 0%" },
+            { rotationX: 80, y: -300, rotation: i % 2 ? 7 : -6, opacity: 0, duration: 0.42, ease: "power2.in" }, tr + i * 0.2);
+        });
+        if (tears.length) tr += tears.length * 0.2 + 0.25;
+        CK.grow(s.tl, rule, s.at(0.1), { dur: 0.8, origin: "50% 50%" });
+        HS.build(s, function () {
+          HS.shrink(mo, 760, 30); HS.shrink(wd, 760, 28);
+          let dH = 0;
+          if (dv) {
+            day.style.fontSize = "560px"; HS.shrink(day, 780, 200); day.style.width = "100%";
+            const f = HS.fs(day); s.$$(".lc-tear .lc-day").forEach(function (e) { e.style.fontSize = f + "px"; });
+            dH = f;
+          }
+          const dTop = 196;
+          rule.style.top = (dTop + dH + 30) + "px";
+          t.style.top = (dTop + dH + 64) + "px";
+          let tU = [], inks = [], nU = [];
+          if (s.v.title) { tU = HS.flow(t, s.v.title, 754, 250, 100, 60); inks = HS.fills(t); }
+          if (s.v.note) {
+            nU = CK.text(note, s.v.note, "line"); HS.shrink(note, 640, 36);
+            note.style.left = Math.round(447 - note.offsetWidth / 2) + "px";
+            note.style.top = (dTop + dH + 64 + (s.v.title ? t.offsetHeight : 0) + 6) + "px";
+          }
+          if (ring) { const w = Math.min(700, dn.offsetWidth || 500); ring.setAttribute("d", HS.ringD(447, dTop + dH * 0.55, Math.min(425, w / 2 + 60), dH * 0.44, 13)); }
+          if (ring) CK.draw(s.tl, ring, tr, { dur: 0.7, ease: "power2.inOut" });
+          if (nU.length) HS.write(s.tl, nU, tr + 0.5, { dur: 0.7 });
+          if (tU.length) { const r = CK.rise(s.tl, tU, s.at(0.15), { dur: 0.85, stagger: 0.1 }); HS.writeFills(s.tl, inks, Math.max(r - 0.35, tr + 0.4)); }
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

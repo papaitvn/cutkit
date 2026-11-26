@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  gui-toi (Thiệp mừng) – «GỬI TỚI»: mặt trước một phong bì kem nghiêng nhẹ ở nửa trên khung, lớp lót hồng nhũ ló ra ở mép;
+  chữ «Gửi tới» và tên người nhận Petrona nghiêng thật lớn, mỗi dòng nằm trên một dòng kẻ nhũ vàng tự vẽ như đang được ghi lên phong bì;
+  nửa dưới khung là ảnh lớn tràn tới mép đáy (khách hàng, cửa tiệm, người nhận), phong bì đè lên mép trên của ảnh.
+  Không ghi địa chỉ thật. Dùng khi lời đọc nói lời chúc / lời cảm ơn gửi TỚI AI.
+  Biến: label (mặc định «Gửi tới»), to (người nhận – chỉ từ đề bài, | xuống dòng, *nhấn*), sub. Ảnh: 1 (ngang hoặc dọc, chủ thể giữa).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"label","type":"string","label":"Chữ dẫn","default":"Gửi tới"},
+  {"id":"to","type":"string","label":"Người nhận – chỉ từ đề bài","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .gt-ph { position: absolute; left: 0; top: 860px; width: 1080px; height: 1060px; }
+      .gt-ph .ck-photo { inset: 0; }
+      .gt-env { position: absolute; left: 40px; top: 170px; width: 1000px; height: 860px; transform-origin: 50% 100%; }
+      .gt-liner { position: absolute; left: 30px; top: -50px; width: 940px; height: 74px; clip-path: polygon(0 100%, 6% 0, 94% 0, 100% 100%);
+        background: var(--tm-rose); }
+      .gt-envin { position: absolute; inset: 0; }
+      .gt-fr { left: 22px; top: 22px; right: 22px; bottom: 22px; border-width: 3px; }
+      .gt-l { position: absolute; left: 90px; top: 70px; font-size: 56px; }
+      .gt-to { position: absolute; left: 90px; width: 830px; top: 150px; font-size: 136px; line-height: 1.3; }
+      .gt-sub { position: absolute; left: 94px; width: 820px; font-size: 44px; }
+      .gt-fx { position: absolute; inset: 0; pointer-events: none; }
+    </style>
+    <div class="ck-stage tm-blush">
+      <div class="gt-ph"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="gt-env">
+        <div class="gt-liner"></div>
+        <div class="tm-paper gt-envin">
+          <div class="tm-foil-frame gt-fr"></div>
+          <div class="gt-fx gt-lines"></div>
+          <div class="tm-k gt-l"></div>
+          <div class="tm-s gt-to"></div>
+          <div class="tm-body gt-sub"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const lab = s.$(".gt-l"), to = s.$(".gt-to"), sub = s.$(".gt-sub"), ph = s.$(".gt-ph");
+        const lU = s.v.label ? CK.text(lab, s.v.label, "line") : [];
+        let tU = s.v.to ? CK.text(to, s.v.to, "line") : [];
+        const sU = s.v.sub ? CK.text(sub, s.v.sub, "line") : [];
+        if (!s.v.label) lab.style.display = "none";
+        if (!s.v.to) to.style.display = "none";
+        if (!s.v.sub) sub.style.display = "none";
+        const TOP = s.v.label ? 150 : 90, mh = s.v.sub ? 470 : 560;
+        to.style.top = TOP + "px";
+        const lay = function () {
+          if (s.v.to) TM.fit(to, 820, 60, mh, 136);
+          sub.style.top = (TOP + (s.v.to ? to.offsetHeight : 0) + 10) + "px";
+          if (s.v.sub) TM.fit(sub, 800, 30, 110, 44);
+          /* phong bì vừa khít chữ; ảnh dâng lên ngay dưới (không có mảng giấy trống) */
+          const bottom = s.v.sub ? parseFloat(sub.style.top) + sub.offsetHeight : TOP + (s.v.to ? to.offsetHeight : 0);
+          const eh = Math.max(520, Math.min(860, Math.round(bottom + 80)));
+          s.$(".gt-env").style.height = eh + "px";
+          const pt = 170 + eh - 150; ph.style.top = pt + "px"; ph.style.height = (1920 - pt) + "px";
+        };
+        TM.ready(s, lay);
+        if (s.v.to) { tU = TM.wrap(to, tU, 820, 60, mh, 136); lay(); }
+        /* dòng kẻ nhũ vàng dưới mỗi dòng tên (như ghi lên phong bì) */
+        const sv = TM.svg(s.$(".gt-lines"), 0, 0, 1000, 860), g = TM.foilGrad(sv);
+        const fs = parseFloat(getComputedStyle(to).fontSize) || 136, step = fs * 1.3;
+        const ln = tU.map((u, i) => { const y = (TOP + step * (i + 1) - fs * 0.3).toFixed(1); return TM.path(sv, "M80 " + y + " L930 " + y, g, 2); });
+        /* ảnh có mặt từ khung đầu; phong bì trượt xuống đặt lên mép trên của ảnh */
+        s.tl.fromTo(ph, { y: 60 }, { y: 0, duration: 1.1, ease: "power3.out" }, s.at(-0.35));
+        s.tl.fromTo(s.$(".gt-env"), { y: -260, rotation: 3 }, { y: 0, rotation: -2, duration: 1.1, ease: "expo.out" }, s.at(-0.35));
+        CK.draw(s.tl, ln, s.at(0.3), { dur: 0.7, stagger: 0.12 });
+        let tt = s.at(0.45);
+        if (lU.length) { CK.rise(s.tl, lU, tt, { dur: 0.7 }); tt += 0.25; }
+        if (tU.length) tt = TM.write(s.tl, tU, tt, { dur: 0.8, stagger: 0.32 });
+        if (sU.length) CK.rise(s.tl, sU, tt - 0.4, { dur: 0.7 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

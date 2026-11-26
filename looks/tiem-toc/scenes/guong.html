@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  guong (Tiệm tóc) – MỞ BẰNG ẢNH TRONG GƯƠNG: cả khung là tấm gương soi của tiệm (viền crôm dày, vệt bóng gương lướt qua),
+  ảnh / clip mạnh nhất nằm trong gương và ăn xuống đáy khung; tiêu đề lớn, mỗi dòng một khối xanh sơn (dòng có chữ nhấn: khối kem);
+  biển men nhỏ ở góc trên mang chữ đề. Ảnh: 1. Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề trên biển men (ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .gg-mir { left: 26px; top: 120px; width: 1028px; height: 1880px; }
+      .gg-shade { position: absolute; inset: 0; pointer-events: none; z-index: 2;
+        background: linear-gradient(to bottom, rgba(8, 14, 28, .35) 0%, rgba(8, 14, 28, 0) 22%, rgba(8, 14, 28, 0) 42%, rgba(8, 14, 28, .45) 70%, rgba(8, 14, 28, .2) 100%); }
+      .gg-plate { left: 76px; top: 196px; padding: 20px 30px 22px; z-index: 4; }
+      .gg-k { position: relative; font-size: 40px; }
+      .gg-title { position: absolute; left: 76px; width: 930px; font-size: 250px; z-index: 4; }
+    </style>
+    <div class="ck-stage">
+      <div class="tt-wall"></div>
+      <div class="tt-mirror gg-mir"><div class="tt-mirror-in"><div class="ck-photo" data-slot="0"></div><div class="gg-shade"></div><div class="tt-sheen"></div></div></div>
+      <div class="tt-enamel-b gg-plate"><div class="tt-lab gg-k"></div></div>
+      <div class="tt-d tt-strip gg-title"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".gg-title"), plate = s.$(".gg-plate"), k = s.$(".gg-k");
+        TT.say(s, title, s.v.title, { w: 900, min: 150, h: 660, start: 250, floor: 90 }, function (u) { TT.lines(s.tl, u, s.at(0.0), { from: "left", dur: 0.5, stagger: 0.12 }); });
+        const ku = s.v.kicker ? CK.text(k, s.v.kicker, "line") : []; if (!s.v.kicker) plate.style.display = "none";
+        TT.ready(s, function () {
+          TT.relayout(s, title);
+          title.style.top = Math.max(330, 1150 - title.offsetHeight) + "px";
+        });
+        s.tl.fromTo(s.$(".gg-mir .tt-mirror-in .ck-photo"), { scale: 1.08 }, { scale: 1, duration: 1.1, ease: "expo.out" }, s.at(-0.3));
+        TT.sheen(s.tl, s.$(".gg-mir .tt-sheen"), s.at(0.2), 1.5);
+        if (s.v.kicker) { CK.wipe(s.tl, plate, s.at(-0.2), { dir: "right", dur: 0.4, ease: "expo.out" }); TT.lines(s.tl, ku, s.at(0.0), { from: "left", dur: 0.4 }); }
+        
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

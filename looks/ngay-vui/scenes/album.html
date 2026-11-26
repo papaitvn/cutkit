@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  album (Ngày vui) – CẢNH CHỮ KÝ: ba tấm ảnh in viền trắng lần lượt được ĐẶT XUỐNG mặt vải lanh, phủ kín khung như mở một
+  cuốn album; một tấm giấy can đặt lên trên mang chữ đề viết tay, tiêu đề serif và tên hai người (viết tay, đỏ rượu).
+  Dùng cho câu mở hoặc mở một phần lớn. Ảnh: 3 (ảnh 1 ngang, ảnh 2 dọc, ảnh 3 ngang – nằm dưới đáy khung).
+  Biến: kicker, title ("dòng|*nhấn*"), names (tên hai người – chỉ lấy từ đề bài), gap (giây giữa hai tấm ảnh)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề viết tay (ngắn)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"names","type":"string","label":"Tên hai người (vd A & B) – chỉ từ đề bài","default":""},
+  {"id":"gap","type":"number","label":"Giây giữa hai tấm ảnh","default":0.35},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .alb-p1 { left: 60px; top: 172px; width: 660px; height: 520px; }
+      .alb-p2 { left: 440px; top: 352px; width: 580px; height: 720px; }
+      .alb-p3 { left: 120px; top: 1290px; width: 860px; height: 640px; }
+      .alb-v { left: 64px; top: 846px; width: 952px; height: 484px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px 66px; }
+      .alb-k { margin-bottom: 6px; }
+      .alb-t { font-size: 90px; width: 820px; }
+      .alb-n { margin-top: 26px; font-size: 104px; }
+      .alb-f1 { left: 836px; top: 96px; width: 230px; height: 460px; }
+      .alb-f2 { left: -18px; top: 1500px; width: 230px; height: 460px; }
+      .alb-f3 { left: 870px; top: 1440px; width: 210px; height: 420px; }
+    </style>
+    <div class="ck-stage nv-linen">
+      <div class="alb-cam" style="position:absolute;inset:0">
+      <div class="nv-print alb-p1" data-r="-4"><div class="nv-pic"><div class="ck-photo" data-slot="0"></div></div></div>
+      <div class="nv-print alb-p3" data-r="-1.6"><div class="nv-pic"><div class="ck-photo" data-slot="2"></div></div></div>
+      <div class="nv-print alb-p2" data-r="3.2"><div class="nv-pic"><div class="ck-photo" data-slot="1"></div></div></div>
+      <div class="nv-press alb-f1" data-kind="euca" data-r="24"></div>
+      <div class="nv-vellum alb-v">
+        <div class="nv-k alb-k" data-t="kicker"></div>
+        <div class="nv-t alb-t"></div>
+        <div class="nv-name alb-n" data-t="names"></div>
+      </div>
+      <div class="nv-press alb-f2" data-kind="flower" data-r="-24"></div>
+      <div class="nv-press alb-f3" data-kind="breath" data-r="16"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const g = Number(s.v.gap) || 0.35;
+        NV.press(s);
+        const t = s.$(".alb-t"); let lines = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        const hasN = !!s.v.names, hasK = !!s.v.kicker;
+        NV.ready(s, function () {
+          if (s.v.title) NV.fit(t, 820, 60, hasN ? 220 : 300, hasN ? 90 : 104);
+          if (hasN) NV.shrink(s.$(".alb-n"), 820, 64);
+        });
+        if (s.v.title) lines = NV.wrap(t, lines, 820, 60, hasN ? 220 : 300, hasN ? 90 : 104);
+        NV.lay(s.tl, s.$(".alb-p1"), s.at(-0.35), { dr: -3 });
+        NV.lay(s.tl, s.$(".alb-p3"), s.at(-0.35 + g), { dr: 2 });
+        NV.lay(s.tl, s.$(".alb-p2"), s.at(-0.35 + 2 * g), { dr: 4 });
+        NV.sweep(s.tl, s.$(".alb-p2 .nv-pic"), s.at(1.4), { dur: 2.6 });
+        const tv = s.at(-0.35 + 2 * g + 0.35);
+        s.tl.fromTo(s.$(".alb-v"), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1.0, ease: "power2.out" }, tv);
+        let tt = tv + 0.35;
+        if (hasK) { NV.write(s.tl, s.$(".alb-k"), tt, { dur: 0.9 }); tt += 0.3; }
+        tt = NV.ink(s.tl, lines, tt, { dur: 1.0, stagger: 0.22 });
+        if (hasN) NV.write(s.tl, s.$(".alb-n"), tt - 0.5, { dur: 1.0 });
+        NV.pressIn(s.tl, s.$$(".nv-press"), s.at(0.3), s.D, { stagger: 0.25 });
+        /* máy lướt rất chậm trên mặt album suốt cảnh – cảnh dài 8–12 s vẫn không đứng im */
+        s.tl.fromTo(s.$(".alb-cam"), { scale: 1, y: 0, transformOrigin: "50% 40%" }, { scale: 1.06, y: -18, duration: s.D, ease: "sine.inOut" }, 0);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

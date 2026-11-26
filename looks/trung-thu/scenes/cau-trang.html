@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  cau-trang (Trung thu) – CÂU CHỐT CHIẾM KHUNG: trời đêm chàm, câu nói Yeseva cỡ lớn giữa khung (từ nhấn màu cam đèn lồng),
+  một vầng trăng khổng lồ nhô dần lên từ chân khung suốt cảnh, mây chàm trôi ngang mặt trăng, một đèn ông sao treo góc trái
+  đung đưa một lần. Câu bước ngoặt / lời chúc / câu chốt – tối đa 2 lần mỗi phim.
+  Biến: kicker, text (| xuống dòng, *nhấn*), by (người nói – tuỳ chọn)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa, ngắn – tuỳ chọn)","default":""},
+  {"id":"text","type":"string","label":"Câu (| xuống dòng, *nhấn*)","default":""},
+  {"id":"by","type":"string","label":"Người nói (tuỳ chọn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ct-halo { left: -600px; top: 900px; width: 2280px; height: 2280px; }
+      .ct-moon { left: -260px; top: 1330px; width: 1600px; height: 1600px; }
+      .ct-cl { position: absolute; height: 170px; pointer-events: none; }
+      .ct-cl1 { left: -120px; top: 1420px; width: 760px; }
+      .ct-cl2 { left: 520px; top: 1560px; width: 700px; }
+      .ct-box { position: absolute; left: 96px; top: 330px; width: 888px; height: 900px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+      .ct-k { margin-bottom: 40px; }
+      .ct-q { font-size: 132px; }
+      .ct-by { margin-top: 40px; font-family: var(--ck-font-body); font-weight: 700; font-size: 36px; letter-spacing: .06em; color: var(--ck-moon); }
+    </style>
+    <div class="ck-stage tt-sky">
+      <div class="tt-halo ct-halo" data-layout-ignore></div>
+      <div class="tt-moon ct-moon" data-layout-ignore></div>
+      <div class="ct-cl ct-cl1" data-layout-ignore></div>
+      <div class="ct-cl ct-cl2" data-layout-ignore></div>
+      <div class="ct-box">
+        <div class="tt-k ct-k" data-t="kicker"></div>
+        <div class="tt-q ct-q"></div>
+        <div class="ct-by" data-t="by"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        s.$(".ct-cl1").innerHTML = TT.cloudSVG("#2a2f6e", "#f28c28");
+        s.$(".ct-cl2").innerHTML = TT.cloudSVG("#232868", "#fbe7a6");
+        const lant = TT.star(s.$(".ck-stage"), { x: 150, y: -10, size: 170, len: 110, z: 6 });
+        const q = s.$(".ct-q"); let lines = CK.text(q, s.v.text, "line");
+        lines = TT.wrap(q, lines, 888, 72, 760, 0, 108);
+        TT.ready(s, function () { TT.fit(q, 888, 72, 760); });
+        s.tl.fromTo(s.$$(".ct-moon, .ct-halo"), { y: 260 }, { y: -40, duration: s.D, ease: "sine.out" }, 0);
+        TT.cloud(s.tl, s.$$(".ct-cl"), s.D, { dx: 140 });
+        TT.drop(s.tl, lant, s.at(-0.1), { dur: 0.8, amp: 12, swing: 2.4 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".ct-k"), s.at(0.0), { dir: "center-x", dur: 0.6 });
+        CK.rise(s.tl, lines, s.at(0.1), { dur: 1.0, stagger: 0.17 });
+        if (s.v.by) CK.wipe(s.tl, s.$(".ct-by"), s.at(0.4 + 0.17 * lines.length), { dir: "right", dur: 0.6 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

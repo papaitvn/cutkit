@@ -1,0 +1,446 @@
+{
+ "id": "trung-thu",
+ "name_vi": "Trung thu",
+ "tagline_vi": "Đêm chàm, đèn lồng cam, trăng rằm khổng lồ làm cửa sổ ảnh; đèn ông sao đung đưa, dải hoạ tiết hộp bánh.",
+ "industries": [
+  "food-and-beverage/other-food-and-beverage",
+  "food-and-beverage/food-and-fresh-produce",
+  "life-services/gifts-and-flowers",
+  "baby-kids-and-maternity/toys-for-kids",
+  "news-and-entertainment/culture-and-history"
+ ],
+ "keywords": [
+  "trung thu",
+  "tết trung thu",
+  "mùa trung thu",
+  "đêm trung thu",
+  "dịp trung thu",
+  "rằm tháng tám",
+  "rằm trung thu",
+  "trăng rằm",
+  "bánh trung thu",
+  "bánh nướng bánh dẻo",
+  "bánh dẻo",
+  "bánh nướng trung thu",
+  "hộp bánh trung thu",
+  "hộp quà trung thu",
+  "quà trung thu",
+  "quà biếu trung thu",
+  "set quà trung thu",
+  "đèn lồng",
+  "đèn ông sao",
+  "rước đèn",
+  "phá cỗ",
+  "cỗ trung thu",
+  "mâm cỗ trung thu",
+  "vui trung thu",
+  "trung thu cho bé",
+  "đêm hội trăng rằm",
+  "múa lân trung thu",
+  "chị hằng",
+  "chú cuội",
+  "mid-autumn",
+  "mid autumn festival",
+  "mid-autumn festival",
+  "mooncake",
+  "mooncakes",
+  "mooncake gift box",
+  "moon festival",
+  "lantern festival",
+  "star lantern"
+ ],
+ "energy": 2,
+ "feel_vi": [
+  "ấm áp",
+  "lung linh",
+  "sum họp",
+  "tuổi thơ"
+ ],
+ "avoid_for_vi": [
+  "tết nguyên đán",
+  "giáng sinh",
+  "noel",
+  "giải thích kỹ thuật nhiều số"
+ ],
+ "fonts": {
+  "display": "Yeseva One 400 (OFL) – tiêu đề, câu chốt, con số, nhãn đèn",
+  "body": "Quicksand 500–700 (OFL) – chữ đề in hoa, dòng phụ, nút mời, phụ đề"
+ },
+ "palette": {
+  "night": "#1b1f4b",
+  "night-2": "#2a2f6e",
+  "night-deep": "#11143a",
+  "moon": "#fbe7a6",
+  "accent": "#f28c28",
+  "accent-light": "#ffa54a",
+  "accent-deep": "#9a4400",
+  "ink": "#fff4dc"
+ },
+ "motion_vi": "Trăng lên chậm từ dưới và nở to (power2.out ~1,5 s); đèn ông sao hạ xuống rồi đung đưa MỘT lần, tắt dần (sine); mây trôi ngang chân trăng; chữ trồi lên sau mặt nạ; dải hoa văn hộp bánh trôi rất chậm. Không nảy, không rung, không chớp, không lấp lánh.",
+ "pace": {
+  "shot_len_s": [
+   2.6,
+   4.5
+  ],
+  "note_vi": "Một ý một cảnh; trăng xuất hiện ở hầu hết cảnh nhưng mỗi cảnh một vai (cửa sổ ảnh, chữ trong trăng, tuần trăng đếm số, trăng nhô chân khung); không dùng một kiểu cảnh hai lần liền."
+ },
+ "transitions": {
+  "default": "dissolve",
+  "kinds": {
+   "dissolve": {
+    "pre": 0.6,
+    "name_vi": "Hoà tan"
+   },
+   "tt-trang": {
+    "pre": 0.9,
+    "name_vi": "Trăng nở – cảnh mới mở trong lòng trăng"
+   },
+   "tt-may": {
+    "pre": 0.9,
+    "name_vi": "Dải mây chàm trôi lên che rồi mở cảnh mới"
+   },
+   "cut": {
+    "pre": 0,
+    "name_vi": "Cắt thẳng"
+   }
+  },
+  "note_vi": "Hoà tan trong một phần; «trăng nở» (tt-trang) khi mở phần lớn hoặc vào khung kết; «mây trôi» (tt-may) khi đổi không gian / đổi chủ đề; cắt thẳng khi nhịp nhanh."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "none",
+  "note_vi": "Quicksand đậm 52 px màu kem trên nền đỡ mềm chàm; từ khoá đổi sang Yeseva màu cam sáng; 3–5 từ khoá cả phim."
+ },
+ "music_vi": [
+  "acoustic ấm, đàn tranh / sáo nhẹ",
+  "nhạc thiếu nhi trung thu không lời (bản quyền tự do)",
+  "warm-acoustic-human"
+ ],
+ "scenes": [
+  {
+   "id": "trang-len",
+   "name_vi": "Trăng lên (ảnh trong trăng)",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 1,
+   "slots": [
+    "tròn 940×940 (chủ thể ở giữa – ảnh vuông / dọc hợp nhất)"
+   ],
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Cảnh chữ ký: câu mở phim / mở phần lớn; vầng trăng khổng lồ lên từ dưới mang ảnh mạnh nhất, đèn ông sao đung đưa.",
+   "vars": {
+    "kicker": "MÙA TRĂNG NĂM NAY",
+    "title": "Trung thu|*tròn vị* nhà mình"
+   },
+   "sample": [
+    1
+   ]
+  },
+  {
+   "id": "trang-chu",
+   "name_vi": "Chữ trong lòng trăng",
+   "roles": [
+    "hook",
+    "chapter",
+    "payoff"
+   ],
+   "media": 0,
+   "slots": [],
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu mở / lời chúc / tên chương trình khi chưa có ảnh đẹp; chữ chàm nằm trong vầng trăng 1000 px, ba đèn ông sao dưới trăng.",
+   "vars": {
+    "kicker": "RẰM THÁNG TÁM",
+    "title": "Đêm hội|*trăng rằm*",
+    "sub": "Rước đèn cùng các bé"
+   }
+  },
+  {
+   "id": "phu-khung",
+   "name_vi": "Ảnh phủ khung dưới trăng",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "slots": [
+    "cả khung 1080×1920 (dọc) – chữ ở góc trái trên, chủ thể ở giữa / dưới"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Một ảnh dọc mạnh (đèn, bánh cận cảnh, các bé rước đèn); một ý một nhãn.",
+   "vars": {
+    "kicker": "LÀM MỚI MỖI NGÀY",
+    "title": "Nướng|*từng mẻ nhỏ*"
+   },
+   "sample": [
+    3
+   ]
+  },
+  {
+   "id": "cua-den",
+   "name_vi": "Ảnh trong đèn lồng",
+   "roles": [
+    "label",
+    "term",
+    "proof"
+   ],
+   "media": 1,
+   "slots": [
+    "bầu dục 800×970 (dọc) – chủ thể ở giữa; nửa dưới ảnh có nền đỡ cho phụ đề"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Ảnh dọc / vuông đặt trong thân một chiếc đèn lồng giấy khổng lồ đang thắp; nhịp nghỉ giữa các ảnh phủ khung.",
+   "vars": {
+    "kicker": "NHÂN TRUYỀN THỐNG",
+    "title": "Thập cẩm *đủ vị*"
+   },
+   "sample": [
+    5
+   ]
+  },
+  {
+   "id": "hop-ngang",
+   "name_vi": "Ảnh ngang trong hộp bánh",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "slots": [
+    "930×620 (ngang 3:2 – ảnh ngang thấy TRỌN)"
+   ],
+   "cap": 1222,
+   "capTone": "light",
+   "use_vi": "Ảnh ngang cần thấy TRỌN (đêm hội, phố đèn lồng, bàn cỗ, cả hộp bánh) – đặt trong viền hộp bánh hoa văn.",
+   "vars": {
+    "kicker": "ĐÊM HỘI",
+    "title": "Cả khu phố|*sáng đèn*"
+   },
+   "sample": [
+    0
+   ]
+  },
+  {
+   "id": "ba-den",
+   "name_vi": "Ba đèn tròn treo sào",
+   "roles": [
+    "list",
+    "label"
+   ],
+   "media": 3,
+   "slots": [
+    "tròn 360×360",
+    "tròn 360×360",
+    "tròn 360×360 – mỗi đèn một chủ thể ở giữa"
+   ],
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Ba vị bánh / ba món quà / ba hoạt động trong một câu; từng đèn hạ xuống đúng lúc được nói (at). Nhãn dưới đèn thay phụ đề.",
+   "vars": {
+    "kicker": "HỘP BỐN BÁNH",
+    "title": "Ba vị *bán chạy*",
+    "a": "Đậu xanh",
+    "b": "Trà xanh",
+    "c": "Thập cẩm",
+    "at": "0.2;0.8;1.4"
+   },
+   "sample": [
+    7,
+    5,
+    3
+   ]
+  },
+  {
+   "id": "nua-trang",
+   "name_vi": "Hai nửa vầng trăng",
+   "roles": [
+    "compare",
+    "label"
+   ],
+   "media": 2,
+   "slots": [
+    "nửa tròn 446×920 (rất dọc) – nửa trái",
+    "nửa tròn 446×920 (rất dọc) – nửa phải; đặt tâm khung x đúng chủ thể"
+   ],
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Hai lựa chọn / trước – sau trong một câu (bánh nướng hay bánh dẻo, hộp nhỏ hay hộp lớn); nhãn ở chân mỗi nửa.",
+   "vars": {
+    "kicker": "CHỌN VỊ NÀO",
+    "title": "Nướng hay *dẻo*?",
+    "a": "Bánh nướng",
+    "b": "Bánh dẻo",
+    "gap": 0.6
+   },
+   "sample": [
+    7,
+    3
+   ]
+  },
+  {
+   "id": "cau-trang",
+   "name_vi": "Câu chốt dưới trăng nhô",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "slots": [],
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu bước ngoặt / lời chúc / câu chốt – chữ chiếm khung, trăng khổng lồ nhô dần ở chân khung. Tối đa 2 lần mỗi phim.",
+   "vars": {
+    "kicker": "",
+    "text": "Quà trung thu|ngon nhất là|*được ngồi cùng nhau*",
+    "by": ""
+   }
+  },
+  {
+   "id": "so-trang",
+   "name_vi": "Con số theo tuần trăng",
+   "roles": [
+    "stat",
+    "proof"
+   ],
+   "media": 0,
+   "slots": [],
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Một con số khách đưa (số hộp, số năm, số vị); trăng đi từ lưỡi liềm tới tròn rằm khi số đếm lên. Không bịa số.",
+   "vars": {
+    "kicker": "MÙA NĂM NAY",
+    "value": "1.200",
+    "prefix": "",
+    "unit": "hộp",
+    "label": "nướng tay|*từng chiếc một*"
+   }
+  },
+  {
+   "id": "danh-sach",
+   "name_vi": "Danh sách đèn ông sao",
+   "roles": [
+    "list"
+   ],
+   "media": 1,
+   "slots": [
+    "tròn 1240×1240 – chỉ thấy chỏm trên (1080×360): chủ thể ở nửa trên ảnh"
+   ],
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "2–4 ý (vị bánh, quà kèm, bước đặt hàng); mỗi ý một đèn ông sao nhỏ đung đưa đúng lúc được nói (at). lead = «Bước» / «Vị» để đánh số, trống = không số.",
+   "vars": {
+    "kicker": "TRONG MỖI HỘP",
+    "title": "Có gì *bên trong*?",
+    "items": "Bốn bánh nướng nhân truyền thống;Một gói trà sen;Thiệp viết tay",
+    "lead": "",
+    "at": "0.5;1.1;1.7"
+   },
+   "sample": [
+    0
+   ]
+  },
+  {
+   "id": "hop-qua",
+   "name_vi": "Mở hộp quà",
+   "roles": [
+    "proof",
+    "label",
+    "cta"
+   ],
+   "media": 1,
+   "slots": [
+    "850×850 (vuông) – sản phẩm ở giữa; nửa dưới có nền đỡ cho phụ đề"
+   ],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Khoe hộp quà / set bánh: nắp hộp hoa văn nhấc lên bay đi, lộ sản phẩm; con dấu trăng ghi giá / quà kèm khách đưa (tuỳ chọn).",
+   "vars": {
+    "kicker": "HỘP QUÀ BIẾU",
+    "title": "Gửi *trọn vị* rằm",
+    "stamp": "Chỉ từ|*450K*"
+   },
+   "sample": [
+    1
+   ]
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết dưới trăng",
+   "roles": [
+    "cta"
+   ],
+   "media": 1,
+   "slots": [
+    "tròn 560×560 – chỉ hiện khi thương hiệu không có logo"
+   ],
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Lời mời cuối phim: logo trong vầng trăng (hoặc ảnh nếu chưa có logo), nút mời; liên hệ tự lấy từ thương hiệu.",
+   "vars": {
+    "kicker": "ĐẶT SỚM MÙA TRĂNG",
+    "title": "Một hộp bánh|*tròn câu chúc*",
+    "sub": "Giao tận nơi trước rằm",
+    "cta": "Nhắn tin đặt hộp"
+   },
+   "sample": [
+    6
+   ]
+  }
+ ],
+ "signatures": [
+  {
+   "id": "den-ong-sao",
+   "name_vi": "Đèn ông sao đung đưa",
+   "desc_vi": "Chiếc đèn ông sao thả xuống từ trên rồi đung đưa nhẹ một lần.",
+   "scenes": [
+    "trang-len",
+    "trang-chu",
+    "nua-trang",
+    "cau-trang",
+    "danh-sach",
+    "ket",
+    "ba-den"
+   ]
+  },
+  {
+   "id": "trang-len",
+   "name_vi": "Trăng lên và nở to",
+   "desc_vi": "Vầng trăng tròn từ từ nhô lên và lớn dần, mây trôi chậm ngang mặt trăng.",
+   "scenes": [
+    "trang-len",
+    "trang-chu",
+    "ket"
+   ]
+  },
+  {
+   "id": "trang-theo-so",
+   "name_vi": "Trăng khuyết thành tròn theo con số",
+   "desc_vi": "Trăng khuyết đầy dần thành trăng tròn cùng lúc con số đếm lên.",
+   "scenes": [
+    "so-trang"
+   ]
+  },
+  {
+   "id": "mo-nap-hop-qua",
+   "name_vi": "Mở nắp hộp quà",
+   "desc_vi": "Nắp hộp bánh được nhấc lên để lộ món quà bên trong.",
+   "scenes": [
+    "hop-qua"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "lively",
+  "name_vi": "Vui tươi",
+  "write": "Thân thiện, vui, như nói với bạn bè; nhịp vừa nhanh.",
+  "genre": "khuyen-mai"
+ }
+}

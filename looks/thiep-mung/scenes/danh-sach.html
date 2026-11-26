@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  danh-sach (Thiệp mừng) – TỜ THIỆP LIỆT KÊ: giấy thiệp kem, chữ đề + tiêu đề ở trên; 2–4 dòng (món quà, ưu đãi, lời hứa, lịch mở
+  cửa…) hiện đúng lúc được nói, mỗi dòng có hạt thoi nhũ vàng và đường nhũ mảnh ngăn dòng; nửa dưới khung là ảnh in lớn mép xé. Ảnh: 1 (ngang, chủ thể ở giữa – dải 1080×720).
+  Biến: kicker, title (| xuống dòng, *nhấn*), items (dòng cách nhau bằng |), at (giây hiện từng dòng) hoặc gap.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"items","type":"string","label":"Các dòng (|)","default":""},
+  {"id":"at","type":"string","label":"Giây hiện từng dòng","default":""},
+  {"id":"gap","type":"number","label":"Cách nhau (giây)","default":0.45},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ds-ph { position: absolute; left: 30px; top: 1210px; width: 1020px; height: 750px; }
+      .ds-ph .ck-photo { inset: 0; }
+      .ds-k { position: absolute; left: 100px; right: 100px; top: 180px; text-align: center; }
+      .ds-t { position: absolute; left: 90px; right: 90px; top: 240px; text-align: center; font-size: 96px; }
+      .ds-list { position: absolute; left: 120px; right: 110px; }
+      .ds-row { position: relative; display: flex; align-items: center; min-height: 128px; padding: 8px 0; }
+      .ds-dot { flex: 0 0 auto; width: 30px; height: 30px; margin-right: 34px; background: var(--tm-foil); box-shadow: 0 2px 4px rgba(120, 80, 20, .3); }
+      .ds-it { font-family: var(--ck-font-display); font-weight: 500; font-size: 58px; line-height: 1.16; color: var(--ck-ink); }
+      .ds-it .ck-em { font-family: var(--tm-script); font-weight: 700; color: var(--tm-rose-ink); }
+      .ds-rule { position: absolute; left: 64px; right: 0; bottom: 0; height: 2px; background: var(--tm-foil); opacity: .7; transform-origin: 0 50%; }
+    </style>
+    <div class="ck-stage tm-cream">
+      <div class="ds-ph"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="tm-k ds-k" data-t="kicker"></div>
+      <div class="tm-t ds-t"></div>
+      <div class="ds-list"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        /* ảnh in mép xé ở nửa dưới khung (mép xé đặt lại sau mỗi lần bố cục vì chiều cao ảnh đổi theo số dòng) */
+        const ph = s.$(".ds-ph");
+        const t = s.$(".ds-t"), list = s.$(".ds-list");
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        const items = TM.list(s.v.items).slice(0, 4);
+        const rows = items.map(function (it) {
+          const r = document.createElement("div"); r.className = "ds-row";
+          const dot = document.createElement("div"); dot.className = "ds-dot";
+          const tx = document.createElement("div"); tx.className = "ds-it";
+          const rule = document.createElement("div"); rule.className = "ds-rule";
+          r.appendChild(dot); r.appendChild(tx); r.appendChild(rule); list.appendChild(r);
+          return { r: r, dot: dot, tx: tx, rule: rule, u: CK.text(tx, it, "line") };
+        });
+        const lay = function () {
+          const top = s.v.kicker ? 240 : 190;
+          t.style.top = top + "px";
+          if (s.v.title) TM.fit(t, 900, 52, 230, 96);
+          const ly = top + (s.v.title ? t.offsetHeight : 0) + 40;
+          list.style.top = ly + "px";
+          /* ít dòng thì dòng to hơn (tới 76 px) và ảnh dâng lên ngay dưới danh sách – không có dải trống */
+          const n = Math.max(1, rows.length), fsMax = n <= 2 ? 76 : n === 3 ? 64 : 58, per = n <= 2 ? 190 : n === 3 ? 160 : 140;
+          rows.forEach(function (o) { o.r.style.minHeight = per + "px"; o.tx.style.fontSize = fsMax + "px"; TM.fit(o.tx, 780, 36, per - 16, fsMax); });
+          const py = Math.max(860, Math.min(1210, ly + list.offsetHeight + 70));
+          ph.style.top = py + "px"; ph.style.height = (1960 - py) + "px"; TM.deckle(ph, 1020, 1960 - py, 61, 9);
+        };
+        TM.ready(s, lay);
+        if (s.v.title) { tU = TM.wrap(t, tU, 900, 52, 230, 96); lay(); }
+        rows.forEach(function (o) { o.u = TM.wrap(o.tx, o.u, 780, 36, 140, 58); });
+        lay();
+        s.tl.fromTo(ph, { y: 80, rotation: 1 }, { y: 0, rotation: -1, duration: 1.0, ease: "power3.out" }, s.at(-0.35));
+        let tt = s.at(0.1);
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".ds-k"), tt, { dir: "center-x", dur: 0.6 }); tt += 0.2; }
+        if (tU.length) CK.rise(s.tl, tU, tt, { dur: 0.9, stagger: 0.14 });
+        const at = TM.times(s.v.at, rows.length, 0.9, Number(s.v.gap) || 0.45);
+        rows.forEach(function (o, i) {
+          const ti = s.at(at[i]);
+          s.tl.fromTo(o.dot, { scale: 0, rotation: -45 }, { scale: 1, rotation: 45, duration: 0.5, ease: "power3.out" }, ti);
+          CK.rise(s.tl, o.u, ti + 0.08, { dur: 0.8, stagger: 0.08 });
+          s.tl.fromTo(o.rule, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.out" }, ti + 0.2);
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

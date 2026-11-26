@@ -1,0 +1,77 @@
+<!doctype html>
+<!--
+  so (Gọn) – MỘT CON SỐ: trang giấy, con số THẬT rất lớn sát lề trái đếm lên từ 0; ngay dưới là thanh màu nhấn mọc dài ra cùng
+  nhịp với số đếm (như một thước đo, dừng đúng lúc số dừng); rồi đơn vị (màu nhấn) và 1–2 dòng giải nghĩa. Nửa dưới khung là
+  ảnh / clip tràn ba mép, phụ đề nằm trên ảnh. Số lấy từ lời đọc / đề bài (DAT-01) – không bịa, không làm tròn; «1.250», «4,8»
+  hiện đúng như đã viết.
+  Ảnh: 1. Biến: kicker, value, prefix, suffix, unit, label (1–2 dòng, *nhấn*)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề (in hoa nhỏ)","default":""},
+  {"id":"value","type":"string","label":"Con số (số thật; 1.250 hoặc 4,8 đều được)","default":""},
+  {"id":"prefix","type":"string","label":"Ký hiệu trước số","default":""},
+  {"id":"suffix","type":"string","label":"Ký hiệu sau số (+, %)","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị (ngắn)","default":""},
+  {"id":"label","type":"string","label":"Giải nghĩa (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .so-cell { left: 0; top: 1090px; width: 1080px; height: 830px; }
+      .so-k { position: absolute; left: 90px; top: 184px; }
+      .so-num { position: absolute; left: 70px; top: 236px; font-size: 430px; color: var(--ck-ink); padding: .04em .06em 0 0; }
+      .so-fix { font-size: .5em; letter-spacing: -.03em; }
+      .so-gauge { left: 90px; top: 640px; width: 900px; height: 44px; }
+      .so-unit { position: absolute; left: 86px; top: 720px; width: 904px; font-size: 104px; color: var(--gn-acc-paper); }
+      .so-label { position: absolute; left: 86px; top: 836px; width: 904px; font-size: 84px; }
+    </style>
+    <div class="ck-stage">
+      <div class="gn-cell so-cell"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="gn-k so-k" data-t="kicker"></div>
+      <div class="gn-num so-num"><span class="so-fix" data-t="prefix"></span><span class="so-val"></span><span class="so-fix" data-t="suffix"></span></div>
+      <div class="gn-bar so-gauge"></div>
+      <div class="gn-h so-unit"></div>
+      <div class="gn-h so-label"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const num = s.$(".so-num"), val = s.$(".so-val"), gauge = s.$(".so-gauge"), unit = s.$(".so-unit"), label = s.$(".so-label"), cell = s.$(".so-cell");
+        const y0 = s.v.kicker ? 236 : 190;
+        const uu = s.v.unit ? CK.text(unit, s.v.unit, "line") : [];
+        let lines = s.v.label ? CK.text(label, s.v.label, "line") : [];
+        if (s.v.label) lines = GN.wrap(label, lines, 900, 56, 184);
+        const p = GN.count(s.tl, val, s.v.value, s.at(0.15), 1.1);                 /* phần tử mang sẵn số cuối; đếm 0 → số */
+        GN.ready(s, function () {
+          const keep = val.textContent; val.textContent = p.final;                /* đo bằng số cuối */
+          num.style.fontSize = ""; let fs = parseFloat(getComputedStyle(num).fontSize), guard = 60;
+          while (guard-- > 0 && fs > 150 && num.offsetWidth > 916) { fs *= 0.95; num.style.fontSize = fs + "px"; }
+          val.textContent = keep;
+          num.style.top = y0 + "px";
+          const yG = y0 + (num.offsetHeight || 380) + 30;
+          gauge.style.top = yG + "px";
+          let y = yG + 44 + 30;
+          if (s.v.unit) { GN.fit(unit, 900, 60); unit.style.top = y + "px"; y += GN.high(unit) + 6; }
+          if (s.v.label) { GN.fit(label, 900, 56, 184); label.style.top = y + "px"; y += GN.high(label); }
+          const top = Math.max(980, Math.min(1150, y + 80));                      /* phụ đề (y 1196) luôn nằm trên ảnh */
+          cell.style.top = top + "px"; cell.style.height = (1920 - top) + "px";
+        });
+        if (s.v.kicker) CK.fade(s.tl, s.$(".so-k"), s.at(-0.3), { dur: 0.4 });
+        GN.open(s.tl, num, s.at(-0.3), { dir: "up", dur: 0.5, ease: "power3.out" });
+        s.tl.fromTo(gauge, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1.1, ease: "power2.out" }, s.at(0.15));   /* cùng nhịp với số đếm */
+        GN.lines(s.tl, uu, s.at(0.95), { dur: 0.5 });
+        GN.lines(s.tl, lines, s.at(1.1), { dur: 0.55, stagger: 0.1 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

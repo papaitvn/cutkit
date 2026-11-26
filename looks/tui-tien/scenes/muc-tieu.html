@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  muc-tieu (Túi tiền) – ẢNH TRONG HŨ (ảnh cắt theo hình): mục tiêu tiết kiệm (ngôi nhà, chuyến đi, việc học của con) nằm TRONG một
+  hũ thuỷ tinh lớn gần kín khung trên phông tối có đèn rọi; kính phủ ánh sáng lên ảnh, vài lớp xu dưới đáy hũ rơi thêm; thẻ giấy buộc
+  ở cổ hũ ghi tên quỹ. Ảnh: 1 (ảnh dọc hợp nhất – tâm khung vào chủ thể).
+  Biến: kicker, title, tag (chữ trên thẻ giấy), level (mức xu dưới đáy 0–0,4)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"tag","type":"string","label":"Chữ trên thẻ giấy (tên quỹ / mục tiêu)","default":""},
+  {"id":"level","type":"number","label":"Mức xu dưới đáy hũ (0–0,4)","default":0.2},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .mt-head { position: absolute; left: 90px; top: 176px; width: 900px; z-index: 6; }
+      .mt-k { color: var(--ck-accent); margin-bottom: 14px; }
+      .mt-title { width: 900px; font-size: 108px; color: #fff; }
+      .mt-host { position: absolute; inset: 0; z-index: 2; }
+      .mt-win { position: absolute; overflow: hidden; }
+      .mt-win .ck-photo { position: absolute; inset: 0; }
+      .mt-tag { position: absolute; z-index: 8; padding: 22px 34px 24px 60px; font-family: var(--ck-font-display); font-weight: 800; font-size: 60px; line-height: 1.02; color: var(--ck-ink); white-space: nowrap; transform-origin: 0% 50%; }
+      .mt-tag::before { content: ""; position: absolute; left: 20px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #0f1a14; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .6), 0 0 0 4px rgba(95, 178, 51, .7); }
+      .mt-tag::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--ck-accent); }
+      .mt-str { position: absolute; height: 4px; z-index: 7; background: linear-gradient(90deg, #a89c80, #d9cfb8); transform-origin: 0% 50%; }
+    </style>
+    <div class="ck-stage tt-night">
+      <div class="mt-host"><div class="mt-win"><div class="ck-photo" data-slot="0"></div></div></div>
+      <div class="mt-head">
+        <div class="tt-k mt-k" data-t="kicker"></div>
+        <div class="tt-t mt-title"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".mt-title"), head = s.$(".mt-head"), host = s.$(".mt-host"), win = s.$(".mt-win");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = TT.wrap(title, lines, 900, 72, 240, 108);
+        const hb = s.v.title || s.v.kicker ? head.offsetHeight : 0;
+        const y = Math.max(400, Math.min(560, 176 + hb + 100));
+        const jar = TT.jar(host, { x: 90, y: y, w: 900, h: 1880 - y, neck: 0.6 });
+        /* ảnh nằm trong lòng hũ: giữa lưng kính và đống xu */
+        const p = jar.pad;
+        jar.el.insertBefore(win, jar.pile);
+        win.style.cssText = "left:" + p + "px;top:" + (jar.nh + p) + "px;width:" + (jar.w - 2 * p) + "px;height:" + (jar.bh - 2 * p) + "px;border-radius:" + Math.round(jar.w * 0.1) + "px " + Math.round(jar.w * 0.1) + "px " + Math.round(jar.w * 0.1) + "px " + Math.round(jar.w * 0.1) + "px / " + Math.round(jar.w * 0.08) + "px " + Math.round(jar.w * 0.08) + "px " + Math.round(jar.w * 0.1) + "px " + Math.round(jar.w * 0.1) + "px";
+        const lv = Math.max(0.08, Math.min(0.4, Number(s.v.level) || 0.2));
+        const coins = TT.pile(jar, { level: lv, seed: 23, d: 150 });
+        TT.drop(s.tl, coins, s.at(0.0), s.at(Math.max(1.2, s.d * 0.6)), { from: -(jar.nh + 90) });
+        /* thẻ giấy buộc ở cổ hũ */
+        if (s.v.tag) {
+          const tg = TT.div(host, "tt-paper mt-tag", ""); tg.textContent = s.v.tag;
+          let f = 60; while (f > 36 && tg.offsetWidth > 520) { f -= 2; tg.style.fontSize = f + "px"; }
+          const tx = Math.min(1080 - 70 - tg.offsetWidth, jar.x + jar.w / 2 + jar.nw / 2 + 60), ty = y + jar.nh * 0.5 - tg.offsetHeight / 2 + 40;
+          tg.style.left = tx + "px"; tg.style.top = ty + "px";
+          const st = TT.div(host, "mt-str", "left:" + (jar.x + jar.w / 2 + jar.nw / 2 - 10) + "px;top:" + (y + jar.nh * 0.45) + "px;width:" + (tx - (jar.x + jar.w / 2 + jar.nw / 2 - 10) + 30) + "px");
+          gsap.set(tg, { rotation: 6 }); gsap.set(st, { rotation: 8 });
+          s.tl.fromTo(tg, { rotation: -26 }, { rotation: 6, duration: 0.7, ease: "power3.out" }, s.at(-0.1));
+          CK.grow(s.tl, st, s.at(-0.2), { dur: 0.3 });
+        }
+        s.tl.fromTo(jar.el, { y: 60 }, { y: 0, duration: 0.7, ease: "power3.out" }, s.at(-0.35));
+        TT.lines(s.tl, lines, s.at(-0.2), { dur: 0.6, stagger: 0.1 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".mt-k"), s.at(-0.2), { dir: "right", dur: 0.5 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  phat-song (Sân tập) – ẢNH PHỦ KHUNG + BẢNG CHỮ TRUYỀN HÌNH: ảnh đen trắng tương phản cao phủ kín khung (không làm tối); ở 1/3
+  dưới là bảng chữ kiểu truyền hình thể thao chạy hết bề ngang: thẻ volt (chữ đề / «Bài 1», «Hiệp 2»), vạch trắng dày, băng đen
+  chữ trắng in hoa lớn. Cờ volt phất qua băng, chữ bật từng chữ, ảnh nhích vào đúng lúc băng dừng.
+  Ảnh: 1 (dọc được; chủ thể ở nửa trên). Biến: kicker, title (1–3 dòng), sub, bottom (đáy bảng chữ, px), calm
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Thẻ volt (chữ đề ngắn hoặc «Bài 1», «Hiệp 2»)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"bottom","type":"number","label":"Đáy bảng chữ (px từ trên, 700–1180)","default":1160},
+  {"id":"calm","type":"string","label":"Giọng êm (1 = không đập, không rung)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ps-blk { position: absolute; left: 0; width: 1080px; bottom: 760px; }
+      .st-tab.ps-k { display: block; width: max-content; padding-left: 90px; font-size: 96px; }
+      .ps-rule { position: relative; height: 10px; background: var(--ck-white); }
+      .ps-bar { position: relative; background: var(--ck-black); padding: 30px 90px 22px; }
+      .ps-title { width: 900px; font-size: 210px; line-height: 1.0; }
+      .ps-sub { margin-top: 10px; padding-bottom: 8px; width: 900px; color: var(--ck-white); }
+    </style>
+    <div class="ck-stage">
+      <div class="st-fill st-bw ps-pz"><div class="ck-photo ck-full" data-slot="0"></div></div>
+      <div class="ps-blk">
+        <div class="st-tab ps-k" data-t="kicker"></div>
+        <div class="ps-rule" data-layout-ignore></div>
+        <div class="ps-bar">
+          <div class="st-t st-nowrap ps-title"></div>
+          <div class="st-b ps-sub" data-t="sub"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const K = ST.kit(s), v = s.v;
+        const blk = s.$(".ps-blk"), bar = s.$(".ps-bar"), title = s.$(".ps-title"), tab = s.$(".ps-k");
+        const bottom = Math.max(700, Math.min(1180, Number(v.bottom) || 1160)); blk.style.bottom = (1920 - bottom) + "px";
+        const units = v.title ? CK.text(title, v.title, "word") : []; if (!v.title) title.style.display = "none";
+        if (!v.title && !v.sub) { bar.style.display = "none"; s.$(".ps-rule").style.display = "none"; }
+        K.open(title);
+        ST.ready(s, function () { ST.tab(tab, 990, 56); ST.fit(title, 900, 96, 430, 210); });
+        const t0 = s.at(0.12);
+        K.line(s.$(".ps-rule"), t0 - 0.1, { dur: 0.3 });
+        const t1 = K.flag(bar, t0);
+        K.punch(s.$(".ps-pz"), t0 + 0.2, 0.06);
+        K.words(units, t0 + 0.2, { stagger: 0.1 });
+        if (v.kicker) K.slam(tab, t0 + 0.08, { from: 1.3, dur: 0.12, origin: "0% 100%" });
+        if (v.sub) CK.wipe(s.tl, s.$(".ps-sub"), t1 + 0.25, { dir: "right", dur: 0.45, ease: "power3.out" });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

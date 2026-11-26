@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  ba-dia (Bàn tiệc) – BA ĐĨA TRÊN BÀN: nhìn từ trên xuống mặt đá slate, ba đĩa thật ba cỡ (Ø 620 · 540 · 720) đặt so le như
+  một bàn vừa lên món, mỗi đĩa một vòng sáng ấm; mỗi đĩa có một tấm thẻ giấy in tên món đặt cạnh. Đĩa và thẻ đặt xuống đúng
+  lúc được nói (at). Thẻ tên thay phụ đề. Ảnh: 3 (ảnh món chụp từ trên xuống – tâm khung vào giữa đĩa).
+  Biến: kicker, title, a, b, c (tên ba món), at
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Tên món đĩa 1","default":""},
+  {"id":"b","type":"string","label":"Tên món đĩa 2","default":""},
+  {"id":"c","type":"string","label":"Tên món đĩa 3","default":""},
+  {"id":"at","type":"string","label":"Giây đặt từng đĩa (a;b;c)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bd-stage { --gx: 46%; --gy: 58%; }
+      .bd-glow { left: -300px; top: 400px; width: 1700px; height: 1500px; }
+      .bd-head { position: absolute; left: 90px; top: 190px; width: 900px; }
+      .bd-k { margin-bottom: 14px; }
+      .bd-title { font-size: 116px; color: #f6efe2; }
+      .bd-a { left: -40px; top: 520px; width: 640px; height: 640px; }
+      .bd-b { left: 590px; top: 700px; width: 560px; height: 560px; }
+      .bd-c { left: 150px; top: 1190px; width: 740px; height: 740px; }
+      .bd-tag .bt-it { font-size: 58px; font-weight: 600; }
+      .bd-ta { left: 90px; top: 1070px; }
+      .bd-tb { right: 80px; top: 600px; }
+      .bd-tc { right: 90px; top: 1206px; }
+    </style>
+    <div class="ck-stage bt-slate bd-stage">
+      <div class="bt-glow bd-glow"></div>
+      <div class="bt-dish bd-c"><div class="bt-dish-in"><div class="ck-photo" data-slot="2"></div></div></div>
+      <div class="bt-dish bd-a"><div class="bt-dish-in"><div class="ck-photo" data-slot="0"></div></div></div>
+      <div class="bt-dish bd-b"><div class="bt-dish-in"><div class="ck-photo" data-slot="1"></div></div></div>
+      <div class="bd-head">
+        <div class="bt-k bd-k" data-t="kicker"></div>
+        <div class="bt-t bd-title"></div>
+      </div>
+      <div class="bt-tag bd-tag bd-ta"><div class="bt-it"></div></div>
+      <div class="bt-tag bd-tag bd-tb"><div class="bt-it"></div></div>
+      <div class="bt-tag bd-tag bd-tc"><div class="bt-it"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const title = s.$(".bd-title");
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        const dishes = [s.$(".bd-a"), s.$(".bd-b"), s.$(".bd-c")], tags = [s.$(".bd-ta"), s.$(".bd-tb"), s.$(".bd-tc")];
+        const names = [s.v.a, s.v.b, s.v.c];
+        const tu = tags.map(function (t, i) { if (!names[i]) { t.style.display = "none"; return []; } return CK.text(t.querySelector(".bt-it"), names[i], "line"); });
+        BT.ready(s, function () {
+          lines = BT.wrap(title, lines, 900, 72, 2 * 116 * 1.04, 116);
+          tags.forEach(function (t) { const el = t.querySelector(".bt-it"); if (t.style.display !== "none") BT.fit(el, 470, 40, 0, 58); });
+        });
+        const at = BT.times(s.v.at, 3, 0.15, 0.5);
+        BT.breathe(s.tl, s.$(".bd-glow"), s.D);
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".bd-k"), s.at(-0.1), { dir: "right", dur: 0.55 });
+        BT.print(s.tl, lines, s.at(0.0), { dur: 0.65, stagger: 0.18 });
+        const from = [{ x: -160, y: -60, rot: -12 }, { x: 180, y: -40, rot: 10 }, { x: 0, y: 260, rot: -8 }];
+        dishes.forEach(function (d, i) {
+          const t = s.at(at[i] - 0.35);
+          BT.lay(s.tl, d, t, Object.assign({ scale: 1.08, dur: 0.95, fade: true }, from[i]));
+          if (names[i]) BT.lay(s.tl, tags[i], t + 0.35, { x: i === 0 ? -60 : 60, y: 30, rot: i === 1 ? 5 : -5, rot1: i === 1 ? 2 : -2, scale: 1.1, dur: 0.6, fade: true });
+          if (tu[i].length) BT.print(s.tl, tu[i], t + 0.55, { dur: 0.5 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

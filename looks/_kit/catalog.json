@@ -1,0 +1,270 @@
+{
+  "_doc": "Mọi phong cách của Cutkit (Free + Studio). Bản Free dùng để báo «phong cách này chỉ có trong Cutkit Studio – cần nâng cấp» thay vì «không có». Viết bằng look.py catalog.",
+  "looks": {
+    "ban-tiec": {
+      "name_vi": "Bàn tiệc",
+      "name_en": "Dinner Table",
+      "free": true
+    },
+    "ban-tin": {
+      "name_vi": "Bản tin",
+      "name_en": "News Bulletin",
+      "free": false
+    },
+    "bang-mau": {
+      "name_vi": "Bảng mẫu",
+      "name_en": "Sample Board",
+      "free": true
+    },
+    "be-yeu": {
+      "name_vi": "Bé yêu",
+      "name_en": "Little One",
+      "free": false
+    },
+    "can-ho": {
+      "name_vi": "Căn hộ",
+      "name_en": "Apartment",
+      "free": false
+    },
+    "cho-pho": {
+      "name_vi": "Chợ phố",
+      "name_en": "Street Market",
+      "free": false
+    },
+    "chung-tay": {
+      "name_vi": "Chung tay",
+      "name_en": "Together",
+      "free": false
+    },
+    "cong-thuc": {
+      "name_vi": "Công thức",
+      "name_en": "Recipe",
+      "free": false
+    },
+    "cong-truong": {
+      "name_vi": "Công trường",
+      "name_en": "Site Work",
+      "free": false
+    },
+    "dap-hop": {
+      "name_vi": "Đập hộp",
+      "name_en": "Unboxing",
+      "free": true
+    },
+    "den-neon": {
+      "name_vi": "Đèn neon",
+      "name_en": "Neon Nights",
+      "free": false
+    },
+    "dien-may": {
+      "name_vi": "Điện máy",
+      "name_en": "Showroom",
+      "free": false
+    },
+    "diu-nhe": {
+      "name_vi": "Dịu nhẹ",
+      "name_en": "Soft Touch",
+      "free": false
+    },
+    "duong-pho": {
+      "name_vi": "Đường phố",
+      "name_en": "Street Wall",
+      "free": false
+    },
+    "giang-sinh": {
+      "name_vi": "Giáng sinh",
+      "name_en": "Christmas",
+      "free": false
+    },
+    "giay-muc": {
+      "name_vi": "Giấy & mực",
+      "name_en": "Paper & Ink",
+      "free": false
+    },
+    "gon": {
+      "name_vi": "Gọn",
+      "name_en": "Clean Cut",
+      "free": true
+    },
+    "ho-so": {
+      "name_vi": "Hồ sơ",
+      "name_en": "Paperwork",
+      "free": true
+    },
+    "hoi-dap": {
+      "name_vi": "Hỏi đáp",
+      "name_en": "Q&A",
+      "free": false
+    },
+    "lop-hoc": {
+      "name_vi": "Lớp học",
+      "name_en": "Classroom",
+      "free": false
+    },
+    "mui-chi": {
+      "name_vi": "Mũi chỉ",
+      "name_en": "Stitch",
+      "free": true
+    },
+    "net-so": {
+      "name_vi": "Nét số",
+      "name_en": "Digital Line",
+      "free": false
+    },
+    "ngay-vui": {
+      "name_vi": "Ngày vui",
+      "name_en": "Happy Day",
+      "free": true
+    },
+    "ngay-xua": {
+      "name_vi": "Ngày xưa",
+      "name_en": "Old Days",
+      "free": false
+    },
+    "ngot": {
+      "name_vi": "Ngọt",
+      "name_en": "Sweet",
+      "free": false
+    },
+    "nguoi-ke": {
+      "name_vi": "Người kể chuyện",
+      "name_en": "Storyteller",
+      "free": false
+    },
+    "nha-pho": {
+      "name_vi": "Nhà phố",
+      "name_en": "Listings",
+      "free": false
+    },
+    "nha-xuong": {
+      "name_vi": "Nhà xưởng",
+      "name_en": "Factory Floor",
+      "free": false
+    },
+    "nhat-ky": {
+      "name_vi": "Nhật ký đường xa",
+      "name_en": "Travel Journal",
+      "free": false
+    },
+    "nong-san": {
+      "name_vi": "Nông sản",
+      "name_en": "Harvest",
+      "free": false
+    },
+    "phim-nhua": {
+      "name_vi": "Phim nhựa",
+      "name_en": "Analog Film",
+      "free": false
+    },
+    "phong-kham": {
+      "name_vi": "Phòng khám",
+      "name_en": "Clinic",
+      "free": false
+    },
+    "pixel": {
+      "name_vi": "Pixel",
+      "name_en": "Pixel",
+      "free": false
+    },
+    "review-that": {
+      "name_vi": "Review thật",
+      "name_en": "Honest Review",
+      "free": false
+    },
+    "sale-lon": {
+      "name_vi": "Sale lớn",
+      "name_en": "Mega Sale",
+      "free": false
+    },
+    "san-dien": {
+      "name_vi": "Sàn diễn",
+      "name_en": "Runway",
+      "free": false
+    },
+    "san-khau": {
+      "name_vi": "Sân khấu",
+      "name_en": "Gig Poster",
+      "free": false
+    },
+    "san-tap": {
+      "name_vi": "Sân tập",
+      "name_en": "Training Ground",
+      "free": true
+    },
+    "so-lieu": {
+      "name_vi": "Số liệu",
+      "name_en": "Data Story",
+      "free": false
+    },
+    "tap-chi-sang": {
+      "name_vi": "Tạp chí sang",
+      "name_en": "Quiet Luxury",
+      "free": true
+    },
+    "tet": {
+      "name_vi": "Tết",
+      "name_en": "Lunar New Year",
+      "free": false
+    },
+    "thiep-mung": {
+      "name_vi": "Thiệp mừng",
+      "name_en": "Greeting Card",
+      "free": true
+    },
+    "thu-cung": {
+      "name_vi": "Thú cưng",
+      "name_en": "Pets",
+      "free": false
+    },
+    "tiem-nho": {
+      "name_vi": "Tiệm nhỏ",
+      "name_en": "Little Shop",
+      "free": true
+    },
+    "tiem-toc": {
+      "name_vi": "Tiệm tóc",
+      "name_en": "Barbershop",
+      "free": true
+    },
+    "trang-sach": {
+      "name_vi": "Trang sách",
+      "name_en": "Book Page",
+      "free": false
+    },
+    "trung-thu": {
+      "name_vi": "Trung thu",
+      "name_en": "Mid-Autumn",
+      "free": true
+    },
+    "truyen-tranh": {
+      "name_vi": "Truyện tranh",
+      "name_en": "Comic",
+      "free": false
+    },
+    "tui-tien": {
+      "name_vi": "Túi tiền",
+      "name_en": "Money Jar",
+      "free": true
+    },
+    "van-de": {
+      "name_vi": "Vấn đề – giải pháp",
+      "name_en": "Problem → Solution",
+      "free": false
+    },
+    "vung-chai": {
+      "name_vi": "Vững chãi",
+      "name_en": "Steady Ground",
+      "free": false
+    },
+    "xe-may": {
+      "name_vi": "Xe & máy",
+      "name_en": "Motor",
+      "free": false
+    },
+    "xep-hang": {
+      "name_vi": "Xếp hạng",
+      "name_en": "Ranking",
+      "free": true
+    }
+  }
+}

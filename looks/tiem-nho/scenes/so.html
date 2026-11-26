@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  so (Tiệm nhỏ) – MỘT CON SỐ THẬT: trang giấy trắng ngà; con số serif rất lớn màu espresso đếm lên, đơn vị in hoa nhỏ màu đất
+  nung đứng cạnh; một dòng giải thích serif và một ghi chú viết tay; nửa dưới là ảnh cận cảnh trong khung chữ nhật trơn tràn
+  xuống đáy (nằm sẵn từ khung đầu – phụ đề trên ảnh). Chỉ dùng số khách đưa (DAT-01) – giữ đúng «1.250», «4,8».
+  Ảnh: 1 (900×930 gần vuông, tràn đáy). Biến: kicker, value, prefix, unit, label (*nhấn*), note (viết tay)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề","default":""},
+  {"id":"value","type":"string","label":"Con số","default":""},
+  {"id":"prefix","type":"string","label":"Trước số","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị (ngắn)","default":""},
+  {"id":"label","type":"string","label":"Dòng giải thích (| xuống dòng, *nhấn*)","default":""},
+  {"id":"note","type":"string","label":"Ghi chú viết tay","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .so-k { position: absolute; left: 90px; top: 180px; }
+      .so-row { position: absolute; left: 90px; top: 226px; width: 900px; height: 400px; display: flex; align-items: flex-end; gap: 28px; }
+      .so-num { font-family: var(--ck-font-display); font-weight: 600; font-variation-settings: "opsz" 72; font-size: 400px; line-height: .9; letter-spacing: -.03em;
+        color: var(--ck-esp); white-space: nowrap; font-variant-numeric: lining-nums; }
+      .so-unit { font-family: var(--ck-font-display); font-weight: 600; font-size: 64px; letter-spacing: .12em; font-variant-caps: all-small-caps; color: var(--ck-accent); padding-bottom: 40px; white-space: nowrap; }
+      .so-label { position: absolute; left: 90px; width: 900px; top: 660px; font-size: 76px; }
+      .so-note { position: absolute; left: 90px; width: 900px; font-size: 54px; }
+      .so-pic { left: 90px; top: 990px; width: 900px; height: 930px; }
+    </style>
+    <div class="ck-stage tn-paper">
+      <div class="tn-k so-k" data-t="kicker"></div>
+      <div class="so-row"><div class="so-num"></div><div class="so-unit" data-t="unit"></div></div>
+      <div class="tn-t so-label"></div>
+      <div class="tn-h so-note" data-t="note"></div>
+      <div class="tn-pic so-pic"><div class="ck-photo" data-slot="0"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const TN = window.TN, num = s.$(".so-num"), pre = s.v.prefix || "", lab = s.$(".so-label"), note = s.$(".so-note");
+        const p = TN.num(s.v.value); num.textContent = pre + p.final;
+        const unitW = s.v.unit ? s.$(".so-unit").offsetWidth + 28 : 0; let fs = 400;
+        while (fs > 150 && num.offsetWidth > 900 - unitW) { fs -= 12; num.style.fontSize = fs + "px"; }
+        let lines = s.v.label ? CK.text(lab, s.v.label, "line") : [];
+        if (lines.length) lines = TN.wrap(lab, lines, 900, 54, 180); else lab.style.display = "none";
+        const lf = parseFloat(getComputedStyle(lab).fontSize);
+        note.style.top = (660 + lines.length * lf * 1.1 + 14) + "px";
+        if (s.v.note) { let nf = 54; while (nf > 38 && note.scrollWidth > 900) { nf -= 2; note.style.fontSize = nf + "px"; } }
+        if (s.v.kicker) CK.fade(s.tl, s.$(".so-k"), s.at(-0.1), { dur: 0.6 });
+        CK.wipe(s.tl, num, s.at(0.0), { dir: "up", dur: 0.8, ease: "power3.out" });
+        if (p.ok && p.to > 0) {
+          const pr = { x: 0 };
+          s.tl.fromTo(pr, { x: 0 }, { x: p.to, duration: 1.3, ease: "power2.out",
+            onUpdate: function () { num.textContent = pre + (this.progress() >= 1 ? p.final : CK.num(pr.x, p.dec, p.grp, p.dm)); } }, s.at(0.0));
+        }
+        if (s.v.unit) CK.wipe(s.tl, s.$(".so-unit"), s.at(0.6), { dir: "right", dur: 0.6 });
+        CK.rise(s.tl, lines, s.at(0.55), { dur: 1.0, stagger: 0.14 });
+        if (s.v.note) TN.write(s.tl, note, s.at(1.3), { cps: 18 });
+        s.tl.fromTo(s.$(".so-pic"), { y: 24 }, { y: 0, duration: 1.1, ease: "power3.out" }, s.at(-0.4));
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>
