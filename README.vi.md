@@ -5,7 +5,7 @@
 [English](README.md) · **Tiếng Việt**
 
 <!-- gen:badges -->
-<img src="https://img.shields.io/badge/phong%20c%C3%A1ch-53+%20%C2%B7%2015%20free-c8411b?style=for-the-badge" alt="phong cách: 53+ · 15 free"> <img src="https://img.shields.io/badge/hi%E1%BB%87u%20%E1%BB%A9ng-59-2b6cb0?style=for-the-badge" alt="hiệu ứng: 59"> <img src="https://img.shields.io/badge/lu%E1%BA%ADt-75-1f7a4d?style=for-the-badge" alt="luật: 75"> <img src="https://img.shields.io/badge/python-3.10+-3776ab?style=for-the-badge" alt="python: 3.10+"> <img src="https://img.shields.io/badge/node-22+-3c873a?style=for-the-badge" alt="node: 22+">
+<img src="https://img.shields.io/badge/phong%20c%C3%A1ch-86+%20%C2%B7%2020%20free-c8411b?style=for-the-badge" alt="phong cách: 86+ · 20 free"> <img src="https://img.shields.io/badge/hi%E1%BB%87u%20%E1%BB%A9ng-59-2b6cb0?style=for-the-badge" alt="hiệu ứng: 59"> <img src="https://img.shields.io/badge/lu%E1%BA%ADt-75-1f7a4d?style=for-the-badge" alt="luật: 75"> <img src="https://img.shields.io/badge/python-3.10+-3776ab?style=for-the-badge" alt="python: 3.10+"> <img src="https://img.shields.io/badge/node-22+-3c873a?style=for-the-badge" alt="node: 22+">
 <img src="https://img.shields.io/badge/gi%E1%BA%A5y%20ph%C3%A9p-Apache%202.0-555?style=for-the-badge" alt="giấy phép: Apache 2.0">
 <!-- /gen:badges -->
 
@@ -16,8 +16,8 @@ cách làm riêng cho ngành của bạn.
 <a href="https://cutkit.papait.net/vi/"><img src="docs/readme/hero-vi.jpg" alt="Cutkit" width="860"></a>
 
 <!-- gen:stats -->
-| <b>53+</b><br><sub>phong cách, còn thêm liên tục</sub> | <b>628</b><br><sub>cảnh dựng sẵn</sub> | <b>59</b><br><sub>hiệu ứng có tên</sub> | <b>167</b><br><sub>hiệu ứng riêng</sub> | <b>75</b><br><sub>luật</sub> | <b>16</b><br><sub>tệp kiến thức</sub> |
-|---|---|---|---|---|---|
+| <b>86+</b><br><sub>phong cách, còn thêm liên tục</sub> | <b>174</b><br><sub>biến thể</sub> | <b>1030</b><br><sub>cảnh dựng sẵn</sub> | <b>59</b><br><sub>hiệu ứng có tên</sub> | <b>339</b><br><sub>hiệu ứng riêng</sub> | <b>75</b><br><sub>luật</sub> | <b>16</b><br><sub>tệp kiến thức</sub> |
+|---|---|---|---|---|---|---|
 <!-- /gen:stats -->
 
 [**Trang chủ**](https://cutkit.papait.net/vi/) · [Phong cách](#phong-cách) · [Hiệu ứng](#hiệu-ứng) · [Free và Studio](#bản-free-và-studio) ·
@@ -44,9 +44,9 @@ cách làm riêng cho ngành của bạn.
 <!-- gen:compare -->
 | | **Free** | **Studio** |
 |---|:---:|:---:|
-| Phong cách | 15 | 53, còn thêm liên tục |
-| Cảnh dựng sẵn | 175 | 628 |
-| Hiệu ứng riêng (trong từng phong cách) | 51 | 167 |
+| Phong cách | 20 | 86, còn thêm liên tục |
+| Cảnh dựng sẵn | 237 | 1030 |
+| Hiệu ứng riêng (trong từng phong cách) | 74 | 339 |
 | Hiệu ứng có tên, dùng cho mọi phong cách | 59 | 59 |
 | Khối dựng (biểu đồ, khoá logo…) | 9 | 9 |
 | Tiện ích dựng sẵn | ✅ | ✅ |
@@ -140,7 +140,7 @@ Một phong cách là một bộ chỉ đạo mỹ thuật trọn vẹn – màu
 dựng sẵn phủ kín khung. Mỗi phong cách còn có hiệu ứng riêng – những chuyển động làm nên dấu ấn của nó.
 
 <!-- gen:looks -->
-53 phong cách và còn thêm liên tục – 15 có trong Cutkit Free, còn lại trong Cutkit Studio. Phong cách mới được cập nhật thường xuyên.
+86 phong cách và còn thêm liên tục – 20 có trong Cutkit Free, còn lại trong Cutkit Studio. Mỗi phong cách có thêm 2–3 biến thể (174 biến thể). Phong cách mới được cập nhật thường xuyên.
 
 <table>
 <tr>
@@ -155,9 +155,9 @@ dựng sẵn phủ kín khung. Mỗi phong cách còn có hiệu ứng riêng �
 </tr>
 </table>
 
-<p align="center"><a href="https://cutkit.papait.net/vi/looks"><b>Xem cả 53 phong cách →</b></a></p>
+<p align="center"><a href="https://cutkit.papait.net/vi/looks"><b>Xem cả 86 phong cách →</b></a></p>
 
-<details><summary><b>Danh sách đầy đủ</b> – 53</summary>
+<details><summary><b>Danh sách đầy đủ</b> – 86</summary>
 
 **Mọi chủ đề**
 
@@ -239,6 +239,44 @@ dựng sẵn phủ kín khung. Mỗi phong cách còn có hiệu ứng riêng �
 | Nhà xưởng | `nha-xuong` | nhà máy, sản xuất, gia công OEM, kho vận, logistics, B2B công nghiệp | Studio |
 | Điện máy | `dien-may` | điện thoại, điện máy, đồ gia dụng | Studio |
 | Xe & máy | `xe-may` | ô tô, xe máy, garage, phụ tùng | Studio |
+
+**Phong cách vẽ**
+
+| Phong cách | id | Dành cho | Bản |
+|---|---|---|---|
+| Màu nước | `mau-nuoc` | giải thích thiên nhiên, khoa học cho bé, kể chuyện nhẹ | **Free** |
+| Bút sáp | `but-sap` | dạy bé thói quen tốt, chuyện cho thiếu nhi | **Free** |
+| Một nét | `mot-net` | bài học cuộc sống, tục ngữ, hành trình | **Free** |
+| Bảng trắng | `bang-trang` | video giải thích, bài giảng, sơ đồ quy trình | **Free** |
+| Biểu tượng | `bieu-tuong` | giải thích bằng hình, an toàn, môi trường, số liệu đơn giản | **Free** |
+| Sơn mài | `son-mai` | kể chuyện lịch sử, di sản, làng nghề | Studio |
+| Tranh Đông Hồ | `dong-ho` | truyện dân gian, ca dao, phong tục | Studio |
+| Múa rối nước | `roi-nuoc` | chuyện vui cho bé, hội làng, du lịch văn hoá | Studio |
+| Ký hoạ phố | `ky-hoa` | dạo phố, kiến trúc, nhật ký đi đây đó | Studio |
+| Kính hiển vi | `hien-vi` | sinh học, tế bào, khoa học cho học sinh | Studio |
+| Sách pop-up | `sach-noi` | truyện thiếu nhi, khám phá, học từ mới | Studio |
+| Sách tranh nhìn nghiêng | `sach-nghieng` | an toàn, kỹ năng sống, chuyện cho bé | Studio |
+| Đèn giấy cắt lớp | `den-giay` | thiên nhiên, đại dương, hệ sinh thái | Studio |
+| Cắt giấy đỏ | `cat-giay-do` | phong tục, sự tích, làng nghề | Studio |
+| Giấy cắt dán | `cat-dan` | quê hương, tái chế, mốc lịch sử, kể chuyện | Studio |
+| Đất nặn | `dat-nan` | khoa học vui, truyện ngụ ngôn, chuyện cho bé | Studio |
+| Tranh in lụa | `in-lua` | pop-art, văn hoá đại chúng, lịch sử đồ vật | Studio |
+| In riso | `riso` | bạn có biết, câu lạc bộ, tập san, giải thích | Studio |
+| Màu phẳng | `pop` | giải thích vui cho học sinh, khái niệm mới | Studio |
+| Hoạt hình thập niên 50 | `hoat-hinh-50` | lịch sử phát minh, kể chuyện vui, khoa học cổ điển | Studio |
+| Đố vui sân khấu | `do-vui` | đố vui, câu đố, trắc nghiệm, thử tài | Studio |
+| Nét rung | `net-run` | ghi chép bài học, mẹo ôn thi, sự thật thú vị | Studio |
+| Phố thu nhỏ | `pho-nho` | một ngày thành phố, phố phường, tua nhanh | Studio |
+| Một mạch | `mot-mach` | địa lý, hiện tượng tự nhiên, giới thiệu vùng đất | Studio |
+| Tư liệu bàn đèn | `ban-den` | phim tư liệu, lịch sử, ảnh xưa | Studio |
+| Đồ hoạ nhìn nghiêng | `nhin-nghieng` | quy trình sản xuất, năng lượng, số liệu | Studio |
+| Mô hình trắng | `mo-hinh-trang` | quy hoạch, ý tưởng thiết kế, quy trình | Studio |
+| Sa bàn | `sa-ban` | địa lý, diễn biến lịch sử, bản đồ, mô phỏng | Studio |
+| Bản đồ tuyến | `tuyen-duong` | lộ trình, quy trình từng bước, mốc lịch sử | Studio |
+| Bàn làm việc | `ban-lam-viec` | mẹo làm việc, hướng dẫn ứng dụng, lên kế hoạch | Studio |
+| Chữ lớn | `chu-lon` | thuật ngữ, mốc lịch sử, thông tin rõ ràng | Studio |
+| Tin nhanh chữ to | `tin-nhanh` | tóm tắt sự kiện, tin nóng, điểm tin nhanh | Studio |
+| Trình chiếu tối | `trinh-chieu-toi` | bài nói, câu chuyện người sáng lập, công bố | Studio |
 
 **Sự kiện & giải trí**
 

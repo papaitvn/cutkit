@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  hanh-trinh (Một nét) – CHỮ KÝ: HÀNH TRÌNH MỘT NÉT. Một nét liền chạy trên mặt đất qua 2–5 chặng; ở mỗi chặng nét vẽ một hình
+  (ve) và máy quay lia ngang theo đầu bút sang chặng kế – như cả câu chuyện là một bức tranh vẽ không nhấc bút. Tên chặng hiện
+  trên hình đúng lúc chặng được vẽ (at = mốc lời từng chặng). Chặng nào được nhấn (*…*) vẽ bằng nét vàng thóc.
+  Ảnh: 0. Biến: kicker, title, steps (a|b|c), ve (hình từng chặng, cùng thứ tự), at
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề nhỏ phía trên (| xuống dòng)","default":""},
+  {"id":"steps","type":"string","label":"Tên các chặng (a|b|c; *chặng nhấn*)","default":""},
+  {"id":"ve","type":"string","label":"Hình từng chặng (hat|mam|lua|…)","default":"hat|mam|lua|bat-com"},
+  {"id":"at","type":"string","label":"Mốc lời từng chặng (giây, ; )","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ht-k { left: 96px; top: 200px; }
+      .ht-t { left: 90px; top: 252px; width: 900px; font-size: 140px; }
+      .ht-track { position: absolute; left: 0; top: 0; height: 1920px; }
+      .ht-l { width: 580px; text-align: center; font-size: 76px; }
+    </style>
+    <div class="ck-stage mt-paper">
+      <div class="mt-cam">
+        <div class="ht-track"></div>
+        <div class="mt-kicker ht-k" data-t="kicker"></div>
+        <div class="mt-title ht-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MT.build(s0, function (s) {
+        const v = s.v, t = s.$(".ht-t"), B = MT.base(s, { pen: false }), J = MT.J, track = s.$(".ht-track");
+        B.svg.style.display = "none";
+        if (!v.kicker) t.style.top = "206px";
+        MT.write(s, t, v.title, { w: 900, h: 330, min: 60, start: 140, pref: 116, t: s.at(-0.35) });
+        if (v.kicker) MT.show(s, s.$(".ht-k"), s.at(-0.4));
+        let steps = CK.list(v.steps || ""), ves = CK.list(v.ve || "");
+        const n = Math.max(2, Math.min(5, steps.length || ves.length || 3));
+        const SP = 860, X = (i) => 540 + i * SP, W = X(n - 1) + 700;
+        track.style.width = W + "px";
+        const svg = CK.svg(track, "svg", { class: "mt-svg", viewBox: "0 0 " + W + " 1920", width: String(W), height: "1920" });
+        svg.style.width = W + "px"; svg.setAttribute("data-mt-gen", "");
+        const pen = MT.pen(s, svg);
+        const labTop = Math.max(560, t.offsetTop + t.offsetHeight + 50);
+        const L = new MT.Line(-40, J, { seed: 61 }), sizes = [];
+        for (let i = 0; i < n; i++) {
+          const name = MT.motif(ves[i]) || ["hat", "mam", "lua", "bat-com", "tim"][i % 5], raw = steps[i] || "";
+          const em = /\*/.test(raw), mw = MT.MOTIFS[name].w || 100;
+          let size = Math.min(700, (J - labTop - 130) / 1.1, 640 * 100 / mw); sizes.push(size);
+          const w = L.width(name, size), x0 = X(i) - w / 2;
+          L.L(x0 - 40, J + (i % 2 ? 6 : -6)).L(x0, J).seg(em ? "mt-gold" : "").motif(name, size).seg();
+          if (raw) { const lab = CK.el(track, "", "mt-label ht-l"); lab.setAttribute("data-mt-gen", ""); lab.removeAttribute("data-layout-ignore");
+            CK.rich(lab, raw); lab.style.left = (X(i) - 290) + "px"; CK.fitLine(lab, 560, 44, 76);
+            lab.style.top = Math.round(Math.max(labTop, J - size * 1.08 - 50 - lab.offsetHeight)) + "px"; }
+        }
+        L.L(X(n - 1) + 360, J).seg().L(W + 40, J);
+        /* hẹn giờ theo mốc lời (at) hoặc chia đều; máy quay lia sang chặng i trong lúc nét đi trên mặt đất tới chặng đó */
+        const span = Math.min(n * 2.2, s.d * 0.8), seg = span / n, T = CK.times(v.at || "", n, s.at(-0.2), seg);
+        const plan = [], labs = Array.from(track.querySelectorAll(".ht-l"));
+        for (let i = 0; i < n; i++) {
+          const ti = Math.max(T[i], i ? plan[plan.length - 1][0] + plan[plan.length - 1][1] : -1), walk = i ? Math.min(0.7, seg * 0.35) : Math.min(0.4, seg * 0.25), draw = Math.max(0.5, seg - walk - 0.05);
+          plan.push([ti, walk, i ? "sine.inOut" : "power1.in"]); plan.push([ti + walk, draw, "sine.inOut"]);
+          if (i) s.tl.fromTo(track, { x: -(i - 1) * SP }, { x: -i * SP, duration: walk + draw * 0.35, ease: "sine.inOut", immediateRender: false }, ti);
+          if (i && labs[i - 1]) s.tl.to(labs[i - 1], { opacity: 0, duration: Math.min(0.4, walk), ease: "power1.in" }, ti);
+          if (labs[i]) CK.wipe(s.tl, labs[i], ti + walk + draw * 0.2, { dir: "right", dur: Math.min(0.6, draw * 0.7), ease: "power2.inOut" });
+        }
+        s.tl.set(track, { x: 0 }, 0);
+        const last = plan[plan.length - 1], tEnd = last[0] + last[1];
+        plan.push([tEnd, 0.4, "sine.inOut"]); plan.push(MT.tail(s, tEnd + 0.4));
+        MT.ink(s, svg, L, plan, { pen });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

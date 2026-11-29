@@ -1,0 +1,460 @@
+{
+ "id": "bang-trang",
+ "name_vi": "Bảng trắng",
+ "tagline_vi": "Video giải thích vẽ tay: một bàn tay cầm bút lông viết và vẽ ngay trên bảng trắng – sơ đồ lớn dần theo lời (khung, mũi tên, vòng lặp, bản đồ ý), ba bút đen – xanh – cam có nghĩa cố định, ảnh thật được chiếu lên bảng hay giữ bằng nam châm rồi bút vẽ đè lên.",
+ "group": "ve",
+ "industries": [
+  "education/primary-and-secondary-education-and-k-12",
+  "education/other-education",
+  "education/non-academic-training-hobbies"
+ ],
+ "keywords": [
+  "giải thích",
+  "video giải thích",
+  "giải thích khoa học",
+  "khoa học",
+  "khoa học cho bé",
+  "kiến thức",
+  "kiến thức phổ thông",
+  "bài học",
+  "vì sao",
+  "tại sao",
+  "hoạt động như thế nào",
+  "cách hoạt động",
+  "nguyên lý",
+  "chu trình",
+  "vòng đời",
+  "vòng tuần hoàn",
+  "quy trình từng bước",
+  "sơ đồ",
+  "bản đồ tư duy",
+  "bảng trắng",
+  "vẽ tay",
+  "vẽ minh hoạ",
+  "thí nghiệm",
+  "explainer",
+  "whiteboard",
+  "whiteboard animation",
+  "science",
+  "how it works",
+  "explain"
+ ],
+ "energy": 2,
+ "feel_vi": [
+  "rõ ràng",
+  "tò mò",
+  "thân thiện",
+  "mạch lạc",
+  "tự tay làm"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi dồn dập",
+  "bất động sản sang",
+  "thời trang",
+  "đồ ăn ngon miệng",
+  "spa thư giãn"
+ ],
+ "fonts": {
+  "display": "Mynerve 400 (OFL) – chữ bút lông viết nhanh cho mọi chữ trên bảng (thêm viền 0,018 em cho dày nét bút)",
+  "text": "Be Vietnam Pro 500/800 (OFL) – chỉ chữ nhỏ: liên hệ, phụ đề"
+ },
+ "palette": {
+  "board": "#f6f6f2",
+  "ink": "#23262c",
+  "blue": "#2756b0",
+  "accent": "#b4431a",
+  "accent-light": "#ee8a52",
+  "orange-soft": "#f8d0b4"
+ },
+ "motion_vi": "Mọi thứ do BÀN TAY CẦM BÚT làm ra: chữ hiện từ trái sang theo đầu bút (bút đi zích zắc như đang viết), nét vẽ chạy theo đầu bút (chậm – nhanh – chậm), bàn tay nhấc lên đi sang nét sau rồi lui ra ngoài khung hoặc nghỉ ở góc dưới. Sơ đồ lớn dần từng mảnh theo lời (at). Ảnh không trượt / nảy: ảnh chiếu có sẵn, ảnh in được nam châm «tách» giữ. Mặt bảng có vệt bóng cửa sổ trôi rất chậm. Không rung, không nảy, không chớp.",
+ "pace": {
+  "shot_len_s": [
+   2.8,
+   5.5
+  ],
+  "note_vi": "Cảnh vẽ cần thời gian: 3–5,5 s; cảnh sơ đồ (so-do, vong-lap, ban-do-y, so-do-anh) nhận «at» theo mốc lời để từng mảnh hiện đúng lúc được nói. Không dùng một kiểu cảnh hai lần liền; xen cảnh ảnh (mo-anh, chieu-anh, nam-cham, so-sanh) giữa các cảnh sơ đồ. Mỗi phim 1–2 lần chu-chot."
+ },
+ "transitions": {
+  "default": "bt-truot",
+  "kinds": {
+   "cut": {
+    "pre": 0,
+    "name_vi": "Cắt thẳng"
+   },
+   "bt-truot": {
+    "pre": 0.7,
+    "name_vi": "Lia sang vùng bảng mới"
+   },
+   "bt-lui": {
+    "pre": 0.6,
+    "name_vi": "Lùi ra từ chi tiết"
+   }
+  },
+  "note_vi": "Mặc định «bt-truot»: cả tấm bảng trượt sang chỗ trống như máy quay lia sang vùng bảng mới (đổi ý). «bt-lui» khi đi từ chi tiết ra toàn cảnh (sau một cảnh khoanh chi tiết). Hai câu nối liền một ý thì «cut»."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "none",
+  "note_vi": "Be Vietnam Pro 800, 50 px. Trên mặt bảng (capTone dark): chữ mực đen, quầng trắng mềm để nổi trên nét vẽ; từ khoá cam. Trên ảnh chiếu (light): chữ trắng trên dải tối chân ảnh, từ khoá cam sáng. Đổi cụm tức thì."
+ },
+ "music_vi": [
+  "nhạc nền nhẹ tò mò (kalimba, marimba, pizzicato)",
+  "piano gõ nhịp đều",
+  "acoustic vui nhẹ",
+  "tiếng bút dạ trên bảng làm hiệu ứng"
+ ],
+ "signatures": [
+  {
+   "id": "ban-tay-ve",
+   "name_vi": "Bàn tay cầm bút vẽ trước mắt",
+   "desc_vi": "Một bàn tay cầm bút lông viết từng dòng chữ và vẽ từng nét ngay trên bảng, đầu bút đi đúng theo nét.",
+   "scenes": [
+    "ve-tua",
+    "mo-anh",
+    "chieu-anh",
+    "nam-cham",
+    "so-do-anh",
+    "so-do",
+    "vong-lap",
+    "ban-do-y",
+    "con-so",
+    "so-sanh",
+    "chu-chot",
+    "ket"
+   ]
+  },
+  {
+   "id": "so-do-lon-dan",
+   "name_vi": "Sơ đồ lớn dần theo lời",
+   "desc_vi": "Khung, mũi tên, nhánh và ảnh hiện từng mảnh đúng lúc được nói cho tới khi thành cả sơ đồ.",
+   "scenes": [
+    "so-do",
+    "vong-lap",
+    "ban-do-y",
+    "so-do-anh"
+   ]
+  },
+  {
+   "id": "vong-cam",
+   "name_vi": "Vòng khoanh và vòng lặp màu cam",
+   "desc_vi": "Bút cam khoanh từ khoá, con số, chi tiết trong ảnh; cung tên cam chạy vòng nối các chặng của một chu trình.",
+   "scenes": [
+    "vong-lap",
+    "con-so",
+    "mo-anh",
+    "chieu-anh",
+    "nam-cham",
+    "ve-tua"
+   ]
+  },
+  {
+   "id": "anh-chieu",
+   "name_vi": "Ảnh chiếu lên bảng rồi vẽ đè",
+   "desc_vi": "Ảnh thật như được máy chiếu rọi lên mặt bảng (vân bảng, vệt bóng phủ lên ảnh) hay giữ bằng nam châm, rồi bút vẽ mũi tên, vòng khoanh lên trên.",
+   "scenes": [
+    "mo-anh",
+    "chieu-anh",
+    "nam-cham",
+    "so-do-anh",
+    "so-sanh"
+   ]
+  },
+  {
+   "id": "to-kin",
+   "name_vi": "Tô kín mảng màu",
+   "desc_vi": "Bút tô kín một mảng cam bằng nét zích zắc rồi viết câu chốt lên trên.",
+   "scenes": [
+    "chu-chot"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "explainer",
+  "name_vi": "Giải thích",
+  "write": "Giải thích từng bước như đang vẽ lên bảng: mỗi câu một ý, gọi tên sự vật rồi nói nó làm gì; từ khoá rõ, nhịp đều, có một câu chốt dễ nhớ.",
+  "genre": "huong-dan"
+ },
+ "contrast": [
+  [
+   "--bt-on-soft",
+   "--bt-o-soft"
+  ],
+  [
+   "--bt-b-text",
+   "--bt-board"
+  ],
+  [
+   "--bt-o",
+   "--bt-board"
+  ],
+  [
+   "--bt-on-ground-2",
+   "--bt-board"
+  ],
+  [
+   "--bt-on-strip",
+   "--bt-strip"
+  ],
+  [
+   "--bt-on-ground",
+   "--bt-board"
+  ],
+  [
+   "--bt-b-text",
+   "--bt-o-soft"
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "ve-tua",
+   "name_vi": "Câu hỏi viết lên bảng + hình vẽ to",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu mở là một câu hỏi / một điều lạ: bàn tay viết tựa thật to, gạch chân cam từ nhấn rồi vẽ một hình to chiếm nửa dưới khung (icon: bong-den, kinh-lup, giot-nuoc, la, trai-dat, co-dich, dong-ho). Không cần ảnh. Cũng dùng mở phần mới.",
+   "vars": {
+    "kicker": "Khoa học lớp 4",
+    "title": "Nước đi đâu|sau *cơn mưa*?",
+    "icon": "giot-nuoc"
+   },
+   "slots": []
+  },
+  {
+   "id": "mo-anh",
+   "name_vi": "Ảnh chiếu + câu hỏi, khoanh chi tiết",
+   "roles": [
+    "hook",
+    "label"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu mở dẫn bằng ảnh: ảnh chiếu lên nửa dưới tấm bảng, câu hỏi viết ở trên, mũi tên xanh kéo xuống và vòng cam khoanh đúng chi tiết (ringX / ringY = % ô ảnh).",
+   "vars": {
+    "title": "Sóng biển này|rồi sẽ *bay lên trời*?",
+    "ringX": "55",
+    "ringY": "42"
+   },
+   "sample": [
+    0
+   ],
+   "slots": [
+    "1080×1230 (dọc, mép trên hoà vào bảng)"
+   ]
+  },
+  {
+   "id": "chieu-anh",
+   "name_vi": "Ảnh chiếu kín khung + băng nam châm",
+   "roles": [
+    "label",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Một ảnh / clip cần thấy rõ: chiếu kín cả tấm bảng, băng nam châm trắng mang nhãn viết tay, mũi tên cam khoanh chi tiết. Phụ đề chữ sáng trên dải tối chân ảnh.",
+   "vars": {
+    "title": "Hơi nước gặp lạnh|thành *mây*",
+    "ringX": "58",
+    "ringY": "50"
+   },
+   "sample": [
+    1
+   ],
+   "slots": [
+    "1080×1920 (dọc, phủ khung)"
+   ]
+  },
+  {
+   "id": "nam-cham",
+   "name_vi": "Ảnh in ngang giữ nam châm (thấy trọn)",
+   "roles": [
+    "label",
+    "locate"
+   ],
+   "media": 1,
+   "cap": 1040,
+   "capTone": "dark",
+   "use_vi": "Ảnh NGANG cần thấy trọn (phong cảnh, toàn cảnh thí nghiệm): ảnh in phủ hết bề ngang nửa dưới, hai nam châm giữ mép; tiêu đề + ghi chú viết ở trên, vòng cam khoanh chi tiết.",
+   "vars": {
+    "title": "Mưa rơi xuống|*núi cao*",
+    "sub": "rồi chảy thành suối, ra sông",
+    "ringX": "42",
+    "ringY": "70"
+   },
+   "sample": [
+    4
+   ],
+   "slots": [
+    "1056×700 (ngang – thấy trọn)"
+   ]
+  },
+  {
+   "id": "so-do-anh",
+   "name_vi": "Sơ đồ ba ảnh nối mũi tên",
+   "roles": [
+    "label",
+    "list"
+   ],
+   "media": 3,
+   "cap": "high",
+   "capTone": "dark",
+   "use_vi": "Ba ý nối nhau (nguyên nhân → kết quả, ba chặng): ba ảnh tròn chiếu lên bảng xếp zích zắc, bàn tay khoanh từng ảnh, viết nhãn, nối mũi tên xanh. «at» = mốc từng ảnh theo lời. Phụ đề ở trên.",
+   "vars": {
+    "a": "Nắng làm nước|*bay hơi*",
+    "b": "Hơi nước|tụ thành *mây*",
+    "c": "Mây nặng|thì *mưa*"
+   },
+   "sample": [
+    0,
+    1,
+    2
+   ],
+   "slots": [
+    "400×400 (tròn)",
+    "400×400 (tròn)",
+    "430×430 (tròn)"
+   ]
+  },
+  {
+   "id": "so-do",
+   "name_vi": "Sơ đồ các bước (khung + mũi tên)",
+   "roles": [
+    "list",
+    "chapter"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Các bước làm / quy trình 2–5 bước: mỗi bước viết ra, đóng khung tay, mũi tên xanh xuống bước sau, mũi tên cuối chỉ vào hình to ở chân khung. Chữ chính là lời đọc nên tắt phụ đề.",
+   "vars": {
+    "title": "Tự làm *mưa* trong cốc",
+    "items": "Rót nước ấm vào cốc|Úp đĩa có đá lên trên|Chờ hơi nước gặp lạnh|Giọt nước rơi xuống",
+    "step": "Bước",
+    "icon": "giot-nuoc"
+   },
+   "slots": []
+  },
+  {
+   "id": "vong-lap",
+   "name_vi": "Vòng lặp cam (chu trình)",
+   "roles": [
+    "list",
+    "term"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Chu trình / vòng đời / việc lặp lại: 3–5 chặng quanh một vòng, cung tên cam nối từng chặng chạy vòng, chữ chính giữa vòng. «at» = mốc từng chặng.",
+   "vars": {
+    "title": "Vòng tuần hoàn *của nước*",
+    "items": "Bay hơi|Ngưng tụ|Mưa rơi|Về biển",
+    "core": "Nước"
+   },
+   "slots": []
+  },
+  {
+   "id": "ban-do-y",
+   "name_vi": "Bản đồ ý quanh thuật ngữ",
+   "roles": [
+    "term",
+    "list"
+   ],
+   "media": 0,
+   "cap": 1220,
+   "capTone": "dark",
+   "use_vi": "Một thuật ngữ / khái niệm cần giải thích: viết to giữa khung, khoanh cam, tỏa 2–4 nhánh xanh mỗi nhánh một ý ngắn (đặc điểm, ví dụ). «icon» thêm một hình vẽ to ở chân khung.",
+   "vars": {
+    "kicker": "Từ khoá hôm nay",
+    "term": "Ngưng tụ",
+    "items": "Hơi nước|gặp lạnh;Thành giọt|li ti;Gom lại|thành *mây*;Ví dụ:|cốc nước đá",
+    "icon": "kinh-lup"
+   },
+   "slots": []
+  },
+  {
+   "id": "con-so",
+   "name_vi": "Con số khoanh hai vòng",
+   "roles": [
+    "stat"
+   ],
+   "media": 0,
+   "cap": "low",
+   "capTone": "dark",
+   "use_vi": "Một con số thật trong đề bài / lời đọc: viết rất to, đếm lên, khoanh hai vòng cam, nhãn bên dưới. Không bịa số. «icon» thêm một hình vẽ to ở chân khung.",
+   "vars": {
+    "kicker": "Bạn có biết?",
+    "title": "Bề mặt Trái Đất|được *nước* bao phủ",
+    "value": "71",
+    "unit": "%",
+    "label": "phần lớn là *nước biển*",
+    "icon": "trai-dat"
+   },
+   "slots": []
+  },
+  {
+   "id": "so-sanh",
+   "name_vi": "So sánh hai bên (hai ảnh in)",
+   "roles": [
+    "compare",
+    "label"
+   ],
+   "media": 2,
+   "cap": "low",
+   "capTone": "dark",
+   "use_vi": "Hai thứ đặt cạnh nhau (A và B, trước và sau, đúng và sai): nét dọc chia đôi bảng, mỗi bên một ảnh in giữ nam châm + nhãn viết tay; mark = \"x\" thêm gạch chéo bên trái và dấu móc cam bên phải.",
+   "vars": {
+    "title": "Nước mặn hay *nước ngọt*?",
+    "a": "Biển:|nước mặn",
+    "b": "Suối:|*nước ngọt*",
+    "mark": ""
+   },
+   "sample": [
+    8,
+    3
+   ],
+   "slots": [
+    "420×480 (gần vuông)",
+    "420×480 (gần vuông)"
+   ]
+  },
+  {
+   "id": "chu-chot",
+   "name_vi": "Chữ chốt trên mảng tô cam",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu bước ngoặt / câu kết luận / điều cần nhớ: bàn tay tô kín một mảng cam rồi viết câu thật to bằng bút đen, gạch chân xanh từ nhấn. Chữ chính là lời đọc.",
+   "vars": {
+    "kicker": "Nhớ nhé",
+    "title": "Nước không|mất đi, nó chỉ|*đổi chỗ* thôi"
+   },
+   "slots": []
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết: lời mời đóng khung",
+   "roles": [
+    "cta"
+   ],
+   "media": 0,
+   "cap": "low",
+   "capTone": "dark",
+   "use_vi": "Lời mời cuối phim (theo dõi, xem phần sau, bình luận): viết lời mời lớn, lời kêu gọi trong khung cam vẽ tay, mũi tên xanh vòng lên chỉ vào. Logo và liên hệ tự lấy từ thương hiệu.",
+   "vars": {
+    "title": "Lần sau:|tự làm *mây*|trong lọ",
+    "cta": "Theo dõi để xem tiếp"
+   },
+   "slots": []
+  }
+ ]
+}

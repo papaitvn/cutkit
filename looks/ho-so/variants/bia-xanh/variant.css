@@ -1,0 +1,50 @@
+/* Biến thể «Bìa xanh» của «Hồ sơ» – CHỈ ghi đè (nạp sau look.css). Màu chính sửa trong variant.json › palette.
+   Nền = bìa hồ sơ nhựa xanh lam văn phòng (vân nhựa sần, gân dọc mờ, mép bìa bo tròn sát khung) – màu riêng --hs-desk, KHÔNG trỏ
+   vào --ck-accent (màu thương hiệu khách chỉ đổi màu nhấn). Bìa manila → nhựa trong ánh xanh #dfe6f7; giấy, mực, bút xanh trên giấy
+   giữ nguyên; chữ đặt thẳng trên bìa xanh là kem #f6f2e8. */
+:root {
+  --hs-desk: #1b3fa0;           /* bìa nhựa xanh lam – nền cả khung */
+  --hs-plastic: #2247ad;        /* mặt bìa nhựa nằm trên nền (sáng hơn nền một nấc) */
+  --hs-board: #13307d;          /* ván kẹp bằng nhựa xanh đậm */
+  --hs-manila: #dfe6f7;         /* tab / bìa nhựa trong */
+  --hs-pen-light: #bfcdfa;      /* chữ nhấn trên bìa xanh – 5,9 : 1 */
+  --hs-on-blue: #f6f2e8;        /* chữ kem trên bìa xanh – 8,3 : 1 */
+  --hs-cal-top: #2a50b8;        /* đế lịch nhựa xanh */
+  --hs-cal-bot: #13307d;
+  --hs-btn-hi: #f4f6fa;         /* cúc bấm kim loại */
+  --hs-btn-mid: #b3bac8;
+  --hs-btn-lo: #79818f;
+  --hs-tab-hi: #eef2fb;         /* tấm phân mục nhựa trong của chuyển cảnh */
+  --hs-tab-mid: #dfe6f7;
+  --hs-tab-lo: #c3d0ee;
+  --hs-tab-flap: #f3f6fc;
+  --hs-string: #efe7d6; --hs-label: #fbf9f3; --hs-print-white: #fbfaf6;
+  --hs-paper: #f6f2e8; --hs-ink: #1d1f24; --hs-form: #4a4f57; --hs-rule: #a3a29c; --hs-pen: #1b3fa0;
+}
+/* bìa nhựa xanh: ánh sáng xiên trên mặt nhựa + vân sần + tối dần về góc */
+.hs-desk { background:
+    linear-gradient(162deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .04) 62%, rgba(4, 12, 48, .22)),
+    radial-gradient(140% 100% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(4, 10, 40, .38) 100%),
+    url("img/plastic.jpg") center / 1080px 1920px, var(--hs-desk); color: var(--hs-on-blue); }
+/* mép bìa bo tròn ngay trong khung: ngoài mép tối hơn, mép bắt sáng */
+.hs-desk::before { content: ""; position: absolute; inset: 22px; pointer-events: none; border-radius: 40px;
+  border: 2px solid rgba(255, 255, 255, .26);
+  box-shadow: 0 0 0 40px rgba(6, 16, 56, .42), inset 0 3px 0 rgba(255, 255, 255, .12), inset 0 -3px 0 rgba(0, 0, 0, .18); }
+/* mặt bìa nhựa xanh nằm trên nền (bìa trong cảnh bia, nắp gài) */
+.hs-plastic { background:
+    linear-gradient(165deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .05) 58%, rgba(4, 12, 48, .2)),
+    url("img/plastic.jpg") center / 1080px 1920px, var(--hs-plastic); color: var(--hs-on-blue); }
+/* ván kẹp nhựa xanh đậm */
+.hs-board { background:
+    linear-gradient(165deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, .18)),
+    url("img/plastic.jpg") center / 1080px 1920px, var(--hs-board); }
+/* nhựa trong ánh xanh thay giấy manila: vệt sáng bóng + vân sần rất mờ */
+.hs-manila { background:
+    linear-gradient(168deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, .28) 58%, rgba(120, 145, 205, .28)),
+    repeating-linear-gradient(90deg, rgba(27, 63, 160, .025) 0 6px, rgba(255, 255, 255, 0) 6px 12px),
+    var(--hs-manila); color: var(--hs-ink); }
+.hs-manila-sheet { background:
+    linear-gradient(168deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, .28) 58%, rgba(120, 145, 205, .26)),
+    var(--hs-manila); color: var(--hs-ink);
+  box-shadow: 0 1px 1px rgba(4, 12, 48, .3), 0 10px 20px rgba(4, 12, 48, .28), 0 34px 70px rgba(4, 12, 48, .32); }
+.hs-on-dark .hs-t, .hs-on-dark .hs-lab, .hs-lab.hs-on-dark { color: var(--hs-on-blue); }

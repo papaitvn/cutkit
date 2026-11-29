@@ -20,12 +20,13 @@
   <div id="root" data-composition-id="{{ID}}" data-duration="30">
     <style>
       #root { position: absolute; inset: 0; overflow: hidden; }
+      .so-slab { --bm-ink: var(--bm-slab-ink); --bm-ink2: var(--bm-slab-ink2); }
       .so-slab { left: 50px; top: 130px; width: 980px; height: 1080px; }
       .so-in { position: absolute; left: 60px; right: 60px; top: 56px; }
       .so-num { display: flex; align-items: baseline; gap: 18px; margin-top: 10px; white-space: nowrap; }
-      .so-v { font-family: "BM Sans", sans-serif; font-weight: 600; font-size: 330px; line-height: .9; letter-spacing: -.035em; color: #23241e; }
-      .so-pre { font-family: "BM Sans", sans-serif; font-weight: 500; font-size: 90px; color: #23241e; }
-      .so-suf { font-family: "BM Sans", sans-serif; font-style: normal; font-weight: 500; font-size: 84px; color: #4e5a34; }
+      .so-v { font-family: "BM Sans", sans-serif; font-weight: 600; font-size: 330px; line-height: .9; letter-spacing: -.035em; color: var(--bm-slab-ink); }
+      .so-pre { font-family: "BM Sans", sans-serif; font-weight: 500; font-size: 90px; color: var(--bm-slab-ink); }
+      .so-suf { font-family: "BM Sans", sans-serif; font-style: normal; font-weight: 500; font-size: 84px; color: var(--bm-slab-olive); }
       .so-wash { position: absolute; inset: 0; background: linear-gradient(rgba(242, 238, 230, .62), rgba(242, 238, 230, .5)); }
       .so-t { position: relative; margin-top: 34px; width: 860px; font-size: 76px; }
       .so-pr { left: 110px; top: 1150px; width: 900px; height: 800px; }
@@ -34,7 +35,7 @@
       <div class="bm-print so-pr"><div class="ck-photo" data-slot="0"></div><div class="bm-shade-b" style="height:78%"></div></div>
       <div class="bm-sw bm-thick bm-terrazzo so-slab">
         <div class="so-wash"></div><div class="so-in">
-          <div class="bm-k so-k" data-t="kicker" data-fitw="860" style="color:#3c3d35"></div>
+          <div class="bm-k so-k" data-t="kicker" data-fitw="860" style="color:var(--bm-slab-ink2)"></div>
           <div class="so-num"><span class="so-pre"></span><span class="so-v"></span><span class="bm-name so-suf"></span></div>
           <div class="bm-t so-t"></div>
         </div>

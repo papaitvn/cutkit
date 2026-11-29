@@ -42,8 +42,8 @@
       (function () {
       const tl = gsap.timeline({ paused: true });
       CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
-        s.$(".tl-cl1").innerHTML = TT.cloudSVG("#2a2f6e", "#f28c28");
-        s.$(".tl-cl2").innerHTML = TT.cloudSVG("#232868", "#fbe7a6");
+        s.$(".tl-cl1").innerHTML = TT.cloudSVG("var(--tt-cloud)", "var(--tt-cloud-line)");
+        s.$(".tl-cl2").innerHTML = TT.cloudSVG("var(--tt-cloud-2)", "var(--tt-cloud-line-2)");
         const lant = TT.star(s.$(".ck-stage"), { x: 905, y: -20, size: 230, len: 210, z: 6 });
         const title = s.$(".tl-title"); let lines = CK.text(title, s.v.title, "line");
         lines = TT.wrap(title, lines, 740, 76, 420, 0, 108);

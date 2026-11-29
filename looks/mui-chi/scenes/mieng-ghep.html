@@ -27,7 +27,7 @@
       .mg-band { position: absolute; left: -20px; width: 1120px; top: 780px; min-height: 150px; display: flex; align-items: center; justify-content: center;
         filter: drop-shadow(0 10px 12px rgba(40, 28, 12, .4)); }
       .mg-bandin { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 35%, rgba(0, 0, 0, .22)),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 3px, rgba(0, 0, 0, .12) 3px 6px), #34558b; }
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 3px, rgba(0, 0, 0, .12) 3px 6px), var(--mc-denim); }
       .mg-t { position: relative; font-size: 96px; width: 900px; text-align: center; padding: 34px 0 38px; }
       .mg-fx { position: absolute; inset: 0; pointer-events: none; }
       .mg-lab { position: absolute; }
@@ -70,7 +70,7 @@
         /* đường may dọc chỗ ghép hai mảnh dưới + mũi chỉ kem dọc hai mép ruy băng */
         seam = MC.sew(s, s.$(".mg-fx"), "M540 " + (g.bot + 22) + " L540 1930", s.at(0.2), { dur: 1.4, dash: [22, 13], width: 6, park: false });
         const bf = s.$(".mg-bfx");
-        bandSew = [16, g.h - 16].map(function (y, i) { return MC.sew(s, bf, "M0 " + y + " L1120 " + y, s.at(0.05 + i * 0.25), { w: 1120, h: g.h, dur: 1.6, dash: [20, 12], width: 4.5, color: "#efe6d2", needle: false }); });
+        bandSew = [16, g.h - 16].map(function (y, i) { return MC.sew(s, bf, "M0 " + y + " L1120 " + y, s.at(0.05 + i * 0.25), { w: 1120, h: g.h, dur: 1.6, dash: [20, 12], width: 4.5, color: MC.col("--mc-thread-cream"), needle: false }); });
         s.tl.fromTo(s.$(".mg-a"), { y: -40 }, { y: 0, duration: 0.9, ease: "power3.out" }, s.at(-0.35));
         s.tl.fromTo([s.$(".mg-b"), s.$(".mg-c")], { y: 50 }, { y: 0, duration: 0.9, ease: "power3.out", stagger: 0.1 }, s.at(-0.35));
         CK.wipe(s.tl, band, s.at(-0.1), { dir: "right", dur: 0.7 });

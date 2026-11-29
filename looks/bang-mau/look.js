@@ -15,7 +15,11 @@
 (function () {
   const CK = window.CK; if (!CK) return;
   const W = 1080, H = 1920;
-  const BM = { W: W, H: H, OLIVE: "#7d8f5a" };
+  const BM = { W: W, H: H };
+  /* màu ô liu theo bộ áo: đọc --bm-olive của look.css / variant.css */
+  Object.defineProperty(BM, "OLIVE", { enumerable: true, get: function () {
+    try { const v = getComputedStyle(document.documentElement).getPropertyValue("--bm-olive").trim(); if (v) return v; } catch (e) { /* bỏ qua */ }
+    return "currentColor"; } });
   const div = function (host, cls, css) { const e = document.createElement("div"); e.setAttribute("data-layout-ignore", ""); if (cls) e.className = cls; e.style.cssText = css || ""; host.appendChild(e); return e; };
   BM.div = div;
 
@@ -147,7 +151,7 @@
   };
   CK.enters["bm-son"] = function (s, st) {
     const d = s.pre, bh = 760;
-    const band = div(s.root, "bm-paint", "position:absolute;left:-20px;width:" + (W + 40) + "px;top:0;height:" + bh + "px;z-index:60;pointer-events:none;--c:#7d8f5a;box-shadow:0 -10px 30px rgba(0,0,0,.25)");
+    const band = div(s.root, "bm-paint", "position:absolute;left:-20px;width:" + (W + 40) + "px;top:0;height:" + bh + "px;z-index:60;pointer-events:none;--c:var(--bm-olive);box-shadow:0 -10px 30px rgba(0,0,0,.25)");
     s.tl.fromTo(band, { y: H }, { y: -bh - 10, duration: d, ease: "power2.inOut" }, 0);
     s.tl.fromTo(st, { clipPath: "inset(" + ((H + bh) / H * 100).toFixed(2) + "% 0 0 0)" }, { clipPath: "inset(-0.5% 0 0 0)", duration: d, ease: "power2.inOut" }, 0);
   };

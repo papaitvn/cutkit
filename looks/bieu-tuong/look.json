@@ -1,0 +1,389 @@
+{
+ "id": "bieu-tuong",
+ "name_vi": "Biểu tượng",
+ "tagline_vi": "Giải thích bằng hình biểu tượng phẳng: người hình khối đầu tròn, biển tròn – tam giác – vuông, mũi tên, hàng người đếm số; nền ô hoạ tiết hình học năm sắc độ của một màu, các hàng ô trượt ngang. Ảnh của bạn thành mặt biển, ô ghép hay biển chỉ dẫn.",
+ "group": "ve",
+ "industries": [
+  "education/early-childhood-and-preschool-education",
+  "education/primary-and-secondary-education-and-k-12",
+  "education/other-education",
+  "news-and-entertainment/general-information",
+  "news-and-entertainment/environmental-protection",
+  "news-and-entertainment/charity-and-public-welfare",
+  "business-services/safety-and-security"
+ ],
+ "keywords": [
+  "biểu tượng",
+  "hình biểu tượng",
+  "đồ hoạ biểu tượng",
+  "hình minh hoạ phẳng",
+  "giải thích bằng hình",
+  "biển báo",
+  "biển báo giao thông",
+  "an toàn giao thông",
+  "luật giao thông",
+  "đi đường an toàn",
+  "qua đường",
+  "quy tắc an toàn",
+  "an toàn cho bé",
+  "kỹ năng an toàn",
+  "kỹ năng sống",
+  "phòng cháy",
+  "thoát hiểm",
+  "hướng dẫn an toàn",
+  "nội quy",
+  "quy định chung",
+  "nên và không nên",
+  "điều nên làm",
+  "điều không nên",
+  "những điều cần nhớ",
+  "tiết kiệm nước",
+  "tiết kiệm điện",
+  "phân loại rác",
+  "bảo vệ môi trường",
+  "sống xanh",
+  "cứ 10 người",
+  "trong 10 người",
+  "bao nhiêu người",
+  "dân số",
+  "so sánh số lượng",
+  "pictogram",
+  "isotype",
+  "flat icon",
+  "icon explainer",
+  "road safety",
+  "traffic signs",
+  "safety rules",
+  "dos and donts",
+  "save water",
+  "recycling"
+ ],
+ "energy": 2,
+ "feel_vi": [
+  "rõ ràng",
+  "vui",
+  "phẳng",
+  "có nhịp",
+  "dễ nhớ",
+  "thân thiện với trẻ em"
+ ],
+ "avoid_for_vi": [
+  "sang trọng",
+  "thời trang",
+  "bất động sản cao cấp",
+  "ẩm thực cần ảnh ngon",
+  "tâm sự cảm xúc sâu",
+  "tin buồn"
+ ],
+ "fonts": {
+  "display": "Prompt 700–900 (OFL) – chữ hình học đặc, bụng tròn: tiêu đề, con số, nhãn biển, phụ đề",
+  "body": "Be Vietnam Pro 500–600 (OFL) – dòng giải thích, liên hệ",
+  "note": "Bản gốc trong Xưởng Phim dùng Be Vietnam Pro + JetBrains Mono (mono đã ở Nét số); đổi tiêu đề sang Prompt – chưa phong cách nào dùng, qua kiểm Ẫ Ộ Ữ Ề. Không dùng chữ máy (khác Số liệu)."
+ },
+ "palette": {
+  "bg": "#fbf6ec",
+  "paper": "#fbf6ec",
+  "ink": "#1a1f36",
+  "accent": "#f7c548",
+  "accent-light": "#f7c548",
+  "troi": "#62a0ec",
+  "ot": "#f06d5b",
+  "la": "#4dc395",
+  "night": "#1c2340",
+  "sign-red": "#d7261e",
+  "sign-blue": "#1f5fc8"
+ },
+ "palette_note_vi": "Một màu nhấn: vàng biển báo #f7c548 – khối sau từ nhấn, từ nhấn trên nền tối, lòng biển tam giác. Trời / ớt / lá / nắng / mực đêm là các màu chương, mỗi màu năm sắc độ cho nền ô hoạ tiết (chữ mực trên sắc 2–4 ≥ 5,3:1). Đỏ biển cấm và xanh biển chỉ dẫn có việc riêng («đừng» / «hãy»). Mọi màu là token trong look.css (--bt-*), canvas đọc token – biến thể chỉ đổi token.",
+ "contrast": [
+  ["--bt-on-ground", "--bt-cream"],
+  ["--bt-on-plate", "--bt-plate"],
+  ["--bt-on-hue", "--bt-troi"],
+  ["--bt-on-hue", "--bt-ot"],
+  ["--bt-on-hue", "--bt-la"],
+  ["--bt-on-hue", "--bt-nang"],
+  ["--bt-on-hue", "--bt-troi-4"],
+  ["--bt-on-night", "--bt-night"],
+  ["--bt-on-night", "--bt-dem-4"],
+  ["--bt-key-night", "--bt-night"],
+  ["--bt-em-ink", "--bt-em-bg"],
+  ["--bt-k-ink", "--bt-k-bg"],
+  ["--bt-on-blue", "--bt-sign-blue"],
+  ["--bt-ink", "--bt-sign-face"]
+ ],
+ "motion_vi": "Mọi thứ được ĐẶT vào: biển xoay một phần tư vòng và phóng từ nhỏ, dừng gọn (không nảy); hàng ô hoạ tiết trượt vào từ hai phía rồi trôi chậm ngược chiều nhau; người biểu tượng bước đều, dấu chân hiện từng bước; số đếm lên cùng nhịp từng hình được tô. Chữ trồi lên sau mặt nạ hoặc quét mở. Không mờ dần, không rung.",
+ "pace": {
+  "shot_len_s": [2.4, 4.5],
+  "note_vi": "Mở bằng mo-bien (chữ dẫn) hoặc mo-anh (ảnh dẫn) → xen ảnh (toan-anh, khung-bien cho ảnh ngang, ba-o cho ba thứ, so-sanh cho đừng / nên) với cảnh hình (bien-chi, mui-ten, buoc) → dem-nguoi / hang-hinh cho con số thật → chu-lon cho câu chốt → ket. Không dùng một kiểu cảnh hai lần liền; nền xen kem · màu chương · mực đêm · ảnh."
+ },
+ "transitions": {
+  "default": "bt-hang",
+  "kinds": {
+   "bt-hang": {"pre": 0.45, "name_vi": "Hàng ô trượt vào xen kẽ"},
+   "bt-o": {"pre": 0.6, "name_vi": "Ô tròn nở kín khung"},
+   "cut": {"pre": 0, "name_vi": "Cắt thẳng"}
+  },
+  "note_vi": "Mặc định «bt-hang»: cảnh mới vào theo từng dải ngang cao một ô, xen kẽ trái / phải như hàng ô hoạ tiết. «bt-o» khi sang một phần mới hoặc vào câu chốt. Cắt thẳng giữa hai ý liền nhau."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "none",
+  "note_vi": "Prompt đậm 56 px: trên ảnh / nền tối – chữ kem có bóng mực, từ khoá vàng; trên nền kem / màu chương – chữ mực, từ khoá xanh biển. Đổi cụm tức thì; 3–6 từ khoá cả phim."
+ },
+ "music_vi": [
+  "nhạc không lời vui, gọn: marimba, pluck, bass ngắn, trống tay – nhịp đều 110–120 BPM; không EDM, không hùng tráng",
+  "sfx: «pốc» gỗ nhẹ khi biển đặt vào, tiếng bước chân khi dấu chân hiện, tiếng «tách» nhỏ khi từng hình được tô"
+ ],
+ "signatures": [
+  {
+   "id": "hang-o-truot",
+   "name_vi": "Hàng ô hoạ tiết trượt vào",
+   "desc_vi": "Nền là các hàng ô hình học (phần tư tròn, vảy, sọc, bánh xe…) năm sắc độ của một màu; từng hàng trượt vào từ hai phía xen kẽ rồi trôi chậm ngược chiều nhau.",
+   "scenes": ["mo-bien", "chu-lon", "ket", "mo-anh", "khung-bien", "mui-ten", "hang-hinh"]
+  },
+  {
+   "id": "dem-hinh",
+   "name_vi": "Hàng người đếm số",
+   "desc_vi": "Con số thật đếm lên cùng nhịp với từng hình biểu tượng được tô – «7 trên 10» thành mười người, bảy người tô mực; hoặc cột hình chồng lên nhau theo cùng một đơn vị.",
+   "scenes": ["dem-nguoi", "hang-hinh"]
+  },
+  {
+   "id": "bien-dat-vao",
+   "name_vi": "Biển đặt vào",
+   "desc_vi": "Biển tròn – tam giác – vuông xoay một phần tư vòng, phóng từ nhỏ rồi dừng gọn; biển cấm đỏ cho «đừng», biển xanh cho «hãy».",
+   "scenes": ["mo-bien", "mo-anh", "so-sanh", "buoc", "mui-ten", "chu-lon", "ket"]
+  },
+  {
+   "id": "anh-trong-bien",
+   "name_vi": "Ảnh thành mặt biển",
+   "desc_vi": "Ảnh của bạn nằm trong hình biển (tròn, vuông, tam giác), trên biển chỉ dẫn xanh dựng cột, hoặc ghép trong lưới ô hoạ tiết.",
+   "scenes": ["mo-anh", "toan-anh", "khung-bien", "ba-o"]
+  },
+  {
+   "id": "nguoi-di-bo",
+   "name_vi": "Người biểu tượng đi bộ, dấu chân",
+   "desc_vi": "Người hình khối bước đều qua vạch qua đường; dấu chân hiện từng bước dọc con đường các bước.",
+   "scenes": ["khung-bien", "buoc"]
+  }
+ ],
+ "voice": {
+  "delivery": "explainer",
+  "name_vi": "Giải thích",
+  "write": "Giải thích bằng hình: mỗi câu một ý, gọi tên sự vật rồi nói điều cần nhớ; dùng con số cụ thể khi có («cứ 10 người thì 7 người»), nói rõ nên / không nên; câu ngắn, nhịp đều, thân thiện với trẻ em.",
+  "genre": "huong-dan"
+ },
+ "scenes": [
+  {
+   "id": "mo-bien",
+   "name_vi": "Mở bằng hàng ô và biển (chữ dẫn)",
+   "roles": ["hook", "chapter"],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "KHOẢNH KHẮC CHỮ KÝ – câu mở bằng chữ: các hàng ô hoạ tiết trượt vào, tấm kem mang tiêu đề lớn, biển chính đặt vào giữa phần dưới, hai biển nhỏ theo sau (bien = «tron:giot; tamgiac:tre-em; cam:xe»). Dùng ở đầu phim hoặc mở một phần lớn (mau đổi màu chương).",
+   "vars": {
+    "kicker": "Giải thích cho bé",
+    "title": "Nước *đi đâu*|sau cơn mưa?",
+    "bien": "tron:giot; tamgiac:mua; cam:rac",
+    "mau": "troi"
+   }
+  },
+  {
+   "id": "mo-anh",
+   "name_vi": "Mở bằng ảnh trong biển tròn",
+   "roles": ["hook", "label", "proof"],
+   "media": 1,
+   "slots": ["tròn ~850–890 px (ảnh vuông / dọc hợp nhất; ảnh là mặt biển tròn)"],
+   "cap": 1500,
+   "capTone": "light",
+   "use_vi": "Câu mở khi ảnh / clip là thứ dẫn: ảnh thành mặt một tấm biển tròn khổng lồ (vành xanh, vanh = do cho vành đỏ) dựng trên cột giữa nền ô hoạ tiết; tấm kem mang tiêu đề ở trên; bien = một biển nhỏ đặt lên mép.",
+   "vars": {
+    "kicker": "Mùa mưa",
+    "title": "Một cơn mưa|rơi *bao nhiêu nước*?",
+    "vanh": "xanh",
+    "bien": "tron:mua",
+    "mau": "ot"
+   },
+   "sample": [1]
+  },
+  {
+   "id": "toan-anh",
+   "name_vi": "Ảnh phủ khung ghép ô hoạ tiết",
+   "roles": ["label", "locate", "proof"],
+   "media": 1,
+   "slots": ["cả khung 1080×1920 (dọc – ảnh dọc hợp nhất; mép khung là ô hoạ tiết, biển chỉ dẫn che y 190–~520)"],
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Một ảnh dọc / clip mạnh: phủ cả khung, các ô ở mép thành ô hoạ tiết màu chương lật vào từng ô; tiêu đề trên biển chỉ dẫn xanh có mũi tên (hinh đổi hình trên biển).",
+   "vars": {
+    "kicker": "Trên núi cao",
+    "title": "Ruộng bậc thang|*giữ nước* trên núi",
+    "hinh": "mui-ten",
+    "mau": "la"
+   },
+   "sample": [9]
+  },
+  {
+   "id": "khung-bien",
+   "name_vi": "Ảnh ngang trên biển chỉ dẫn (thấy trọn)",
+   "roles": ["label", "locate", "proof"],
+   "media": 1,
+   "slots": ["920×613 (ngang 3:2 – thấy trọn)"],
+   "cap": 1420,
+   "capTone": "light",
+   "use_vi": "Ảnh / clip NGANG cần thấy trọn (cả dòng sông, cả cánh đồng, cả lớp học): nằm trong tấm biển xanh lớn dựng trên hai cột, tên ghi trên biển; dưới chân là mặt đường có vạch qua đường, người biểu tượng đi ngang. Phụ đề nằm trên mặt đường.",
+   "vars": {
+    "kicker": "Đường của nước",
+    "title": "Suối nhỏ *đổ ra sông*",
+    "mau": "troi"
+   },
+   "sample": [2]
+  },
+  {
+   "id": "ba-o",
+   "name_vi": "Ba ảnh trong ba hình biển",
+   "roles": ["label", "list", "compare"],
+   "media": 3,
+   "slots": ["tròn 480 (vuông hợp nhất)", "vuông 400", "tam giác 600 (ảnh ngang / vuông, chủ thể ở giữa dưới)"],
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Ba thứ trong một câu (ba nơi, ba việc, ba loài): ảnh tròn · vuông · tam giác xếp so le trên nền kem, mỗi hình một vành màu chương, nhãn cạnh hình, mỗi hình đặt vào đúng lúc được nhắc (at). Nhãn thay phụ đề.",
+   "vars": {
+    "title": "Nước *nuôi* những ai?",
+    "a": "Cây non",
+    "b": "Ong và hoa",
+    "c": "Cánh bướm"
+   },
+   "sample": [3, 5, 4]
+  },
+  {
+   "id": "so-sanh",
+   "name_vi": "Đừng / nên – hai ảnh có biển",
+   "roles": ["compare", "proof"],
+   "media": 2,
+   "slots": ["1080×940 (ngang / vuông)", "1080×940 (ngang / vuông)"],
+   "cap": 1560,
+   "capTone": "light",
+   "use_vi": "Hai cách làm, đúng / sai, trước / sau: hai ảnh trên – dưới, mỗi ảnh một tấm kem có biển – biển cấm đỏ cho cách sai (bien_a = «cam:…»), biển tròn xanh cho cách đúng (bien_b = «tron:…»).",
+   "vars": {
+    "a": "Đừng để|*vòi nước chảy*",
+    "b": "Hứng nước|*tưới cây*",
+    "bien_a": "cam:giot",
+    "bien_b": "tron:cay"
+   },
+   "sample": [1, 3]
+  },
+  {
+   "id": "dem-nguoi",
+   "name_vi": "Hàng người đếm số",
+   "roles": ["stat"],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "CHỮ KÝ – một con số thật trong lời đọc / đề bài: số đếm lên trong khi từng hình biểu tượng được tô. «7 trên 10» → value 7, tren 10. Không có «trên» thì mỗi hình một đơn vị (≤ 20), số lớn hơn thì mười hình và ghi moi («mỗi hình = …»). hinh đổi hình (giot, cay, nha, xe…). Giữ đúng cách viết «1.250», «4,8».",
+   "vars": {
+    "kicker": "Bạn có biết",
+    "value": "7",
+    "unit": "trên 10",
+    "label": "người lớn *quên khoá vòi*|khi đánh răng",
+    "tren": "10",
+    "hinh": "nguoi",
+    "mau": "nang"
+   }
+  },
+  {
+   "id": "hang-hinh",
+   "name_vi": "Cột hình biểu tượng so sánh số lượng",
+   "roles": ["stat", "compare"],
+   "media": 0,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "So sánh 2–4 con số thật cùng đơn vị (năm này / năm kia, việc này / việc kia): mỗi cột là một chồng hình giống nhau mọc từ đáy khung, cùng đơn vị cho mọi cột, hình cuối cắt theo phần lẻ; tên + con số đứng đầu cột. items = «Tên = số; Tên = số».",
+   "vars": {
+    "kicker": "Một lần dùng nước",
+    "title": "Tắm vòi sen|hay *bồn tắm*?",
+    "items": "Vòi sen = 40 lít; Bồn tắm = 150 lít",
+    "hinh": "giot",
+    "moi": "mỗi giọt = 25 lít"
+   }
+  },
+  {
+   "id": "buoc",
+   "name_vi": "Các bước trên đường đi",
+   "roles": ["list"],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "2–5 bước / việc cần làm: mỗi bước một biển vuông xanh có hình (hinh = «giot; dong-ho; cay»), nối nhau bằng con đường kem; dấu chân bước tới biển đích ở chân khung (dich). Viết «Bước 1» tự động – không viết số trơn.",
+   "vars": {
+    "title": "Ba việc|*giữ nước* mỗi ngày",
+    "items": "Khoá vòi khi đánh răng; Tắm nhanh năm phút; Nước vo gạo đem tưới cây",
+    "hinh": "giot; dong-ho; cay",
+    "dich": "tron:tim"
+   }
+  },
+  {
+   "id": "mui-ten",
+   "name_vi": "Vì thế này → nên thế kia",
+   "roles": ["label", "proof", "turn"],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Nguyên nhân → kết quả, một quá trình hai chặng, một sự biến đổi: hình A, mũi tên lớn tự vẽ cong xuống, hình B lớn hơn; nhãn cạnh từng hình, B hiện đúng lúc được nói (at).",
+   "vars": {
+    "kicker": "Vì sao có mưa",
+    "title": "Hơi nước bay lên|thành *mây*",
+    "a": "Nắng làm|nước ấm lên",
+    "b": "Mây nặng|thì *mưa rơi*",
+    "bien_a": "dia:mat-troi",
+    "bien_b": "tron:mua",
+    "mau": "ot"
+   }
+  },
+  {
+   "id": "bien-chi",
+   "name_vi": "Một khái niệm, một hình lớn",
+   "roles": ["term", "label", "chapter"],
+   "media": 0,
+   "cap": 1700,
+   "capTone": "dark",
+   "use_vi": "Gọi tên một khái niệm / đồ vật / nhân vật khi không có ảnh: tên lớn + một dòng giải thích ở trên, một hình biểu tượng khổng lồ trên đĩa kem tràn nửa dưới khung (hinh = giot, may, cay, bong-den…).",
+   "vars": {
+    "kicker": "Từ mới",
+    "title": "Hơi nước",
+    "sub": "nước bay lên khi gặp nắng, ta không nhìn thấy",
+    "hinh": "may",
+    "mau": "troi"
+   }
+  },
+  {
+   "id": "chu-lon",
+   "name_vi": "Chữ chiếm khung trên hàng ô tối",
+   "roles": ["turn", "quote", "payoff"],
+   "media": 0,
+   "cap": "off",
+   "capTone": "light",
+   "use_vi": "Câu bước ngoặt / câu chốt 2–4 dòng ngắn: chữ Prompt đen đặc cỡ lớn trên nền ô hoạ tiết mực đêm, từ nhấn vàng; bien = một biển nhỏ đứng đầu câu; mau đổi sang màu chương cho lần dùng thứ hai.",
+   "vars": {
+    "text": "Mỗi giọt nước|*đều quý*",
+    "bien": "tron:giot",
+    "mau": "dem"
+   }
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết vần với cảnh mở",
+   "roles": ["cta"],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Khung kết: logo (nếu có), tiêu đề, lời mời trên biển chỉ dẫn xanh có mũi tên, liên hệ lấy từ thương hiệu; nửa dưới hàng ô hoạ tiết và một biển lớn (bien) – vần với mo-bien.",
+   "vars": {
+    "kicker": "Nhớ nhé",
+    "title": "Giữ nước|*cho ngày mai*",
+    "cta": "Theo dõi để xem bài sau",
+    "bien": "tron:giot",
+    "mau": "troi"
+   }
+  }
+ ]
+}

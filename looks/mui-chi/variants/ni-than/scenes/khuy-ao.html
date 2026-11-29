@@ -1,0 +1,111 @@
+<!doctype html>
+<!--
+  khuy-ao (Mũi chỉ) – DANH SÁCH: trên nền denim, một mảnh cotton kem lớn mép răng cưa được ghim bằng hai kim gút; mỗi dòng mở đầu
+  bằng một KHUY ÁO bốn lỗ khâu chỉ denim chéo (thay dấu đầu dòng), chữ Faustina lớn; giữa các dòng là đường mũi chỉ tự khâu.
+  2–6 dòng: dòng tự giãn cỡ chữ và khoảng cách cho vừa mảnh vải (2 dòng = chữ to, không chừa dòng trống). Dưới mảnh vải: ảnh lớn.
+  Ảnh: 1 (1120×800 ngang, dưới khung). Biến: kicker, title, items («Dòng 1|Dòng 2…»; mỗi dòng có thể «chính ~ phụ»)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ (ruy băng)","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"items","type":"string","label":"Các dòng (| ngăn cách; chính ~ phụ)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ka-phw { left: -20px; top: 1120px; width: 1120px; height: 820px; }
+      .ka-phc { position: absolute; inset: 0; }
+      .ka-ph { position: absolute; inset: 0; }
+      .ka-shade { position: absolute; left: 0; right: 0; top: 0; height: 560px; pointer-events: none;
+        background: linear-gradient(to bottom, rgba(14, 20, 34, .72), rgba(14, 20, 34, .6) 50%, rgba(14, 20, 34, 0)); }
+      .ka-pw { left: 52px; top: 150px; width: 976px; height: 1030px; transform-origin: 50% 0%; }
+      .ka-p { position: absolute; inset: 0; }
+      .ka-in { position: absolute; left: 60px; right: 56px; top: 70px; bottom: 54px; }
+      .ka-ribw { left: -36px; top: -22px; }
+      .ka-t { font-size: 104px; width: 840px; margin-top: 44px; }
+      .ka-rows { position: absolute; left: 0; right: 0; bottom: 0; }
+      .ka-row { position: absolute; left: 0; right: 0; display: flex; align-items: center; }
+      .ka-btn { position: relative; flex: 0 0 auto; }
+      .ka-tx { margin-left: 30px; }
+      .ka-m { font-family: var(--ck-font-display); font-weight: 600; line-height: 1.06; color: var(--mc-ink); white-space: nowrap; }
+      .ka-m .ck-em { font-style: italic; color: var(--mc-denim); }
+      .ka-s { font-family: var(--ck-font-body); font-size: 38px; line-height: 1.2; color: var(--mc-ink-2); white-space: nowrap; margin-top: 6px; }
+      .ka-pins { position: absolute; inset: 0; pointer-events: none; }
+      .ka-fx { position: absolute; inset: 0; pointer-events: none; }
+    </style>
+    <div class="ck-stage mc-denim">
+      <div class="mc-sh ka-phw"><div class="ka-phc"><div class="ck-photo ka-ph" data-slot="0"></div><div class="ka-shade"></div></div></div>
+      <div class="mc-sh ka-pw">
+        <div class="ka-p mc-cotton-flat"></div>
+        <div class="ka-in">
+          <div class="mc-t ka-t"></div>
+          <div class="ka-rows"><div class="ka-fx"></div></div>
+        </div>
+        <div class="ka-pins"></div>
+        <div class="mc-rib-w ka-ribw"><span class="mc-rib" data-t="kicker"></span></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        MC.pinked(s.$(".ka-phc"), 1120, 820, "t", 10, 26);
+        MC.pinked(s.$(".ka-p"), 976, 1030, "trbl", 9, 24);
+        if (!s.v.kicker) s.$(".ka-ribw").style.display = "none";
+        const t = s.$(".ka-t"), rows = s.$(".ka-rows");
+        let tU = s.v.title ? CK.text(t, s.v.title, "line") : [];
+        if (!s.v.title) t.style.display = "none";
+        const items = MC.list(s.v.items).slice(0, 6), n = items.length, W = 860;
+        const R = items.map(function (it) {
+          const parts = it.split(" ~ "), row = MC.div(rows, "", "ka-row"), bh = MC.div(row, "", "ka-btn"), tx = MC.div(row, "", "ka-tx");
+          const m = MC.div(tx, "", "ka-m"), sub = parts[1] ? MC.div(tx, "", "ka-s") : null;
+          const u = CK.text(m, parts[0], "line"); if (sub) sub.textContent = parts[1];
+          return { row: row, bh: bh, m: m, sub: sub, u: u };
+        });
+        let seams = [];
+        const layout = function () {
+          if (s.v.title) MC.fit(t, 840, 72, 250, 104);
+          const top = s.v.title ? t.offsetTop + t.offsetHeight + 30 : 40, avail = 906 - top;
+          rows.style.top = top + "px"; rows.style.height = avail + "px";
+          const pitch = n ? avail / n : 0, fs = Math.max(46, Math.min(96, pitch * (R.some((r) => r.sub) ? 0.5 : 0.62))), btn = Math.round(Math.max(76, Math.min(124, fs * 1.2)));
+          R.forEach(function (r, i) {
+            r.row.style.top = (i * pitch) + "px"; r.row.style.height = pitch + "px";
+            r.m.style.fontSize = fs + "px"; let f = fs; while (f > 40 && r.m.scrollWidth > W - btn - 40) { f *= 0.95; r.m.style.fontSize = f + "px"; }
+            if (r.sub) { r.sub.style.fontSize = Math.max(30, Math.min(40, fs * 0.46)) + "px"; MC.shrink(r.sub, W - btn - 40, 28); }
+            r.bh.style.width = btn + "px"; r.bh.style.height = btn + "px";
+            if (!r.bh.firstChild) MC.button(r.bh, 0, 0, btn); else { r.bh.firstChild.setAttribute("width", btn); r.bh.firstChild.setAttribute("height", btn); }
+          });
+          seams.forEach(function (sw, i) { const y = Math.round((i + 1) * pitch); sw.update("M0 " + y + " L" + W + " " + y, W, avail); });
+          return { pitch: pitch, avail: avail };
+        };
+        MC.ready(s, layout);
+        if (s.v.title) { tU = MC.wrap(t, tU, 840, 72, 250, 104); }
+        const g = layout();
+        const pins = s.$(".ka-pins"); MC.pin(pins, 150, 30, 24); MC.pin(pins, 826, 30, 156);
+        s.tl.fromTo(s.$(".ka-pw"), { y: -36, rotation: 0.6 }, { y: 0, rotation: -0.8, duration: 1.0, ease: "power3.out" }, s.at(-0.35));
+        s.tl.fromTo(pins, { opacity: 0 }, { opacity: 1, duration: 0.25 }, s.at(0.35));
+        let tt = s.at(0.1);
+        if (s.v.kicker) { CK.wipe(s.tl, s.$(".ka-ribw .mc-rib"), tt, { dir: "right", dur: 0.6 }); tt += 0.2; }
+        if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 0.85, stagger: 0.12 }) - 0.4;
+        const step = Math.min(0.4, 1.2 / Math.max(1, n));   /* bản Nỉ than: chữ «viết tay» từng dòng chậm hơn – các dòng vào sớm hơn để viết xong */
+        R.forEach(function (r, i) {
+          const at = tt + i * step;
+          s.tl.fromTo(r.bh, { scale: 0.6, opacity: 0, rotation: -40 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: "power3.out" }, at);
+          CK.rise(s.tl, r.u, at + 0.08, { dur: 0.7 });
+          if (r.sub) CK.fade(s.tl, r.sub, at + 0.3, { dur: 0.5 });
+          if (i < n - 1) { const y = Math.round((i + 1) * g.pitch);
+            seams.push(MC.sew(s, s.$(".ka-fx"), "M0 " + y + " L" + W + " " + y, at + 0.25, { w: W, h: g.avail, dur: 0.9, dash: [18, 12], width: 4.5, needle: false })); }
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

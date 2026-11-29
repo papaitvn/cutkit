@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  ket (Biểu tượng) – KHUNG KẾT: nửa trên nền kem – logo (nếu có), tiêu đề, lời mời trên biển chỉ dẫn xanh có mũi tên, liên hệ
+  từ thương hiệu; nửa dưới các hàng ô hoạ tiết dừng lại từng hàng, một biển lớn đặt giữa (vần với cảnh mở). Ảnh: 0.
+  Biến: kicker, title, cta, bien (biển:hình), mau, logo (tự điền từ thương hiệu)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Nhãn đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"cta","type":"string","label":"Lời mời trên biển xanh","default":""},
+  {"id":"bien","type":"string","label":"Biển lớn (biển:hình)","default":"tron:tim"},
+  {"id":"mau","type":"string","label":"Màu hàng ô: troi | ot | la | nang | dem","default":"troi"},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-top { position: absolute; left: 0; right: 0; top: 0; z-index: 8; }
+      .kt-col { position: absolute; left: 90px; top: 176px; width: 900px; z-index: 10; display: flex; flex-direction: column; align-items: flex-start; }
+      .kt-logo { height: 130px; max-width: 420px; object-fit: contain; margin-bottom: 30px; }
+      .kt-k { margin-bottom: 18px; }
+      .kt-title { font-size: 130px; }
+      .kt-cta { position: relative; margin-top: 40px; padding: 30px 44px 34px 150px; font-family: var(--ck-font-display); font-weight: 800; font-size: 66px; line-height: 1.08; max-width: 900px; }
+      .kt-ic { position: absolute; left: 34px; top: 50%; width: 92px; height: 92px; margin-top: -46px; }
+      .kt-contact { margin-top: 26px; font-family: var(--ck-font-body); font-weight: 600; font-size: 40px; color: var(--bt-on-ground); }
+      .kt-sg { position: absolute; inset: 0; z-index: 9; }
+    </style>
+    <div class="ck-stage">
+      <div class="kt-top bt-cream"></div>
+      <div class="kt-col">
+        <img class="kt-logo" alt="" src="" />
+        <div class="bt-k kt-k" data-t="kicker"></div>
+        <div class="bt-t kt-title"></div>
+        <div class="bt-blue kt-cta"><div class="kt-cta-t"></div></div>
+        <div class="kt-contact"></div>
+      </div>
+      <div class="kt-sg"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), hue = BT.hue(s.v.mau, "troi"), t0 = s.at(-0.3);
+        st.classList.add("bt-hue-" + hue);
+        const B = window.CK_BRAND || {}, logo = s.$(".kt-logo"), col = s.$(".kt-col");
+        if (s.v.logo) logo.src = s.v.logo; else logo.style.display = "none";
+        const title = s.$(".kt-title"), lines = BT.text(s, title, s.v.title, { w: 900, h: 300, min: 72, start: 136 });
+        const cta = s.$(".kt-cta"), ctaT = s.$(".kt-cta-t");
+        if (s.v.cta) { CK.rich(ctaT, s.v.cta); CK.fitLine(ctaT, 700, 44, 66); BT.icon(cta, "mui-ten", { x: 80, y: 0, size: 92, cls: "bt-ic-light kt-ic" }).style.cssText = ""; } else cta.style.display = "none";
+        const ct = s.$(".kt-contact"), c = B.contact || {}, line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("  ·  ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        CK.ready(s, function () { if (line) CK.fitLine(ct, 900, 30, 40); }, {});
+        /* nửa dưới: hàng ô + biển lớn */
+        const colB = 176 + col.offsetHeight, y0 = Math.max(1000, colB + 70);
+        s.$(".kt-top").style.height = y0 + "px";
+        BT.pattern(s, st, { hue: hue, seed: 83, y0: y0, y1: 1920, slam: t0, drift: 0, mid: hue !== "dem" });
+        const sp = BT.specs(s.v.bien || "tron:tim")[0], size = Math.min(640, 1920 - y0 - 60);
+        const sg = BT.sign(s.$(".kt-sg"), sp.kind, sp.icon, { x: 540, y: y0 + (1920 - y0) / 2 + 10, size: size });
+        BT.pop(s, sg, t0 + 0.6);
+        if (s.v.logo) CK.fade(s.tl, logo, t0 + 0.1, { dur: 0.4 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".kt-k"), t0 + 0.2, { dir: "right", dur: 0.4 });
+        CK.rise(s.tl, lines, t0 + 0.25, { dur: 0.75, stagger: 0.1 });
+        if (s.v.cta) { CK.wipe(s.tl, cta, s.at(0.5), { dir: "right", dur: 0.5, ease: "expo.out" });
+          s.tl.fromTo(cta.querySelector(".bt-svg"), { x: 0 }, { x: 12, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor((s.D - 1.4) / 0.6)), immediateRender: false }, s.at(1.0)); }
+        if (line) CK.fade(s.tl, ct, s.at(0.8), { dur: 0.5 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  mo-anh (Bút sáp) – MỞ BẰNG ẢNH: tiêu đề viết sáp trên giấy ở trên; ảnh lớn được «bé vẽ khung»: mép cắt vẽ tay, vân giấy in lên ảnh,
+  mép ảnh tô sáp xanh trời tràn vào, nét viền sáp quanh; một ông mặt trời sáp vẽ đè lên góc ảnh và mũi tên sáp hồng chỉ từ chữ xuống ảnh.
+  Ảnh tràn xuống đáy khung, mảng sáp tím sẫm trong ảnh đỡ phụ đề. Ảnh: 1. Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ma-b { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; z-index: 3; }
+      .ma-k { left: 96px; top: 190px; }
+      .ma-t { left: 90px; top: 250px; width: 800px; font-size: 120px; }
+      .ma-f { left: 46px; top: 600px; width: 988px; height: 1380px; }
+    </style>
+    <div class="ck-stage bs-paper">
+      <div class="bs-frame ma-f"><div class="ck-photo ck-full" data-slot="0"></div></div>
+      <div class="ma-b">
+        <div class="bs-kicker bs-wax ma-k" data-t="kicker"></div>
+        <div class="bs-title bs-wax ma-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { BS.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, t = s.$(".ma-t"), f = s.$(".ma-f");
+        if (!v.kicker) t.style.top = "200px";
+        BS.title(s, t, v.title, { w: 800, h: 330, min: 72, start: 120, t: s.at(0.05) });
+        const tb = v.title ? t.offsetTop + t.offsetHeight : 300;
+        const top = Math.max(470, Math.min(640, tb + 50));
+        f.style.top = top + "px"; f.style.height = (1980 - top) + "px";
+        BS.shade(s, f, 1060 - top, 520, "band");
+        const P = BS.anh(s, f, { col: "c5", seed: 31, band: 40, t: s.at(-0.3), dur: 0.7 });
+        /* mặt trời sáp vẽ đè lên góc ảnh + mũi tên từ chữ xuống ảnh */
+        const D = BS.pad(s, st, 0, 0, 1080, 1920, { res: 0.7, z: 4 });
+        BS.ve(D, "mat-troi", 150, top + 60, 330, s.at(0.35), 1.1, { seed: 33 });
+        const ax = 930, ay = Math.max(200, tb - 150);
+        D.line(BS.curve([[ax, ay], [ax + 50, ay + 60], [ax + 20, top + 130]], 8), "accent", 13, { seed: 35 }, s.at(0.9), 0.4);
+        D.line([[ax - 26, top + 92], [ax + 20, top + 134], [ax + 52, top + 84]], "accent", 13, { seed: 36 }, s.at(1.25), 0.25);
+        P.run(); D.run();
+        if (v.kicker) BS.ink(s, s.$(".ma-k"), s.at(0));
+        BS.boil(s, s.$(".ma-b"), 1);
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

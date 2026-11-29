@@ -1,0 +1,12 @@
+/* Biến thể «Mực đen» của «Gọn» – CHỈ ghi đè (nạp sau look.css). Màu chính sửa trong variant.json › palette.
+   Trang giấy nhuộm mực đen ấm có vân giấy mịn và sợi giấy; chữ trắng ngà. Các «trang mực» của bản gốc (chu-lon, trich, ket, doi-chieu)
+   tự đảo thành trang giấy ngà chữ mực vì chúng dùng --ck-ink làm nền. Chữ nhấn / chữ trên thanh do GN.tones tính lại theo nền tối. */
+:root { --gn-bar: 44px; --gn-on-photo: #ffffff;
+  --gn-on-acc: #ffffff; --gn-acc-paper: #e8654a; --gn-acc-dark: #cb330e; }   /* giá trị tĩnh – GN.tones tính lại theo màu thương hiệu */
+.ck-stage::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("img/grain.png") 0 0 / 512px 512px; mix-blend-mode: overlay; opacity: .55; }
+.gn-ink::before { opacity: .35; }
+/* chữ đặt trên ẢNH tối (mo-anh): bản gốc dùng màu giấy – ở đây giấy là nền màu / tối nên chữ trên ảnh lấy màu chữ sáng */
+.gn-on-dark .gn-h, .gn-on-dark.gn-h { color: var(--ck-ink); }
+.gn-on-dark .gn-h .ck-em, .gn-on-dark.gn-h .ck-em { color: var(--gn-acc-paper); }
+.gn-on-dark .gn-k, .gn-on-dark.gn-k { color: var(--ck-muted); }

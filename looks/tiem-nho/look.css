@@ -36,6 +36,34 @@
   --ck-kw-weight: 600;
   --ck-kw-size: 84px;
   --ck-kw-case: none;
+  /* màu của đồ vật và chữ trên nền (biến thể đổi được) – cùng giá trị cũ */
+  --tn-on-ground: var(--ck-esp);     /* chữ to đặt thẳng trên nền giấy của cảnh (không phải trên tấm giấy / thẻ) */
+  --tn-cta-bg: var(--ck-accent);     /* nút mời ở khung kết */
+  --tn-card-bg: var(--ck-esp);       /* thẻ tích điểm */
+  --tn-card-line-rgb: 243, 237, 227;
+  --tn-glow-rgb: 219, 143, 112;
+  --tn-esp-rgb: 43, 29, 22;
+  --tn-plate: #fbf8f2;               /* ly cà phê vẽ */
+  --tn-rim: #e4dacb;
+  --tn-cup: #fffdf8;
+  --tn-plate-dk: #3a281f;
+  --tn-rim-dk: #4b352a;
+  --tn-cup-dk: #f3ede3;
+  --tn-coffee: #4a2c1c;
+  --tn-latte: #f6ead9;
+  --tn-slip-hi: #fffdf8;             /* giấy hoá đơn (chuyển cảnh tn-giay) */
+  --tn-slip-lo: #f2ece2;
+  --tn-side: #2b1d16;
+  --tn-pr-1: #4c372c;                /* máy in hoá đơn */
+  --tn-pr-2: #33241c;
+  --tn-pr-3: #2b1d16;
+  --tn-pr-4: #20150f;
+  --tn-pr-slot: #120b07;
+  --tn-pr-tear-1: #9c8b7c;
+  --tn-pr-tear-2: #6d5e52;
+  --tn-pr-face-1: #3a2920;
+  --tn-pr-face-2: #2f211a;
+  --tn-pr-vent: #150d09;
 }
 
 /* ---------- nền ---------- */

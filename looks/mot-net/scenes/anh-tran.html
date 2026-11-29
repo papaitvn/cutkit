@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  anh-tran (Một nét) – ẢNH PHỦ KHUNG: ảnh của bạn phủ gần kín khung (vân giấy in lên ảnh); mép dưới của ảnh chính là nét bút –
+  nét đi từ mép trái sang mép phải như vẽ đường chân trời, dưới nét là giấy. Chữ đề + tiêu đề ở trên trên quầng tối, phụ đề ở dưới.
+  Ảnh: 1 (dọc, 1080 × 1600). Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .at-ph { left: 0; top: 0; width: 1080px; height: 1700px; }
+      .at-k { left: 96px; top: 206px; color: var(--mt-em-photo); }
+      .at-t { left: 90px; top: 258px; width: 900px; font-size: 104px; }
+      .at-sb { top: 960px; }
+    </style>
+    <div class="ck-stage mt-paper">
+      <div class="mt-cam">
+        <div class="mt-ph at-ph"><div class="ck-photo" data-slot="0"></div><div class="mt-shade-t"></div><div class="mt-shade-b at-sb"></div></div>
+        <div class="mt-kicker at-k" data-t="kicker"></div>
+        <div class="mt-title mt-on-photo at-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MT.build(s0, function (s) {
+        const v = s.v, t = s.$(".at-t"), B = MT.base(s), J = MT.J, ph = s.$(".at-ph");
+        if (!v.kicker) t.style.top = "210px";
+        MT.write(s, t, v.title, { w: 900, h: 450, min: 70, start: 104, t: s.at(-0.35) });
+        if (v.kicker) MT.show(s, s.$(".at-k"), s.at(-0.4));
+        /* chân trời: một nét lượn nhẹ từ trái sang phải; ảnh bị cắt đúng theo nét */
+        const L = new MT.Line(-40, J, { seed: 31, wob: 0 }), W = [[-40, J], [180, J - 22], [430, J + 10], [700, J - 26], [930, J + 6], [1120, J]];
+        for (let i = 1; i < W.length; i++) { const a = W[i - 1], b = W[i], dx = (b[0] - a[0]) * 0.42; L.C(a[0] + dx, a[1], b[0] - dx, b[1], b[0], b[1]); }
+        const pts = [];
+        L.parts[0].segs.forEach((c, i) => { const p0 = i ? L.parts[0].segs[i - 1].slice(4) : [L.parts[0].x0, L.parts[0].y0];
+          for (let k = 0; k <= 12; k++) pts.push(MT.bez(p0, c, k / 12)); });
+        ph.style.clipPath = "polygon(" + ["-40px -40px", "1120px -40px"].concat(pts.reverse().map((p) => Math.round(p[0]) + "px " + Math.round(p[1] + 2) + "px")).join(",") + ")";
+        const t0 = s.at(-0.3), span = MT.span(s, 2.2);
+        MT.ink(s, B.svg, L, [[t0, Math.max(span, s.D - 0.15 - t0) * 0.98, "sine.inOut"]], { pen: B.pen });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

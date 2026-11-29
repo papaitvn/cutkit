@@ -1,0 +1,55 @@
+{
+ "id": "tranh-cao",
+ "name_vi": "Tranh cào",
+ "tagline_vi": "Cùng tranh bé vẽ, nhưng là tranh cào: tờ giấy phủ sáp đen, nét cào lộ ra lớp sáp cầu vồng bên dưới, mảng tô sáng rực trên nền tối, chữ viết sáp trắng ngà.",
+ "axis": "sang-toi",
+ "palette": {
+  "bg": "#17141d",
+  "paper": "#17141d",
+  "ink": "#f4efe6",
+  "muted": "#cfc6e0",
+  "accent": "#ff5f9e",
+  "accent-light": "#ff9cc2",
+  "kw-bg": "#17141d",
+  "kw-ink": "#f4efe6",
+  "cap-on-paper": "#f4efe6",
+  "cap-key-dark": "#ff7fb0"
+ },
+ "energy": 2,
+ "keywords": [
+  "tranh cào",
+  "tranh cào màu",
+  "cào màu",
+  "scratch art",
+  "bút sáp nền đen",
+  "truyện trước giờ ngủ",
+  "kể chuyện buổi tối",
+  "chuyện ban đêm",
+  "bầu trời đêm cho bé"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi",
+  "công nghệ",
+  "chủ đề buồn"
+ ],
+ "fx": {},
+ "transitions": {
+  "default": "bs-xe"
+ },
+ "prefer": {
+  "open": "trang-ve",
+  "roles": {
+   "hook": [
+    "trang-ve",
+    "mo-anh"
+   ],
+   "payoff": [
+    "chu-to"
+   ],
+   "term": [
+    "the-tu"
+   ]
+  }
+ },
+ "scenes": []
+}

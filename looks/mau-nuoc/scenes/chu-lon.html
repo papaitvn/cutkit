@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  chu-lon (Màu nước) – CHỮ CHIẾM KHUNG: cả trang là một tấm màu lam loang lớn (mép đọng, bông loang, hạt màu, viền giấy trắng
+  lộ ở mép khung) chảy xuống từ trên; câu chốt chữ cọ cỡ chiếm khung, vệt vàng nghệ loang sau từ nhấn; dòng ký tên nhỏ.
+  Ảnh: 0. Biến: kicker, title, by
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Câu chốt (| xuống dòng, *nhấn*)","default":""},
+  {"id":"by","type":"string","label":"Dòng ký tên / nguồn","default":""},
+  {"id":"ve","type":"string","label":"Hình vẽ góc dưới (buom | la | hoa | giot | mat-troi | doi | cay | ca | bỏ trống = không)","default":"la"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cl-k { left: 110px; top: 300px; color: var(--mn-on-wash); }
+      .cl-t { left: 100px; top: 380px; width: 880px; font-size: 168px; line-height: 1.16; }
+      .cl-by { left: 110px; width: 860px; font-family: var(--ck-font-display); font-weight: 500; font-size: 50px; color: var(--mn-on-wash); }
+    </style>
+    <div class="ck-stage mn-paper">
+      <div class="mn-kicker cl-k" data-t="kicker"></div>
+      <div class="mn-title mn-on-wash cl-t"></div>
+      <div class="mn-body cl-by" data-t="by"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MN.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, t = s.$(".cl-t"), by = s.$(".cl-by");
+        const P = MN.painter(s, st, 0, 0, 1080, 1920, { res: 0.5 });
+        st.insertBefore(P.el, st.firstChild);
+        P.wash([MN.rag(71, 46, 90, 988, 1760, 34, { step: 16 })], "--mn-ground-wash", { a: 0.62, soft: 16, jit: 18, blooms: 6, gran: 0.55, edge: 0.6, mix: [MN.rgb(s, "--mn-p4"), MN.rgb(s, "--mn-p1")], seed: 71, res: 0.5 }, s.at(-0.4), 1.0, { ang: Math.PI / 2, amp: 80, seed: 72, ease: "power2.out" });
+        const units = MN.title(s, t, v.title, { w: 880, h: 960, min: 100, start: 168, t: s.at(0.25), swash: false });
+        const h = t.offsetHeight, top = Math.max(v.kicker ? 400 : 330, Math.round(860 - h / 2));   /* khối chữ canh giữa vùng 330–1240 */
+        t.style.top = top + "px"; s.$(".cl-k").style.top = (top - 76) + "px";
+        MN.swash(s, t, s.at(0.6));
+        if (v.by) { by.style.top = (top + h + 40) + "px"; MN.ink(s, by, s.at(0.9), { dur: 0.7 }); }
+        if (v.kicker) MN.ink(s, s.$(".cl-k"), s.at(0.15), { dur: 0.6 });
+        if (MN.MOTIFS.indexOf(v.ve) >= 0) { const Q = MN.painter(s, st, 400, 1200, 680, 720, { res: 0.8 }); st.insertBefore(Q.el, t);
+          MN.motif(s, Q, v.ve, 800, 1620, 620, s.at(0.5), 1.2, { seed: 75, rot: -0.25 }); }
+        CK.drift(s.tl, P.el, s.D, { s0: 1.0, s: 1.03 });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

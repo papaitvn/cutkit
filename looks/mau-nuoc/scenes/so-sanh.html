@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+  so-sanh (Màu nước) – SO SÁNH / TRƯỚC – SAU: hai ảnh ngang chồng trên dưới, mỗi ảnh trong một vệt màu mép rách với quầng màu
+  riêng (lam / vàng nghệ); nhãn chữ cọ trên mảnh giấy dán góc ảnh; mũi tên cọ màu son vẽ dần từ ảnh trên xuống ảnh dưới.
+  Ảnh: 2 (ngang). Biến: title, a, b
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (một dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Nhãn ảnh trên","default":"Trước"},
+  {"id":"b","type":"string","label":"Nhãn ảnh dưới","default":"Sau"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ss-t { left: 90px; top: 186px; width: 900px; font-size: 96px; }
+      .ss-f1 { left: 40px; top: 330px; width: 860px; height: 620px; }
+      .ss-f2 { left: 170px; top: 1010px; width: 880px; height: 800px; }
+      .ss-l { z-index: 3; padding: 14px 30px 18px; }
+      .ss-l .mn-hand { position: static; font-size: 58px; white-space: nowrap; color: var(--mn-on-patch); }
+      .ss-la { left: 80px; top: 880px; }
+      .ss-lb { left: 560px; top: 975px; }
+    </style>
+    <div class="ck-stage mn-paper">
+      <div class="mn-frame ss-f2"><div class="ck-photo" data-slot="1"></div></div>
+      <div class="mn-frame ss-f1"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="mn-title ss-t"></div>
+      <div class="mn-patch ss-l ss-la"><div class="mn-hand" data-t="a"></div></div>
+      <div class="mn-patch ss-l ss-lb"><div class="mn-hand" data-t="b"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MN.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v;
+        MN.title(s, s.$(".ss-t"), v.title, { w: 900, h: 125, min: 64, start: 96, t: s.at(0.05) });
+        MN.photo(s, s.$(".ss-f2"), { shape: "rag", amp: 18, col: "--mn-p2", mix: "--mn-p5", seed: 112, haloA: 0.5, haloAt: s.at(-0.3), haloDur: 1.0 });
+        MN.glaze(s, s.$(".ss-f2"), 0, 1196 - 1010 - 50, 880, 800, 113, 0.55);
+        MN.photo(s, s.$(".ss-f1"), { shape: "rag", amp: 18, col: "--mn-p1", seed: 111, haloA: 0.5, haloAt: s.at(-0.35), haloDur: 1.0, reveal: s.at(-0.3), dur: 0.9, mode: "sweep", ang: 0 });
+        /* mũi tên cọ son từ ảnh trên xuống ảnh dưới, bên phải */
+        const P = MN.painter(s, st, 880, 820, 200, 330, { res: 1, cls: "mn-top" });
+        MN.arrow(P, 115, [[960, 850], [1010, 930], [1000, 1010], [950, 1090]], 16, "--ck-accent", s.at(0.7), 0.7);
+        [["a", ".ss-la", 0.45, -2.2, 116], ["b", ".ss-lb", 1.0, 1.8, 117]].forEach(([k, sel, t0, r, sd]) => {
+          const el = s.$(sel); if (!v[k]) { el.style.display = "none"; return; }
+          if (k === "b") el.style.left = Math.round(Math.min(560, 930 - el.offsetWidth)) + "px";
+          MN.patch(s, el, sd, 7); s.tl.set(el, { rotation: r }, 0);
+          MN.wet(s, el, s.at(t0), { dur: 0.5, ang: 0, seed: sd });
+        });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* Biến thể «Nhũ vàng» của «Thiệp mừng» – CHỈ ghi đè (nạp sau look.css). Màu chính trong variant.json › palette.
+   Giấy nhũ vàng sâm panh (vân ánh kim xiên), viền ép kim đậm, phong bì và bìa thiệp vàng; hồng đặc chỉ còn ở dấu sáp, ruy băng,
+   nhãn nhỏ. Cảnh tối giữ mận đen. */
+:root {
+  --tm-cream: #e9d8ad;
+  --tm-cream-2: #dcc794;
+  --tm-blush: #efe0c0;
+  --tm-rose-ink: #9c1c40;
+  --tm-foil: linear-gradient(115deg, #7e5714 0%, #e6c26a 22%, #a87b26 40%, #fbe7a8 55%, #93681c 72%, #dcb352 90%, #7e5714 100%);
+  --tm-foil-1: #7e5714; --tm-foil-2: #e6c26a; --tm-foil-3: #a87b26; --tm-foil-4: #fbe7a8; --tm-foil-5: #93681c; --tm-foil-6: #dcb352;
+  --tm-gold: #a87b26;
+  --tm-env: #dcc794;            /* phong bì / bìa thiệp vàng sâm panh */
+  --tm-env-in: #8f6d2c;
+  --tm-cover: #d8bf82;
+  --tm-env-in-1: #5e4517; --tm-env-in-2: #82622a; --tm-env-in-3: #a7843f;
+  --tm-env-2: #d6bf86; --tm-env-hi: #efe0b6; --tm-env-front-1: #e6d3a0; --tm-env-front-3: #cdb377;
+  --tm-env-text: #6e4e14;
+  --tm-liner: #f4ead2;
+  --tm-liner-dot-rgb: 240, 86, 122;
+  --tm-liner-gold-rgb: 168, 123, 38;
+  --tm-env-deep-rgb: 40, 26, 6; --tm-env-deep-rgb2: 50, 32, 8;
+  --tm-env-shade-rgb: 110, 78, 20; --tm-env-shade-rgb2: 110, 78, 20; --tm-env-shade2-rgb: 100, 70, 18;
+  --tm-env-flap-rgb: 80, 55, 12; --tm-env-light-rgb: 255, 244, 214;
+}
+/* giấy nhũ: vân ánh kim xiên (dải sáng – tối chéo) + hạt nhũ mịn */
+.tm-cream, .tm-card-bg, .tm-cotton, .tm-blush, .tm-paper, .tm-photo-card { background:
+    linear-gradient(115deg, rgba(255, 248, 220, 0) 0%, rgba(255, 248, 220, .45) 28%, rgba(255, 248, 220, 0) 46%, rgba(150, 110, 40, .10) 64%, rgba(255, 248, 220, .30) 82%, rgba(255, 248, 220, 0) 100%),
+    radial-gradient(rgba(255, 250, 230, .55) .8px, rgba(255, 250, 230, 0) 1.4px) 0 0 / 9px 11px,
+    radial-gradient(rgba(140, 100, 30, .14) .8px, rgba(140, 100, 30, 0) 1.4px) 4px 5px / 13px 15px,
+    var(--tm-cream); }
+.tm-blush { background-color: var(--tm-blush); }
+/* nền hồng đặc → giấy nhũ đậm hơn một nấc */
+.tm-rose { color: var(--ck-ink); background:
+    linear-gradient(115deg, rgba(255, 248, 220, 0) 0%, rgba(255, 248, 220, .40) 30%, rgba(255, 248, 220, 0) 48%, rgba(120, 85, 25, .12) 66%, rgba(255, 248, 220, .28) 84%, rgba(255, 248, 220, 0) 100%),
+    radial-gradient(rgba(255, 250, 230, .5) .8px, rgba(255, 250, 230, 0) 1.4px) 0 0 / 9px 11px,
+    var(--tm-cream-2); }
+.tm-on-rose .tm-t .ck-em, .tm-on-rose .tm-s .ck-em { color: var(--tm-rose-ink); font-weight: 400; }
+.tm-rose .tm-foil-frame, .tm-on-rose .tm-foil-frame, .tm-foil-frame, .tm-deboss {
+  box-shadow: inset 2px 2px 3px rgba(110, 78, 20, .40), inset -2px -2px 2px rgba(255, 246, 220, .85), 0 0 0 3px rgba(168, 123, 38, .55); }
+.tm-paper { box-shadow: 0 2px 2px rgba(60, 40, 10, .12), 0 18px 30px rgba(60, 40, 10, .22), 0 50px 80px rgba(60, 40, 10, .14), inset 0 0 0 3px rgba(168, 123, 38, .45); }
+.tm-liner { background:
+    radial-gradient(circle at 50% 50%, rgba(240, 86, 122, .85) 0 6px, rgba(0, 0, 0, 0) 7px) 0 0 / 64px 64px,
+    radial-gradient(circle at 50% 50%, rgba(168, 123, 38, .85) 0 3px, rgba(0, 0, 0, 0) 4px) 32px 32px / 64px 64px,
+    repeating-linear-gradient(45deg, rgba(168, 123, 38, .4) 0 1px, rgba(0, 0, 0, 0) 1px 45px),
+    repeating-linear-gradient(-45deg, rgba(168, 123, 38, .4) 0 1px, rgba(0, 0, 0, 0) 1px 45px), #f4ead2; }

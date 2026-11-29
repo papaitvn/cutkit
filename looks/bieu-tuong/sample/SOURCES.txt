@@ -1,0 +1,14 @@
+Ảnh mẫu của phong cách «Biểu tượng» – ảnh giấy phép tự do từ Wikimedia Commons, chép lại từ sample/ của các phong cách khác trong kit (cạnh dài ≤ 1920 px).
+tệp — tên gốc — tác giả — giấy phép — URL
+media/01-may-troi.jpg — Clouds (Unsplash).jpg — Aaron Guzman (aarongphoto) — CC0 — https://commons.wikimedia.org/wiki/File:Clouds_(Unsplash).jpg
+media/02-mua-cua-kinh.jpg — Rain on window (Unsplash).jpg (cắt trái) — Francesco Gallarotti (gallarotti) — CC0 — https://commons.wikimedia.org/wiki/File:Rain_on_window_(Unsplash).jpg
+media/03-song-thung-lung.jpg — River between mountains (Unsplash).jpg — Ben Bowens (rndmben13) — CC0 — https://commons.wikimedia.org/wiki/File:River_between_mountains_(Unsplash).jpg
+media/04-cay-non.jpg — Little Leafy Plant (Unsplash) — Austin D — CC0 — https://commons.wikimedia.org/wiki/File:Little_Leafy_Plant_(Unsplash).jpg
+media/05-buom-hoa.jpg — Monarch butterfly on flowers (Unsplash) — Antonina Bukowska — CC0 — https://commons.wikimedia.org/wiki/File:Monarch_butterfly_on_flowers_(Unsplash).jpg
+media/06-ong-hoa.jpg — Bee on a sunflower (Unsplash) — Jenni Peterson — CC0 — https://commons.wikimedia.org/wiki/File:Bee_on_a_sunflower_(Unsplash).jpg
+media/07-thi-nghiem.jpg — Experiment with colors and reactions in a science activity involving children.jpg — Shixart1985 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Experiment_with_colors_and_reactions_in_a_science_activity_involving_children.jpg
+media/08-hoc-nhom.jpg — File:Tabletunterricht 06.jpg — Tác giả: Aigner Ronja, Kohlmeier Michelle — Giấy phép: CC0 — https://commons.wikimedia.org/wiki/File:Tabletunterricht_06.jpg
+media/09-thanh-pho.jpg — Cityscape and traffic light trails (Unsplash).jpg — Thaddaeus Lim — CC0 — https://commons.wikimedia.org/wiki/File:Cityscape_and_traffic_light_trails_(Unsplash).jpg
+media/10-ruong-bac-thang.jpg — Vietnam rice terrace (Unsplash) — Daniel Burka — CC0 — https://commons.wikimedia.org/wiki/File:Vietnam_rice_terrace_(Unsplash).jpg
+Hình biểu tượng (người, biển báo, mũi tên, giọt nước, cây, nhà…) và nền ô hoạ tiết: vẽ bằng mã trong look.js – tự làm (hoạ tiết ô chuyển từ du-an/opus-pictogram/film.js của Xưởng Phim – mã của chúng ta).
+Phông: Prompt (OFL, fonts/OFL-Prompt.txt) · Be Vietnam Pro (OFL, fonts/OFL-BeVietnamPro.txt).

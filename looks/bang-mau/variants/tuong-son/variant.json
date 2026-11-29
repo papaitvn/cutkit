@@ -1,0 +1,91 @@
+{
+  "id": "tuong-son",
+  "name_vi": "Tường sơn",
+  "tagline_vi": "Cả bức tường đã sơn màu ô liu: thẻ giấy ngà và mẫu vật liệu đặt lên mảng sơn còn vệt con lăn, chữ kem trên tường.",
+  "axis": "mau-dac",
+  "palette": {
+    "bg": "#5a6a3f",
+    "accent": "#5a6a3f",
+    "accent-light": "#e4ecc8",
+    "ink": "#f8f5ef",
+    "muted": "#e4ecc8",
+    "cap-on-paper": "#f8f5ef",
+    "cap-key": "#e4ecc8",
+    "cap-key-dark": "#4e5a34",
+    "kw-bg": "#f8f5ef",
+    "kw-ink": "#23241e"
+  },
+  "energy": 2,
+  "keywords": [
+    "đại lý sơn",
+    "màu sơn",
+    "sơn tường",
+    "phối màu",
+    "màu nổi bật"
+  ],
+  "avoid_for_vi": [
+    "sang trọng tĩnh lặng",
+    "gỗ tối"
+  ],
+  "fx": {
+    "text": "quet",
+    "accent": "but-da",
+    "photo": "che-mo",
+    "land": "dan-nhan"
+  },
+  "transitions": {
+    "default": "bm-son"
+  },
+  "prefer": {
+    "open": "chip",
+    "roles": {
+      "compare": [
+        "bang-son",
+        "truoc-sau"
+      ],
+      "list": [
+        "bang-son",
+        "danh-sach"
+      ],
+      "label": [
+        "chip",
+        "vat-lieu"
+      ],
+      "cta": [
+        "ket"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "bang-son",
+      "vars": {
+        "kicker": "Thử màu tại chỗ",
+        "title": "Ấm hay *mát?*",
+        "colors": "#d9cdb6;#b98f6a;#9c9a92",
+        "names": "Kem lụa;Đất nung nhạt;Xám đá",
+        "codes": "Mẫu 0118;Mẫu 0365;Mẫu 0521",
+        "at": ""
+      }
+    },
+    {
+      "id": "chip",
+      "vars": {
+        "kicker": "Màu của mùa này",
+        "title": "Tường xanh *ô liu*|cho phòng khách",
+        "name": "Ô liu rêu",
+        "code": "Mẫu 0745",
+        "mau": ""
+      }
+    },
+    {
+      "id": "vat-lieu",
+      "vars": {
+        "kicker": "Đầu giường bọc nệm",
+        "name": "Nhung gân đất nung",
+        "spec": "Vải dày, ít bám bụi, giặt được",
+        "mat": "nhung"
+      }
+    }
+  ]
+}

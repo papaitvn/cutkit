@@ -1,0 +1,32 @@
+{
+  "id": "san-trang",
+  "name_vi": "Sân trăng",
+  "tagline_vi": "Trung thu cho bé: nền vàng kem như ánh trăng, chữ chàm, đèn lồng cam, sao giấy – sáng và vui.",
+  "axis": "sang-toi",
+  "palette": {
+    "bg": "#fbefc9",
+    "ink": "#1b1f4b",
+    "night": "#fbefc9",
+    "night-2": "#f3dfa6",
+    "night-deep": "#e9cf8a",
+    "moon": "#ffffff",
+    "moon-2": "#fff4d6",
+    "accent": "#a84b05",
+    "accent-light": "#ffa54a",
+    "accent-deep": "#9a4400",
+    "muted": "#4b4f7a",
+    "cap-on-paper": "#1b1f4b",
+    "kw-bg": "#a84b05",
+    "kw-ink": "#ffffff"
+  },
+  "energy": 2,
+  "keywords": ["thiếu nhi", "trường mầm non", "rước đèn", "phá cỗ", "các bé", "ban ngày"],
+  "avoid_for_vi": ["quà biếu doanh nghiệp", "sang trọng"],
+  "fx": {"text": "troi-tu", "accent": "khoanh", "photo": "mo-tron", "land": "dan-nhan"},
+  "transitions": {"default": "tt-trang"},
+  "prefer": {
+    "open": "trang-len",
+    "roles": {"hook": ["trang-len", "trang-chu"], "list": ["ba-den", "danh-sach"], "stat": ["so-trang"], "cta": ["hop-qua", "ket"]}
+  },
+  "scenes": []
+}

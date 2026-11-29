@@ -1,0 +1,26 @@
+/* Biến thể «Xanh rêu» của «Tạp chí sang» – CHỈ ghi đè (nạp sau look.css). Màu chính trong variant.json › palette.
+   Giấy mỹ thuật nhuộm rêu sẫm có vân nỉ rất mịn thay than xanh đen; trang giấy ngà của bản gốc giữ nguyên (--ck-paper); đường chỉ
+   đồng thau sáng hơn một chút; ảnh phủ một lớp rêu 8 % cho cùng tông.
+   Lớp riêng của cảnh được HyperFrames bọc theo id cảnh – ghi đè chúng bằng tiền tố html:not(#v). */
+:root {
+  --tc-on-photo: #fbf7ef;        /* chữ trên ảnh: giữ sáng */
+  --tc-on-photo-2: #f1e9db;
+  --tc-on-ground: #fbf7ef;
+  --tc-on-ground-2: #efe7d8;
+  --tc-cta-on: #1d1b18;
+}
+.tc-night { background:
+    radial-gradient(110% 70% at 50% 8%, rgba(230, 200, 145, .09), rgba(230, 200, 145, 0) 60%),
+    radial-gradient(100% 60% at 50% 110%, rgba(8, 14, 10, .45), rgba(8, 14, 10, 0) 70%),
+    url("img/felt.svg") 0 0 / 420px 420px,
+    var(--ck-night); }
+/* trang giấy ngà giữ đồng thau của bản gốc (đồng sáng của rêu quá nhạt trên giấy) */
+.tc-paper { --ck-accent: #b38b4d; }
+/* ảnh trên trang rêu: lớp rêu 8 % */
+.tc-night .ck-photo::after { content: ""; position: absolute; inset: 0; background: rgba(31, 42, 36, .08); pointer-events: none; }
+html:not(#v) .dn-refl .dn-refl-fade { background: linear-gradient(to bottom, rgba(31, 42, 36, .62), rgba(31, 42, 36, .9) 45%, rgba(31, 42, 36, 1) 82%); }
+html:not(#v) .ket-dim { background: linear-gradient(to bottom, rgba(22, 31, 26, .8), rgba(22, 31, 26, .68) 45%, rgba(22, 31, 26, .88)); }
+html:not(#v) .an-scrim { background: radial-gradient(closest-side, rgba(14, 22, 17, .62), rgba(14, 22, 17, .34) 55%, rgba(14, 22, 17, 0)); }
+html:not(#v) .bia-veil { background: radial-gradient(90% 55% at 50% 42%, rgba(14, 24, 18, .55), rgba(14, 24, 18, .16) 70%, rgba(14, 24, 18, 0) 100%), linear-gradient(rgba(31, 46, 37, .34), rgba(31, 46, 37, .34)); }
+html:not(#v) .doi-pb .doi-veil { background: rgba(31, 42, 36, .62); }
+html:not(#v) .cau-glow { background: radial-gradient(closest-side, rgba(230, 200, 145, .14), rgba(230, 200, 145, 0)); }

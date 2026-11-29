@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  mo-anh (Biểu tượng) – MỞ BẰNG ẢNH: ảnh / clip thành mặt một tấm biển tròn khổng lồ (viền kem, vành biển xanh hoặc đỏ)
+  dựng trên cột, giữa nền ô hoạ tiết; tấm kem mang tiêu đề ở trên, một biển nhỏ (tuỳ chọn) đặt lên mép biển lớn. Ảnh: 1.
+  Biến: kicker, title, vanh (xanh | do), bien (biển:hình, để trống = không có), mau
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Nhãn đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"vanh","type":"string","label":"Vành biển: xanh | do","default":"xanh"},
+  {"id":"bien","type":"string","label":"Biển nhỏ (biển:hình)","default":""},
+  {"id":"mau","type":"string","label":"Màu nền: troi | ot | la | nang | dem","default":"ot"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ma-plate { position: absolute; left: 70px; top: 160px; width: 940px; padding: 34px 40px 40px; z-index: 12; }
+      .ma-k { margin-bottom: 22px; }
+      .ma-title { font-size: 120px; }
+      .ma-pole { left: 516px; width: 48px; top: 1300px; bottom: -20px; z-index: 4; }
+      .ma-rim { position: absolute; border-radius: 50%; background: var(--bt-sign-face); z-index: 6; }
+      .ma-ring { position: absolute; border-radius: 50%; background: var(--bt-sign-blue); z-index: 7; }
+      .ma-ring.ma-red { background: var(--bt-sign-red); }
+      .ma-shape { border-radius: 50%; z-index: 8; }
+      .ma-badge { position: absolute; inset: 0; z-index: 14; }
+    </style>
+    <div class="ck-stage">
+      <div class="bt-pole ma-pole"></div>
+      <div class="ma-rim"></div>
+      <div class="ma-ring"></div>
+      <div class="bt-shape ma-shape"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="bt-plate ma-plate">
+        <div class="bt-k ma-k" data-t="kicker"></div>
+        <div class="bt-t ma-title"></div>
+      </div>
+      <div class="ma-badge"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), hue = BT.hue(s.v.mau, "ot");
+        st.classList.add("bt-hue-" + hue);
+        const t0 = s.at(-0.3);
+        BT.pattern(s, st, { hue: hue, seed: 23, y0: 0, y1: 1920, slam: null, drift: 90, mid: true });
+        const plate = s.$(".ma-plate"), title = s.$(".ma-title");
+        const lines = BT.text(s, title, s.v.title, { w: 860, h: 280, min: 72, start: 128 });
+        if (!s.v.title && !s.v.kicker) plate.style.display = "none";
+        /* biển ảnh: đặt dưới tấm chữ, lớn nhất có thể */
+        const place = () => {
+          const pb = plate.style.display === "none" ? 150 : 160 + plate.offsetHeight;
+          const R = Math.min(500, (1640 - pb) / 2), cy = pb + 40 + R;
+          const set = (el, r) => { el.style.left = (540 - r) + "px"; el.style.top = (cy - r) + "px"; el.style.width = el.style.height = (2 * r) + "px"; };
+          set(s.$(".ma-rim"), R); set(s.$(".ma-ring"), R - 16); set(s.$(".ma-shape"), R - 54);
+          s.$(".ma-pole").style.top = (cy + R - 30) + "px";
+          return { R: R, cy: cy };
+        };
+        let g = place(); CK.ready(s, function () { g = place(); }, {});
+        if (s.v.vanh === "do") s.$(".ma-ring").classList.add("ma-red");
+        const disc = [s.$(".ma-rim"), s.$(".ma-ring"), s.$(".ma-shape")];
+        s.tl.fromTo(disc, { scale: 0.86, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.7, ease: "expo.out" }, 0);
+        CK.wipe(s.tl, plate, t0 + 0.1, { dir: "down", dur: 0.45, ease: "expo.out" });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".ma-k"), t0 + 0.35, { dir: "right", dur: 0.4 });
+        CK.rise(s.tl, lines, t0 + 0.35, { dur: 0.75, stagger: 0.1 });
+        const sp = BT.specs(s.v.bien)[0];
+        if (sp) {
+          const sz = Math.round(g.R * 0.5), b = BT.sign(s.$(".ma-badge"), sp.kind, sp.icon, { x: 540 + g.R * 0.74, y: g.cy - g.R * 0.66, size: sz });
+          BT.pop(s, b, t0 + 0.7);
+        }
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

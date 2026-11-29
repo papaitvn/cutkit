@@ -1,5 +1,5 @@
 {
- "_doc": "Phong cách đi theo bản Cutkit Free (chủ dự án chọn 2026-11-25). Các phong cách khác là phong cách Studio: chỉ có trong Cutkit Studio; trang giới thiệu gắn nhãn «Studio» và chỉ hiện phim mẫu + 3 cảnh (ẩn phông, bảng màu, bảng kiểu cảnh). pro/tools/release_free.py và site/scripts/sync-looks.mjs đọc tệp này. Chỉ chủ dự án đổi danh sách.",
+ "_doc": "Phong cách đi theo bản Cutkit Free (chủ dự án chọn 2026-11-25; thêm 5 phong cách vẽ 2026-11-28). Các phong cách khác là phong cách Studio: chỉ có trong Cutkit Studio; trang giới thiệu gắn nhãn «Studio» và chỉ hiện phim mẫu + 3 cảnh (ẩn phông, bảng màu, bảng kiểu cảnh). pro/tools/release_free.py và site/scripts/sync-looks.mjs đọc tệp này. Chỉ chủ dự án đổi danh sách.",
  "free": [
   "gon",
   "xep-hang",
@@ -15,6 +15,11 @@
   "bang-mau",
   "ho-so",
   "tui-tien",
-  "ngay-vui"
+  "ngay-vui",
+  "bang-trang",
+  "mau-nuoc",
+  "but-sap",
+  "mot-net",
+  "bieu-tuong"
  ]
 }

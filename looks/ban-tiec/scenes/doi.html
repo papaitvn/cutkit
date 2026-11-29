@@ -27,12 +27,12 @@
       .dd-dim { position: absolute; inset: 0; background: rgba(14, 16, 18, .6); pointer-events: none; }
       .dd-band { position: absolute; left: 0; width: 1080px; top: 900px; height: 112px; display: flex; align-items: center; justify-content: center;
         box-shadow: 0 0 0 3px rgba(224, 161, 0, .0), 0 -18px 40px rgba(0, 0, 0, .45), 0 18px 40px rgba(0, 0, 0, .45); }
-      .dd-band::before, .dd-band::after { content: ""; position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, rgba(224, 161, 0, 0), #e0a100 20%, #e0a100 80%, rgba(224, 161, 0, 0)); }
+      .dd-band::before, .dd-band::after { content: ""; position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, rgba(var(--bt-trim-rgb), 0), var(--bt-trim) 20%, var(--bt-trim) 80%, rgba(var(--bt-trim-rgb), 0)); }
       .dd-band::before { top: 0; } .dd-band::after { bottom: 0; }
       .dd-mid { font-size: 80px; color: var(--ck-accent); }
       .dd-ta { left: 90px; top: 200px; }
       .dd-tb { left: 90px; top: 1052px; }
-      .dd-tag .bt-t { font-size: 84px; color: #f6efe2; }
+      .dd-tag .bt-t { font-size: 84px; color: var(--bt-on-plaque); }
     </style>
     <div class="ck-stage bt-slate">
       <div class="dd-a"><div class="ck-photo" data-slot="0"></div><div class="dd-shade-a"></div></div>

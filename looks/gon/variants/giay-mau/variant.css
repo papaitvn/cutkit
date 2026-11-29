@@ -1,0 +1,14 @@
+/* Biến thể «Giấy màu» của «Gọn» – CHỈ ghi đè. Cả trang là tờ giấy màu đỏ son (màu RIÊNG của biến thể, không trỏ vào --ck-accent:
+   màu thương hiệu khách chỉ đổi màu THANH). Thanh chạy theo lưới là thanh mực đen (--ck-accent = mực); chữ trắng; các «trang mực»
+   của bản gốc tự thành trang trắng chữ đỏ. Ô ảnh trên nền màu có viền mực 6 px để tách khỏi nền. */
+:root { --gn-bar: 44px; --gn-on-photo: #ffffff; --gn-frame: #111111;
+  --gn-on-acc: #ffffff; --gn-acc-paper: #f9f9f9; --gn-acc-dark: #111111; }   /* giá trị tĩnh – GN.tones tính lại */
+.ck-stage::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("img/grain.png") 0 0 / 512px 512px; mix-blend-mode: overlay; opacity: .5; }
+.gn-cell { box-shadow: 0 0 0 6px var(--gn-frame); }
+/* đối chiếu: nửa «trước» xám hoá để không cùng màu với nền */
+.dc-a .ck-photo { filter: grayscale(1) contrast(1.04); }
+/* chữ đặt trên ẢNH tối (mo-anh): bản gốc dùng màu giấy – ở đây giấy là nền màu / tối nên chữ trên ảnh lấy màu chữ sáng */
+.gn-on-dark .gn-h, .gn-on-dark.gn-h { color: var(--ck-ink); }
+.gn-on-dark .gn-h .ck-em, .gn-on-dark.gn-h .ck-em { color: var(--gn-acc-paper); }
+.gn-on-dark .gn-k, .gn-on-dark.gn-k { color: var(--ck-muted); }

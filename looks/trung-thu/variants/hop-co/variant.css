@@ -1,0 +1,87 @@
+/* Biến thể «Hộp cổ» của «Trung thu» – CHỈ ghi đè (nạp sau look.css). Màu chính trong variant.json › palette.
+   Hộp bánh xưa: nền ngọc bích sẫm, trăng vàng ngà có vân giấy dó, đèn lồng đỏ son tua vàng; dải hoạ tiết đổi sang hồi văn +
+   mây cuộn vàng đồng; khung viền góc kiểu nắp hộp thiếc; sao thưa. Đỏ chỉ ở đèn lồng – không thành «Tết». */
+:root {
+  --tt-moon-hi: #fff6dc;
+  --tt-lantern: #e0532f;          /* đèn lồng đỏ son */
+  --tt-lantern-hi: #f7a26a;
+  --tt-lantern-lo: #a8301a;
+  --tt-lantern-cap: #f2c36b;      /* chóp vàng */
+  --tt-lantern-rim: #f2c36b;      /* tua vàng */
+  --tt-lantern-trim: #f3dca0;
+  --tt-glow: #ffd59a;
+  --tt-paper-edge: #ffd2ad;
+  --tt-paper-in: #f9a77a;
+  --tt-paper-rib: #ffe6cf;
+  --tt-paper-core: #fff1dc;
+  --tt-string: #d9b56a;
+  --tt-gold: #b8893f;             /* vàng đồng */
+  --tt-gold-hi: #d9b56a;
+  --tt-gold-lo: #8a6428;
+  --tt-gold-rgb: 184, 137, 63;
+  --tt-cloud: #174241;
+  --tt-cloud-2: #11393a;
+  --tt-cloud-line: #b8893f;
+  --tt-cloud-line-2: #f3dca0;
+  --tt-shadow: #0a2626;
+  --tt-box: #071c1c;
+  --tt-panel: #0f3433;
+  --tt-shade-rgb: 7, 28, 28;
+  --tt-shade2-rgb: 10, 36, 36;
+  --tt-shade3-rgb: 12, 43, 43;
+  --tt-drop-rgb: 2, 12, 12;
+  --tt-moon-rgb: 243, 220, 160;
+  --tt-lantern-rgb: 224, 83, 47;
+  --tt-lantern-warm-rgb: 255, 196, 150;
+  --tt-lantern-rib-rgb: 242, 195, 107;
+  --tt-lantern-glow-rgb: 245, 140, 100;
+  --tt-on-accent: #0c2b2b;
+  --tt-ribbon: #0c2b2b;
+}
+
+/* nền: trời ngọc bích, sao thưa */
+.tt-sky { background:
+    radial-gradient(2.5px 2.5px at 14% 8%, #fbf0d8 99%, transparent), radial-gradient(2px 2px at 82% 6%, #f3dca0 99%, transparent),
+    radial-gradient(2px 2px at 63% 15%, #fbf0d8 99%, transparent), radial-gradient(2px 2px at 8% 31%, #f3dca0 99%, transparent),
+    radial-gradient(2px 2px at 90% 38%, #fbf0d8 99%, transparent),
+    radial-gradient(90% 55% at 50% 38%, rgba(60, 130, 118, .32), rgba(60, 130, 118, 0) 70%),
+    linear-gradient(180deg, #071c1c 0%, #0c2b2b 45%, #12393a 100%);
+  color: var(--ck-ink); }
+/* khung viền góc kiểu nắp hộp thiếc: chỉ đôi vàng đồng + bốn góc hồi văn */
+.tt-sky::after { content: ""; position: absolute; inset: 26px; pointer-events: none; z-index: 30;
+  border: 3px solid rgba(184, 137, 63, .85); outline: 1px solid rgba(184, 137, 63, .5); outline-offset: -12px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'><path d='M4 68V4H68M16 68V16H56V40H32V28H44' fill='none' stroke='%23B8893F' stroke-width='5'/></svg>") left 6px top 6px / 72px 72px no-repeat,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'><path d='M68 68V4H4M56 68V16H16V40H40V28H28' fill='none' stroke='%23B8893F' stroke-width='5'/></svg>") right 6px top 6px / 72px 72px no-repeat,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'><path d='M4 4V68H68M16 4V56H56V32H32V44H44' fill='none' stroke='%23B8893F' stroke-width='5'/></svg>") left 6px bottom 6px / 72px 72px no-repeat,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'><path d='M68 4V68H4M56 4V56H16V32H40V44H28' fill='none' stroke='%23B8893F' stroke-width='5'/></svg>") right 6px bottom 6px / 72px 72px no-repeat; }
+
+/* trăng vàng ngà, vân giấy dó rất nhẹ */
+.tt-moon { background:
+    radial-gradient(rgba(138, 100, 40, .10) 1px, rgba(138, 100, 40, 0) 1.8px) 0 0 / 7px 7px,
+    radial-gradient(rgba(138, 100, 40, .08) 1px, rgba(138, 100, 40, 0) 1.8px) 3px 4px / 11px 11px,
+    radial-gradient(14% 14% at 30% 62%, rgba(184, 137, 63, .30), rgba(184, 137, 63, 0) 100%),
+    radial-gradient(9% 9% at 68% 30%, rgba(184, 137, 63, .28), rgba(184, 137, 63, 0) 100%),
+    radial-gradient(18% 18% at 70% 70%, rgba(184, 137, 63, .20), rgba(184, 137, 63, 0) 100%),
+    radial-gradient(circle at 40% 36%, #fff6dc 0%, #f3dca0 48%, #d9b56a 100%);
+  box-shadow: 0 0 90px 30px rgba(243, 220, 160, .24), 0 0 260px 110px rgba(242, 195, 107, .10); }
+.tt-halo { background: radial-gradient(closest-side, rgba(243, 220, 160, .24), rgba(243, 220, 160, .08) 62%, rgba(243, 220, 160, 0) 100%); }
+.tt-moonwin { box-shadow: 0 0 0 16px var(--ck-moon), 0 0 0 22px rgba(184, 137, 63, .95), 0 0 120px 50px rgba(243, 220, 160, .22), 0 0 300px 120px rgba(242, 195, 107, .10); }
+.tt-glow { background: radial-gradient(closest-side, rgba(245, 140, 100, .42), rgba(224, 83, 47, .16) 45%, rgba(224, 83, 47, 0) 100%); }
+
+/* dải hoạ tiết hộp bánh: hồi văn trên – dưới + mây cuộn giữa, vàng đồng trên ngọc sẫm */
+.tt-band { background-color: #071c1c;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><g fill='none' stroke='%23B8893F' stroke-width='4' stroke-linecap='square'><path d='M0 42H150M36 42V12H8V32H26V20H18M86 42V12H58V32H76V20H68M136 42V12H108V32H126V20H118'/><path d='M0 108H150M36 108V138H8V118H26V130H18M86 108V138H58V118H76V130H68M136 108V138H108V118H126V130H118'/></g><g fill='none' stroke='%23F3DCA0' stroke-width='4' stroke-linecap='round'><path d='M30 84c0-12 9-20 20-20c10 0 16 7 16 14c0 6-4 10-10 10c-5 0-8-3-8-7'/><path d='M120 84c0-12-9-20-20-20c-10 0-16 7-16 14c0 6 4 10 10 10c5 0 8-3 8-7'/><path d='M8 92H142'/></g></svg>");
+  border-top-color: #b8893f; border-bottom-color: #b8893f;
+  box-shadow: inset 0 6px 0 #071c1c, inset 0 9px 0 #d9b56a, inset 0 -6px 0 #071c1c, inset 0 -9px 0 #d9b56a; }
+/* nắp hộp thiếc: đỏ son, mây cuộn vàng, viền hồi văn vàng đồng */
+.tt-band-o { background-color: #a8301a;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><g fill='none' stroke='%23F2C36B' stroke-width='4' stroke-linecap='round'><path d='M30 84c0-12 9-20 20-20c10 0 16 7 16 14c0 6-4 10-10 10c-5 0-8-3-8-7'/><path d='M120 84c0-12-9-20-20-20c-10 0-16 7-16 14c0 6 4 10 10 10c5 0 8-3 8-7'/></g><g fill='none' stroke='%23D9B56A' stroke-width='3' opacity='.7'><path d='M75 8l10 10l-10 10l-10-10z'/><path d='M75 122l10 10l-10 10l-10-10z'/></g></svg>");
+  border-color: #b8893f; box-shadow: inset 0 0 0 10px #a8301a, inset 0 0 0 14px #f2c36b; }
+.ck-stage .hq-lid .tt-band-o { border: 14px double #d9b56a !important; }
+.ck-stage .hq-rib, .ck-stage .hq-ribh { border-color: #d9b56a !important; }
+.ck-stage .hq-bow { background: #f3dca0 !important; border-color: #b8893f !important; }
+
+.tt-soft { text-shadow: 0 2px 22px rgba(4, 18, 18, .85), 0 0 3px rgba(4, 18, 18, .6); }
+.ck-cap[data-tone="light"] { text-shadow: 0 2px 16px rgba(4, 18, 18, .9), 0 0 4px rgba(4, 18, 18, .7); }
+.ck-plate { border-left-color: #b8893f; }

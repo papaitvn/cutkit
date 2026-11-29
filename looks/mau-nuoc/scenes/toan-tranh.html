@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  toan-tranh (Màu nước) – ẢNH PHỦ KHUNG như một bức tranh màu nước: ảnh tràn khung, vân giấy in lên ảnh, mép khung rách để lộ
+  giấy trắng; mảnh giấy dán góc trên mang chữ đề + tiêu đề chữ cọ; lớp màu chàm láng ở nửa dưới đỡ phụ đề.
+  Ảnh: 1 (dọc – cả khung). Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tt-f { left: 0; top: 0; width: 1080px; height: 1920px; }
+      .tt-p { left: 56px; top: 170px; width: 800px; z-index: 3; padding: 46px 52px 50px; }
+      .tt-k { position: static; display: block; margin-bottom: 14px; }
+      .tt-t { position: relative; font-size: 100px; width: 696px; }
+    </style>
+    <div class="ck-stage mn-paper">
+      <div class="mn-frame tt-f"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="mn-patch tt-p">
+        <div class="mn-kicker tt-k" data-t="kicker"></div>
+        <div class="mn-title mn-on-patch tt-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MN.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, f = s.$(".tt-f"), p = s.$(".tt-p"), t = s.$(".tt-t");
+        MN.photo(s, f, { shape: "rag", amp: 26, col: "--mn-p5", seed: 22, halo: false });
+        MN.glaze(s, f, 0, 1040, 1080, 900, 23, 0.66);
+        if (!v.title && !v.kicker) { p.style.display = "none"; return; }
+        MN.title(s, t, v.title, { w: 696, h: 340, min: 64, start: 100, t: s.at(0.25), stage: p });
+        MN.patch(s, p, 24, 10);
+        s.tl.fromTo(p, { rotation: -2.2 }, { rotation: -1.4, duration: s.D, ease: "sine.inOut" }, 0);
+        MN.wet(s, p, s.at(-0.15), { dur: 0.6, ang: 0.15, seed: 25 });
+        if (v.kicker) MN.ink(s, s.$(".tt-k"), s.at(0.1), { dur: 0.6 });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

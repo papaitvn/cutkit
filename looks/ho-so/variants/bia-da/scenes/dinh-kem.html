@@ -1,0 +1,79 @@
+<!doctype html>
+<!--
+  dinh-kem (Hồ sơ – biến thể: bìa nằm trên tấm lót bàn, phụ đề trên nền bàn) – ẢNH ĐÍNH KÈM THẤY TRỌN: bìa hồ sơ manila mở phủ khung; nhãn giấy đánh máy mang chữ đề + tiêu đề; một ảnh in
+  NGANG 3:2 thấy trọn (văn phòng, phòng tiếp khách, kệ hồ sơ, buổi làm việc) được đặt xuống và GHIM BẤM vào bìa ở góc trên; nửa dưới
+  là túi đựng giấy của bìa (giấy manila sẫm hơn, mép cắt chéo, có bóng). Phụ đề chữ tối trên manila, giữa ảnh và túi.
+  Biến: kicker, title (| xuống dòng, *ô điền tay*). Ảnh: 1 (ngang, thấy trọn).
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      /* bìa manila mở nằm trên tấm lót bàn (nửa trên); phụ đề nằm trên nền bàn giữa bìa và xấp bìa phía dưới */
+      .dk-folder { position: absolute; left: 40px; right: 40px; top: 70px; height: 1100px; transform: rotate(-.5deg);
+        box-shadow: 0 2px 2px rgba(10, 2, 2, .35), 0 16px 30px rgba(10, 2, 2, .38), 0 44px 80px rgba(10, 2, 2, .4); }
+      .dk-pocket { position: absolute; left: 70px; right: -30px; top: 1420px; bottom: -40px; transform: rotate(2.2deg);
+        clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%); filter: brightness(.86);
+        box-shadow: 0 -10px 30px rgba(10, 2, 2, .4); }
+      .dk-pocket2 { position: absolute; left: 30px; right: 10px; top: 1470px; bottom: -40px; transform: rotate(-1.4deg); }
+      .dk-pocket-sh { display: none; }
+      .dk-label { position: absolute; left: 70px; top: 150px; width: 940px; padding: 30px 56px 32px; background: var(--hs-label);
+        box-shadow: 0 1px 2px rgba(40, 25, 5, .3), 0 8px 18px rgba(40, 25, 5, .18); }
+      .dk-k { position: relative; padding-bottom: 12px; margin-bottom: 20px; border-bottom: 4px solid var(--hs-form); }
+      .dk-t { position: relative; width: 828px; font-size: 100px; }
+      .dk-tilt { position: absolute; left: 90px; width: 900px; height: 628px; transform: rotate(1.3deg); transform-origin: 50% 50%; }
+      .dk-pr { position: absolute; inset: 0; }
+      .dk-sw { position: absolute; left: 30px; top: 22px; width: 120px; height: 14px; transform: rotate(-38deg); }
+      .dk-staple { left: 0; top: 0; }
+    </style>
+    <div class="ck-stage hs-desk">
+      <div class="dk-folder hs-manila"></div>
+      <div class="dk-pocket2 hs-sheet"></div>
+      <div class="dk-pocket-sh"></div>
+      <div class="dk-pocket hs-manila"></div>
+      <div class="dk-label">
+        <div class="hs-lab dk-k" data-t="kicker" data-fitw="828"></div>
+        <div class="hs-t dk-t"></div>
+      </div>
+      <div class="dk-tilt"><div class="dk-pr">
+        <div class="hs-print" style="inset:0"><div class="hs-pic"><div class="ck-photo" data-slot="0"></div></div></div>
+        <div class="dk-sw"><div class="hs-staple dk-staple"></div></div>
+      </div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const t = s.$(".dk-t"), label = s.$(".dk-label"), tilt = s.$(".dk-tilt");
+        if (!s.v.kicker) s.$(".dk-k").style.display = "none";
+        if (!s.v.title) t.style.display = "none";
+        if (!s.v.kicker && !s.v.title) label.style.display = "none";
+        /* ảnh in được đặt xuống rồi ghim */
+        s.tl.fromTo(s.$(".dk-pr"), { x: 260, y: 140, rotation: 5 }, { x: 0, y: 0, rotation: 0, duration: 1.1, ease: "power3.out" }, s.at(-0.4));
+        s.tl.fromTo(s.$(".dk-staple"), { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power2.in" }, s.at(0.7));
+        HS.build(s, function () {
+          let tU = [], inks = [];
+          if (s.v.title) { tU = HS.flow(t, s.v.title, 828, 200, 96, 60); inks = HS.fills(t); }
+          const lb = label.style.display === "none" ? 170 : label.offsetTop + label.offsetHeight;
+          /* ảnh nằm ngay dưới nhãn, trong bìa; đáy ảnh ≤ 1135 để phụ đề (y ≈ 1196) nằm trên nền bàn */
+          tilt.style.top = Math.min(1135 - 628, Math.max(lb + 26, 380)) + "px";
+          let tt = s.at(0.0);
+          if (s.v.kicker) { CK.wipe(s.tl, s.$(".dk-k"), tt, { dir: "right", dur: 0.6 }); tt += 0.12; }
+          if (tU.length) { const r = CK.rise(s.tl, tU, tt, { dur: 0.8, stagger: 0.1 }); HS.writeFills(s.tl, inks, r - 0.4); }
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

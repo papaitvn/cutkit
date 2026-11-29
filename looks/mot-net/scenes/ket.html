@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  ket (Một nét) – KHUNG KẾT: logo, lời kết serif lớn, dòng phụ, lời mời màu vàng thóc, liên hệ (chỉ lấy từ thương hiệu); dưới cùng
+  nét bút đi lại cả hành trình thu nhỏ trên mặt đất (ve: các hình nhỏ) rồi vẽ một trái tim vàng thóc – và lần duy nhất bút nhấc lên.
+  Ảnh: 0. Biến: kicker, title, sub, cta, logo, ve
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Lời kết (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"cta","type":"string","label":"Lời mời","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"ve","type":"string","label":"Hình nhỏ trên mặt đất (a|b|c, xem mo-ve)","default":"hat|mam|lua"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-box { position: absolute; z-index: 3; left: 90px; width: 900px; top: 200px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .kt-logo { height: 110px; max-width: 420px; object-fit: contain; margin-bottom: 34px; }
+      .kt-k { position: static; margin-bottom: 20px; }
+      .kt-t { position: relative; width: 900px; font-size: 170px; text-align: center; }
+      .kt-s { position: static; margin-top: 26px; width: 820px; }
+      .kt-c { position: relative; margin-top: 44px; font-family: var(--ck-font-display); font-weight: 460; font-size: 66px; line-height: 1.2; color: var(--ck-accent); white-space: nowrap; }
+      .kt-ct { position: static; margin-top: 30px; font-family: var(--ck-font-body); font-weight: 400; font-size: 34px; letter-spacing: 0.04em; color: var(--mt-on-ground-2); }
+    </style>
+    <div class="ck-stage mt-paper">
+      <div class="mt-cam">
+        <div class="kt-box">
+          <img class="kt-logo" alt="" src="" />
+          <div class="mt-kicker kt-k" data-t="kicker"></div>
+          <div class="mt-title kt-t"></div>
+          <div class="mt-body kt-s" data-t="sub"></div>
+          <div class="kt-c" data-t="cta"></div>
+          <div class="kt-ct"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MT.build(s0, function (s) {
+        const v = s.v, Bd = window.CK_BRAND || {}, box = s.$(".kt-box"), logo = s.$(".kt-logo"), B = MT.base(s), J = MT.J;
+        if (v.logo) logo.src = v.logo; else logo.style.display = "none";
+        const ct = s.$(".kt-ct"), c = Bd.contact || {}, line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("   ·   ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        const t = s.$(".kt-t");
+        MT.write(s, t, v.title, { w: 900, h: 420, min: 72, start: 170, pref: 140, t: s.at(0.15) });
+        const bh = box.offsetHeight; box.style.top = Math.max(190, Math.round(600 - bh / 2)) + "px";
+        if (v.logo) MT.show(s, logo, s.at(0), { dur: 0.6 });
+        if (v.kicker) MT.show(s, s.$(".kt-k"), s.at(0.05));
+        if (v.sub) MT.show(s, s.$(".kt-s"), s.at(0.6));
+        if (v.cta) CK.wipe(s.tl, s.$(".kt-c"), s.at(0.9), { dir: "right", dur: 0.7, ease: "power2.inOut" });
+        if (line) MT.show(s, ct, s.at(1.2));
+        /* hành trình thu nhỏ trên mặt đất + trái tim vàng – bút nhấc lên ở nét cuối */
+        const ves = CK.list(v.ve || "").map(MT.motif).filter(Boolean).slice(0, 4), L = new MT.Line(-40, J, { seed: 141 });
+        const room = J - (box.offsetTop + bh) - 90, size = Math.max(150, Math.min(480, room / 1.12));
+        const unit = ves.reduce((a, n) => a + L.width(n, 100), 0) + L.width("tim", 105), fitS = (960 - 24 * (ves.length + 1)) / unit * 100;
+        const size2 = Math.min(size, fitS), hs = size2 * 1.05, hw = L.width("tim", hs);
+        let total = ves.reduce((a, n) => a + L.width(n, size2), 0) + hw, gap = Math.max(20, (980 - 60 - total) / (ves.length + 1));
+        if (gap < 20) { const k = (980 - 60 - (ves.length + 1) * 20) / total; total *= k; gap = 20; }
+        let x = 40 + gap * 0.5;
+        L.L(x, J);
+        ves.forEach((n) => { L.motif(n, size2); x += L.width(n, size2) + gap; L.L(x, J + 3); });
+        L.seg("mt-gold").motif("tim", hs).seg();
+        L.C(L.cx + 30, J, L.cx + 50, J - 30, L.cx + 40, J - 70).C(L.cx - 6, J - 120, L.cx + 70, J - 150, L.cx + 60, J - 200);
+        const t0 = s.at(-0.3), span = Math.max(1.0, Math.min(3.0, s.d * 0.55));
+        MT.ink(s, B.svg, L, [[t0, span, "sine.inOut"], [t0 + span, 0.7, "sine.inOut"], [t0 + span + 0.7, 0.55, "power2.out"]], { pen: B.pen });
+        s.tl.to(B.pen, { opacity: 0, duration: 0.6, ease: "power1.in" }, t0 + span + 1.25);
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

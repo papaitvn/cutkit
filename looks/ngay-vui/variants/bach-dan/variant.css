@@ -1,0 +1,21 @@
+/* Biến thể «Bạch đàn» của «Ngày vui» – CHỈ ghi đè. Chất liệu: vải lanh → giấy cotton nhuộm xanh bạch đàn (vân sợi giấy thay vân vải);
+   nhiều lá hơn hoa, hồng phấn nhạt bớt; đỏ rượu giữ là màu nhấn; ruy băng thành lụa xanh xám; phong bì thiệp trắng ngà. */
+:root {
+  --nv-linen: #dfe5dc;           /* giấy cotton xanh bạch đàn */
+  --nv-white: #fbfcf8;
+  --nv-blush: #ecd9d3; --nv-blush-deep: #d8b3ab;
+  --nv-euca: #8fa898; --nv-euca-deep: #5f7b6d;
+  --nv-wine: #5e1727; --nv-wine-2: #47101d;
+  --nv-rib-1: #a9bab1; --nv-rib-2: #93a69c; --nv-rib-3: #7f9389; --nv-rib-4: #6b7f75;
+  --nv-env-flap: #e4ddcf; --nv-env-back: #d6cebd; --nv-env-1: #f2eee5; --nv-env-2: #e8e2d5;
+  --nv-card: #fbfcf8; --nv-card-muted: #5b6660; --nv-pic-bg: #c9d2c8;
+  --nv-on-photo: #fff8f2; --nv-on-accent: #fff6f0; --nv-on-wine: #fbf1ec; --nv-on-dark: #fff7f1;
+  --nv-seal-1: #a63a52; --nv-seal-2: #7d1d33; --nv-seal-3: #5a1022;
+}
+/* giấy cotton: sợi giấy ngắn + sáng ở giữa, xanh xám ở mép (thay sợi vải ngang dọc) */
+.nv-linen { background:
+    radial-gradient(110% 70% at 50% 34%, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(120% 60% at 50% 108%, rgba(70, 100, 85, .16), rgba(70, 100, 85, 0) 70%),
+    url("img/fibre.png") 0 0 / 512px 512px,
+    var(--nv-linen); color: var(--ck-ink); }
+.nv-print { box-shadow: 0 16px 30px rgba(40, 60, 50, .24), 0 2px 5px rgba(40, 60, 50, .18); }

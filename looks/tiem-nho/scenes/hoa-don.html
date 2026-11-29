@@ -33,7 +33,7 @@
       .hd-d { margin: 30px 0 22px; color: var(--ck-esp); }
       .hd-row { display: flex; align-items: baseline; gap: 16px; font-family: var(--ck-font-body); font-weight: 500; font-size: 52px; line-height: 1.42; color: var(--ck-esp); white-space: nowrap; }
       .hd-name { overflow: hidden; text-overflow: clip; }
-      .hd-lead { flex: 1 1 auto; min-width: 30px; border-bottom: 3px dotted rgba(43, 29, 22, .45); transform: translateY(-10px); }
+      .hd-lead { flex: 1 1 auto; min-width: 30px; border-bottom: 3px dotted rgba(var(--tn-esp-rgb), .45); transform: translateY(-10px); }
       .hd-price { font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
       .hd-tot { display: flex; align-items: baseline; justify-content: space-between; font-family: var(--ck-font-display); font-weight: 700; font-size: 58px; color: var(--ck-esp); }
       .hd-tot .hd-tv { color: var(--ck-accent); font-variant-numeric: lining-nums tabular-nums; }
@@ -41,15 +41,15 @@
       .hd-note { margin-top: 24px; text-align: center; font-size: 68px; transform: rotate(-2deg); }
       /* máy in */
       .hd-pr { position: absolute; left: 0; top: 1174px; width: 1080px; height: 780px;
-        background: linear-gradient(to bottom, #4c372c 0, #33241c 40px, #2b1d16 120px, #20150f 100%); box-shadow: 0 -10px 30px rgba(0, 0, 0, .35); }
-      .hd-slot { position: absolute; left: 50px; top: 10px; width: 980px; height: 12px; background: #120b07; }
-      .hd-tear { position: absolute; left: 40px; top: -6px; width: 1000px; height: 22px; background: linear-gradient(#9c8b7c, #6d5e52); }
-      .hd-face { position: absolute; left: 90px; top: 200px; width: 900px; height: 520px; background: linear-gradient(to bottom, #3a2920, #2f211a);
+        background: linear-gradient(to bottom, var(--tn-pr-1) 0, var(--tn-pr-2) 40px, var(--tn-pr-3) 120px, var(--tn-pr-4) 100%); box-shadow: 0 -10px 30px rgba(0, 0, 0, .35); }
+      .hd-slot { position: absolute; left: 50px; top: 10px; width: 980px; height: 12px; background: var(--tn-pr-slot); }
+      .hd-tear { position: absolute; left: 40px; top: -6px; width: 1000px; height: 22px; background: linear-gradient(var(--tn-pr-tear-1), var(--tn-pr-tear-2)); }
+      .hd-face { position: absolute; left: 90px; top: 200px; width: 900px; height: 520px; background: linear-gradient(to bottom, var(--tn-pr-face-1), var(--tn-pr-face-2));
         box-shadow: inset 0 3px 0 rgba(255, 255, 255, .05), inset 0 -4px 10px rgba(0, 0, 0, .4); }
       .hd-stripe { position: absolute; left: 0; top: 0; width: 900px; height: 14px; background: var(--ck-accent); opacity: .85; }
       .hd-vent { position: absolute; left: 70px; top: 120px; width: 760px; height: 300px; opacity: .6;
-        background: repeating-linear-gradient(to bottom, #150d09 0 10px, rgba(0, 0, 0, 0) 10px 34px); }
-      .hd-led { position: absolute; left: 900px; top: 130px; width: 22px; height: 22px; background: var(--ck-accent-light); box-shadow: 0 0 18px rgba(219, 143, 112, .7); }
+        background: repeating-linear-gradient(to bottom, var(--tn-pr-vent) 0 10px, rgba(0, 0, 0, 0) 10px 34px); }
+      .hd-led { position: absolute; left: 900px; top: 130px; width: 22px; height: 22px; background: var(--ck-accent-light); box-shadow: 0 0 18px rgba(var(--tn-glow-rgb), .7); }
     </style>
     <div class="ck-stage tn-esp">
       <div class="hd-cam">

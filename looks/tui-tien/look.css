@@ -19,6 +19,15 @@
   --tt-muted: #4a5548;          /* chữ phụ trên nền sáng (7:1) */
   --tt-muted-d: #b9c7b6;        /* chữ phụ trên nền tối */
   --tt-night: #0f1a14;
+  /* token theo bộ áo (cùng giá trị bản gốc): đồ giấy (phong bì, hoá đơn, nhãn, ảnh in) giữ mực riêng dù nền khung đổi */
+  --tt-paper-ink: #17221a;
+  --tt-paper-muted: #4a5548;
+  --tt-paper-accent: #2f6e14;
+  --tt-band: #faf5e8;           /* dải giấy của cảnh mở */
+  --tt-k-oak: #3d2408;          /* chữ đề nhỏ trên mặt bàn gỗ */
+  --tt-on-night: #ffffff;       /* chữ trên phông tối */
+  --tt-accent-d: #4e9a27;       /* sọc đậm của lót phong bì */
+  --tt-rcpt-h: #3f4a3f; --tt-rcpt-ink: #1d241e; --tt-rcpt-rule: #b9bdb3;   /* chữ / vạch trên tờ hoá đơn */
   --ck-font-display: "TT Dosis", sans-serif;
   --ck-font-body: "TT Cabin", sans-serif;
   --ck-cap-font: "TT Cabin", sans-serif;
@@ -135,6 +144,8 @@
   background: linear-gradient(to bottom right, rgba(0, 0, 0, 0) calc(50% - 2px), rgba(120, 95, 55, .26) 50%, rgba(255, 255, 255, .6) calc(50% + 2px), rgba(0, 0, 0, 0) calc(50% + 4px)) left / 50.2% 100% no-repeat,
               linear-gradient(to bottom left, rgba(0, 0, 0, 0) calc(50% - 2px), rgba(120, 95, 55, .26) 50%, rgba(255, 255, 255, .6) calc(50% + 2px), rgba(0, 0, 0, 0) calc(50% + 4px)) right / 50.2% 100% no-repeat; }
 .tt-env-lining { position: absolute; left: 0; top: 0; width: 100%; background: repeating-linear-gradient(135deg, var(--ck-accent) 0 18px, #4e9a27 18px 36px); }
+/* đồ giấy: chữ bên trong dùng mực của giấy (bản gốc: cùng giá trị với mực của khung) */
+.tt-paper, .tt-env, .tt-envb, .tt-label, .tt-print, .tt-on-paper { --ck-ink: var(--tt-paper-ink); --tt-muted: var(--tt-paper-muted); --ck-accent-ink: var(--tt-paper-accent); }
 .tt-paper { background: linear-gradient(175deg, #fffefb 0%, #f7f4ec 100%); color: var(--ck-ink);
   box-shadow: 0 16px 34px rgba(40, 22, 5, .3), 0 3px 6px rgba(40, 22, 5, .2); }
 .tt-print { background: #fbfaf5; padding: 22px; box-shadow: 0 18px 36px rgba(40, 22, 5, .34), 0 3px 6px rgba(40, 22, 5, .22); }

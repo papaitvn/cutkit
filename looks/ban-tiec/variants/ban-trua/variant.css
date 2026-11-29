@@ -1,0 +1,47 @@
+/* Biến thể «Bàn trưa» của «Bàn tiệc» – CHỈ ghi đè (nạp sau look.css). Màu chính trong variant.json › palette.
+   Mặt đá slate → khăn lanh sáng giữa trưa (vân vải ~10 %); quầng nến → vệt nắng xiên qua cửa sổ (cùng nhịp thở chậm);
+   vành vàng đĩa sứ, viền thẻ dùng nghệ sẫm; thực đơn giấy giữ, bóng đổ rõ hơn trên khăn. Thẻ giá / dải chữ trên ảnh giữ slate. */
+:root {
+  --bt-on-ground: #1f1d1a;
+  --bt-soft-ground: #5a5045;
+  --bt-on-accent: #fbf6ec;          /* chữ kem trên nút nghệ sẫm */
+  --bt-trim: #a87600;
+  --bt-trim-rgb: 168, 118, 0;
+  --bt-cloth: #fbf8f1;              /* khăn trắng của chuyển cảnh, tách khỏi khăn nền */
+  --bt-cloth-trim: #a87600;
+}
+
+/* khăn lanh giữa trưa + vệt nắng xiên từ trên trái */
+.bt-slate { background-color: #efe7d8; color: var(--ck-ink);
+  background-image:
+    linear-gradient(118deg, rgba(255, 252, 240, 0) 18%, rgba(255, 252, 240, .55) 30%, rgba(255, 252, 240, .18) 40%, rgba(255, 252, 240, 0) 46%, rgba(255, 252, 240, .38) 54%, rgba(255, 252, 240, 0) 62%),
+    radial-gradient(ellipse 120% 95% at 50% 46%, rgba(70, 50, 25, 0) 55%, rgba(70, 50, 25, .22) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 61.2%, rgba(255, 255, 255, .5) 61.6%, rgba(130, 105, 70, .12) 62.2%, rgba(0, 0, 0, 0) 63%),
+    repeating-linear-gradient(0deg, rgba(90, 70, 40, .05) 0 1px, rgba(90, 70, 40, 0) 1px 3px),
+    repeating-linear-gradient(90deg, rgba(90, 70, 40, .045) 0 1px, rgba(90, 70, 40, 0) 1px 4px); }
+/* quầng nến → vệt nắng (thở chậm như cũ) */
+.bt-glow { border-radius: 0;
+  background: linear-gradient(118deg, rgba(255, 250, 232, 0) 25%, rgba(255, 250, 232, .85) 42%, rgba(255, 244, 214, .30) 52%, rgba(255, 250, 232, 0) 64%); }
+.bt-slate .bt-dish, .bt-dish.on-dark { box-shadow: 0 38px 60px rgba(70, 50, 20, .34), 0 10px 18px rgba(70, 50, 20, .2); }
+.bt-slate .bt-porc { box-shadow: 0 46px 80px rgba(60, 40, 15, .34), 0 12px 22px rgba(60, 40, 15, .2), inset 0 -22px 46px rgba(120, 92, 50, .14); }
+.bt-card { box-shadow: 0 40px 70px rgba(70, 50, 20, .38), 0 10px 18px rgba(70, 50, 20, .26), inset 0 0 0 1px rgba(255, 255, 255, .5); }
+.bt-tag { box-shadow: 0 16px 28px rgba(70, 50, 20, .30), 0 3px 6px rgba(70, 50, 20, .2), inset 0 0 0 1px rgba(255, 255, 255, .4); }
+/* thẻ tối, dải chữ trên ảnh: giữ slate – chữ kem */
+.bt-plaque { color: #f6efe2; }
+.bt-plaque .ck-em, .bt-strip .ck-em { color: #f2c24c; }
+.bt-strip { color: #f6efe2; }
+/* chữ đề trên khăn: nghệ sẫm */
+.bt-slate .bt-k { color: var(--ck-accent); }
+/* từ khoá quanh người nói: thẻ khăn lanh viền nghệ sẫm */
+.ck-kw-t, .ck-plate { box-shadow: inset 0 0 0 3px #a87600, inset 0 0 0 10px #efe7d8, inset 0 0 0 11px rgba(127, 88, 0, .45), 0 16px 30px rgba(70, 50, 20, .3); }
+.ck-plate-role { color: #7f5800; }
+/* giờ được chọn ở thẻ đặt bàn: nền nghệ sáng (chữ mực vẫn ≥ 4,5:1 – nghệ sẫm của bộ áo này quá tối cho chữ mực) */
+.ck-stage .db-slot .db-fill { background: #f2c24c !important; }
+/* cảnh vốn đã là khăn lanh (the-ban, quay-buffet): thêm vệt nắng xiên để khác bản gốc */
+.bt-linen { background-color: #efe7d8;
+  background-image:
+    linear-gradient(118deg, rgba(255, 252, 240, 0) 18%, rgba(255, 252, 240, .55) 30%, rgba(255, 252, 240, .18) 40%, rgba(255, 252, 240, 0) 46%, rgba(255, 252, 240, .38) 54%, rgba(255, 252, 240, 0) 62%),
+    radial-gradient(ellipse 120% 95% at 50% 46%, rgba(70, 50, 25, 0) 55%, rgba(70, 50, 25, .22) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 61.2%, rgba(255, 255, 255, .5) 61.6%, rgba(130, 105, 70, .12) 62.2%, rgba(0, 0, 0, 0) 63%),
+    repeating-linear-gradient(0deg, rgba(90, 70, 40, .05) 0 1px, rgba(90, 70, 40, 0) 1px 3px),
+    repeating-linear-gradient(90deg, rgba(90, 70, 40, .045) 0 1px, rgba(90, 70, 40, 0) 1px 4px); }

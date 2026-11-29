@@ -42,12 +42,14 @@ def hf_dir_for(plan, work):
     return os.path.join(work, "hf" if slug == os.path.basename(os.path.normpath(work)) else f"hf-{slug}")
 
 
-def load_look(look_id):
-    d = LP.look_dir(look_id)
-    if not d:
-        C.die(LP.missing_note(look_id))
-    look = C.load_json(os.path.join(d, "look.json"))
-    look["_dir"] = d
+def load_look(look_id, variant=None):
+    lid, v2 = LP.split_id(look_id)
+    variant = variant or v2
+    if not LP.look_dir(lid):
+        C.die(LP.missing_note(lid))
+    look = LP.load(lid, variant)
+    if look is None:
+        C.die(LP.variant_note(lid, variant))
     return look
 
 
@@ -112,7 +114,7 @@ class Builder:
         if not os.path.exists(fp):
             C.die(f"look-hf: chưa có bảng phim {fp} – trợ lý viết film.json (xem looks/README.md)")
         self.film = C.load_json(fp)
-        self.look = load_look(self.film.get("look") or plan.get("lookId"))
+        self.look = load_look(self.film.get("look") or plan.get("lookId"), self.film.get("variant") or plan.get("lookVariant"))
         self.meta = LP.scene_meta(self.look)
         self.warn, self.hosts, self.audio_tags, self.audio_lanes, self.assets = [], [], [], [], {}
         fxp = os.path.join(KIT, "fx.json")
@@ -153,7 +155,28 @@ class Builder:
         css = open(os.path.join(ld, "look.css"), encoding="utf-8").read()
         css = css.replace('url("fonts/', 'url("../assets/fonts/').replace("url('fonts/", "url('../assets/fonts/")
         css = css.replace('url("img/', 'url("../assets/look/').replace("url('img/", "url('../assets/look/")
-        open(os.path.join(self.out, "look", "look.css"), "w", encoding="utf-8").write(css + self.brand_css())
+        vd = self.look.get("_vdir")
+        if not vd:
+            open(os.path.join(self.out, "look", "look.css"), "w", encoding="utf-8").write(css + self.brand_css())
+        else:                                    # biến thể: look.css của bản gốc, rồi variant.css (chỉ ghi đè), thương hiệu khách sau cùng
+            open(os.path.join(self.out, "look", "look.css"), "w", encoding="utf-8").write(css)
+            if os.path.isdir(os.path.join(vd, "fonts")):
+                shutil.copytree(os.path.join(vd, "fonts"), os.path.join(self.out, "assets", "fonts"), dirs_exist_ok=True,
+                                ignore=shutil.ignore_patterns("*.md", "*.txt"))
+            if os.path.isdir(os.path.join(vd, "img")):
+                shutil.copytree(os.path.join(vd, "img"), os.path.join(self.out, "assets", "look-v"), dirs_exist_ok=True)
+            vp = os.path.join(vd, "variant.css")
+            vcss = open(vp, encoding="utf-8").read() if os.path.exists(vp) else ""
+            vcss = vcss.replace('url("fonts/', 'url("../assets/fonts/').replace("url('fonts/", "url('../assets/fonts/")
+            vcss = vcss.replace('url("img/', 'url("../assets/look-v/').replace("url('img/", "url('../assets/look-v/")
+            vpal = "".join(f"  --ck-{k}: {v};\n" for k, v in (C.load_json(os.path.join(vd, "variant.json")).get("palette") or {}).items()
+                           if re.fullmatch(r"#[0-9a-fA-F]{3,8}", str(v)) and re.fullmatch(r"[a-z0-9-]+", k))
+            head = f"/* biến thể «{self.look.get('variant_name_vi')}» của «{self.look.get('_base_name_vi')}» */\n"
+            if vpal:                             # bảng màu trong variant.json = token --ck-* (variant.css có thể ghi đè tiếp)
+                head += ":root {\n" + vpal + "}\n"
+            open(os.path.join(self.out, "look", "variant.css"), "w", encoding="utf-8").write(head + vcss + self.brand_css())
+            if os.path.exists(os.path.join(vd, "variant.js")):     # chuyển động riêng của bộ áo – nạp SAU look.js, chỉ thêm / bọc hàm
+                shutil.copy2(os.path.join(vd, "variant.js"), os.path.join(self.out, "look", "variant.js"))
         if os.path.exists(os.path.join(ld, "look.js")):
             shutil.copy2(os.path.join(ld, "look.js"), os.path.join(self.out, "look", "look.js"))
 
@@ -215,12 +238,9 @@ class Builder:
             if not os.path.exists(p):
                 C.die(f"cảnh riêng {sc.get('src')} không có (đặt trong thư mục video, vd scenes/ten.html)")
             return p, {"id": "custom", "cap": sc.get("cap", "low"), "capTone": sc.get("capTone", "light")}
-        p = os.path.join(self.look["_dir"], "scenes", f"{name}.html")
-        if not os.path.exists(p):
-            p2 = os.path.join(KIT, "scenes", f"{name}.html")
-            if not os.path.exists(p2):
-                C.die(f"phong cách «{self.look['id']}» không có cảnh «{name}» – đang có: {', '.join(sorted(self.meta))}")
-            p = p2
+        p = LP.scene_file(self.look, name)
+        if not p:
+            C.die(f"phong cách «{self.look['id']}» không có cảnh «{name}» – đang có: {', '.join(sorted(self.meta))}")
         return p, self.meta.get(name, {"id": name})
 
     def scenes(self):
@@ -274,21 +294,26 @@ class Builder:
                 for key in list(vars_):
                     if key not in declared:
                         self.warn.append(f"cảnh {iid}: biến «{key}» không có trong cảnh «{sc.get('scene')}» (có: {', '.join(sorted(declared))})")
-                fx_text = str((sc.get("fx") or {}).get("text") or "")
+                fxd, auto = self.fx_request(sc)
+                fx_text = str(fxd.get("text") or "")
+                tok, twhy = LP.text_support(self.look, sc.get("scene"), txt) if fx_text else (True, "")
+                if fx_text and not tok:                  # mặc định của biến thể: im lặng bỏ qua; yêu cầu thật: báo
+                    if "text" not in auto:
+                        self.warn.append(f"cảnh {iid}: bỏ qua hiệu ứng chữ «{fx_text}» – {twhy}")
+                    fx_text = ""
                 if fx_text:                              # hiệu ứng chữ theo yêu cầu (looks/_kit/fx.json) – CK.scene áp sau khi cảnh dựng xong
                     declared.setdefault("fxText", {"id": "fxText", "type": "string", "label": "Hiệu ứng chữ (thư viện)", "default": ""})
                     vars_["fxText"] = fx_text
-                    if "CK.text(" not in txt and (self.look.get("fx") or {}).get("text") != "all":
-                        self.warn.append(f"cảnh {iid}: cảnh «{sc.get('scene')}» không dựng chữ bằng CK.text nên chưa đổi được hiệu ứng chữ «{fx_text}»")
-                    alt = LP.fx_alt((sc.get("fx") or {}).get("alt")) if fx_text in LP.FX_NEEDS_ALT else ""
+                    alt = LP.fx_alt(fxd.get("alt")) if fx_text in LP.FX_NEEDS_ALT else ""
                     if alt:                              # cuon-tu / go-sua: từ thay thế "fx": {"alt": "a|b"} → biến fxAlt (CK.fxVar đọc)
                         declared.setdefault("fxAlt", {"id": "fxAlt", "type": "string", "label": "Từ thay thế (hiệu ứng chữ)", "default": ""})
                         vars_["fxAlt"] = alt
-                fx_acc = str((sc.get("fx") or {}).get("accent") or "")
+                fx_acc = str(fxd.get("accent") or "")
                 if fx_acc:                               # dấu nhấn trên từ *nhấn* (fx.json › accent) – cảnh tự vẽ dấu riêng thì cảnh thắng
                     ok, why = LP.accent_support(self.look, sc.get("scene"), txt if sc.get("scene") == "custom" else None)
                     if not ok:
-                        self.warn.append(f"cảnh {iid}: bỏ qua dấu nhấn «{fx_acc}» – {why}")
+                        if "accent" not in auto:
+                            self.warn.append(f"cảnh {iid}: bỏ qua dấu nhấn «{fx_acc}» – {why}")
                     else:
                         declared.setdefault("fxAccent", {"id": "fxAccent", "type": "string", "label": "Dấu nhấn (thư viện)", "default": ""})
                         declared.setdefault("fxWords", {"id": "fxWords", "type": "string", "label": "Mốc lời đọc trong cảnh", "default": ""})
@@ -298,7 +323,6 @@ class Builder:
                         ws = [f"{str(w.get('w') or w.get('text') or '').replace(';', ' ').replace('@', ' ').strip()}@{float(w['s']) - hs:.3f}"
                               for w in (self.plan.get("words") or []) if "s" in w and hs - 0.05 <= float(w["s"]) <= hs + hd]
                         vars_["fxWords"] = ";".join(x for x in ws if not x.startswith("@"))
-                fxd = sc.get("fx") or {}
                 for kind_, var_, label_, check_ in (("photo", "fxPhoto", "Hiệu ứng ảnh (thư viện)", lambda i: LP.photo_support(self.look, sc.get("scene"), txt if sc.get("scene") == "custom" else None)),
                                                     ("land", "fxLand", "Hiệu ứng đặt xuống (thư viện)", lambda i: LP.land_support(self.look, sc.get("scene"), i, txt if sc.get("scene") == "custom" else None))):
                     fid, fopts = LP.fx_req(fxd.get(kind_))
@@ -309,7 +333,8 @@ class Builder:
                         continue
                     ok, why = check_(fid)
                     if not ok:
-                        self.warn.append(f"cảnh {iid}: bỏ qua hiệu ứng {kind_} «{fid}» – {why}")
+                        if kind_ not in auto:            # mặc định của biến thể chỉ đi lên cảnh nhận được – không báo
+                            self.warn.append(f"cảnh {iid}: bỏ qua hiệu ứng {kind_} «{fid}» – {why}")
                         continue
                     declared.setdefault(var_, {"id": var_, "type": "string", "label": label_, "default": ""})
                     vars_[var_] = fid
@@ -334,6 +359,18 @@ class Builder:
         end = max(s["e"] for s in self.spans)
         if abs(end - self.dur) > 0.06:
             self.warn.append(f"cảnh cuối kết thúc ở {end:.2f}s, phim dài {self.dur:.2f}s")
+
+    def fx_request(self, sc):
+        """→ (hiệu ứng của cảnh, {loại lấy từ mặc định của biến thể}). Cảnh ghi loại nào (kể cả "") thì cảnh thắng;
+        film.json "fxDefaults": false tắt mặc định của biến thể cho cả phim."""
+        fxd = dict(sc.get("fx") or {})
+        auto = set()
+        if self.film.get("fxDefaults") is not False and sc.get("scene") != "custom":
+            for k, val in (self.look.get("fx_defaults") or {}).items():
+                if k in ("text", "accent", "photo", "land", "alt") and k not in fxd and val:
+                    fxd[k] = val
+                    auto.add(k)
+        return fxd, auto
 
     # ---------- phụ đề ----------
     def captions(self):
@@ -425,20 +462,25 @@ class Builder:
     def index(self):
         body = "\n".join("      " + h for h in self.hosts + self.audio_tags)
         lookjs = '\n    <script src="look/look.js"></script>' if os.path.exists(os.path.join(self.out, "look", "look.js")) else ""
+        if os.path.exists(os.path.join(self.out, "look", "variant.js")):
+            lookjs += '\n    <script src="look/variant.js"></script>'
         fxjs = "".join(f'\n    <script src="kit/fx/{f}"></script>' for f in getattr(self, "fx_js", []))
         fxcss = "".join(f'\n    <link rel="stylesheet" href="kit/fx/{f}" />' for f in getattr(self, "fx_css", []))
         b = self.brandj or {}
         gsap = "kit/gsap.min.js" if os.path.exists(os.path.join(self.out, "kit", "gsap.min.js")) else GSAP_CDN
+        vcss = os.path.exists(os.path.join(self.out, "look", "variant.css"))
+        variantcss = '\n    <link rel="stylesheet" href="look/variant.css" />' if vcss else ""
+        variantattr = f' data-ck-variant="{html.escape(str(self.look["variant"]))}"' if self.look.get("variant") else ""
         brand = {"name": b.get("name") or "", "logo": getattr(self, "logo", None) or "", "contact": b.get("contact") or {}, "cta": b.get("cta") or ""}
         page = f"""<!doctype html>
 <!-- Sinh tự động bởi cutkit/templates/look-hf/build.py từ «{html.escape(self.plan.get('slug', ''))}» (phong cách {self.look['id']}) – sửa film.json rồi build lại. -->
-<html lang="{(self.plan.get('locale') or 'vi')[:2]}" data-resolution="portrait" data-ck-look="{self.look['id']}">
+<html lang="{(self.plan.get('locale') or 'vi')[:2]}" data-resolution="portrait" data-ck-look="{self.look['id']}"{variantattr}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width={self.W}, height={self.H}" />
     <script src="{gsap}"></script>
     <link rel="stylesheet" href="kit/kit.css" />{fxcss}
-    <link rel="stylesheet" href="look/look.css" />
+    <link rel="stylesheet" href="look/look.css" />{variantcss}
     <script>window.CK_BRAND = {json.dumps(brand, ensure_ascii=False)};</script>
     <script src="kit/kit.js"></script>{fxjs}{lookjs}
     <style>

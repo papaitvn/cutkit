@@ -1,0 +1,66 @@
+{
+  "id": "hop-den",
+  "name_vi": "Hộp đen",
+  "tagline_vi": "Mở hộp đồ công nghệ: thùng bìa đen nhám, băng keo hổ phách, đèn rọi gắt, cắt nhanh – chắc và mạnh.",
+  "axis": "sang-toi",
+  "palette": {
+    "bg": "#17151a",
+    "ink": "#f3ede4",
+    "accent": "#e0a95c",
+    "accent-ink": "#e9b46a",
+    "accent-light": "#f0c27f",
+    "cap-on-paper": "#f3ede4",
+    "cap-key-dark": "#e9b46a",
+    "kw-bg": "#e0a95c",
+    "kw-ink": "#17151a"
+  },
+  "energy": 3,
+  "keywords": [
+    "công nghệ",
+    "điện thoại",
+    "phụ kiện điện thoại",
+    "đồng hồ",
+    "đồ chơi công nghệ"
+  ],
+  "avoid_for_vi": [
+    "mỹ phẩm",
+    "đồ bé"
+  ],
+  "fx": {
+    "text": "dap",
+    "accent": "khoanh",
+    "photo": "nhay-gan",
+    "land": "dong-dau"
+  },
+  "transitions": {
+    "default": "dh-nap"
+  },
+  "prefer": {
+    "open": "mo-bang",
+    "roles": {
+      "hook": [
+        "mo-bang"
+      ],
+      "label": [
+        "nang-len",
+        "the-sp"
+      ],
+      "proof": [
+        "nang-len",
+        "the-sp",
+        "so-sanh"
+      ],
+      "stat": [
+        "so",
+        "the-sp"
+      ],
+      "compare": [
+        "so-sanh"
+      ],
+      "cta": [
+        "gio-hang"
+      ]
+    }
+  },
+  "scenes": []
+}

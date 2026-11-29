@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  trang-mo (Màu nước) – MỞ BẰNG CHỮ: trang sổ vẽ, tiêu đề chữ cọ thật lớn, vệt màu loang dưới từ nhấn; một tiêu bản
+  (bướm, lá, hoa, giọt nước, mặt trời, đồi, cây, cá – biến «ve») tự tô màu từng lớp ngay dưới chữ, vũng màu loang tràn mép dưới.
+  Ảnh: 0. Biến: kicker, title, ve
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"ve","type":"string","label":"Hình vẽ (buom | la | hoa | giot | mat-troi | doi | cay | ca)","default":"buom"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tm-k { left: 96px; top: 210px; }
+      .tm-t { left: 90px; top: 272px; width: 900px; font-size: 136px; }
+    </style>
+    <div class="ck-stage mn-paper">
+      <div class="mn-kicker tm-k" data-t="kicker"></div>
+      <div class="mn-title tm-t"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MN.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, k = s.$(".tm-k"), t = s.$(".tm-t");
+        if (!v.kicker) t.style.top = "220px";
+        const units = MN.title(s, t, v.title, { w: 900, h: 560, min: 76, start: 136, t: s.at(0.05) });
+        const tb = t.offsetTop + t.offsetHeight;                       /* đáy tiêu đề → tiêu bản bắt đầu ngay dưới */
+        const top = Math.max(600, tb + 10), size = Math.min(1120, 1900 - top);
+        const P = MN.painter(s, st, 0, top - 60, 1080, 1980 - top, { res: 0.9 });
+        P.wash(MN.puddle(41, 540, 1830, 1100, 300), "--mn-p1", { a: 0.34, soft: 14, jit: 16, blooms: 3, mix: [MN.rgb(s, "--mn-p3")], seed: 41, res: 0.5 }, s.at(-0.3), 1.1, { ang: -Math.PI / 2, seed: 4 });
+        const name = MN.MOTIFS.indexOf(v.ve) >= 0 ? v.ve : "buom";
+        MN.motif(s, P, name, 545, top + size * 0.46, size, s.at(-0.15), 1.25, { seed: 9 });
+        if (v.kicker) MN.ink(s, k, s.at(0), { dur: 0.6 });
+        CK.drift(s.tl, P.el, s.D, { y0: 0, y: -14 });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

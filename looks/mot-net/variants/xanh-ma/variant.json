@@ -1,0 +1,51 @@
+{
+ "id": "xanh-ma",
+ "name_vi": "Xanh mạ",
+ "tagline_vi": "Cùng một nét bút liền trên một nền xanh mạ non phủ kín khung: nét mực xanh rêu sẫm, vàng thóc sẫm lại thành màu rạ – tươi, mộc, hợp bài học về cây cối, mùa vụ, thiên nhiên quanh ta.",
+ "axis": "mau-dac",
+ "palette": {
+  "bg": "#c5d1ad",
+  "paper": "#c5d1ad",
+  "ink": "#1f2a1c",
+  "accent": "#5e4108",
+  "accent-light": "#e2b25a",
+  "muted": "#3f4a38",
+  "kw-bg": "#c5d1ad",
+  "kw-ink": "#1f2a1c",
+  "cap-on-paper": "#1f2a1c",
+  "cap-key-dark": "#5e4108"
+ },
+ "energy": 1,
+ "keywords": [
+  "xanh mạ",
+  "mùa vụ",
+  "trồng cây",
+  "cây cối quanh ta",
+  "nhà nông",
+  "đồng ruộng",
+  "bài học về cây"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi",
+  "tin nóng",
+  "chuyện buồn"
+ ],
+ "fx": {},
+ "transitions": {
+  "default": "theo-net"
+ },
+ "prefer": {
+  "open": "mo-anh",
+  "roles": {
+   "list": [
+    "hanh-trinh",
+    "cac-buoc"
+   ],
+   "term": [
+    "thuat-ngu"
+   ]
+  }
+ },
+ "contrast_runtime": [],
+ "scenes": []
+}

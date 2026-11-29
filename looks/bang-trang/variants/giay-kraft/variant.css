@@ -1,0 +1,22 @@
+/* Biến thể «Bảng trắng – Giấy kraft»: giấy kraft nâu mờ (không bóng), sợi giấy; bút đen, bút sơn trắng (mũi tên, dòng chảy), bút đỏ sẫm (từ khoá). */
+:root {
+  --bt-board: #c9a26f;
+  --bt-board-2: #c29a66;
+  --bt-glare: rgba(255, 244, 222, .1);
+  --bt-texture: url("img/board.png");
+  --bt-k: #1f1a14;
+  --bt-b: #fbf6ea;
+  --bt-b-text: #23345e;
+  --bt-mark: #23345e;
+  --bt-o-soft: #f5efe2;
+  --bt-b-soft: #e9dcc2;
+  --bt-on-ground: #1f1a14;
+  --bt-on-ground-2: #3b2a1a;
+  --bt-on-soft: #1f1a14;
+  --bt-strip: #f7f1e3;
+  --bt-on-strip: #1f1a14;
+  --bt-photo-bg: #efe2c8;
+  --bt-hand-shadow: rgba(50, 30, 10, .32);
+}
+/* nét sơn trắng cần chút bóng để đọc trên giấy nâu */
+.bt-svg path.bt-b { filter: drop-shadow(0 1px 1.5px rgba(60, 35, 10, .45)); }

@@ -82,6 +82,32 @@ thắng (vd bản tin trên phong cách Tết). Phong cách hợp nhiều thể 
   (ô rất dọc chỉ thấy một dải của ảnh ngang; ảnh ngang cần thấy trọn thì dùng cảnh có ô ngang).
 - `palette`: ghi đè token màu của phong cách cho riêng phim (`accent`, `accent-light`…). `brandAccent: true` = lấy màu chính
   của thương hiệu làm màu nhấn. Logo và liên hệ cảnh kết tự lấy từ `brand.json`.
+- `variant`: mặc **biến thể** (bộ áo khác) của phong cách – `"look": "cho-pho", "variant": "dem"`; không ghi = bản gốc. Xem mục
+  «Biến thể». Biến thể có hiệu ứng mặc định: cảnh nào không ghi `fx` loại đó thì nhận (ghi `"text": ""` để tắt ở một cảnh;
+  `"fxDefaults": false` tắt cho cả phim).
+
+## Biến thể – cùng phong cách, khác bộ áo
+`looks/<id>/variants/<vid>/` – cùng thế giới đồ vật, chữ ký, ngữ pháp chuyển động, phụ đề của phong cách gốc; khác bảng màu, nền
+(sáng ↔ tối ↔ màu đặc), chất liệu, có thể phông thứ hai, năng lượng ±1, hiệu ứng mặc định, cảnh ưu tiên, cảnh bố cục lại hoặc cảnh mới.
+Tên luôn là «<phong cách> – <biến thể>» («Chợ phố – Đêm»). Đổi màu nhấn thôi KHÔNG phải biến thể (đó là `brandAccent`).
+- `variant.json`: `id`, `name_vi`, `tagline_vi`, `axis` (`sang-toi` · `mau-dac` · `diu` · `mua-dip` · `chat-lieu`), `palette`
+  (token `--ck-*` của look.css: `bg`, `ink`, `accent`…), `energy`, tuỳ chọn `fonts`, `keywords` (từ khoá RIÊNG – biến thể chỉ thắng
+  bản gốc khi đề bài trúng chúng), `avoid_for_vi`, `fx` (hiệu ứng mặc định theo loại: `text`, `accent`, `photo`, `land`),
+  `transitions` (ghi đè `default`, thêm `kinds`), `captions`, `prefer` (`open`: cảnh mở; `roles`: {vai: [cảnh ưu tiên]}),
+  `scenes` (meta cảnh thay – cùng id – hoặc cảnh mới), `contrast` (cặp chữ / nền thêm), `contrast_runtime` (cặp look.js tự tính lại).
+- `variant.css`: CHỈ ghi đè, nạp sau look.css (thương hiệu khách nạp sau cùng). `url("img/…")` / `url("fonts/…")` trỏ vào thư mục biến thể.
+- `variant.js` (tuỳ chọn): chuyển động riêng của bộ áo, nạp SAU look.js – chỉ thêm hoặc bọc hàm của phong cách (vd nhịp nhấp nháy
+  chậm hơn), giữ tất định (CK.rng, không hẹn giờ). Gói Studio niêm phong nó như look.js.
+- `scenes/<cảnh>.html`: thay hẳn cảnh gốc cùng tên (giữ đủ biến của cảnh gốc) hoặc cảnh mới (khai trong `variant.json › scenes`).
+- CSS riêng trong cảnh được HyperFrames gói theo id cảnh nên thắng variant.css khi cùng độ ưu tiên: ghi đè lớp của cảnh bằng
+  tiền tố `html:not(#v) …`. Hiệu ứng thư viện viết style thẳng lên phần tử (vd `sang-len` đặt filter lên ảnh) thì ghi đè ở khung.
+- `fonts/`, `img/`, `sample/` (không có thì dùng ảnh mẫu của bản gốc), `posters/` (ảnh mẫu của biến thể).
+- Lệnh: `look.py new-variant <id> <vid> --name "…" --axis …` · `check <id>/<vid>` (tương phản ≥ 4,5 : 1 mọi cặp chữ / nền của bản
+  gốc, phông đủ dấu, cảnh thay giữ biến, hiệu ứng mặc định có thật và không mạnh hơn năng lượng) · `posters <id> --variant <vid>
+  [--reel]` · `show <id>/<vid>` · `list` kê biến thể dưới mỗi phong cách · `pick` trả cả `variant`.
+- **Mã màu cứng**: trước khi mặc áo cho một phong cách, mọi hex viết thẳng trong cảnh / look.js thành `var(--…)` của bản gốc – ảnh
+  mẫu của bản gốc phải y hệt trước và sau (`posters --only <cảnh> --out …` rồi so).
+- Biến thể theo phong cách: phong cách Free → biến thể Free; Studio → Studio (gói Studio niêm phong `variant.css`, `scenes/`, `img/`).
 
 ## Người nói trước camera (giữ tiếng gốc của clip)
 Cảnh `nguoi-noi` dùng chung cho mọi phong cách (`looks/_kit/scenes/`, có trong `look.py show <id>`): clip người nói phủ kín khung,

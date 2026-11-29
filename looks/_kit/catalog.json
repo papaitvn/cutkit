@@ -1,6 +1,16 @@
 {
   "_doc": "Mọi phong cách của Cutkit (Free + Studio). Bản Free dùng để báo «phong cách này chỉ có trong Cutkit Studio – cần nâng cấp» thay vì «không có». Viết bằng look.py catalog.",
   "looks": {
+    "ban-den": {
+      "name_vi": "Tư liệu bàn đèn",
+      "name_en": "Archive Light Box",
+      "free": false
+    },
+    "ban-lam-viec": {
+      "name_vi": "Bàn làm việc",
+      "name_en": "3D Desk",
+      "free": false
+    },
     "ban-tiec": {
       "name_vi": "Bàn tiệc",
       "name_en": "Dinner Table",
@@ -16,19 +26,49 @@
       "name_en": "Sample Board",
       "free": true
     },
+    "bang-trang": {
+      "name_vi": "Bảng trắng",
+      "name_en": "Whiteboard",
+      "free": true
+    },
     "be-yeu": {
       "name_vi": "Bé yêu",
       "name_en": "Little One",
       "free": false
+    },
+    "bieu-tuong": {
+      "name_vi": "Biểu tượng",
+      "name_en": "Pictograms",
+      "free": true
+    },
+    "but-sap": {
+      "name_vi": "Bút sáp",
+      "name_en": "Crayon",
+      "free": true
     },
     "can-ho": {
       "name_vi": "Căn hộ",
       "name_en": "Apartment",
       "free": false
     },
+    "cat-dan": {
+      "name_vi": "Giấy cắt dán",
+      "name_en": "Paper Collage",
+      "free": false
+    },
+    "cat-giay-do": {
+      "name_vi": "Cắt giấy đỏ",
+      "name_en": "Red Paper-cut",
+      "free": false
+    },
     "cho-pho": {
       "name_vi": "Chợ phố",
       "name_en": "Street Market",
+      "free": false
+    },
+    "chu-lon": {
+      "name_vi": "Chữ lớn",
+      "name_en": "Swiss Type",
       "free": false
     },
     "chung-tay": {
@@ -51,6 +91,16 @@
       "name_en": "Unboxing",
       "free": true
     },
+    "dat-nan": {
+      "name_vi": "Đất nặn",
+      "name_en": "Clay",
+      "free": false
+    },
+    "den-giay": {
+      "name_vi": "Đèn giấy cắt lớp",
+      "name_en": "Paper Lightbox",
+      "free": false
+    },
     "den-neon": {
       "name_vi": "Đèn neon",
       "name_en": "Neon Nights",
@@ -64,6 +114,16 @@
     "diu-nhe": {
       "name_vi": "Dịu nhẹ",
       "name_en": "Soft Touch",
+      "free": false
+    },
+    "do-vui": {
+      "name_vi": "Đố vui sân khấu",
+      "name_en": "Quiz Show",
+      "free": false
+    },
+    "dong-ho": {
+      "name_vi": "Tranh Đông Hồ",
+      "name_en": "Dong Ho Print",
       "free": false
     },
     "duong-pho": {
@@ -86,14 +146,34 @@
       "name_en": "Clean Cut",
       "free": true
     },
+    "hien-vi": {
+      "name_vi": "Kính hiển vi",
+      "name_en": "Microscope",
+      "free": false
+    },
     "ho-so": {
       "name_vi": "Hồ sơ",
       "name_en": "Paperwork",
       "free": true
     },
+    "hoat-hinh-50": {
+      "name_vi": "Hoạt hình thập niên 50",
+      "name_en": "1950s Cartoon",
+      "free": false
+    },
     "hoi-dap": {
       "name_vi": "Hỏi đáp",
       "name_en": "Q&A",
+      "free": false
+    },
+    "in-lua": {
+      "name_vi": "Tranh in lụa",
+      "name_en": "Silkscreen",
+      "free": false
+    },
+    "ky-hoa": {
+      "name_vi": "Ký hoạ phố",
+      "name_en": "Urban Sketch",
       "free": false
     },
     "lop-hoc": {
@@ -101,10 +181,35 @@
       "name_en": "Classroom",
       "free": false
     },
+    "mau-nuoc": {
+      "name_vi": "Màu nước",
+      "name_en": "Watercolour",
+      "free": true
+    },
+    "mo-hinh-trang": {
+      "name_vi": "Mô hình trắng",
+      "name_en": "White Model",
+      "free": false
+    },
+    "mot-mach": {
+      "name_vi": "Một mạch",
+      "name_en": "One Take",
+      "free": false
+    },
+    "mot-net": {
+      "name_vi": "Một nét",
+      "name_en": "One Line",
+      "free": true
+    },
     "mui-chi": {
       "name_vi": "Mũi chỉ",
       "name_en": "Stitch",
       "free": true
+    },
+    "net-run": {
+      "name_vi": "Nét rung",
+      "name_en": "Doodle",
+      "free": false
     },
     "net-so": {
       "name_vi": "Nét số",
@@ -146,6 +251,11 @@
       "name_en": "Travel Journal",
       "free": false
     },
+    "nhin-nghieng": {
+      "name_vi": "Đồ hoạ nhìn nghiêng",
+      "name_en": "Isometric Infographic",
+      "free": false
+    },
     "nong-san": {
       "name_vi": "Nông sản",
       "name_en": "Harvest",
@@ -154,6 +264,11 @@
     "phim-nhua": {
       "name_vi": "Phim nhựa",
       "name_en": "Analog Film",
+      "free": false
+    },
+    "pho-nho": {
+      "name_vi": "Phố thu nhỏ",
+      "name_en": "Tiny Town",
       "free": false
     },
     "phong-kham": {
@@ -166,9 +281,39 @@
       "name_en": "Pixel",
       "free": false
     },
+    "pop": {
+      "name_vi": "Màu phẳng",
+      "name_en": "Flat Pop",
+      "free": false
+    },
     "review-that": {
       "name_vi": "Review thật",
       "name_en": "Honest Review",
+      "free": false
+    },
+    "riso": {
+      "name_vi": "In riso",
+      "name_en": "Riso Print",
+      "free": false
+    },
+    "roi-nuoc": {
+      "name_vi": "Múa rối nước",
+      "name_en": "Water Puppets",
+      "free": false
+    },
+    "sa-ban": {
+      "name_vi": "Sa bàn",
+      "name_en": "Diorama",
+      "free": false
+    },
+    "sach-nghieng": {
+      "name_vi": "Sách tranh nhìn nghiêng",
+      "name_en": "Isometric Picture Book",
+      "free": false
+    },
+    "sach-noi": {
+      "name_vi": "Sách pop-up",
+      "name_en": "Pop-up Book",
       "free": false
     },
     "sale-lon": {
@@ -194,6 +339,11 @@
     "so-lieu": {
       "name_vi": "Số liệu",
       "name_en": "Data Story",
+      "free": false
+    },
+    "son-mai": {
+      "name_vi": "Sơn mài",
+      "name_en": "Lacquer",
       "free": false
     },
     "tap-chi-sang": {
@@ -226,9 +376,19 @@
       "name_en": "Barbershop",
       "free": true
     },
+    "tin-nhanh": {
+      "name_vi": "Tin nhanh chữ to",
+      "name_en": "Big Type News",
+      "free": false
+    },
     "trang-sach": {
       "name_vi": "Trang sách",
       "name_en": "Book Page",
+      "free": false
+    },
+    "trinh-chieu-toi": {
+      "name_vi": "Trình chiếu tối",
+      "name_en": "Dark Keynote",
       "free": false
     },
     "trung-thu": {
@@ -245,6 +405,11 @@
       "name_vi": "Túi tiền",
       "name_en": "Money Jar",
       "free": true
+    },
+    "tuyen-duong": {
+      "name_vi": "Bản đồ tuyến",
+      "name_en": "Route Map",
+      "free": false
     },
     "van-de": {
       "name_vi": "Vấn đề – giải pháp",

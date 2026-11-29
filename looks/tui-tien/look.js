@@ -254,7 +254,7 @@
   };
   CK.enters["tt-giay"] = function (s, st) {
     const sheet = div(s.root, "", "position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;z-index:40;pointer-events:none;" +
-      "background:linear-gradient(180deg,#5fb233 0 26px,#fbf8f1 26px 100%);box-shadow:0 -30px 50px rgba(30,20,5,.35), 0 30px 50px rgba(30,20,5,.35)");
+      "background:linear-gradient(180deg,var(--ck-accent) 0 26px,var(--tt-paper) 26px 100%);box-shadow:0 -30px 50px rgba(30,20,5,.35), 0 30px 50px rgba(30,20,5,.35)");
     const pr = { p: 0 };
     const paint = function () { const top = H - 2 * H * pr.p, bot = top + H;
       sheet.style.transform = "translateY(" + top + "px)"; st.style.clipPath = "inset(" + Math.max(0, Math.min(H, bot)) + "px 0 0 0)"; };

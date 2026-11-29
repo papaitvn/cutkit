@@ -1,0 +1,22 @@
+/* Biến thể «Gỗ tối» của «Bàn tiệc» – CHỈ ghi đè (nạp sau look.css). Màu chính trong variant.json › palette.
+   Chất liệu: mặt đá slate lạnh → bàn gỗ óc chó sẫm (vân gỗ dọc ~12 %, bóng mờ); quầng nến ấm và rộng hơn; đĩa sứ bóng đổ nâu.
+   Thực đơn giấy, vải lanh, nghệ giữ nguyên. Thẻ tối và dải chữ trên ảnh: nâu gỗ sẫm thay slate. */
+:root {
+  --bt-veil: #120c09;
+}
+.bt-slate { background-color: #2a1f19; color: var(--ck-ink);
+  background-image:
+    radial-gradient(ellipse 85% 50% at var(--gx, 50%) var(--gy, 40%), rgba(255, 176, 70, .24) 0%, rgba(255, 160, 50, .09) 50%, rgba(255, 160, 50, 0) 76%),
+    radial-gradient(ellipse 120% 90% at 50% 48%, rgba(0, 0, 0, 0) 48%, rgba(10, 5, 2, .55) 100%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 140px, rgba(8, 4, 2, .5) 140px 142px, rgba(120, 80, 50, .10) 142px 144px, rgba(0, 0, 0, 0) 144px 268px),
+    repeating-linear-gradient(88deg, rgba(150, 100, 60, .07) 0 2px, rgba(0, 0, 0, 0) 2px 11px, rgba(20, 10, 4, .10) 11px 13px, rgba(0, 0, 0, 0) 13px 23px),
+    repeating-linear-gradient(92deg, rgba(160, 110, 70, .05) 0 1px, rgba(0, 0, 0, 0) 1px 37px),
+    linear-gradient(176deg, rgba(255, 220, 170, .06) 0%, rgba(255, 220, 170, 0) 30%),
+    linear-gradient(160deg, #35271f 0%, #2a1f19 48%, #1f1712 100%); }
+.bt-glow { background: radial-gradient(circle, rgba(255, 186, 86, .40) 0%, rgba(255, 166, 56, .16) 42%, rgba(255, 160, 50, 0) 74%); }
+.bt-slate .bt-dish, .bt-dish.on-dark { box-shadow: 0 0 0 10px rgba(255, 230, 190, .05), 0 0 160px 34px rgba(224, 150, 0, .20), 0 60px 90px rgba(20, 8, 2, .7); }
+.bt-slate .bt-porc { box-shadow: 0 0 180px 36px rgba(224, 150, 0, .17), 0 60px 90px rgba(20, 8, 2, .66), inset 0 -26px 50px rgba(90, 60, 30, .24); }
+.bt-plaque { background: #1c1410; box-shadow: 0 20px 40px rgba(10, 4, 0, .55), inset 0 0 0 2px rgba(224, 161, 0, .85), inset 0 0 0 9px #1c1410, inset 0 0 0 10px rgba(224, 161, 0, .4); }
+.bt-strip .ck-u { background: rgba(33, 24, 15, .92); }
+.ck-cap[data-tone="light"] .ck-cap-in { background: rgba(33, 24, 15, .92); }
+.ck-kw-t, .ck-plate { box-shadow: inset 0 0 0 3px #e0a100, inset 0 0 0 10px #21180f, inset 0 0 0 11px rgba(224, 161, 0, .45), 0 16px 30px rgba(10, 4, 0, .5); }

@@ -1,0 +1,26 @@
+{
+  "id": "ban-trua",
+  "name_vi": "Bàn trưa",
+  "tagline_vi": "Cái bàn giữa trưa: khăn lanh sáng, nắng xiên qua cửa sổ, đĩa sứ viền vàng chụp từ trên xuống – bữa trưa, sân vườn, brunch.",
+  "axis": "sang-toi",
+  "palette": {
+    "bg": "#efe7d8",
+    "slate": "#efe7d8",
+    "slate-deep": "#e3d9c6",
+    "ink": "#1f1d1a",
+    "cream-soft": "#5a5045",
+    "accent": "#7f5800",
+    "kw-bg": "#efe7d8",
+    "kw-ink": "#1f1d1a"
+  },
+  "energy": 1,
+  "keywords": ["bữa trưa", "brunch", "sân vườn", "ban ngày", "cơm trưa văn phòng"],
+  "avoid_for_vi": ["bữa tối lãng mạn", "quán rượu"],
+  "fx": {"text": "troi", "accent": "gach-chan", "photo": "sang-len", "land": "truot-vao"},
+  "transitions": {"default": "bt-khan"},
+  "prefer": {
+    "open": "the-ban",
+    "roles": {"hook": ["the-ban", "mo-dia"], "list": ["thuc-don"], "locate": ["phu-khung", "toan-canh"]}
+  },
+  "scenes": []
+}

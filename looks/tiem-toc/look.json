@@ -462,5 +462,8 @@
   "name_vi": "Giới thiệu",
   "write": "Câu ngắn, thông tin rõ ràng, đi thẳng vào điểm mạnh và con số; giọng cao, nói nhanh như người giới thiệu sản phẩm/dự án – không kể chuyện.",
   "genre": "quang-cao-dich-vu"
+ },
+ "fx": {
+  "text": "none"
  }
 }

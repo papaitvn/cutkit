@@ -1,0 +1,51 @@
+{
+ "id": "giay-nau",
+ "name_vi": "Giấy nâu",
+ "tagline_vi": "Cùng tranh bé vẽ, nhưng trên giấy gói màu nâu: thớ giấy lộ rõ, sáp tô lên nền nâu thành màu ấm, mảnh giấy trắng xé dán làm chỗ viết chữ, nét viền tím than đậm.",
+ "axis": "chat-lieu",
+ "palette": {
+  "bg": "#c9a77c",
+  "paper": "#c9a77c",
+  "ink": "#241a30",
+  "muted": "#3a2c1f",
+  "accent": "#c42a66",
+  "accent-light": "#ff9cc2",
+  "kw-bg": "#fbfaf5",
+  "kw-ink": "#241a30",
+  "cap-on-paper": "#241a30",
+  "cap-key-dark": "#6e1038"
+ },
+ "energy": 2,
+ "keywords": [
+  "giấy nâu",
+  "giấy kraft",
+  "tranh trên giấy nâu",
+  "đồ thủ công",
+  "làm đồ thủ công",
+  "thủ công cho bé",
+  "quà tự làm",
+  "đồ handmade cho bé",
+  "craft paper"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi",
+  "công nghệ",
+  "chủ đề buồn"
+ ],
+ "fx": {},
+ "transitions": {},
+ "prefer": {
+  "open": "trang-ve",
+  "roles": {
+   "hook": [
+    "trang-ve",
+    "mo-anh"
+   ],
+   "list": [
+    "con-duong",
+    "bong-bay"
+   ]
+  }
+ },
+ "scenes": []
+}

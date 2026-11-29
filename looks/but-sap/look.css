@@ -1,0 +1,99 @@
+/* Phong cách «Bút sáp» – tranh bé vẽ bằng bút sáp trên giấy vẽ: nét sáp dày có hạt giấy lộ qua, tô kín bằng nét qua lại
+   tràn ra ngoài nét viền, nét «rung» nhẹ như hoạt hình vẽ tay, chữ viết tay bằng sáp. Nguồn: tự viết.
+   MỌI màu là token: biến thể chỉ đổi token (+ ảnh giấy). Chữ trên nền giấy (--bs-on-ground), trên trang tô màu (--bs-on-fill),
+   trên mảnh giấy dán lên ảnh (--bs-on-card) và trên ảnh (--bs-on-photo) tách riêng. */
+@font-face { font-family: "BS Hand"; font-style: normal; font-weight: 700; src: url("fonts/FuzzyBubbles-Bold.ttf"); }
+@font-face { font-family: "BS Hand"; font-style: normal; font-weight: 400; src: url("fonts/FuzzyBubbles-Regular.ttf"); }
+@font-face { font-family: "BS Text"; font-style: normal; font-weight: 400; src: url("fonts/VarelaRound-Regular.ttf"); }
+
+:root {
+  --ck-bg: #fbfaf5;               /* giấy vẽ trắng */
+  --ck-paper: #fbfaf5;
+  --ck-ink: #2e2656;              /* sáp tím than – nét viền và chữ (không bao giờ đen) */
+  --ck-muted: #5a4f7a;
+  --ck-accent: #d42f6e;           /* sáp hồng cánh sen – gạch chân, khoanh, mũi tên, chữ đề, «Bước» */
+  --ck-accent-light: #ff9cc2;     /* hồng nhạt trên nền tối / ảnh */
+  --bs-accent-text: #c0255f;      /* hồng làm CHỮ trên giấy (5,5 : 1) */
+  --bs-on-ground: #2e2656;        /* chữ trên nền giấy */
+  --bs-on-ground-2: #5a4f7a;      /* chữ phụ trên nền giấy */
+  --bs-on-fill: #2e2656;          /* chữ trên trang tô kín màu sáp */
+  --bs-on-card: #2e2656;          /* chữ trên mảnh giấy dán lên ảnh */
+  --bs-on-photo: #ffffff;         /* chữ trên ảnh (có mảng sáp tối đỡ) */
+  --bs-em: #c0255f;               /* từ nhấn: đổi màu hồng + gạch chân sáp */
+  --bs-card: #fbfaf5;             /* mảnh giấy vẽ */
+  --bs-line: #2e2656;             /* nét viền sáp */
+  --bs-shade: #231c44;            /* mảng sáp tối dưới ảnh đỡ phụ đề */
+  --bs-white: #ffffff;            /* sáp trắng – vẽ lên ảnh */
+  /* hộp bút sáp (sắc tố – không làm màu chữ) */
+  --bs-c1: #e5432f;               /* đỏ */
+  --bs-c2: #f58d22;               /* cam */
+  --bs-c3: #f8c823;               /* vàng */
+  --bs-c4: #47a84a;               /* xanh lá */
+  --bs-c5: #4aa3e3;               /* xanh trời */
+  --bs-c6: #2f5fcf;               /* xanh dương */
+  --bs-c7: #7d52b8;               /* tím */
+  --bs-c8: #f281ad;               /* hồng */
+  --bs-c9: #9b5b30;               /* nâu */
+  --bs-page-fill: #f8c823;        /* trang tô kín (chữ chiếm khung) */
+  --bs-sky: #6db8ec;              /* trời tô sáp (cảnh bóng bay) */
+  --bs-mint: #9fd6a2;             /* trang tô xanh nhạt (từ mới) */
+  --bs-peach: #f6a9c4;            /* trang tô hồng (lời bé) */
+  --bs-press: 1;                  /* độ đè sáp (giấy tối / kraft chỉnh) */
+  --bs-tooth: 0.5;                /* độ lộ hạt giấy trên nét sáp */
+  --bs-grain-o: 0.55;             /* độ hiện vân giấy trên ảnh */
+  --bs-rainbow: 0;                /* 1 = nét viền thành cầu vồng (tranh cào) */
+  --ck-font-display: "BS Hand", cursive;
+  --ck-font-body: "BS Text", sans-serif;
+  /* phụ đề */
+  --ck-cap-font: "BS Text", sans-serif;
+  --ck-cap-weight: 400;
+  --ck-cap-size: 54px;
+  --ck-cap-on-photo: #ffffff;
+  --ck-cap-on-paper: #2e2656;
+  --ck-cap-key: #ffd23f;
+  --ck-cap-key-dark: #c0255f;
+  /* từ khoá quanh người nói */
+  --ck-kw-bg: #fbfaf5;
+  --ck-kw-ink: #2e2656;
+  --ck-kw-weight: 700;
+}
+
+/* giấy vẽ: ảnh vân trung tính × màu giấy */
+.bs-paper { background-color: var(--ck-paper); background-image: url("img/paper.jpg"); background-size: 1080px 1920px;
+  background-blend-mode: multiply; color: var(--bs-on-ground); }
+.bs-card { position: absolute; background-color: var(--bs-card); background-image: url("img/paper.jpg"); background-size: 1080px 1920px;
+  background-blend-mode: multiply; color: var(--bs-on-card); }
+
+/* lớp sáp */
+.bs-pad { position: absolute; pointer-events: none; z-index: 1; }
+.bs-pad.bs-top { z-index: 4; }
+.bs-pad.bs-under { z-index: 0; }
+
+/* ảnh qua sáp */
+.bs-frame { position: absolute; z-index: 1; }
+.bs-frame .ck-photo { position: absolute; inset: 0; background: var(--ck-paper); }
+.bs-grain { position: absolute; inset: 0; pointer-events: none; background-image: url("img/paper.jpg"); background-size: 1080px 1920px;
+  mix-blend-mode: multiply; opacity: var(--bs-grain-o); }
+.bs-shade { position: absolute; left: 0; width: 1080px; pointer-events: none; z-index: 2;
+  background: linear-gradient(to bottom, transparent 0, var(--bs-shade) 34%, var(--bs-shade) 100%); opacity: .82; }
+
+/* chữ viết sáp: hạt giấy lộ qua chữ */
+.bs-wax { -webkit-mask-image: url("img/tooth.png"); mask-image: url("img/tooth.png"); -webkit-mask-size: 512px 512px; mask-size: 512px 512px; }
+.bs-title { position: absolute; z-index: 3; font-family: var(--ck-font-display); font-weight: 700; line-height: 1.16; letter-spacing: 0.005em;
+  color: var(--bs-on-ground); }
+.bs-title .ck-em { color: var(--bs-em); }
+.bs-kicker { position: absolute; z-index: 3; font-family: var(--ck-font-display); font-weight: 700; font-size: 44px; line-height: 1.2;
+  color: var(--bs-accent-text); white-space: nowrap; }
+.bs-body { position: absolute; z-index: 3; font-family: var(--ck-font-body); font-weight: 400; font-size: 40px; line-height: 1.38;
+  color: var(--bs-on-ground-2); }
+.bs-hand { position: absolute; z-index: 3; font-family: var(--ck-font-display); font-weight: 700; font-size: 52px; line-height: 1.2;
+  color: var(--bs-on-ground); }
+.bs-on-fill, .bs-on-fill .ck-em { color: var(--bs-on-fill); }
+.bs-on-card { color: var(--bs-on-card); }
+.bs-on-photo, .bs-on-photo .ck-em { color: var(--bs-on-photo); }
+
+/* phụ đề */
+.ck-cap[data-tone="light"] { text-shadow: 0 2px 14px rgba(15, 10, 30, .85), 0 0 4px rgba(15, 10, 30, .7); }
+
+/* từ khoá quanh người nói: mảnh giấy vẽ + chữ sáp */
+.ck-kw-t { background-image: url("img/paper.jpg"); background-size: 1080px 1920px; background-blend-mode: multiply; }

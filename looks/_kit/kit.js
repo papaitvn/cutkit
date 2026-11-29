@@ -622,7 +622,7 @@
         parts.forEach(function (q) {
           const d0 = t + dur * acc / tot, dj = Math.max(0.12, dur * q.w / tot); acc += q.w;
           tl.fromTo(q.band, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: dj, ease: "power2.inOut" }, d0);
-          if (q.on) tl.fromTo(q.on, { clipPath: "inset(-10% 100% -10% 0%)" }, { clipPath: "inset(-10% 0% -10% 0%)", duration: dj, ease: "power2.inOut" }, d0);
+          if (q.on) tl.fromTo(q.on, { clipPath: "inset(-60% 100% -10% 0%)" }, { clipPath: "inset(-60% 0% -10% 0%)", duration: dj, ease: "power2.inOut" }, d0);
         });
       } };
     } },

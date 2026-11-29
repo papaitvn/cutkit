@@ -1,0 +1,39 @@
+/* Biến thể «Đỏ rượu» của «Ngày vui» – CHỈ ghi đè (nạp sau look.css). Màu chính sửa trong variant.json › palette.
+   Trang album bọc giấy đỏ rượu (màu riêng --nv-linen, không trỏ vào --ck-accent): ảnh in viền trắng, giấy can, thiệp và hoa ép đặt lên
+   nền đậm. Chữ đặt THẲNG trên nền là hồng kem #fbeee9, chữ nhấn / chữ đề viết tay hồng phấn #f2c4cc. Trên thẻ trắng, giấy can, thiệp
+   vẫn là mực #3a2729 và chữ nhấn đỏ rượu (--ck-accent, đổi theo thương hiệu). Hoa ép sáng lên, ruy băng thành satin hồng. */
+:root {
+  --nv-linen: #5e1727;           /* giấy bọc album đỏ rượu */
+  --nv-wine: #5e1727; --nv-wine-2: #47101d;
+  --nv-white: #fdfbf7;
+  --nv-card-ink: #3a2729;        /* chữ trên thẻ trắng / giấy can */
+  --nv-card-muted: #7a6a64;
+  --nv-on-ground: #fbeee9;       /* chữ đặt thẳng trên nền đỏ rượu */
+  --nv-acc-ground: #f2c4cc;      /* chữ nhấn / viết tay trên nền đỏ rượu */
+  --nv-blush: #f3dfda; --nv-blush-deep: #e6c0b9; --nv-euca: #b5c8bc; --nv-euca-deep: #8aa597;
+  --nv-rib-1: #f0c6cd; --nv-rib-2: #e2aeb8; --nv-rib-3: #d29aa5; --nv-rib-4: #bd8591;
+  --nv-env-flap: #e6d8c4; --nv-env-back: #d9c7ae; --nv-env-1: #f4ece0; --nv-env-2: #ebdfcd;
+  --nv-card: #fcf8f2; --nv-pic-bg: #7a3442;
+  --nv-on-photo: #fff8f2; --nv-on-accent: #fff6f0; --nv-on-wine: #fbf1ec; --nv-on-dark: #fff7f1;
+  --nv-seal-1: #a63a52; --nv-seal-2: #7d1d33; --nv-seal-3: #5a1022;
+}
+/* giấy bọc đỏ rượu có vân lanh mờ, tối dần về mép */
+.nv-linen { background:
+    radial-gradient(100% 65% at 50% 34%, rgba(255, 205, 212, .10), rgba(255, 205, 212, 0) 70%),
+    radial-gradient(130% 70% at 50% 110%, rgba(20, 0, 6, .42), rgba(20, 0, 6, 0) 70%),
+    repeating-linear-gradient(0deg, rgba(255, 220, 226, .035) 0px, rgba(255, 220, 226, .035) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 6px),
+    repeating-linear-gradient(90deg, rgba(20, 0, 6, .07) 0px, rgba(20, 0, 6, .07) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 7px),
+    var(--nv-linen); color: var(--nv-on-ground); }
+.nv-linen .nv-press { mix-blend-mode: normal; }
+.nv-print { box-shadow: 0 18px 36px rgba(20, 0, 6, .45), 0 2px 5px rgba(20, 0, 6, .35); }
+/* thẻ, giấy can, thiệp: chữ mực (bản gốc dùng --ck-ink cho cả hai – ở đây --ck-ink là chữ trên nền) */
+.nv-t, .nv-body { color: var(--nv-card-ink); }
+.nv-caps { color: var(--nv-card-muted); }
+/* chữ đặt thẳng trên nền đỏ rượu (cảnh khung-trang, toan-canh, bo-ba, so, truoc-sau) */
+html .ck-stage.ck-stage .kt-t, html .ck-stage.ck-stage .tc-t, html .ck-stage.ck-stage .bb-t, html .ck-stage.ck-stage .so-l,
+html .ck-stage.ck-stage .so-unit { color: var(--nv-on-ground); }
+html .ck-stage.ck-stage .kt-t .ck-em, html .ck-stage.ck-stage .tc-t .ck-em, html .ck-stage.ck-stage .bb-t .ck-em, html .ck-stage.ck-stage .so-l .ck-em,
+html .ck-stage.ck-stage .kt-k, html .ck-stage.ck-stage .tc-k, html .ck-stage.ck-stage .so-k, html .ck-stage.ck-stage .ts-k,
+html .ck-stage.ck-stage .ts-l, html .ck-stage.ck-stage .so-num { color: var(--nv-acc-ground); }
+/* chữ mực trên thẻ / giấy can mà cảnh gốc ghi bằng --ck-ink */
+html .ck-stage.ck-stage .ct-txt, html .ck-stage.ck-stage .kt2-ct, html .ck-stage.ck-stage .th-date { color: var(--nv-card-ink); }

@@ -1,0 +1,23 @@
+{
+  "id": "bach-dan",
+  "name_vi": "Bạch đàn",
+  "tagline_vi": "Trang album bằng giấy cotton nhuộm xanh bạch đàn thay vải lanh: ảnh viền trắng, lá ép, chữ mực và một chút đỏ rượu.",
+  "axis": "chat-lieu",
+  "palette": {
+    "bg": "#dfe5dc",
+    "paper": "#fbfcf8",
+    "ink": "#2f2a28",
+    "muted": "#5b6660",
+    "cap-on-paper": "#2f2a28"
+  },
+  "energy": 1,
+  "keywords": ["tiệc cưới ngoài trời", "cưới sân vườn", "pre-wedding", "tươi mát"],
+  "avoid_for_vi": ["tiệc tối", "sang trọng lộng lẫy"],
+  "fx": {"text": "troi", "accent": "gach-chan"},
+  "transitions": {"default": "dissolve"},
+  "prefer": {
+    "open": "album",
+    "roles": {"hook": ["album", "bia-cuoi"], "label": ["tran-anh", "toan-canh", "khung-trang"], "locate": ["toan-canh", "tran-anh"]}
+  },
+  "scenes": []
+}

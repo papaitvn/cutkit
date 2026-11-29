@@ -20,6 +20,11 @@
   const MC = {};
   const NS = "http://www.w3.org/2000/svg";
   const arr = (x) => (x == null ? [] : (x.length != null && !x.nodeType ? Array.from(x) : [x]));
+  /* màu theo bộ áo: đọc token của look.css / variant.css (SVG không nhận var() trong thuộc tính) */
+  MC.col = function (name, fb) {
+    try { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); if (v) return v; } catch (e) { /* bỏ qua */ }
+    return fb || "currentColor";
+  };
   MC.div = function (host, css, cls) { const e = document.createElement("div"); e.setAttribute("data-layout-ignore", ""); if (cls) e.className = cls; e.style.cssText = css || ""; host.appendChild(e); return e; };
 
   const FONTS = ['600 80px "MC Serif"', 'italic 500 80px "MC Serif"', '700 40px "MC Sans"', '400 40px "MC Sans"', '400 60px "MC Hand"'];
@@ -118,9 +123,9 @@
     const defs = el(g, "defs", {});
     defs.innerHTML = '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset=".35" stop-color="#c9ced4"/>' +
       '<stop offset=".7" stop-color="#7d858f"/><stop offset="1" stop-color="#4b525b"/></linearGradient>' +
-      '<filter id="' + id + 'f" x="-20%" y="-200%" width="140%" height="500%"><feDropShadow dx="3" dy="6" stdDeviation="3" flood-color="#2a1e0e" flood-opacity=".38"/></filter>';
+      '<filter id="' + id + 'f" x="-20%" y="-200%" width="140%" height="500%"><feDropShadow dx="3" dy="6" stdDeviation="3" flood-color="' + MC.col("--mc-shade") + '" flood-opacity=".38"/></filter>';
     const body = el(g, "g", { filter: "url(#" + id + "f)" });
-    if (thread !== false) el(body, "path", { d: "M-232 0 C -262 4, -292 22, -330 26 C -360 29, -388 22, -410 30", fill: "none", stroke: thread || "#34558b", "stroke-width": 5.5, "stroke-linecap": "round" });
+    if (thread !== false) el(body, "path", { d: "M-232 0 C -262 4, -292 22, -330 26 C -360 29, -388 22, -410 30", fill: "none", stroke: thread || MC.col("--mc-thread"), "stroke-width": 5.5, "stroke-linecap": "round" });
     el(body, "path", { d: "M0 0 L-34 -3.6 L-214 -5 Q-246 -5 -246 0 Q-246 5 -214 5 L-34 3.6 Z", fill: "url(#" + id + ")" });
     el(body, "rect", { x: -236, y: -1.6, width: 22, height: 3.2, rx: 1.6, fill: "#3a3128" });
     el(body, "path", { d: "M-30 -1.4 L-200 -2.6", stroke: "rgba(255,255,255,.85)", "stroke-width": 1.2, "stroke-linecap": "round", fill: "none" });
@@ -133,7 +138,7 @@
     o = o || {};
     const w = o.w || host.offsetWidth || 1080, h = o.h || host.offsetHeight || 1920;
     const sv = MC.svg(host, o.x || 0, o.y || 0, w, h, o.z);
-    const id = "mcs" + (++gid), dash = o.dash || [26, 15], sw = o.width || 6.5, col = o.color || "#34558b";
+    const id = "mcs" + (++gid), dash = o.dash || [26, 15], sw = o.width || 6.5, col = o.color || MC.col("--mc-thread");
     const defs = el(sv, "defs", {});
     const mask = el(defs, "mask", { id: id, maskUnits: "userSpaceOnUse", x: -50, y: -50, width: w + 100, height: h + 100 });
     const mp = el(mask, "path", { d: d, fill: "none", stroke: "#fff", "stroke-width": sw * 5, "stroke-linecap": "butt", "stroke-linejoin": "round" });
@@ -172,18 +177,18 @@
   MC.button = function (host, x, y, size, o) {
     o = o || {};
     const sv = MC.svg(host, x, y, size, size), id = "mcb" + (++gid), r = size / 2;
-    const tone = o.tone || ["#fbf6ea", "#e8dcc3", "#c4b291", "#9c8a69"];
+    const tone = o.tone || [MC.col("--mc-btn-1"), MC.col("--mc-btn-2"), MC.col("--mc-btn-3"), MC.col("--mc-btn-4")];
     const defs = el(sv, "defs", {});
     defs.innerHTML = '<radialGradient id="' + id + '" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="' + tone[0] + '"/><stop offset=".5" stop-color="' + tone[1] + '"/>' +
       '<stop offset=".85" stop-color="' + tone[2] + '"/><stop offset="1" stop-color="' + tone[3] + '"/></radialGradient>' +
-      '<filter id="' + id + 'f" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="3.5" flood-color="#2a1e0e" flood-opacity=".4"/></filter>';
+      '<filter id="' + id + 'f" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="3.5" flood-color="' + MC.col("--mc-shade") + '" flood-opacity=".4"/></filter>';
     const g = el(sv, "g", { filter: "url(#" + id + "f)" });
     el(g, "circle", { cx: r, cy: r, r: r * 0.9, fill: "url(#" + id + ")" });
     el(g, "circle", { cx: r, cy: r, r: r * 0.66, fill: "none", stroke: "rgba(80,60,30,.22)", "stroke-width": size * 0.03 });
     el(g, "circle", { cx: r, cy: r, r: r * 0.62, fill: "none", stroke: "rgba(255,255,255,.5)", "stroke-width": size * 0.015 });
     const hp = r * 0.26, hr = size * 0.062, holes = [[-hp, -hp], [hp, -hp], [hp, hp], [-hp, hp]];
-    holes.forEach(function (p) { el(g, "circle", { cx: r + p[0], cy: r + p[1], r: hr, fill: "#5a4a34" }); });
-    const tw = size * 0.065, col = o.thread || "#34558b";
+    holes.forEach(function (p) { el(g, "circle", { cx: r + p[0], cy: r + p[1], r: hr, fill: MC.col("--mc-btn-hole") }); });
+    const tw = size * 0.065, col = o.thread || MC.col("--mc-thread");
     [[0, 2], [1, 3]].forEach(function (pair) {
       const a = holes[pair[0]], b = holes[pair[1]];
       el(g, "line", { x1: r + a[0], y1: r + a[1], x2: r + b[0], y2: r + b[1], stroke: col, "stroke-width": tw, "stroke-linecap": "round" });
@@ -200,7 +205,7 @@
     const head = o.head || ["#f7f9fc", "#dfe6f1", "#9fb0c8"];
     const defs = el(sv, "defs", {});
     defs.innerHTML = '<radialGradient id="' + id + '" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="' + head[0] + '"/><stop offset=".55" stop-color="' + head[1] + '"/><stop offset="1" stop-color="' + head[2] + '"/></radialGradient>' +
-      '<filter id="' + id + 'f" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="3" dy="6" stdDeviation="3" flood-color="#2a1e0e" flood-opacity=".38"/></filter>';
+      '<filter id="' + id + 'f" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="3" dy="6" stdDeviation="3" flood-color="' + MC.col("--mc-shade") + '" flood-opacity=".38"/></filter>';
     const g = el(sv, "g", { filter: "url(#" + id + "f)" });
     el(g, "line", { x1: 40, y1: 40, x2: 40 + (o.len || 150), y2: 40, stroke: "#8d949c", "stroke-width": 3.4, "stroke-linecap": "round" });
     el(g, "line", { x1: 40, y1: 39, x2: 40 + (o.len || 150) - 6, y2: 39, stroke: "rgba(255,255,255,.8)", "stroke-width": 1.1 });
@@ -212,10 +217,10 @@
   MC.hoop = function (host, cx, cy, r, z) {
     const pad = 70, size = 2 * r + 2 * pad, sv = MC.svg(host, cx - r - pad, cy - r - pad, size, size, z), id = "mch" + (++gid), c = r + pad;
     const defs = el(sv, "defs", {});
-    defs.innerHTML = '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c591"/><stop offset=".3" stop-color="#d1a56b"/>' +
-      '<stop offset=".55" stop-color="#e3bb82"/><stop offset=".8" stop-color="#b98a52"/><stop offset="1" stop-color="#a77843"/></linearGradient>' +
+    defs.innerHTML = '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + MC.col("--mc-hoop-1") + '"/><stop offset=".3" stop-color="' + MC.col("--mc-hoop-2") + '"/>' +
+      '<stop offset=".55" stop-color="' + MC.col("--mc-hoop-3") + '"/><stop offset=".8" stop-color="' + MC.col("--mc-hoop-4") + '"/><stop offset="1" stop-color="' + MC.col("--mc-hoop-5") + '"/></linearGradient>' +
       '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2c"/><stop offset=".35" stop-color="#f0d692"/><stop offset=".6" stop-color="#c49a45"/><stop offset="1" stop-color="#7a5a22"/></linearGradient>' +
-      '<filter id="' + id + 'f" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="4" dy="12" stdDeviation="9" flood-color="#2a1e0e" flood-opacity=".42"/></filter>';
+      '<filter id="' + id + 'f" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="4" dy="12" stdDeviation="9" flood-color="' + MC.col("--mc-shade") + '" flood-opacity=".42"/></filter>';
     const g = el(sv, "g", { filter: "url(#" + id + "f)" });
     el(g, "circle", { cx: c, cy: c, r: r + 13, fill: "none", stroke: "url(#" + id + ")", "stroke-width": 26 });
     el(g, "circle", { cx: c, cy: c, r: r + 1, fill: "none", stroke: "rgba(70,45,15,.45)", "stroke-width": 2 });

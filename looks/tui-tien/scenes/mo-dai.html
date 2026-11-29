@@ -22,10 +22,10 @@
           linear-gradient(90deg, rgba(60, 40, 10, .38) 0%, rgba(60, 40, 10, 0) 6%, rgba(255, 255, 255, 0) 90%, rgba(60, 40, 10, .34) 100%),
           linear-gradient(180deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, 0) 18%, rgba(0, 0, 0, 0) 80%, rgba(90, 60, 20, .14) 100%),
           repeating-linear-gradient(60deg, rgba(95, 178, 51, .07) 0 3px, rgba(0, 0, 0, 0) 3px 14px),
-          #faf5e8;
+          var(--tt-band);
         box-shadow: 0 26px 40px rgba(0, 0, 0, .45), 0 6px 10px rgba(0, 0, 0, .3); }
       .md-band::before, .md-band::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background: var(--ck-accent); }
-      .md-band::before { top: 18px; box-shadow: 0 16px 0 -6px #faf5e8, 0 18px 0 -6px var(--ck-accent); }
+      .md-band::before { top: 18px; box-shadow: 0 16px 0 -6px var(--tt-band), 0 18px 0 -6px var(--ck-accent); }
       .md-band::after { bottom: 18px; }
       .md-in { position: absolute; left: 150px; width: 860px; }
       .md-k { color: var(--ck-accent-ink); margin-bottom: 10px; }

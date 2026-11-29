@@ -1,0 +1,23 @@
+/* Biến thể «Một nét – Nét đêm» – CHỈ ghi đè (nạp sau look.css): giấy chàm đêm, nét / chữ kem sáng, vàng thóc như ánh đèn dầu. */
+:root {
+  --mt-paper: #1c2230;
+  --mt-paper-2: #121722;
+  --mt-texture: url("img/giay-dem.png");
+  --mt-texture-o: .55;
+  --mt-line: #efe6d2;
+  --mt-gold: #d6a347;
+  --mt-on-ground: #efe6d2;
+  --mt-on-ground-2: #b9b0a0;
+  --mt-em: #e2b25a;
+  --mt-photo-bg: #2a3142;
+  --mt-photo-filter: saturate(.85) brightness(.92);
+  --mt-grain-o: .0;
+  --mt-on-photo: #f7f2e8;
+  --mt-em-photo: #e2b25a;
+  --mt-strip: #1c2230;
+  --mt-on-strip: #efe6d2;
+  --mt-pen: #d9cfb9;
+  --mt-pen-hi: #fff8e6;
+  --mt-pen-shadow: rgba(0, 0, 0, .45);
+}
+.ck-cap[data-tone="dark"] { text-shadow: 0 2px 10px rgba(0, 0, 0, .5); }

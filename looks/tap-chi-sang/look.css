@@ -14,6 +14,11 @@
   --ck-accent: #b38b4d;          /* đồng thau trên giấy sáng */
   --ck-accent-light: #e6c891;    /* đồng thau trên nền tối / ảnh */
   --ck-muted: #8b8272;
+  --tc-on-photo: #fbf7ef;        /* chữ trên ảnh (có bóng chữ / lớp đỡ) */
+  --tc-on-photo-2: #f1e9db;      /* chữ phụ trên ảnh */
+  --tc-on-ground: #fbf7ef;       /* chữ trên trang đêm / lớp tối của khung kết */
+  --tc-on-ground-2: #efe7d8;     /* chữ phụ trên trang đêm / khung kết */
+  --tc-cta-on: #1d1b18;          /* chữ nút khi nút đã tô đồng */
   --ck-font-display: "TC Serif", serif;
   --ck-font-body: "TC Sans", sans-serif;
   /* phụ đề */

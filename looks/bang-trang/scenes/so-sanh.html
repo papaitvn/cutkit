@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  so-sanh (Bảng trắng) – SO SÁNH HAI BÊN: tiêu đề, một nét dọc chia đôi tấm bảng; mỗi bên một ảnh in giữ bằng nam châm và một nhãn viết tay.
+  Tuỳ chọn dấu: bên trái gạch chéo đen, bên phải dấu móc cam (mark = "x"). Mũi tên xanh lớn ở chân khung đi từ bên này sang bên kia.
+  Ảnh: 2 (430×480, gần vuông). Biến: title, a, b (nhãn hai bên, *nhấn*), mark ("x" hoặc để trống)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (*nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Nhãn bên trái","default":""},
+  {"id":"b","type":"string","label":"Nhãn bên phải","default":""},
+  {"id":"mark","type":"string","label":"Dấu (x = gạch / móc, trống = không)","default":"x"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ss-t { position: absolute; left: 90px; top: 196px; width: 900px; text-align: center; z-index: 5; }
+      .ss-p { top: 460px; width: 460px; height: 560px; }
+      .ss-l { position: absolute; top: 1044px; width: 460px; height: 170px; display: flex; justify-content: center; align-items: flex-start; z-index: 5; }
+      .ss-l .bt-label { text-align: center; width: max-content; max-width: 430px; }
+    </style>
+    <div class="ck-stage">
+      <div class="bt-hand bt-title ss-t"></div>
+      <div class="bt-print ss-p" style="left: 46px"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="bt-print ss-p" style="left: 574px"><div class="ck-photo" data-slot="1"></div></div>
+      <div class="bt-mag ss-m1" style="left: 276px; top: 470px"></div>
+      <div class="bt-mag bt-mag-2 ss-m2" style="left: 804px; top: 470px"></div>
+      <div class="ss-l" style="left: 46px"><div class="bt-label ss-a"></div></div>
+      <div class="ss-l" style="left: 574px"><div class="bt-label ss-b"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = BT.setup(s), t = s.$(".ss-t"), a = s.$(".ss-a"), b = s.$(".ss-b"), r = CK.rng(149);
+        B.over.classList.add("bt-onphoto");
+        const fT = BT.fitText(t, s.v.title, { w: 900, h: 150, min: 70, start: 128 });
+        const fA = BT.fitText(a, s.v.a, { w: 440, h: 170, min: 50, start: 92 }), fB = BT.fitText(b, s.v.b, { w: 440, h: 170, min: 50, start: 92 });
+        BT.ready(s, () => { fT(); fA(); fB(); });
+        const div = BT.p(B.under, BT.R.line(540, 440, 538, 1190, r, { bow: 0.01 }), "k", 9);
+        const mk = s.v.mark === "x";
+        const cross = mk ? [BT.p(B.over, BT.R.line(100, 560, 460, 960, r, { shake: 3 }), "k", 16), BT.p(B.over, BT.R.line(460, 570, 110, 950, r, { shake: 3 }), "k", 16)] : [];
+        const tick = mk ? [BT.p(B.over, BT.curve([[640, 800], [720, 900], [760, 920], [960, 620]]), "o", 16)] : [];
+        const ar = BT.R.arrow([[250, 1380], [400, 1560], [660, 1560], [830, 1390]], r, { head: 46 });
+        const big = [BT.p(B.under, ar[0], "b", 14), BT.p(B.under, ar[1], "b", 14)];
+        CK.pop(s.tl, [s.$(".ss-m1"), s.$(".ss-m2")], s.at(-0.3), { from: 1.5, dur: 0.3, ease: "power3.out", stagger: 0.12 });
+        let at = s.at(-0.2);
+        if (s.v.title) at = B.pen.write(t, at, 0.6) + 0.04;
+        at = B.pen.stroke(div, at, 0.25) + 0.03;
+        if (s.v.a) at = B.pen.write(a, at, 0.42) + 0.03;
+        if (mk) at = B.pen.stroke(cross, at, 0.32) + 0.03;
+        if (s.v.b) at = B.pen.write(b, at, 0.42) + 0.03;
+        if (mk) at = B.pen.stroke(tick, at, 0.22) + 0.03;
+        B.pen.stroke(big, at, 0.45);
+        B.pen.done({ rest: { x: 860, y: 1660 } });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

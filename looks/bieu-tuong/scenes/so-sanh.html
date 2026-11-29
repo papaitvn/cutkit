@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  so-sanh (Biểu tượng) – ĐỪNG / NÊN: hai ảnh xếp trên – dưới, mỗi ảnh mang một tấm kem có biển: biển cấm đỏ cho cách sai,
+  biển tròn xanh cho cách đúng (hoặc hai phương án bất kỳ). Biển đặt vào đúng lúc (at). Ảnh: 2.
+  Biến: a, b, bien_a, bien_b (biển:hình), at
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"a","type":"string","label":"Nhãn trên (| xuống dòng, *nhấn*)","default":""},
+  {"id":"b","type":"string","label":"Nhãn dưới (| xuống dòng, *nhấn*)","default":""},
+  {"id":"bien_a","type":"string","label":"Biển trên (biển:hình)","default":"cam:nguoi"},
+  {"id":"bien_b","type":"string","label":"Biển dưới (biển:hình)","default":"tron:nguoi"},
+  {"id":"at","type":"string","label":"Mốc hiện hai tấm (giây; cách nhau bằng ;)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ss-top { position: absolute; left: 0; top: 0; width: 1080px; height: 940px; overflow: hidden; }
+      .ss-bot { position: absolute; left: 0; top: 980px; width: 1080px; height: 940px; overflow: hidden; }
+      .ss-top > .ck-photo, .ss-bot > .ck-photo { position: absolute; inset: 0; }
+      .ss-mid { position: absolute; left: 0; right: 0; top: 940px; height: 40px; background: var(--bt-night); z-index: 4; }
+      .ss-plate { position: absolute; left: 70px; width: 940px; min-height: 210px; padding: 30px 40px 34px 230px; z-index: 8; display: flex; align-items: center; }
+      .ss-pa { top: 180px; }
+      .ss-pb { top: 1030px; }
+      .ss-t { font-size: 84px; width: 670px; }
+      .ss-sg { position: absolute; inset: 0; z-index: 9; }
+      .ss-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 420px; z-index: 3; }
+    </style>
+    <div class="ck-stage bt-night">
+      <div class="ss-top"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="ss-bot"><div class="ck-photo" data-slot="1"></div></div>
+      <div class="ck-shade-b ss-shade"></div>
+      <div class="ss-mid"></div>
+      <div class="bt-plate ss-plate ss-pa"><div class="bt-t ss-t ss-ta"></div></div>
+      <div class="bt-plate ss-plate ss-pb"><div class="bt-t ss-t ss-tb"></div></div>
+      <div class="ss-sg"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const t0 = s.at(-0.3), ts = CK.times(s.v.at, 2, 0.1, 0.9);
+        s.tl.fromTo(s.$(".ss-top"), { xPercent: -6 }, { xPercent: 0, duration: 0.7, ease: "expo.out" }, 0);
+        s.tl.fromTo(s.$(".ss-bot"), { xPercent: 6 }, { xPercent: 0, duration: 0.7, ease: "expo.out" }, 0);
+        const rows = [[".ss-pa", ".ss-ta", s.v.a, s.v.bien_a || "cam:nguoi"], [".ss-pb", ".ss-tb", s.v.b, s.v.bien_b || "tron:nguoi"]];
+        rows.forEach((r, i) => {
+          const plate = s.$(r[0]), el = s.$(r[1]);
+          if (!r[2]) { plate.style.display = "none"; return; }
+          const u = BT.text(s, el, r[2], { w: 670, h: 230, min: 56, start: 88 });
+          const sp = BT.specs(r[3])[0];
+          const top = i ? 1030 : 180;
+          const sg = BT.sign(s.$(".ss-sg"), sp.kind, sp.icon, { x: 70 + 120, y: top + 105, size: 190 });
+          const place = () => { sg.style.top = (top + plate.offsetHeight / 2 - 95) + "px"; };
+          place(); CK.ready(s, place, {});
+          const t = i === 0 ? Math.min(s.at(ts[0]), t0 + 0.3) : s.at(ts[1]);
+          CK.wipe(s.tl, plate, t, { dir: "right", dur: 0.45, ease: "expo.out" });
+          BT.pop(s, sg, t + 0.2);
+          CK.rise(s.tl, u, t + 0.25, { dur: 0.6, stagger: 0.08 });
+        });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

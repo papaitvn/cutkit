@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  hang-hinh (Biểu tượng) – CỘT HÌNH BIỂU TƯỢNG (so sánh số lượng kiểu isotype): 2–4 cột, mỗi cột là một chồng hình giống nhau
+  mọc từ đáy khung lên, cùng một đơn vị cho mọi cột (hình cuối cắt theo phần lẻ); tên + con số đứng đầu cột. Nền tối. Ảnh: 0.
+  Biến: kicker, title, items («Tên = số; Tên = số» – tối đa 4), hinh, moi (chú thích mỗi hình)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Nhãn đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các cột: Tên = số; Tên = số (tối đa 4)","default":""},
+  {"id":"hinh","type":"string","label":"Hình: nguoi | giot | cay | nha | xe | tien…","default":"nguoi"},
+  {"id":"moi","type":"string","label":"Chú thích (vd mỗi hình = 1 triệu người)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .hh-top { position: absolute; left: 90px; top: 176px; width: 900px; z-index: 10; }
+      .hh-title { font-size: 100px; margin-top: 18px; }
+      .hh-moi { margin-top: 14px; font-size: 36px; color: var(--bt-on-night); }
+      .hh-head { position: absolute; z-index: 10; text-align: center; color: var(--bt-on-night); }
+      .hh-v { font-family: var(--ck-font-display); font-weight: 900; font-size: 92px; line-height: 1; white-space: nowrap; }
+      .hh-n { font-family: var(--ck-font-display); font-weight: 700; font-size: 40px; line-height: 1.1; margin-top: 8px; }
+      .hh-cols { position: absolute; inset: 0; z-index: 6; }
+      .hh-base { position: absolute; left: 60px; right: 60px; height: 14px; top: 1884px; background: var(--bt-sign-face); border-radius: 7px; z-index: 7; }
+    </style>
+    <div class="ck-stage bt-night bt-on-dark">
+      <div class="hh-top">
+        <div class="bt-k hh-k" data-t="kicker"></div>
+        <div class="bt-t hh-title"></div>
+        <div class="bt-b hh-moi" data-t="moi"></div>
+      </div>
+      <div class="hh-cols"></div>
+      <div class="hh-base"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), t0 = s.at(-0.3), title = s.$(".hh-title"), top = s.$(".hh-top");
+        if (!s.v.kicker) title.style.marginTop = "0";
+        const lines = BT.text(s, title, s.v.title, { w: 900, h: 220, min: 60, start: 104 });
+        BT.pattern(s, st, { hue: "dem", seed: 53, y0: 0, y1: 1920, density: 0.25, drift: 40 });
+        s.$(".ck-stage").querySelector(".bt-pat").style.opacity = ".55";
+        const items = CK.list(s.v.items).slice(0, 4).map((x) => { const k = Math.max(x.lastIndexOf("="), x.lastIndexOf(":")); return k > 0 ? { n: x.slice(0, k).trim(), v: x.slice(k + 1).trim() } : { n: "", v: x.trim() }; })
+          .map((it) => Object.assign(it, { p: CK.parseNum(it.v) })).filter((it) => it.p.ok);
+        if (!items.length) return;
+        const n = items.length, colW = 940 / n, max = Math.max.apply(null, items.map((it) => it.p.abs)) || 1;
+        const headY = Math.min(720, 176 + top.offsetHeight + 50), headH = 170, gTop = headY + headH + 30, gBot = 1870;
+        const icon = BT.iconName(s.v.hinh, "nguoi"), host = s.$(".hh-cols"), HUE = ["troi", "ot", "la", "nang"];
+        const size = Math.min(colW * (icon === "nguoi" ? 1.05 : 0.78), 230), stepY = size * (icon === "nguoi" ? 0.98 : 0.92);
+        let K = Math.max(1, Math.floor((gBot - gTop) / stepY)), per = max / K, size2 = size, step2 = stepY;
+        const pm = CK.parseNum(s.v.moi);
+        if (pm.ok && pm.abs > 0) { per = pm.abs; const need = Math.ceil(max / per - 1e-6); if (need > K) { step2 = (gBot - gTop) / need; size2 = size * step2 / stepY; } K = need; }
+        items.forEach((it, i) => {
+          const cx = 70 + colW * i + colW / 2, hd = CK.el(host, "left:" + (cx - colW / 2 + 6) + "px;top:" + headY + "px;width:" + (colW - 12) + "px", "hh-head");
+          const v = CK.el(hd, "", "hh-v"), nm = CK.el(hd, "", "hh-n"); nm.textContent = it.n;
+          CK.fitLine(v, colW - 16, 48, 92); CK.fitLine(nm, colW - 16, 30, 40);
+          const cnt = it.p.abs / per, full = Math.floor(cnt + 1e-6), frac = cnt - full, total = full + (frac > 0.05 ? 1 : 0);
+          const col = "color:var(--bt-col-" + HUE[i % 4] + ")", tc = t0 + 0.4 + i * 0.12;
+          for (let k = 0; k < total; k++) {
+            const y = gBot - step2 * k - step2 / 2, e = BT.icon(host, icon, { x: cx, y: y, size: size2, css: col });
+            if (k === full && frac > 0) e.style.clipPath = "inset(" + ((1 - frac) * 100).toFixed(1) + "% 0 0 0)";
+            s.tl.fromTo(e, { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, tc + k * Math.min(0.11, 1.4 / K));
+          }
+          BT.count(s, v, it.v, tc, Math.max(0.6, total * Math.min(0.11, 1.4 / K)));
+          CK.wipe(s.tl, nm, tc, { dir: "right", dur: 0.4 });
+        });
+        s.tl.fromTo(s.$(".hh-base"), { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, t0 + 0.1);
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".hh-k"), t0 + 0.1, { dir: "right", dur: 0.4 });
+        CK.rise(s.tl, lines, t0 + 0.25, { dur: 0.7, stagger: 0.1 });
+        if (s.v.moi) CK.fade(s.tl, s.$(".hh-moi"), t0 + 0.9, { dur: 0.4 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

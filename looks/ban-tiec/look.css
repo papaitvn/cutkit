@@ -36,6 +36,20 @@
   --ck-kw-bg: #1b1e22;
   --ck-kw-ink: #f6efe2;
   --ck-kw-weight: 700;
+  /* chữ và đồ vật (biến thể đổi được) – cùng giá trị cũ */
+  --bt-on-ground: #f6efe2;         /* chữ to đặt thẳng trên mặt bàn của cảnh */
+  --bt-soft-ground: #d8cfbf;       /* chữ phụ trên mặt bàn */
+  --bt-on-photo: #f6efe2;          /* chữ trên dải tối đặt trên ảnh */
+  --bt-on-plaque: #f6efe2;         /* chữ trên thẻ tối */
+  --bt-plaque-num: #f2c24c;        /* giá trên thẻ tối */
+  --bt-on-accent: #1f1d1a;         /* chữ trên nút nghệ */
+  --bt-trim: #e0a100;              /* vạch / viền nghệ trang trí */
+  --bt-trim-rgb: 224, 161, 0;
+  --bt-edge-lo: #7a5600;
+  --bt-edge-hi: #f2c24c;
+  --bt-cloth: #ebe3d2;             /* khăn lanh của chuyển cảnh bt-khan */
+  --bt-cloth-trim: #e0a100;
+  --bt-veil: #141619;              /* màn tối của chuyển cảnh bt-nen */
 }
 
 /* ---------- nền: mặt đá slate lúc tối ---------- */

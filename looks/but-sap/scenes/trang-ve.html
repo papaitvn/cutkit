@@ -1,0 +1,52 @@
+<!doctype html>
+<!--
+  trang-ve (Bút sáp) – MỞ BẰNG CHỮ: tờ giấy vẽ, tiêu đề viết tay bằng sáp hiện từng chữ, gạch chân sáp hồng dưới *từ nhấn*;
+  ngay dưới, một tranh bé vẽ (biến «ve»: mat-troi | nha | hoa | cay | cau-vong | ca | sao | tim | may | be) tự vẽ viền rồi tô kín
+  bằng nét qua lại, to gần hết nửa dưới trang. Ảnh: 0. Biến: kicker, title, ve
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"ve","type":"string","label":"Hình vẽ (mat-troi | nha | hoa | cay | cau-vong | ca | sao | tim | may | be)","default":"mat-troi"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tv-k { left: 96px; top: 200px; }
+      .tv-b { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 3; }
+      .tv-t { left: 90px; top: 268px; width: 900px; font-size: 150px; }
+    </style>
+    <div class="ck-stage bs-paper">
+      <div class="tv-b">
+        <div class="bs-kicker bs-wax tv-k" data-t="kicker"></div>
+        <div class="bs-title bs-wax tv-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { BS.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, t = s.$(".tv-t");
+        if (!v.kicker) t.style.top = "210px";
+        BS.title(s, t, v.title, { w: 900, h: 560, min: 80, start: 150, t: s.at(0.05) });
+        const tb = t.offsetTop + t.offsetHeight;
+        const top = Math.max(620, tb + 30), size = Math.min(1060, 1880 - top);
+        const P = BS.pad(s, st, 0, top - 80, 1080, 1920 - top + 80, { res: 0.7, first: true });
+        const name = BS.MOTIFS.indexOf(v.ve) >= 0 ? v.ve : "mat-troi";
+        BS.ve(P, name, 540, top + size * 0.5, size, s.at(-0.2), 1.5, { seed: 9 });
+        P.run();
+        if (v.kicker) BS.ink(s, s.$(".tv-k"), s.at(0));
+        BS.boil(s, s.$(".tv-b"), 1);
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

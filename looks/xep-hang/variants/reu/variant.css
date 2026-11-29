@@ -1,0 +1,22 @@
+/* Biến thể «Rêu» của «Xếp hạng» – CHỈ ghi đè (nạp sau look.css). Bản dịu: nền xanh rêu, vàng nhạt; bóng đèn chạy chậm một nửa,
+   tia sáng xoay rất chậm và mờ, số lăn chậm; không lấp lánh, không loé; khối «HẠNG» trượt xuống rồi đặt yên (không đập, không
+   rung) – look.js đọc --xh-tempo / --xh-sparkle. Khung kết cũng trên nền rêu. */
+:root {
+  --xh-ground: #2f5654;
+  --xh-tempo: 2;
+  --xh-sparkle: 0;
+}
+.xh-rays { background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .03) 0deg 7deg, rgba(255, 255, 255, 0) 7deg 15deg); }
+.xh-rays.on-gold { background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .16) 0deg 7deg, rgba(255, 255, 255, 0) 7deg 15deg); }
+.xh-rays.on-cream { background: repeating-conic-gradient(from 0deg, rgba(226, 191, 92, .18) 0deg 7deg, rgba(226, 191, 92, 0) 7deg 15deg); }
+.xh-bulb { background: radial-gradient(circle at 40% 38%, #fff8e0 0 28%, #e2bf5c 62%, #b39543 100%); box-shadow: 0 0 8px 2px rgba(226, 191, 92, .45); }
+.ck-cap[data-tone="light"] .ck-cap-in { background: #1f3d3c; }
+.ck-kw-t { box-shadow: 8px 8px 0 #1f3d3c; }
+.ck-plate { background: #1f3d3c; box-shadow: inset 14px 0 0 #e2bf5c; }
+.ck-plate-name { color: #e2bf5c; }
+/* khung kết trên nền rêu: chữ kem, nút mòng két đậm chữ vàng nhạt */
+.ck-stage.xh-cream:has(.kt-box) { background: var(--ck-teal); color: var(--ck-ink); }
+[data-composition-id] .ck-stage .kt-title, [data-composition-id] .ck-stage .kt-sub, [data-composition-id] .ck-stage .kt-contact { color: var(--ck-ink); }
+[data-composition-id] .ck-stage .kt-title .ck-em { color: var(--ck-accent); background: none; }
+.ck-cap[data-tone="dark"] .ck-cap-in { background: #f6eedb; color: #1f3d3c; }
+.ck-cap[data-tone="dark"] .ck-key { color: #1f3d3c; background: #e2bf5c; }

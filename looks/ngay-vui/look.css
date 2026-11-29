@@ -18,6 +18,25 @@
   --nv-euca-deep: #6f8c7e;
   --nv-wine: #5e1727;
   --nv-wine-2: #47101d;
+  /* màu vật liệu đi theo bộ áo (biến thể ghi đè trong variant.css) */
+  --nv-on-photo: #fff8f2;        /* chữ sáng trên ảnh */
+  --nv-on-accent: #fff6f0;       /* chữ trên nút / khối đỏ rượu */
+  --nv-on-wine: #fbf1ec;         /* chữ trên nền nhung đỏ rượu */
+  --nv-on-dark: #fff7f1;         /* chữ sáng trên ảnh tối / nền tối */
+  --nv-pic-bg: #d9cfc4;          /* ô ảnh khi ảnh chưa mở */
+  --nv-rib-1: #8f2a40;           /* ruy băng / nơ satin */
+  --nv-rib-2: #7d1d33;
+  --nv-rib-3: #6a1729;
+  --nv-rib-4: #5e1323;
+  --nv-seal-1: #a63a52;          /* sáp niêm phong */
+  --nv-seal-2: #7d1d33;
+  --nv-seal-3: #5a1022;
+  --nv-card: #fcf8f2;            /* thiệp */
+  --nv-card-muted: #6e5a55;
+  --nv-env-flap: #d6aaa2;        /* phong bì */
+  --nv-env-back: #c99b93;
+  --nv-env-1: #efd8d2;
+  --nv-env-2: #e6c8c1;
   --ck-accent: #7d1d33;          /* đỏ rượu – màu mạnh duy nhất: chữ nhấn trên nền sáng, góc dán ảnh, ruy băng, sáp */
   --ck-accent-light: #f2c4cc;    /* hồng phấn đậm: chữ nhấn trên ảnh / nền đỏ rượu */
   --ck-muted: #7a6a64;
@@ -52,11 +71,11 @@
 .nv-wine { background:
     radial-gradient(90% 55% at 50% 30%, rgba(255, 210, 215, .13), rgba(255, 210, 215, 0) 70%),
     radial-gradient(120% 70% at 50% 110%, rgba(20, 0, 6, .45), rgba(20, 0, 6, 0) 70%),
-    var(--nv-wine); color: #fbf1ec; }
+    var(--nv-wine); color: var(--nv-on-wine); }
 
 /* ---------- ảnh in viền trắng ---------- */
 .nv-print { position: absolute; background: var(--nv-white); padding: 22px; box-shadow: 0 16px 30px rgba(70, 42, 32, .26), 0 2px 5px rgba(70, 42, 32, .2); }
-.nv-print .nv-pic { position: relative; width: 100%; height: 100%; overflow: hidden; background: #d9cfc4; }
+.nv-print .nv-pic { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--nv-pic-bg); }
 .nv-print .nv-pic .ck-photo { inset: 0; }
 .nv-print.nv-mat { padding: 26px 26px 104px; }               /* viền dưới dày: chỗ ghi chú viết tay như album */
 .nv-note { position: absolute; left: 26px; right: 26px; bottom: 8px; height: 94px; text-align: center; font-family: var(--nv-script);
@@ -80,7 +99,7 @@
 /* ---------- chữ ---------- */
 .nv-t { font-family: var(--ck-font-display); font-weight: 500; line-height: 1.14; letter-spacing: -.01em; color: var(--ck-ink); }
 .nv-t .ck-em { font-family: var(--nv-script); font-weight: 600; font-size: 1.16em; color: var(--ck-accent); letter-spacing: 0; }
-.nv-on-dark .nv-t, .nv-t.nv-light { color: #fff7f1; }
+.nv-on-dark .nv-t, .nv-t.nv-light { color: var(--nv-on-dark); }
 .nv-on-dark .nv-t .ck-em, .nv-t.nv-light .ck-em { color: var(--ck-accent-light); }
 /* lề âm của các dòng CK.text gộp nhau → bước dòng dôi; trả về đúng line-height (như «Vững chãi») */
 .nv-t .ck-m-line + .ck-m-line { margin-top: -.62em; }
@@ -93,12 +112,12 @@
 .nv-shadow { text-shadow: 0 2px 22px rgba(30, 12, 10, .6), 0 0 3px rgba(30, 12, 10, .4); }
 
 /* ruy băng đỏ rượu (dải ngang có ánh satin) */
-.nv-ribbon { position: absolute; height: 44px; background: linear-gradient(to bottom, #8f2a40 0%, #7d1d33 38%, #5e1323 100%);
+.nv-ribbon { position: absolute; height: 44px; background: linear-gradient(to bottom, var(--nv-rib-1) 0%, var(--nv-rib-2) 38%, var(--nv-rib-4) 100%);
   box-shadow: 0 6px 14px rgba(70, 20, 30, .25); }
 
 /* sáp niêm phong */
 .nv-seal { position: absolute; width: 150px; height: 150px; border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #a63a52 0%, #7d1d33 45%, #5a1022 100%);
+  background: radial-gradient(circle at 38% 34%, var(--nv-seal-1) 0%, var(--nv-seal-2) 45%, var(--nv-seal-3) 100%);
   box-shadow: 0 8px 18px rgba(50, 10, 20, .35), inset 0 0 0 10px rgba(90, 16, 34, .55), inset 0 0 0 13px rgba(190, 90, 110, .35); }
 .nv-seal .nv-press { left: 37px; top: 22px; width: 76px; height: 106px; mix-blend-mode: normal; }
 

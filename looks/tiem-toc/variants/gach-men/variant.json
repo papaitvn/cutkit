@@ -1,0 +1,24 @@
+{
+  "id": "gach-men",
+  "name_vi": "Gạch men",
+  "tagline_vi": "Tường gạch men trắng và crôm sáng phủ kín khung, xanh tiệm tóc thành bảng chữ và nhãn – sạch, sáng như tiệm vừa lau.",
+  "axis": "chat-lieu",
+  "palette": {
+    "bg": "#f6f4ef",
+    "ink": "#1a1a1e",
+    "accent-light": "#1d4e9e",
+    "cap-on-paper": "#1d4e9e",
+    "kw-bg": "#1d4e9e",
+    "kw-ink": "#f4ecdc"
+  },
+  "energy": 2,
+  "keywords": ["salon nữ", "sáng sủa", "sạch sẽ", "tiệm gội"],
+  "avoid_for_vi": ["quý ông", "mở khuya"],
+  "fx": {"accent": "gach-chan", "photo": "che-mo", "land": "truot-vao"},
+  "transitions": {"default": "tt-luoc"},
+  "prefer": {
+    "open": "coc-xoay",
+    "roles": {"hook": ["coc-xoay", "guong"], "label": ["ba-ghe", "toan-khung"], "list": ["ba-ghe", "bang-gia"], "stat": ["so-dem"], "term": ["bang-gia"]}
+  },
+  "scenes": []
+}

@@ -26,7 +26,7 @@
       .ct-box { position: absolute; left: 96px; top: 330px; width: 888px; height: 900px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
       .ct-k { margin-bottom: 40px; }
       .ct-q { font-size: 132px; }
-      .ct-by { margin-top: 40px; font-family: var(--ck-font-body); font-weight: 700; font-size: 36px; letter-spacing: .06em; color: var(--ck-moon); }
+      .ct-by { margin-top: 40px; font-family: var(--ck-font-body); font-weight: 700; font-size: 36px; letter-spacing: .06em; color: var(--tt-moon-text); }
     </style>
     <div class="ck-stage tt-sky">
       <div class="tt-halo ct-halo" data-layout-ignore></div>
@@ -43,8 +43,8 @@
       (function () {
       const tl = gsap.timeline({ paused: true });
       CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
-        s.$(".ct-cl1").innerHTML = TT.cloudSVG("#2a2f6e", "#f28c28");
-        s.$(".ct-cl2").innerHTML = TT.cloudSVG("#232868", "#fbe7a6");
+        s.$(".ct-cl1").innerHTML = TT.cloudSVG("var(--tt-cloud)", "var(--tt-cloud-line)");
+        s.$(".ct-cl2").innerHTML = TT.cloudSVG("var(--tt-cloud-2)", "var(--tt-cloud-line-2)");
         const lant = TT.star(s.$(".ck-stage"), { x: 150, y: -10, size: 170, len: 110, z: 6 });
         const q = s.$(".ct-q"); let lines = CK.text(q, s.v.text, "line");
         lines = TT.wrap(q, lines, 888, 72, 760, 0, 108);

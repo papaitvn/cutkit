@@ -1,0 +1,51 @@
+/* Biến thể «Giãn cơ» của «Sân tập» – CHỈ ghi đè (nạp sau look.css). Màu chính trong variant.json › palette.
+   Sân tập buổi sớm: nền thảm phấn sáng, chữ đen in hoa hẹp giữ cỡ khổng lồ, ảnh đen trắng tương phản thấp, vạch sân mảnh, volt
+   dịu chỉ làm ô nhãn chữ đen; chữ nhấn trên nền = xanh ô liu đậm (accent-light). Khối đen của bản gốc thành tấm giấy trắng.
+   (Lớp riêng của cảnh được HyperFrames bọc theo id cảnh – ghi đè chúng bằng tiền tố html:not(#v).) */
+:root {
+  --st-on-ground: #1c1f1d;
+  --st-veil: #ebe9e2;
+  --st-photo-bg: #d9d7cf;
+  --st-echo: #e0ded6;
+  --st-key-on-black: #b5cf3a;
+}
+/* ảnh đen trắng dịu */
+/* (đặt trên khung ảnh, không trên ảnh: hiệu ứng «sáng lên» tự viết filter lên ảnh) */
+.st-bw { filter: grayscale(1) contrast(1.08) brightness(1.04); }
+.st-bw .ck-img, .st-bw .ck-vid { filter: none; }
+:where(.st-dim) { opacity: .55; }
+
+/* vạch sân mảnh, màu mực */
+:where(.st-line) { background: var(--ck-ink); height: 5px; }
+:where(.st-line-v) { background: var(--ck-ink); width: 5px; }
+:where(.st-court) * { stroke: var(--ck-ink); stroke-width: 6; }
+html:not(#v) .ps-rule, html:not(#v) .lt-rule { background: var(--ck-ink); height: 4px; }
+html:not(#v) .bn-court *, html:not(#v) .ts-court * { stroke-width: 8; }
+
+/* chữ nhấn trên nền sáng: xanh ô liu đậm */
+.st-t .ck-em, .st-q .ck-em { color: var(--ck-accent-light); }
+html:not(#v) .bg-clock .st-ck-cs, html:not(#v) .hi-set .hi-u, html:not(#v) .bd-row .bd-unit, html:not(#v) .lh-who .lh-name { color: var(--ck-accent-light); }
+html:not(#v) .cl-wordbox .cl-word { color: var(--ck-accent-light); }
+html:not(#v) .cl-wordbox .cl-word.cl-ghost { color: transparent; -webkit-text-stroke: 4px var(--ck-accent-light); }
+html:not(#v) .lh-mark { color: var(--ck-accent); }
+html:not(#v) .lh-end { -webkit-text-stroke: 5px var(--ck-accent); }
+/* đồng hồ: vòng và thanh xanh ô liu trên rãnh xám nhạt */
+html:not(#v) .hi-ring .hi-arc { stroke: var(--ck-accent-light); }
+html:not(#v) .hi-ring circle { stroke-width: 40; }
+html:not(#v) .bg-track .bg-fill { background: var(--ck-accent-light); }
+
+/* khối đen của bản gốc → tấm giấy trắng phẳng, chữ mực */
+html:not(#v) .ps-blk .ps-bar, html:not(#v) .bd-panel, html:not(#v) .bb-lab .bb-name, html:not(#v) .dc-ca .dc-res { background: var(--ck-white); }
+html:not(#v) .bd-row { color: var(--ck-ink); }
+html:not(#v) .bd-cell::after { background: var(--ck-white); }
+/* tấm ảnh hai cột: màn sáng thay màn tối */
+html:not(#v) .dc-ca .dc-veil { opacity: .3; } html:not(#v) .dc-cb .dc-veil { opacity: .5; }
+html:not(#v) .bb-row .bb-veil { opacity: .5; }
+/* ngày nghỉ */
+html:not(#v) .lt-off .lt-day span, html:not(#v) .lt-off .lt-w { color: #4a4e48; }
+
+/* phụ đề trên ảnh: dải mực dịu */
+.ck-cap[data-tone="light"] .ck-cap-in { background: rgba(28, 31, 29, .9); }
+.ck-cap[data-tone="light"] .ck-key { color: var(--ck-accent); }
+.ck-plate { background: var(--ck-white); color: var(--ck-ink); }
+.ck-plate-role { color: var(--ck-accent-light); }

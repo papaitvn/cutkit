@@ -1,0 +1,45 @@
+{
+ "id": "kinh-den",
+ "name_vi": "Kính đen",
+ "tagline_vi": "Bảng kính đen phát sáng: bàn tay viết bằng bút dạ sáng màu – trắng, xanh lơ, cam – nét vẽ hơi toả sáng trên nền tối; hợp video giải thích buổi tối, chủ đề vũ trụ, công nghệ, kể chuyện bí ẩn.",
+ "axis": "sang-toi",
+ "palette": {
+  "bg": "#15171c",
+  "paper": "#15171c",
+  "ink": "#f2f2ec",
+  "accent": "#ff8f4a",
+  "accent-light": "#ffb07a",
+  "muted": "#b9bec8",
+  "kw-bg": "#fdfdfb",
+  "kw-ink": "#23262c",
+  "cap-on-paper": "#f2f2ec",
+  "cap-key-dark": "#ffb07a",
+  "cap-key": "#ffb07a"
+ },
+ "energy": 2,
+ "keywords": [
+  "bảng kính",
+  "bảng kính phát sáng",
+  "nền tối",
+  "lightboard",
+  "vũ trụ",
+  "bí ẩn"
+ ],
+ "avoid_for_vi": [
+  "thiếu nhi mầm non"
+ ],
+ "fx": {},
+ "transitions": {
+  "default": "bt-truot"
+ },
+ "prefer": {
+  "open": "ve-tua",
+  "roles": {
+   "hook": [
+    "ve-tua",
+    "mo-anh"
+   ]
+  }
+ },
+ "scenes": []
+}

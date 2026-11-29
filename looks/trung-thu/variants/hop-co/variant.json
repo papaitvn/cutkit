@@ -1,0 +1,33 @@
+{
+  "id": "hop-co",
+  "name_vi": "Hộp cổ",
+  "tagline_vi": "Trung thu cổ truyền như hộp bánh xưa: nền ngọc bích sẫm, trăng vàng ngà, đèn lồng son, viền mây rồng vàng đồng.",
+  "axis": "mua-dip",
+  "palette": {
+    "bg": "#0c2b2b",
+    "ink": "#fbf0d8",
+    "night": "#0c2b2b",
+    "night-2": "#174241",
+    "night-deep": "#071c1c",
+    "moon": "#f3dca0",
+    "moon-2": "#d9b56a",
+    "accent": "#f07a4f",
+    "accent-light": "#f2c36b",
+    "accent-deep": "#8a2a12",
+    "muted": "#b9d3cc",
+    "cap-on-paper": "#fbf0d8",
+    "cap-key": "#f2c36b",
+    "cap-key-dark": "#8a2a12",
+    "kw-bg": "#f07a4f",
+    "kw-ink": "#0c2b2b"
+  },
+  "energy": 2,
+  "keywords": ["cổ truyền", "truyền thống", "quà biếu", "hộp bánh cao cấp", "bánh trung thu truyền thống", "doanh nghiệp"],
+  "avoid_for_vi": ["thiếu nhi", "vui nhộn"],
+  "fx": {"text": "gian", "accent": "gach-chan", "photo": "sang-len", "land": "dan-nhan"},
+  "prefer": {
+    "open": "trang-chu",
+    "roles": {"hook": ["trang-chu", "trang-len"], "proof": ["hop-qua", "hop-ngang"], "label": ["hop-qua", "hop-ngang"], "payoff": ["cau-trang"], "stat": ["so-trang"]}
+  },
+  "scenes": []
+}

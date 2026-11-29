@@ -1,0 +1,14 @@
+/* Biến thể «Nhẹ» của «Gọn» – CHỈ ghi đè. Giấy ngà xám tái chế (vân rất nhẹ), mực than mềm, thanh mảnh 28 px; màu thương hiệu được
+   GN.tones giảm bão hoà 35 % (--gn-desat) để dịu; «trang mực» thành trang than ấm. Chữ chiếm khung và con số nhỏ đi một nấc. */
+:root { --gn-bar: 28px; --gn-desat: .35; --gn-on-photo: #ffffff;
+  --gn-on-acc: #ffffff; --gn-acc-paper: #9c4a31; --gn-acc-dark: #d07a5e; }   /* giá trị tĩnh – GN.tones tính lại */
+.ck-stage::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("img/grain.png") 0 0 / 512px 512px; mix-blend-mode: multiply; opacity: .35; }
+.gn-ink::before { mix-blend-mode: overlay; }
+html .ck-stage.ck-stage .cl-text { font-size: 182px; }
+html .ck-stage.ck-stage .so-num { font-size: 365px; }
+/* thanh mảnh 28 px (cảnh gốc ghi 44 px): thanh nằm sát ô ảnh thì hạ xuống để vẫn chạm ảnh */
+html .ck-stage.ck-stage .an-bar, html .ck-stage.ck-stage .nt-bar, html .ck-stage.ck-stage .lu-bar, html .ck-stage.ck-stage .so-gauge { height: 28px; }
+html .ck-stage.ck-stage .mc-bar, html .ck-stage.ck-stage .ct-bar { height: 28px; margin-top: 16px; }
+html .ck-stage.ck-stage .dc-bar { height: 28px; margin-top: 8px; }
+html .ck-stage.ck-stage .bu-mark, html .ck-stage.ck-stage .tr-bar { width: 28px; }

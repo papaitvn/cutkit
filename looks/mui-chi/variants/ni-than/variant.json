@@ -1,0 +1,65 @@
+{
+  "id": "ni-than",
+  "name_vi": "Nỉ than",
+  "tagline_vi": "Bàn may phủ vải nỉ xám than: mảnh cotton kem khâu chỉ sáng lên trên nền tối, denim và khuy áo như cũ.",
+  "axis": "sang-toi",
+  "palette": {
+    "bg": "#2d2b29",
+    "ink": "#f6efe0",
+    "muted": "#c9c0ae",
+    "accent": "#5577ad",
+    "accent-light": "#c9d6ec",
+    "cap-on-paper": "#f6efe0",
+    "cap-key-dark": "#c9d6ec",
+    "kw-bg": "#34558b",
+    "kw-ink": "#f6efe0"
+  },
+  "energy": 2,
+  "keywords": [
+    "đồ da",
+    "xưởng denim",
+    "lớp học buổi tối",
+    "tông tối",
+    "cao cấp"
+  ],
+  "avoid_for_vi": [
+    "trẻ em",
+    "hoa tươi"
+  ],
+  "fx": {
+    "text": "viet-tay",
+    "accent": "gach-chan",
+    "photo": "sang-len",
+    "land": {
+      "id": "ghim",
+      "px": 90,
+      "py": 5
+    }
+  },
+  "transitions": {
+    "default": "dissolve"
+  },
+  "prefer": {
+    "open": "khung-theu",
+    "roles": {
+      "label": [
+        "ghim-anh",
+        "the-treo"
+      ],
+      "stat": [
+        "the-treo"
+      ],
+      "turn": [
+        "chu-theu"
+      ],
+      "payoff": [
+        "chu-theu",
+        "khung-theu"
+      ],
+      "cta": [
+        "ket"
+      ]
+    }
+  },
+  "scenes": []
+}

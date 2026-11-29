@@ -1,0 +1,64 @@
+{
+  "id": "gian-co",
+  "name_vi": "Giãn cơ",
+  "tagline_vi": "Sân tập buổi sớm: nền thảm phấn sáng, chữ in hoa hẹp đen, volt dịu thành ô nhãn, đồng hồ đếm chậm – yoga, phục hồi, người mới tập.",
+  "axis": "diu",
+  "palette": {
+    "bg": "#ebe9e2",
+    "ink": "#1c1f1d",
+    "white": "#f7f6f1",
+    "black": "#1c1f1d",
+    "coal": "#d9d7cf",
+    "coal-2": "#c6c4bb",
+    "accent": "#b5cf3a",
+    "accent-light": "#4f6312",
+    "on-accent": "#1c1f1d",
+    "muted": "#5a5e58",
+    "cap-on-paper": "#1c1f1d",
+    "cap-key-dark": "#4f6312"
+  },
+  "energy": 2,
+  "keywords": [
+    "phục hồi",
+    "vật lý trị liệu",
+    "người mới tập",
+    "nhẹ nhàng",
+    "thiền"
+  ],
+  "avoid_for_vi": [
+    "thử thách cường độ cao",
+    "giải đấu"
+  ],
+  "fx": {
+    "text": "troi",
+    "accent": "gach-chan",
+    "photo": "sang-len",
+    "land": "truot-vao"
+  },
+  "transitions": {
+    "default": "dissolve"
+  },
+  "prefer": {
+    "open": "chu-lon",
+    "roles": {
+      "hook": [
+        "chu-lon"
+      ],
+      "list": [
+        "lich-tuan",
+        "ba-bai"
+      ],
+      "quote": [
+        "loi-hlv"
+      ],
+      "term": [
+        "bam-gio",
+        "hiep"
+      ],
+      "cta": [
+        "ket"
+      ]
+    }
+  },
+  "scenes": []
+}

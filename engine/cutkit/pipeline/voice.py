@@ -490,8 +490,9 @@ def look_delivery(work, plan):
         if not lid:
             return None
         from cutkit.styles import lookpath as LP
+        lk = LP.load(lid, film.get("variant")) if film.get("variant") else None   # biến thể có thể đổi cách đọc
         lj = os.path.join(LP.look_dir(lid) or os.path.join(LP.PUBLIC, lid), "look.json")
-        v = (C.load_json(lj).get("voice") or {}).get("delivery")
+        v = ((lk or C.load_json(lj)).get("voice") or {}).get("delivery")
         return v if v in DELIVERY else None
     except Exception:
         return None

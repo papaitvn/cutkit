@@ -1,0 +1,33 @@
+{
+  "id": "bia-da",
+  "name_vi": "Bìa da",
+  "tagline_vi": "Tờ phiếu và hồ sơ đặt trên tấm lót bàn bằng da đỏ sẫm có viền chỉ vàng; bút bi xanh, con dấu, ký tên như cũ.",
+  "axis": "sang-toi",
+  "palette": {
+    "bg": "#4d1820",
+    "ink": "#f6f2e8",
+    "muted": "#dccbbd",
+    "accent-light": "#c9d5ff",
+    "cap-on-paper": "#f6f2e8",
+    "cap-key-dark": "#c9d5ff",
+    "cap-on-photo": "#fbf8f1"
+  },
+  "energy": 1,
+  "keywords": ["sang trọng", "uy tín lâu năm", "luật sư riêng", "kín đáo", "bề dày"],
+  "avoid_for_vi": ["trẻ trung", "khởi nghiệp vui"],
+  "fx": {"photo": "sang-len", "land": "truot-vao"},
+  "transitions": {"default": "hs-xep"},
+  "prefer": {
+    "open": "bia",
+    "roles": {
+      "hook": ["bia", "mo-anh"],
+      "payoff": ["chu-ky"],
+      "list": ["phieu", "giay-to", "ngan"],
+      "label": ["phieu", "dinh-kem"],
+      "stat": ["lich", "so"]
+    }
+  },
+  "scenes": [
+    {"id": "dinh-kem", "use_vi": "Ảnh ngang cần thấy TRỌN: bìa manila mở nằm trên tấm lót da, nhãn đánh máy mang tiêu đề, ảnh in 3:2 ghim bấm vào bìa; xấp bìa khác ló ở đáy. Phụ đề chữ kem trên nền da, giữa bìa và xấp bìa."}
+  ]
+}

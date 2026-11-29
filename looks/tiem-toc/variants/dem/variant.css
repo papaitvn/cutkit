@@ -1,0 +1,28 @@
+/* Biến thể «Đêm» của «Tiệm tóc» – CHỈ ghi đè (nạp sau look.css). Màu chính sửa trong variant.json › palette.
+   Tiệm lúc đã lên đèn: tường ván sơn đen bóng (rãnh ván, vệt đèn rọi), crôm sáng hơn trên nền tối, gạch men tối đi 30 % có vệt đèn,
+   gương kính đen. Xanh tiệm tóc chỉ còn ở khối chữ, bảng men, phụ đề, sọc cột đèn; cột đèn có quầng sáng rực. */
+:root {
+  --tt-wall: #1b1e24;            /* ván sơn đen bóng */
+  --tt-tint: #15171c;            /* lớp nhuộm trên ảnh nền: đen đêm */
+  --tt-on-wall: #f4ecdc;
+  --tt-em-wall: #bcd3ff;
+  --tt-blue: #1d4e9e; --tt-blue-l: #bcd3ff; --tt-blue-d: #12356f;
+  --tt-cream: #f4ecdc; --tt-cream-d: #e3d6bd; --tt-ink: #1a1a1e; --tt-red: #c8312e; --tt-leather: #5e211b;
+  --tt-tile: #a9a59c;
+  --tt-glass-1: #262a31; --tt-glass-2: #16191e; --tt-glass-3: #0b0c0f;
+}
+/* ván sơn đen bóng: vệt đèn rọi từ trên, rãnh ván tối, mép ván bắt sáng mảnh */
+.tt-wall { background-image:
+    radial-gradient(70% 45% at 50% -6%, rgba(255, 236, 200, .20), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(100deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, .05) 47%, rgba(255, 255, 255, 0) 56%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .45) 100%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .7) 0 5px, rgba(255, 255, 255, .09) 5px 7px, rgba(0, 0, 0, 0) 7px 135px); }
+/* gạch men lúc tối: tối đi 30 %, một vệt đèn ấm chiếu xiên */
+.tt-tile { background-image:
+    radial-gradient(60% 45% at 28% 12%, rgba(255, 228, 180, .30), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(rgba(12, 14, 20, .34), rgba(12, 14, 20, .34)),
+    url("img/tile.svg");
+  background-size: auto, auto, 320px 160px; }
+/* quầng sáng cột đèn ban đêm */
+.tt-pole-globe { box-shadow: 0 0 120px 30px rgba(255, 226, 160, .55), 0 0 40px rgba(255, 244, 210, .8), inset -10px -14px 26px rgba(120, 90, 30, .35); }
+.tt-pole-glass { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .25), 0 0 60px 8px rgba(255, 236, 200, .22); }

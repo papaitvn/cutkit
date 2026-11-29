@@ -1,0 +1,83 @@
+/* Biến thể «Hộp đen» của «Đập hộp» – CHỈ ghi đè (nạp sau look.css). Màu chính trong variant.json › palette.
+   Chất liệu: thùng bìa đen nhám (vân sóng carton còn thấy rất nhẹ), xốp đen thay giấy lụa, băng keo hổ phách (chữ trên băng vẫn
+   mực tối: --dh-tape-ink), đèn rọi hẹp và lạnh có vệt bụi, vết rọc băng keo lọt tia sáng. Không tím, không sàn bóng, không LED. */
+:root {
+  --dh-card: #1d1b20;
+  --dh-wall: #141216;
+  --dh-tissue: #2a272d;
+  --dh-night: #0d0c0f;
+  --dh-night-2: #18161b;
+  --dh-night-3: #070609;
+  --dh-muted: #b8afa3;
+  --dh-tape-ink: #17151a;
+  --dh-on-night: #f3ede4;
+  --dh-on-night-2: #cfc6ba;
+  --dh-on-ink: #17151a;
+  --dh-mat: #2a272d;
+  --dh-print: #2a272d;
+  --dh-chip: #2a272d;
+  --dh-slit: #ffe2a8;
+}
+
+/* bìa đen nhám: thớ carton thật chỉ còn rất nhẹ, ánh đèn xiên lạnh từ trên trái */
+.dh-card { background:
+    radial-gradient(130% 75% at 16% 6%, rgba(220, 225, 240, .10) 0%, rgba(220, 225, 240, 0) 60%),
+    radial-gradient(120% 90% at 88% 104%, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 62%),
+    linear-gradient(rgba(29, 27, 32, .9), rgba(29, 27, 32, .9)),
+    url("img/card-face.jpg") center / cover no-repeat, var(--dh-card);
+  background-blend-mode: normal, normal, normal, luminosity, normal; }
+.dh-wall { background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .03) 0px, rgba(255, 255, 255, 0) 9px, rgba(0, 0, 0, .12) 17px, rgba(255, 255, 255, 0) 26px, rgba(255, 255, 255, .03) 34px),
+    var(--dh-wall); }
+.dh-edge { background: linear-gradient(180deg, #34313a 0 4px, #0e0d10 4px 18px, #2a272f 18px 22px); box-shadow: 0 2px 4px rgba(0, 0, 0, .6); }
+/* xốp đen thay giấy lụa: hạt mịn, mặt mờ */
+.dh-tissue { background:
+    radial-gradient(90% 60% at 50% 30%, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 70%),
+    url("img/kraft.svg"), var(--dh-tissue);
+  background-size: auto, 480px 480px, auto; background-blend-mode: normal, luminosity, normal; }
+.dh-night { background:
+    radial-gradient(40% 30% at 50% 46%, rgba(225, 232, 250, .22) 0%, rgba(225, 232, 250, .06) 55%, rgba(0, 0, 0, 0) 80%),
+    linear-gradient(180deg, var(--dh-night-2) 0%, var(--dh-night) 55%, var(--dh-night-3) 100%); }
+.dh-bubble { background:
+    url("img/bubble.svg") 0 0 / 92px 80px,
+    radial-gradient(120% 70% at 30% 20%, rgba(255, 255, 255, .08) 0%, rgba(255, 255, 255, 0) 65%),
+    linear-gradient(rgba(36, 34, 40, .92), rgba(28, 26, 31, .92)), var(--dh-card);
+  background-size: 92px 80px, auto, auto, auto; }
+.dh-desk { background: radial-gradient(90% 60% at 50% 48%, #24222a 0%, #17151a 60%, #0e0d10 100%); }
+
+/* thùng carton thật (mo-bang, nang-len, chuyển cảnh) → thùng bìa đen */
+.dh-bt, .dh-bf { filter: grayscale(1) brightness(.36) contrast(1.25); }
+.dh-tape { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .55)); }
+/* vết rọc: tia sáng lọt ra từ lòng thùng */
+html:not(#v) .ck-stage .mb-slit { height: 8px; background: linear-gradient(180deg, rgba(255, 226, 168, 0), var(--dh-slit) 40%, #fff6e0 55%, rgba(255, 226, 168, 0));
+  box-shadow: 0 0 16px 5px rgba(255, 205, 130, .6), 0 0 60px 22px rgba(255, 190, 110, .22); }
+html:not(#v) .ck-stage .mb-sh { box-shadow: 18px 30px 60px rgba(0, 0, 0, .6), 4px 8px 14px rgba(0, 0, 0, .5); }
+/* ảnh nền trắng: không nhân màu lên nền tối – nền trắng của ảnh thành quầng đèn rọi tan dần */
+.dh-cut { mix-blend-mode: normal; }
+/* nâng lên: đèn rọi hẹp hơn, lạnh, có bụi trong luồng sáng */
+html:not(#v) .ck-stage .nl-cone { clip-path: polygon(462px 0, 618px 0, 990px 1700px, 90px 1700px);
+  background:
+    radial-gradient(3px 3px at 46% 22%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)),
+    radial-gradient(2px 2px at 55% 34%, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0)),
+    radial-gradient(3px 3px at 41% 48%, rgba(255, 255, 255, .4), rgba(255, 255, 255, 0)),
+    radial-gradient(2px 2px at 60% 61%, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0)),
+    radial-gradient(2px 2px at 50% 12%, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0)),
+    linear-gradient(180deg, rgba(230, 236, 255, .32) 0%, rgba(220, 228, 255, .12) 60%, rgba(220, 228, 255, .03) 100%); }
+html:not(#v) .ck-stage .nl-glow { background: radial-gradient(closest-side, rgba(240, 244, 255, .5), rgba(220, 228, 255, .1) 70%, rgba(220, 228, 255, 0)); }
+html:not(#v) .ck-stage .nl-tint { background: linear-gradient(180deg, rgba(230, 236, 255, .14) 0%, rgba(0, 0, 0, .2) 30%, rgba(0, 0, 0, .6) 100%),
+  linear-gradient(90deg, rgba(0, 0, 0, .4) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, .5) 100%); }
+html:not(#v) .ck-stage .an-dim { background: linear-gradient(180deg, rgba(13, 12, 15, .88) 0%, rgba(13, 12, 15, .74) 30%, rgba(13, 12, 15, .64) 60%, rgba(13, 12, 15, .82) 100%); }
+html:not(#v) .ck-stage .ts-sweep { background: radial-gradient(70% 55% at 50% 45%, rgba(255, 255, 255, .8), rgba(255, 255, 255, .28) 60%, rgba(255, 255, 255, 0)); }
+
+/* phụ đề: nền tối ở cả hai giọng (mực giờ sáng) */
+.ck-cap[data-tone="light"] .ck-cap-in { background: rgba(13, 12, 15, .9); }
+.ck-cap[data-tone="dark"] .ck-cap-in { background: rgba(23, 21, 26, .92); color: var(--ck-ink); }
+.dh-disc { box-shadow: 0 2px 0 rgba(0, 0, 0, .6), 0 6px 12px rgba(0, 0, 0, .4); }
+
+/* quầng đèn rọi quanh ảnh nền trắng: tắt dần sớm hơn, không thành đĩa trắng có mép */
+.dh-fade { -webkit-mask-image: radial-gradient(closest-side, #000 38%, rgba(0, 0, 0, .55) 70%, rgba(0, 0, 0, 0) 100%); mask-image: radial-gradient(closest-side, #000 38%, rgba(0, 0, 0, .55) 70%, rgba(0, 0, 0, 0) 100%); }
+.dh-fade-soft { -webkit-mask-image: radial-gradient(closest-side, #000 30%, rgba(0, 0, 0, .5) 64%, rgba(0, 0, 0, 0) 100%); mask-image: radial-gradient(closest-side, #000 30%, rgba(0, 0, 0, .5) 64%, rgba(0, 0, 0, 0) 100%); }
+html:not(#v) .ck-stage .ts-sweep { background: none; }
+/* chữ nhấn trên bìa đen / xốp đen: chữ hổ phách sáng (dấu nhấn mặc định «khoanh» vẽ vòng quanh) – không chồng thêm mẩu băng keo */
+.dh-on-light .ck-em, .dh-card .ck-em, .dh-tissue .ck-em, .dh-bubble .ck-em { color: var(--ck-accent-light); background: none; padding: 0; margin: 0; }
+html:not(#v) .ck-stage .nl-sub { margin-top: 44px; }

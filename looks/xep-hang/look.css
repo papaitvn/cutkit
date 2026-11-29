@@ -19,6 +19,12 @@
   --ck-accent: #ffcf33;        /* vàng gameshow – MÀU NHẤN DUY NHẤT */
   --ck-accent-light: #ffcf33;
   --ck-gold-d: #c99a12;        /* mặt bên khối vàng (bóng, không phải màu thứ hai) */
+  --xh-ground: #0b4f5c;        /* nền khung của cảnh .xh-teal (biến thể đổi được mà không đổi khối mòng két) */
+  --xh-on-ground: #ffffff;     /* chữ đặt thẳng trên nền khung */
+  --xh-on-dark: #ffffff;       /* chữ trên khối / dải mòng két (luôn sáng) */
+  --xh-k-ground: var(--ck-accent);   /* chữ đề nhỏ đặt thẳng trên nền khung */
+  --xh-tempo: 1;               /* nhịp chuyển động trang trí (bóng đèn, tia sáng, số lăn): >1 = chậm hơn */
+  --xh-sparkle: 1;             /* 0 = tắt lấp lánh và loé (biến thể dịu) */
   --ck-font-display: "XH Bungee", sans-serif;
   --ck-font-body: "XH Text", sans-serif;
   --ck-cap-font: "XH Text", sans-serif;
@@ -36,7 +42,7 @@
 }
 
 /* ---------- nền ---------- */
-.xh-teal { background: var(--ck-teal); color: #fff; }
+.xh-teal { background: var(--xh-ground); color: var(--xh-on-ground); }
 .xh-gold { background: var(--ck-accent); color: var(--ck-teal-d); }
 .xh-cream { background: var(--ck-cream); color: var(--ck-teal-d); }
 /* tia sáng xoay chậm của sân khấu gameshow (tâm đặt bằng left/top) */

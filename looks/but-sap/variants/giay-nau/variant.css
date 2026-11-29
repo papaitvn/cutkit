@@ -1,0 +1,34 @@
+/* «Bút sáp – Giấy nâu»: giấy gói nâu có thớ, sáp tô ấm lên nền nâu, mảnh giấy trắng làm chỗ viết. Chỉ ghi đè token + ảnh nền. */
+:root {
+  --bs-accent-text: #6e1038;
+  --bs-on-ground: #241a30;
+  --bs-on-ground-2: #3a2c1f;
+  --bs-on-fill: #241a30;
+  --bs-on-card: #241a30;
+  --bs-em: #6e1038;
+  --bs-card: #fbfaf5;
+  --bs-line: #241a30;
+  --bs-shade: #2a1d14;
+  --bs-page-fill: #f2c12e;
+  --bs-sky: #8fc6ea;
+  --bs-mint: #a6d69a;
+  --bs-peach: #f3a8bf;
+  --bs-tooth: 0.6;
+  --bs-press: 1.08;
+  --bs-grain-o: 0.45;
+}
+.bs-paper, .ck-kw-t { background-image: url("img/kraft.jpg"); }
+/* sáp trên nền nâu: đè đậm hơn một chút cho màu không chìm */
+:root {
+  --bs-on-photo: #ffffff;
+  --bs-white: #fffdf6;
+  --bs-c1: #e8392a;
+  --bs-c2: #f7861a;
+  --bs-c3: #ffd21f;
+  --bs-c4: #3fa546;
+  --bs-c5: #3d9fe6;
+  --bs-c6: #2853c9;
+  --bs-c7: #7a46bb;
+  --bs-c8: #f477ab;
+  --bs-c9: #8f5129;
+}

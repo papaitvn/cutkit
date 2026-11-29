@@ -1,0 +1,113 @@
+/* Phong cách «Một nét» – một nét bút liền không nhấc lên, vẽ sự vật đúng lúc được nói: nét đi vào từ mép trái trên «mặt đất»,
+   leo lên vẽ hình, trở về mặt đất rồi đi ra mép phải sang cảnh sau. Giấy mộc ấm, mực nâu đen, MỘT màu nhấn vàng thóc chín.
+   Chữ: Newsreader (serif sách mảnh, cỡ hiển thị) cho tiêu đề / câu chiếm khung / con số; Be Vietnam Pro (chỉ chữ đọc nhỏ, phụ đề).
+   Nguồn: tự viết. MỌI màu là token ở :root – biến thể chỉ đổi token (+ ảnh vân giấy). Chữ trên giấy (--mt-on-ground), trên ảnh
+   (--mt-on-photo), trên dải giấy dán lên ảnh (--mt-on-strip) tách riêng. */
+@font-face { font-family: "MT Serif"; font-style: normal; font-weight: 200 800; src: url("fonts/Newsreader.ttf"); }
+@font-face { font-family: "MT Text"; font-style: normal; font-weight: 300; src: url("fonts/BeVietnamPro-Light.ttf"); }
+@font-face { font-family: "MT Text"; font-style: normal; font-weight: 400; src: url("fonts/BeVietnamPro-Regular.ttf"); }
+@font-face { font-family: "MT Text"; font-style: normal; font-weight: 600; src: url("fonts/BeVietnamPro-SemiBold.ttf"); }
+
+:root {
+  /* giấy */
+  --ck-bg: #f3ede1;
+  --ck-paper: #f3ede1;
+  --mt-paper: #f3ede1;
+  --mt-paper-2: #e9e0cf;              /* mép giấy tối hơn chút (quầng) */
+  --mt-texture: url("img/giay.png");  /* thớ giấy + hạt – biến thể thay được */
+  --mt-texture-o: 1;
+  /* mực + nét */
+  --ck-ink: #2a241e;
+  --mt-line: #2a241e;                 /* màu nét bút */
+  --mt-line-w: 5.5px;                 /* độ dày nét */
+  --mt-gold: #b9852a;                 /* nét nhấn vàng thóc (vòng quanh chữ nhấn, bông lúa chín) – chỉ là nét, không làm chữ */
+  --ck-accent: #8a5f10;               /* vàng thóc sẫm – CHỮ nhấn, chữ đề (4,8 : 1 trên giấy) */
+  --ck-accent-light: #e2b25a;         /* vàng thóc sáng – chữ nhấn trên ảnh / nền tối */
+  --ck-muted: #5e554a;
+  --mt-on-ground: #2a241e;            /* chữ trên giấy */
+  --mt-on-ground-2: #5e554a;          /* chữ phụ trên giấy */
+  --mt-em: #8a5f10;                   /* từ nhấn trên giấy */
+  /* ảnh */
+  --mt-photo-bg: #d8cfbe;
+  --mt-photo-filter: saturate(.94) sepia(.1);
+  --mt-grain-o: .55;                  /* vân giấy in lên ảnh */
+  --mt-on-photo: #f7f2e8;             /* chữ trên ảnh (có quầng tối đỡ) */
+  --mt-em-photo: #e2b25a;
+  --mt-shade: rgba(26, 20, 14, .66);  /* quầng tối đỡ chữ / phụ đề trên ảnh */
+  --mt-strip: #f3ede1;                /* dải giấy dán lên ảnh */
+  --mt-on-strip: #2a241e;
+  /* bút */
+  --mt-pen: #2a241e;
+  --mt-pen-hi: #6b6158;
+  --mt-pen-shadow: rgba(42, 34, 26, .2);
+  /* chữ */
+  --ck-font-display: "MT Serif", Georgia, serif;
+  --ck-font-body: "MT Text", sans-serif;
+  /* phụ đề */
+  --ck-cap-font: "MT Text", sans-serif;
+  --ck-cap-weight: 600;
+  --ck-cap-size: 50px;
+  --ck-cap-track: 0;
+  --ck-cap-on-photo: #fbf7ef;
+  --ck-cap-on-paper: #2a241e;
+  --ck-cap-key: #e2b25a;
+  --ck-cap-key-dark: #8a5f10;
+  /* từ khoá quanh người nói */
+  --ck-kw-bg: #f3ede1;
+  --ck-kw-ink: #2a241e;
+  --ck-kw-weight: 400;
+  --ck-kw-size: 96px;
+}
+
+/* ---------- giấy ---------- */
+.mt-paper { background-color: var(--mt-paper);
+  background-image: radial-gradient(ellipse 120% 90% at 50% 42%, rgba(0, 0, 0, 0) 55%, var(--mt-paper-2) 100%);
+  color: var(--mt-on-ground); }
+.mt-grain { position: absolute; inset: -40px; pointer-events: none; background-image: var(--mt-texture); background-size: 768px 768px;
+  opacity: var(--mt-texture-o); }
+.mt-cam { position: absolute; inset: 0; transform-origin: 50% 60%; }
+
+/* ---------- chữ ---------- */
+.mt-title { position: absolute; font-family: var(--ck-font-display); font-weight: 360; font-size: 112px; line-height: 1.08;
+  letter-spacing: -0.012em; color: var(--mt-on-ground); font-variation-settings: "opsz" 72; }
+.mt-title .ck-em, .mt-big .ck-em, .mt-term .ck-em { color: var(--mt-em); }
+.mt-kicker { position: absolute; font-family: var(--ck-font-body); font-weight: 400; font-size: 34px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--ck-accent); white-space: nowrap; }
+.mt-body { position: absolute; font-family: var(--ck-font-body); font-weight: 300; font-size: 46px; line-height: 1.42;
+  color: var(--mt-on-ground-2); }
+.mt-label { position: absolute; font-family: var(--ck-font-display); font-weight: 420; font-size: 58px; line-height: 1.1;
+  color: var(--mt-on-ground); font-variation-settings: "opsz" 48; }
+.mt-label .ck-em { color: var(--mt-em); }
+.mt-big { position: absolute; font-family: var(--ck-font-display); font-weight: 330; font-size: 136px; line-height: 1.06;
+  letter-spacing: -0.015em; color: var(--mt-on-ground); font-variation-settings: "opsz" 72; }
+.mt-num { position: absolute; font-family: var(--ck-font-display); font-weight: 300; font-size: 300px; line-height: 1;
+  letter-spacing: -0.03em; color: var(--mt-on-ground); white-space: nowrap; font-variant-numeric: lining-nums; font-variation-settings: "opsz" 72; }
+.mt-term { position: absolute; font-family: var(--ck-font-display); font-weight: 400; font-size: 150px; line-height: 1.04;
+  color: var(--mt-on-ground); font-variation-settings: "opsz" 72; }
+.mt-on-photo { color: var(--mt-on-photo); }
+.mt-on-photo .ck-em { color: var(--mt-em-photo); }
+.mt-strip { position: absolute; background: var(--mt-strip); color: var(--mt-on-strip); }
+
+/* ---------- nét ---------- */
+.mt-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; pointer-events: none; }
+.mt-ln { fill: none; stroke: var(--mt-line); stroke-width: var(--mt-line-w); stroke-linecap: round; stroke-linejoin: round; }
+.mt-ln.mt-gold { stroke: var(--mt-gold); }
+.mt-ln.mt-light { stroke: var(--mt-on-photo); }
+.mt-pen-body { fill: var(--mt-pen); }
+.mt-pen-hi { fill: var(--mt-pen-hi); }
+.mt-pen-sh { fill: var(--mt-pen-shadow); }
+
+/* ---------- ảnh trong vòng nét ---------- */
+.mt-ph { position: absolute; background: transparent; }
+.mt-ph .ck-photo { position: absolute; inset: 0; background: var(--mt-photo-bg); }
+.mt-ph .ck-img, .mt-ph .ck-vid { filter: var(--mt-photo-filter); }
+.mt-ph::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--mt-texture); background-size: 768px 768px;
+  mix-blend-mode: multiply; opacity: var(--mt-grain-o); }
+.mt-shade-t { position: absolute; left: 0; right: 0; top: 0; height: 760px; pointer-events: none;
+  background: linear-gradient(to bottom, var(--mt-shade) 0%, var(--mt-shade) 30%, rgba(0, 0, 0, 0) 100%); }
+.mt-shade-b { position: absolute; left: 0; right: 0; height: 640px; pointer-events: none;
+  background: linear-gradient(to top, var(--mt-shade) 0%, var(--mt-shade) 45%, rgba(0, 0, 0, 0) 100%); }
+
+/* ---------- phụ đề ---------- */
+.ck-cap[data-tone="light"] { text-shadow: 0 2px 16px rgba(0, 0, 0, .72), 0 0 3px rgba(0, 0, 0, .6); }
+.ck-kw-t { font-family: var(--ck-font-display); font-weight: 400; border-bottom: 5px solid var(--mt-line); }

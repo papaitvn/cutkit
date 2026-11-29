@@ -97,20 +97,20 @@
     /* tua giấy ở hai cánh ngang */
     const tas = [P[2], P[8]].map((x) => { const sx = x[0] > 0 ? 1 : -1; let g = ""; for (let k = 0; k < 5; k++) { const ox = x[0] + sx * (2 + k * 4); g += '<line x1="' + ox.toFixed(1) + '" y1="' + (x[1] + 2).toFixed(1) + '" x2="' + (ox + sx * 6).toFixed(1) + '" y2="' + (x[1] + 46 - k * 3).toFixed(1) + '"/>'; } return g; }).join("");
     return '<svg viewBox="-120 -120 240 240" width="100%" height="100%" style="overflow:visible">' +
-      '<defs><radialGradient id="' + id + 'g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7A0" stop-opacity="' + (glow ? .55 : 0) + '"/><stop offset="1" stop-color="#F28C28" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="' + id + 'f" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#FFC562"/><stop offset=".55" stop-color="#F28C28"/><stop offset="1" stop-color="#D9661A"/></linearGradient></defs>' +
+      '<defs><radialGradient id="' + id + 'g" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--tt-glow)" stop-opacity="' + (glow ? .55 : 0) + '"/><stop offset="1" style="stop-color:var(--tt-lantern)" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="' + id + 'f" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" style="stop-color:var(--tt-lantern-hi)"/><stop offset=".55" style="stop-color:var(--tt-lantern)"/><stop offset="1" style="stop-color:var(--tt-lantern-lo)"/></linearGradient></defs>' +
       '<circle r="118" fill="url(#' + id + 'g)"/>' +
-      '<polygon points="' + poly + '" fill="url(#' + id + 'f)" stroke="#FFE2A6" stroke-width="5" stroke-linejoin="round"/>' +
-      '<polygon points="' + inner + '" fill="#FFD37A" fill-opacity=".55" stroke="none"/>' +
-      '<g stroke="#FFF1C9" stroke-width="3" stroke-linecap="round" opacity=".85">' + ribs + '</g>' +
-      '<circle r="15" fill="#FFF4CF"/>' +
-      '<g stroke="#FFD37A" stroke-width="3" stroke-linecap="round">' + tas + '</g></svg>';
+      '<polygon points="' + poly + '" fill="url(#' + id + 'f)" style="stroke:var(--tt-paper-edge)" stroke-width="5" stroke-linejoin="round"/>' +
+      '<polygon points="' + inner + '" style="fill:var(--tt-paper-in)" fill-opacity=".55" stroke="none"/>' +
+      '<g style="stroke:var(--tt-paper-rib)" stroke-width="3" stroke-linecap="round" opacity=".85">' + ribs + '</g>' +
+      '<circle r="15" style="fill:var(--tt-paper-core)"/>' +
+      '<g style="stroke:var(--tt-paper-in)" stroke-width="3" stroke-linecap="round">' + tas + '</g></svg>';
   };
   /* treo một chiếc đèn: dây từ (x, y) dài len, đèn cỡ size. Trả về phần tử treo (xoay quanh đầu dây). */
   TT.star = function (host, o) {
     o = o || {}; const size = o.size || 200, len = o.len == null ? 160 : o.len;
     const w = div(host, "position:absolute;left:" + (o.x - size / 2) + "px;top:" + o.y + "px;width:" + size + "px;height:" + (len + size) + "px;transform-origin:50% 0;pointer-events:none;z-index:" + (o.z || 5), "tt-hang");
-    div(w, "position:absolute;left:" + (size / 2 - 1.5) + "px;top:0;width:3px;height:" + (len + size * 0.12) + "px;background:linear-gradient(#FBE7A6,#C9A35A)");
+    div(w, "position:absolute;left:" + (size / 2 - 1.5) + "px;top:0;width:3px;height:" + (len + size * 0.12) + "px;background:linear-gradient(var(--tt-string),var(--tt-gold))");
     const st = div(w, "position:absolute;left:0;top:" + len + "px;width:" + size + "px;height:" + size + "px");
     st.innerHTML = TT.starSVG(o.glow !== false);
     return w;
@@ -145,8 +145,8 @@
   };
   /* một dải mây cuộn (SVG) – mép cuộn tròn kiểu mây lành */
   TT.cloudSVG = function (fill, line) {
-    return '<svg viewBox="0 0 600 140" width="100%" height="100%" preserveAspectRatio="none" style="overflow:visible"><path d="M0 120 Q40 120 60 96 A46 46 0 0 1 150 80 A60 60 0 0 1 262 54 A52 52 0 0 1 360 70 A44 44 0 0 1 440 92 Q470 70 510 84 A36 36 0 0 1 560 112 Q580 120 600 120 Z" fill="' + fill + '"/>' +
-      '<path d="M86 104 A26 26 0 0 1 132 96 M206 78 A34 34 0 0 1 268 76 M370 92 A26 26 0 0 1 418 98" fill="none" stroke="' + line + '" stroke-width="5" stroke-linecap="round"/></svg>';
+    return '<svg viewBox="0 0 600 140" width="100%" height="100%" preserveAspectRatio="none" style="overflow:visible"><path d="M0 120 Q40 120 60 96 A46 46 0 0 1 150 80 A60 60 0 0 1 262 54 A52 52 0 0 1 360 70 A44 44 0 0 1 440 92 Q470 70 510 84 A36 36 0 0 1 560 112 Q580 120 600 120 Z" style="fill:' + fill + '"/>' +
+      '<path d="M86 104 A26 26 0 0 1 132 96 M206 78 A34 34 0 0 1 268 76 M370 92 A26 26 0 0 1 418 98" fill="none" style="stroke:' + line + '" stroke-width="5" stroke-linecap="round"/></svg>';
   };
 
   /* ---------- chuyển cảnh ---------- */
@@ -154,7 +154,7 @@
   CK.enters["tt-trang"] = function (s, st) {
     const d = s.pre, a = d * 0.45, b = d - a;
     const moon = div(s.root, "position:absolute;left:" + (W / 2 - 1150) + "px;top:" + (H / 2 - 1150) + "px;width:2300px;height:2300px;border-radius:50%;z-index:40;pointer-events:none;" +
-      "background:radial-gradient(circle at 42% 38%, #FFF8DC 0%, #FBE7A6 40%, #F2CB72 100%)");
+      "background:radial-gradient(circle at 42% 38%, var(--tt-moon-hi) 0%, var(--ck-moon) 40%, var(--ck-moon-2) 100%)");
     st.style.zIndex = 41;
     s.tl.fromTo(moon, { scale: 0.02 }, { scale: 1, duration: a, ease: "power2.in" }, 0);
     s.tl.fromTo(st, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", duration: b, ease: "power2.out" }, a);
@@ -164,9 +164,9 @@
   CK.enters["tt-may"] = function (s, st) {
     const d = s.pre, a = d * 0.48, b = d - a, ph = H + 520;
     const band = div(s.root, "position:absolute;left:-40px;top:0;width:" + (W + 80) + "px;height:" + ph + "px;z-index:40;pointer-events:none");
-    div(band, "position:absolute;left:0;top:240px;width:100%;height:" + (ph - 480) + "px;background:#2A2F6E");
-    const top = div(band, "position:absolute;left:0;top:0;width:100%;height:250px"); top.innerHTML = TT.cloudSVG("#2A2F6E", "#F28C28");
-    const bot = div(band, "position:absolute;left:0;top:" + (ph - 250) + "px;width:100%;height:250px;transform:scaleY(-1)"); bot.innerHTML = TT.cloudSVG("#2A2F6E", "#F28C28");
+    div(band, "position:absolute;left:0;top:240px;width:100%;height:" + (ph - 480) + "px;background:var(--tt-cloud)");
+    const top = div(band, "position:absolute;left:0;top:0;width:100%;height:250px"); top.innerHTML = TT.cloudSVG("var(--tt-cloud)", "var(--tt-cloud-line)");
+    const bot = div(band, "position:absolute;left:0;top:" + (ph - 250) + "px;width:100%;height:250px;transform:scaleY(-1)"); bot.innerHTML = TT.cloudSVG("var(--tt-cloud)", "var(--tt-cloud-line)");
     s.tl.fromTo(band, { y: H }, { y: -260, duration: a, ease: "power2.in" }, 0);
     s.tl.fromTo(st, { opacity: 0 }, { opacity: 1, duration: 0.02, ease: "none" }, Math.max(0, a - 0.02));
     s.tl.fromTo(band, { y: -260 }, { y: -ph - 40, duration: b, ease: "power2.out", immediateRender: false }, a);

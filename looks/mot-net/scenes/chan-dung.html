@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  chan-dung (Một nét) – CÂU NÓI CỦA MỘT NGƯỜI: lời trích serif lớn ở trên, tên người nói nhỏ bên dưới; nét bút vẽ một gương mặt
+  nhìn nghiêng bằng một nét liền (chân dung một nét) thật to trên mặt đất, rồi đi ra mép phải. Không cần ảnh.
+  Ảnh: 0. Biến: quote, name, role
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"quote","type":"string","label":"Lời trích (| xuống dòng, *nhấn*)","default":""},
+  {"id":"name","type":"string","label":"Tên người nói","default":""},
+  {"id":"role","type":"string","label":"Vai / chức danh","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cd-q { left: 90px; top: 220px; width: 900px; font-size: 96px; font-weight: 340; }
+      .cd-m { position: absolute; left: 84px; top: 150px; font-family: var(--ck-font-display); font-size: 200px; line-height: 1; color: var(--ck-accent); }
+      .cd-n { left: 96px; width: 880px; font-size: 54px; }
+      .cd-r { position: relative; display: block; margin-top: 6px; font-family: var(--ck-font-body); font-weight: 300; font-size: 36px; color: var(--mt-on-ground-2); }
+    </style>
+    <div class="ck-stage mt-paper">
+      <div class="mt-cam">
+        <div class="cd-m">«</div>
+        <div class="mt-title cd-q"></div>
+        <div class="mt-label cd-n"><span class="cd-nn" data-t="name"></span><span class="cd-r" data-t="role"></span></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MT.build(s0, function (s) {
+        const v = s.v, q = s.$(".cd-q"), nm = s.$(".cd-n"), B = MT.base(s), J = MT.J;
+        q.style.top = "330px";
+        MT.write(s, q, v.quote, { w: 900, h: 560, min: 60, start: 96, pref: 76, t: s.at(-0.35), stagger: 0.28 });
+        nm.style.top = (q.offsetTop + q.offsetHeight + 44) + "px";
+        if (!v.name && !v.role) nm.style.display = "none";
+        MT.show(s, s.$(".cd-m"), s.at(0), { dur: 0.5 });
+        const nb = nm.style.display === "none" ? q.offsetTop + q.offsetHeight : nm.offsetTop + nm.offsetHeight;
+        const size = Math.max(380, Math.min(640, (J - nb - 70) / 1.06)), L = new MT.Line(-40, J, { seed: 131 }), x0 = Math.round(540 - size * 0.5);
+        L.L(x0 * 0.6, J + 3).L(x0, J).motif("mat", size).seg().L(1120, J);
+        const t0 = s.at(-0.25), draw = MT.span(s, 2.4);
+        MT.ink(s, B.svg, L, [[t0, draw, "power1.inOut"], MT.tail(s, t0 + draw)], { pen: B.pen });
+        MT.show(s, nm, s.at(0.9), { dur: 0.6 });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

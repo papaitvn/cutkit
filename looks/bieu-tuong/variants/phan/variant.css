@@ -1,0 +1,40 @@
+/* Biến thể «Biểu tượng – Màu phấn» – CHỈ ghi đè (nạp sau look.css).
+   Dịu: năm sắc độ của mỗi màu chương nhạt như phấn (chữ mực trên sắc đậm nhất dùng làm nền vẫn ≥ 4,5:1), mực nâu tím mềm thay
+   mực xanh đen, biển đỏ / xanh bớt gắt, vàng nhấn thành vàng bơ. Hình và bố cục giữ nguyên. */
+:root {
+  --bt-cream: #f7f1e6;
+  --bt-plate: #fffaf1;
+  --bt-ink: #3b3346;
+  --bt-on-ground: #3b3346;
+  --bt-on-plate: #3b3346;
+  --bt-on-hue: #3b3346;
+  --bt-night: #4b4260;
+  --bt-on-night: #fbf6ec;
+  --bt-key-night: #f2d27e;
+  --bt-em-bg: #f2d27e;
+  --bt-em-ink: #3b3346;
+  --bt-k-bg: #3b3346;
+  --bt-k-ink: #f7f1e6;
+  --bt-line: #3b3346;
+  --bt-sign-face: #fffaf1;
+  --bt-sign-red: #c9574c;
+  --bt-sign-blue: #4a6fa8;
+  --bt-sign-yel: #f2d27e;
+  --bt-on-blue: #fffaf1;
+  --bt-pole: #8a8199;
+  --bt-dim: rgba(59, 51, 70, .2);
+  --bt-troi: #a9c9ea;
+  --bt-troi-0: #86b0dc; --bt-troi-1: #98bde3; --bt-troi-2: #a9c9ea; --bt-troi-3: #bdd6f0; --bt-troi-4: #d2e3f5;
+  --bt-ot: #f2b8aa;
+  --bt-ot-0: #e99c8b; --bt-ot-1: #eeab9b; --bt-ot-2: #f2b8aa; --bt-ot-3: #f6c9be; --bt-ot-4: #f9dad2;
+  --bt-la: #aedbc4;
+  --bt-la-0: #8ccbac; --bt-la-1: #9dd3b8; --bt-la-2: #aedbc4; --bt-la-3: #c2e4d2; --bt-la-4: #d6eee1;
+  --bt-nang: #f4dc9c;
+  --bt-nang-0: #ecc874; --bt-nang-1: #f0d288; --bt-nang-2: #f4dc9c; --bt-nang-3: #f7e5b4; --bt-nang-4: #faeecb;
+  --bt-col-troi: #a9c9ea; --bt-col-ot: #f2b8aa; --bt-col-la: #aedbc4; --bt-col-nang: #f4dc9c;
+  --bt-dem: #4b4260;
+  --bt-dem-0: #3a324c; --bt-dem-1: #433a56; --bt-dem-2: #4b4260; --bt-dem-3: #574d6d; --bt-dem-4: #62587a;
+  --ck-cap-on-paper: #3b3346;
+  --ck-cap-key-dark: #4a6fa8;
+  --ck-cap-key: #f2d27e;
+}

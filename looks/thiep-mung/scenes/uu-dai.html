@@ -91,7 +91,7 @@
         let tt = s.at(0.35);
         if (s.v.kicker) { CK.wipe(s.tl, s.$(".ud-k"), tt, { dir: "center-x", dur: 0.6 }); tt += 0.2; }
         if (s.v.value) {
-          s.tl.fromTo(num, { clipPath: "inset(-10% 100% -10% 0%)" }, { clipPath: "inset(-10% -2% -10% 0%)", duration: 0.5, ease: "power2.out" }, tt);
+          s.tl.fromTo(num, { clipPath: "inset(-60% 100% -10% 0%)" }, { clipPath: "inset(-60% -2% -10% 0%)", duration: 0.5, ease: "power2.out" }, tt);
           if (p.ok) { const pr = { x: 0 }; s.tl.fromTo(pr, { x: 0 }, { x: p.to, duration: 1.4, ease: "power2.out",
             onUpdate: function () { nv.textContent = this.progress() >= 1 ? p.final : CK.num(pr.x, p.dec, p.grp, p.dm); } }, tt); }
           tt += 0.9;

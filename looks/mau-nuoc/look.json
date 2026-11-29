@@ -1,0 +1,439 @@
+{
+ "id": "mau-nuoc",
+ "name_vi": "Màu nước",
+ "group": "ve",
+ "tagline_vi": "Một trang sổ vẽ màu nước: giấy vân nổi, vệt màu loang có mép đọng và hạt màu lắng, tiêu bản tự tô màu từng lớp, ảnh hiện ra trong vệt màu mép rách, mũi tên cọ màu son nối các bước.",
+ "industries": [
+  "education/early-childhood-and-preschool-education",
+  "education/primary-and-secondary-education-and-k-12",
+  "news-and-entertainment/environmental-protection",
+  "news-and-entertainment/culture-and-art"
+ ],
+ "keywords": [
+  "màu nước",
+  "tranh màu nước",
+  "vẽ màu nước",
+  "sổ tay thiên nhiên",
+  "sổ vẽ",
+  "vòng đời",
+  "vòng đời con bướm",
+  "vòng đời của cây",
+  "hạt giống",
+  "lá cây",
+  "con bướm",
+  "chu trình",
+  "vòng tuần hoàn",
+  "vòng tuần hoàn của nước",
+  "thiên nhiên",
+  "khám phá thiên nhiên",
+  "cây cối",
+  "loài hoa",
+  "côn trùng",
+  "con vật",
+  "loài vật",
+  "bốn mùa",
+  "thời tiết",
+  "hạt nảy mầm",
+  "khoa học cho bé",
+  "giải thích cho bé",
+  "kể chuyện cho bé",
+  "truyện cho bé",
+  "truyện thiếu nhi",
+  "truyện cổ tích",
+  "sách tranh",
+  "bài học nhẹ nhàng",
+  "tiểu học",
+  "mầm non",
+  "watercolor",
+  "watercolour",
+  "nature journal",
+  "life cycle",
+  "kids science",
+  "picture book",
+  "children's story"
+ ],
+ "energy": 1,
+ "feel_vi": [
+  "dịu dàng",
+  "trong trẻo",
+  "tò mò",
+  "thủ công",
+  "ấm áp",
+  "chậm rãi"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi",
+  "giảm giá",
+  "công nghệ",
+  "tin nóng",
+  "thể thao sôi động",
+  "bất động sản cao cấp",
+  "số liệu tài chính dày đặc"
+ ],
+ "fonts": {
+  "display": "Merienda 500–800 (OFL) – chữ cọ: tiêu đề, câu chiếm khung, con số, nhãn tiêu bản, chữ trên mảnh giấy",
+  "body": "Livvic 400 / 600 (OFL) – chữ đề in hoa màu son, đoạn dẫn, định nghĩa, phụ đề",
+  "note_vi": "Merienda giống chữ viết bằng bút lông nhỏ trong sổ vẽ, đọc rõ ở cỡ lớn, đủ dấu chồng (Ẫ Ộ Ữ). Đã thử Water Brush (cọ thật nhưng khó đọc ở dòng dài) – bỏ. Không dùng serif để khác hẳn «Dịu nhẹ» và «Trang sách»."
+ },
+ "palette": {
+  "paper": "#f7f4ed",
+  "ink": "#2d2119",
+  "muted": "#5c4a3c",
+  "accent": "#c8442a",
+  "accent-light": "#f2a891",
+  "lam": "#3f7fb8",
+  "nghe": "#e2a62c",
+  "luc": "#6a9a3a",
+  "tim": "#8a6fb0",
+  "nau-dat": "#b4652e",
+  "sepia": "#4a3528"
+ },
+ "palette_note_vi": "Giấy trắng ngà lạnh có vân nổi; chữ mực sepia #2d2119. Màu nhấn DUY NHẤT là son đỏ #c8442a: mũi tên cọ, vòng chu trình, chữ đề in hoa (dạng chữ: #ab3a22 cho đủ 4,5 : 1). Lam, vàng nghệ, lục, tím, nâu đất là SẮC TỐ của chất liệu (vệt loang, tiêu bản, quầng quanh ảnh) – không bao giờ làm màu chữ. Từ nhấn: cùng màu mực, có vệt vàng nghệ loang phía sau.",
+ "motion_vi": "Chậm như nước loang: vệt màu lộ ra sau mép ướt gợn sóng (0,7–1,2 s, power1.out), tiêu bản tự tô từng lớp – nền màu, đậm nhạt, rồi nét chi tiết; chữ cọ quét mở theo chiều viết, chữ nhỏ thấm mực tại chỗ; mũi tên cọ son vẽ dần rồi mới thêm đầu mũi tên. Không nảy, không rung, không chớp.",
+ "pace": {
+  "shot_len_s": [
+   3.0,
+   6.0
+  ],
+  "note_vi": "Phim giải thích / kể chuyện đi chậm (3–6 s mỗi cảnh). Mở bằng trang-mo (chữ dẫn) hoặc anh-loang (ảnh dẫn); vong-doi cho chu trình / các giai đoạn (một lần mỗi phim – chữ ký); tieu-ban khi giới thiệu một sự vật / thuật ngữ; cac-buoc cho các bước làm; chu-lon cho câu đáng nhớ; xen ảnh (toan-tranh, khung-ngang, ba-vet, so-sanh) giữa các trang vẽ; kết bằng ket. Không dùng một kiểu cảnh hai lần liền; đan nền giấy trắng – ảnh phủ khung – tấm màu loang."
+ },
+ "transitions": {
+  "default": "dissolve",
+  "kinds": {
+   "dissolve": {
+    "pre": 0.6,
+    "name_vi": "Hoà tan"
+   },
+   "mn-loang": {
+    "pre": 0.8,
+    "name_vi": "Loang – cảnh mới nở ra từ một giọt màu, mép gợn"
+   },
+   "mn-chay": {
+    "pre": 0.7,
+    "name_vi": "Chảy – mép nước ướt chảy từ trên xuống phủ cảnh mới"
+   },
+   "cut": {
+    "pre": 0
+   }
+  },
+  "note_vi": "Mặc định hoà tan. «mn-loang» khi mở phần mới hoặc vào cảnh chữ (chu-lon, vong-doi, tieu-ban, ket) – 2–3 lần mỗi phim; «mn-chay» giữa hai cảnh ảnh; cắt thẳng khi hai câu nối sát."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "fade",
+  "note_vi": "Livvic 600, 52 px, hiện dịu. Trên giấy: chữ mực sepia, từ khoá màu son. Trên ảnh: chữ giấy trên lớp màu chàm láng (có sẵn trong cảnh), từ khoá son nhạt. 3–5 từ khoá cả phim."
+ },
+ "fx": {
+  "text": "all"
+ },
+ "music_vi": [
+  "piano thưa nốt, kalimba nhẹ 60–80 bpm",
+  "guitar mộc / đàn dây êm cho chuyện kể",
+  "tiếng cọ quệt giấy, tiếng nước nhỏ giọt làm sfx ở chỗ màu loang"
+ ],
+ "signatures": [
+  {
+   "id": "to-mau",
+   "name_vi": "Tiêu bản tự tô màu",
+   "desc_vi": "Hình vẽ (bướm, lá, hoa, giọt nước, mặt trời, đồi, cây, cá) tự tô màu nước từng lớp: nền màu loang, đậm nhạt, rồi nét chi tiết.",
+   "scenes": [
+    "trang-mo",
+    "tieu-ban",
+    "vong-doi",
+    "cac-buoc",
+    "ket"
+   ]
+  },
+  {
+   "id": "anh-loang",
+   "name_vi": "Ảnh hiện trong vệt màu",
+   "desc_vi": "Ảnh của bạn hiện ra trong một vệt màu nước mép rách: vân giấy in lên ảnh, mép màu đọng đậm, quầng màu loang ra ngoài khung.",
+   "scenes": [
+    "anh-loang",
+    "toan-tranh",
+    "khung-ngang",
+    "ba-vet",
+    "so-sanh"
+   ]
+  },
+  {
+   "id": "vet-nhan",
+   "name_vi": "Vệt màu dưới chữ nhấn",
+   "desc_vi": "Từ được nhấn có một vệt màu vàng nghệ loang ra phía sau, đúng lúc dòng chữ hiện.",
+   "scenes": [
+    "trang-mo",
+    "anh-loang",
+    "chu-lon",
+    "khung-ngang",
+    "tieu-ban",
+    "ket"
+   ]
+  },
+  {
+   "id": "vong-chu-trinh",
+   "name_vi": "Vòng chu trình mũi tên son",
+   "desc_vi": "Các giai đoạn xếp trên một vòng, mũi tên cọ màu son vẽ dần nối giai đoạn này sang giai đoạn kế, khép lại vòng.",
+   "scenes": [
+    "vong-doi"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "gentle",
+  "name_vi": "Kể dịu",
+  "write": "Giải thích hoặc kể chậm rãi, ấm áp như lật từng trang sổ vẽ; câu ngắn, hình ảnh cụ thể, xưng «bạn» hoặc «các bạn nhỏ» khi nói với trẻ em.",
+  "genre": "ke-chuyen"
+ },
+ "scenes": [
+  {
+   "id": "trang-mo",
+   "name_vi": "Mở – trang sổ vẽ",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu mở bằng chữ: tiêu đề chữ cọ thật lớn trên giấy vẽ, vệt vàng loang dưới *từ nhấn*; ngay dưới chữ, một tiêu bản (ve: buom, la, hoa, giot, mat-troi, doi, cay, ca) tự tô màu từng lớp, vũng màu lam tràn mép dưới. Cũng dùng để mở một phần mới.",
+   "vars": {
+    "kicker": "Sổ tay thiên nhiên",
+    "title": "Chú bướm|lớn lên|*thế nào*?",
+    "ve": "buom"
+   }
+  },
+  {
+   "id": "anh-loang",
+   "name_vi": "Mở – ảnh loang trong màu",
+   "roles": [
+    "hook",
+    "label"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "slots": [
+    "1020×~1300 (dọc / vuông) – ảnh trong vệt màu mép rách, tràn đáy khung; chủ thể ở nửa trên ô"
+   ],
+   "use_vi": "Câu mở bằng ảnh: tiêu đề chữ cọ trên giấy ở trên, ảnh lớn hiện trong vệt màu nước mép rách tràn xuống đáy, quầng lam loang quanh ảnh; dải màu chàm láng trong ảnh đỡ phụ đề.",
+   "vars": {
+    "kicker": "Góc thiên nhiên",
+    "title": "Ra vườn|tìm *chú bướm*"
+   },
+   "sample": [
+    0
+   ]
+  },
+  {
+   "id": "toan-tranh",
+   "name_vi": "Ảnh phủ khung như tranh vẽ",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "slots": [
+    "cả khung 1080×1920 (dọc) – mép rách để lộ giấy; nửa dưới có lớp màu sẫm"
+   ],
+   "use_vi": "Một nơi chốn / cảnh vật cần thấy rộng: ảnh tràn khung với vân giấy in lên ảnh và mép rách lộ giấy trắng như một bức tranh; mảnh giấy dán góc trên mang chữ đề + tiêu đề.",
+   "vars": {
+    "kicker": "Ruộng bậc thang",
+    "title": "Nước theo|*từng bậc*|chảy xuống"
+   },
+   "sample": [
+    2
+   ]
+  },
+  {
+   "id": "khung-ngang",
+   "name_vi": "Ảnh ngang thấy trọn",
+   "roles": [
+    "proof",
+    "locate",
+    "label"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "dark",
+   "slots": [
+    "992×662 (ngang 3:2 – thấy trọn)"
+   ],
+   "use_vi": "Ảnh ngang cần thấy trọn (phong cảnh, cả nhóm, cả cái cây): ảnh 3:2 nguyên khung trong vệt màu mép rách giữa trang, ghi chú tay trên mảnh giấy dán ở góc ảnh; dưới cùng một tiêu bản (ve) tự tô màu.",
+   "vars": {
+    "kicker": "Vùng núi phía Bắc",
+    "title": "Lúa chín|*trên sườn đồi*",
+    "note": "tháng Chín",
+    "ve": "la"
+   },
+   "sample": [
+    3
+   ]
+  },
+  {
+   "id": "ba-vet",
+   "name_vi": "Ba ảnh – ba vệt màu thử",
+   "roles": [
+    "list",
+    "proof"
+   ],
+   "media": 3,
+   "cap": "low",
+   "capTone": "light",
+   "slots": [
+    "640×560 (vuông – vệt tròn)",
+    "640×480 (ngang – vệt tròn)",
+    "1040×760 (ngang – vệt tròn lớn, tràn đáy)"
+   ],
+   "use_vi": "Ba thứ cùng loại / ba ví dụ: ba ảnh nằm trong ba vệt màu tròn mép gợn (lam, vàng nghệ, lục) xếp so le xuống đáy, nhãn chữ cọ trên mảnh giấy dán cạnh mỗi ảnh.",
+   "vars": {
+    "title": "Ba người bạn *nhỏ*",
+    "a": "Mầm cây",
+    "b": "Ong mật",
+    "c": "Bọ rùa"
+   },
+   "sample": [
+    5,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "chu-lon",
+   "name_vi": "Câu chốt trên tấm màu loang",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu đáng nhớ / bước ngoặt / câu chốt: cả trang là một tấm màu lam loang chảy xuống từ trên, câu chữ cọ cỡ chiếm khung, vệt vàng nghệ dưới *từ nhấn*; góc dưới một tiêu bản nhỏ (ve, bỏ trống = không có).",
+   "vars": {
+    "kicker": "Điều đáng nhớ",
+    "title": "Mỗi chú bướm|từng là một|*con sâu nhỏ*",
+    "by": "Sổ tay thiên nhiên – bài 3",
+    "ve": "la"
+   }
+  },
+  {
+   "id": "con-so",
+   "name_vi": "Con số trong vũng màu",
+   "roles": [
+    "stat"
+   ],
+   "media": 0,
+   "cap": "low",
+   "capTone": "dark",
+   "use_vi": "Một con số thật (từ đề bài): vũng màu vàng nghệ nở ra, vài dòng màu chảy xuống đáy, con số chữ cọ thật lớn đếm lên, nét cọ son gạch dưới, đơn vị và nhãn ở dưới.",
+   "vars": {
+    "kicker": "Từ trứng đến bướm",
+    "num": "30",
+    "unit": "ngày",
+    "label": "là vòng đời của|nhiều loài bướm"
+   }
+  },
+  {
+   "id": "cac-buoc",
+   "name_vi": "Các bước trên cành dây leo",
+   "roles": [
+    "list"
+   ],
+   "media": 0,
+   "cap": "low",
+   "capTone": "dark",
+   "use_vi": "Các bước / các ý (2–6): cành dây leo vẽ cọ chạy dọc trang, mỗi bước một chấm màu loang trên cành với «Bước 1» màu son và chữ cọ; cuối cành một bông hoa tự tô màu. Đổi «word» thành «Lý do», «Mẹo»… khi cần.",
+   "vars": {
+    "title": "Gieo một|*hạt đậu*",
+    "items": "Ngâm hạt qua đêm;Vùi vào đất ẩm;Tưới nước mỗi sáng;Chờ mầm nhú lên",
+    "word": "Bước"
+   }
+  },
+  {
+   "id": "so-sanh",
+   "name_vi": "Trước – sau, mũi tên cọ",
+   "roles": [
+    "compare"
+   ],
+   "media": 2,
+   "cap": "low",
+   "capTone": "light",
+   "slots": [
+    "860×620 (ngang)",
+    "880×800 (ngang / vuông, tràn đáy)"
+   ],
+   "use_vi": "So sánh / trước – sau / hai giai đoạn: hai ảnh chồng trên dưới trong vệt màu mép rách (lam / vàng nghệ), nhãn chữ cọ trên mảnh giấy, mũi tên cọ son vẽ dần từ ảnh trên xuống ảnh dưới.",
+   "vars": {
+    "title": "Sâu non *hoá* bướm",
+    "a": "Lúc còn là sâu",
+    "b": "Vài tuần sau"
+   },
+   "sample": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "vong-doi",
+   "name_vi": "Vòng chu trình mũi tên son",
+   "roles": [
+    "list",
+    "term",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "low",
+   "capTone": "dark",
+   "use_vi": "Một chu trình / vòng đời / vòng lặp 3–5 giai đoạn (một lần mỗi phim – chữ ký): các vệt màu (hoặc tiêu bản nhỏ theo «hinh») xếp trên vòng, mũi tên cọ son vẽ dần nối từng giai đoạn rồi khép vòng; đặt mỗi giai đoạn đúng lúc được đọc bằng dur đủ dài (5–8 s).",
+   "vars": {
+    "title": "Vòng đời *con bướm*",
+    "items": "Trứng;Sâu non;Nhộng;Bướm",
+    "hinh": "",
+    "mid": "",
+    "ve": "la"
+   }
+  },
+  {
+   "id": "tieu-ban",
+   "name_vi": "Trang tiêu bản",
+   "roles": [
+    "term",
+    "label"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Giới thiệu một sự vật / thuật ngữ: tên gọi chữ cọ lớn + một dòng giải thích, tiêu bản lớn tự tô màu giữa trang với hai mẩu băng dính giấy, hai ghi chú tay có mũi tên cọ nhỏ chỉ vào.",
+   "vars": {
+    "kicker": "Tiêu bản tuần này",
+    "title": "Lá *bàng*",
+    "def": "Lá to bản, chuyển đỏ vào cuối thu|rồi rụng hết trước mùa đông.",
+    "n1": "gân lá|xương cá",
+    "n2": "cuống|ngắn, to",
+    "ve": "la"
+   }
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết vũng màu",
+   "roles": [
+    "cta"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Khung kết: logo, tiêu đề chữ cọ, dòng phụ, lời mời có nét cọ son quét dưới; liên hệ tự lấy từ thương hiệu. Nửa dưới là vũng màu lục loang với một tiêu bản (ve) tự tô màu.",
+   "vars": {
+    "kicker": "Hẹn gặp bài sau",
+    "title": "Cùng mở|*sổ thiên nhiên*",
+    "sub": "Mỗi tuần một loài cây, con vật quanh ta",
+    "cta": "Theo dõi kênh",
+    "logo": "",
+    "ve": "buom"
+   }
+  }
+ ]
+}

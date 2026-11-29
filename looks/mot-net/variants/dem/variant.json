@@ -1,0 +1,59 @@
+{
+ "id": "dem",
+ "name_vi": "Nét đêm",
+ "tagline_vi": "Cùng một nét bút liền, nhưng vẽ trên giấy chàm đêm: nét và chữ màu kem sáng như phấn nến, vàng thóc thành ánh đèn dầu – hợp chuyện kể trước giờ ngủ, lời tâm tình, câu chuyện lắng đọng.",
+ "axis": "sang-toi",
+ "palette": {
+  "bg": "#1c2230",
+  "paper": "#1c2230",
+  "ink": "#efe6d2",
+  "accent": "#e2b25a",
+  "accent-light": "#ecc57a",
+  "muted": "#b9b0a0",
+  "kw-bg": "#1c2230",
+  "kw-ink": "#efe6d2",
+  "cap-on-paper": "#efe6d2",
+  "cap-key-dark": "#e2b25a",
+  "cap-key": "#ecc57a"
+ },
+ "energy": 1,
+ "keywords": [
+  "chuyện kể trước giờ ngủ",
+  "kể chuyện đêm",
+  "chuyện cổ tích trước khi ngủ",
+  "tâm tình",
+  "lời ru",
+  "nét đêm",
+  "bedtime story",
+  "trước giờ ngủ",
+  "kể chuyện trước giờ ngủ"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi",
+  "tin nóng",
+  "thiếu nhi vui nhộn ban ngày"
+ ],
+ "fx": {
+  "text": "hien"
+ },
+ "transitions": {
+  "default": "lui-ra"
+ },
+ "prefer": {
+  "open": "mo-ve",
+  "roles": {
+   "hook": [
+    "mo-ve",
+    "mo-anh"
+   ],
+   "quote": [
+    "chan-dung"
+   ],
+   "payoff": [
+    "chu-lon"
+   ]
+  }
+ },
+ "contrast_runtime": [],
+ "scenes": []
+}

@@ -136,12 +136,19 @@ def check(plan, work, v, check_files=True):
         v.err(f"film.json không phải JSON: {e}")
         return v
     B = _build_mod()
-    lid = film.get("look") or plan.get("lookId")
+    lid, vid = B.LP.split_id(film.get("look") or plan.get("lookId"))
+    vid = film.get("variant") or plan.get("lookVariant") or vid
     ld = B.LP.look_dir(lid)
     if not ld:
         v.err(f"film.json: {B.LP.missing_note(lid)}")
         return v
-    look = C.load_json(os.path.join(ld, "look.json"))
+    if vid is not None and not isinstance(vid, str):
+        v.err("film.json: \"variant\" là tên biến thể (chuỗi), vd \"variant\": \"dem\"")
+        return v
+    look = B.LP.load(lid, vid)
+    if look is None:
+        v.err(f"film.json: {B.LP.variant_note(lid, vid)}")
+        return v
     fxp = os.path.join(B.KIT, "fx.json")
     FX = C.load_json(fxp) if os.path.exists(fxp) else {"text": [], "transition": []}
     meta = B.LP.scene_meta(look)
@@ -181,7 +188,7 @@ def check(plan, work, v, check_files=True):
             if not m:
                 v.err(f"{tag}: phong cách «{lid}» không có cảnh này – có: {', '.join(meta)}; hoặc viết cảnh riêng (scene: custom)")
                 continue
-            sp = os.path.join(B.KIT if m.get("_kit") else ld, "scenes", f"{name}.html")
+            sp = B.LP.scene_file(look, name) or ""
             dec = set()
             if os.path.exists(sp):
                 txt_scene = open(sp, encoding="utf-8").read()
@@ -223,6 +230,8 @@ def check(plan, work, v, check_files=True):
             reg = {x["id"]: x for x in FX.get("text", [])}
             if fxt not in reg:
                 v.err(f"{tag}: hiệu ứng chữ «{fxt}» không có trong thư viện (look.py fx) – có: {', '.join(reg)}")
+            elif name != "custom" and not B.LP.text_support(look, name)[0]:
+                v.warn(f"{tag}: hiệu ứng chữ «{fxt}» sẽ bị bỏ qua – {B.LP.text_support(look, name)[1]}")
             elif int(reg[fxt].get("energy", 1)) > int(look.get("energy", 3)):
                 v.warn(f"{tag}: hiệu ứng chữ «{reg[fxt]['name_vi']}» mạnh hơn phong cách «{look.get('name_vi')}» – dễ lạc tông (người dùng yêu cầu thì giữ)")
         fxd = sc.get("fx") or {}

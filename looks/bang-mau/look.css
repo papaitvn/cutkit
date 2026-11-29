@@ -20,6 +20,17 @@
   --bm-olive: #7d8f5a;        /* MÀU NHẤN DUY NHẤT */
   --bm-olive-deep: #4e5a34;   /* cùng màu ô liu, sắc đậm cho CHỮ trên nền sáng – 6,1:1 */
   --bm-olive-light: #cfdab0;  /* cùng màu ô liu, sắc nhạt cho chữ trên gỗ tối / ảnh – 9:1 trên óc chó */
+  /* token theo bộ áo (cùng giá trị bản gốc): chữ trên NỀN vữa ≠ chữ trên THẺ giấy ≠ chữ trên tấm terrazzo của cảnh số */
+  --bm-on-ground: #23241e;    /* chữ đặt thẳng trên nền vữa của khung */
+  --bm-on-ground2: #55564c;
+  --bm-card-ink: #23241e;     /* chữ trên thẻ / nhãn / tờ giấy */
+  --bm-card-ink2: #55564c;
+  --bm-slab-ink: #23241e;     /* chữ trên tấm terrazzo sáng (cảnh so) – mẫu vật thật, luôn sáng */
+  --bm-slab-ink2: #3c3d35;
+  --bm-slab-olive: #4e5a34;
+  --bm-on-dark2: #d9d3c6;     /* chữ đề nhỏ trên gỗ tối (cau) */
+  --bm-cta: #7d8f5a;          /* mảng sơn của nút kêu gọi */
+  --bm-on-cta: #15170f;
   --ck-accent: #7d8f5a;
   --ck-accent-light: #cfdab0;
   --ck-muted: #55564c;
@@ -93,6 +104,10 @@
 .bm-print { position: absolute; background: #faf8f3; padding: 18px;
   box-shadow: 0 2px 3px rgba(20, 14, 6, .3), 0 30px 60px -8px rgba(20, 14, 6, .42); }
 .bm-print > .ck-photo { position: absolute; inset: 18px; }
+
+/* chữ trên nền vữa / trên thẻ: đổi được riêng (bản gốc cùng một mực) */
+.ck-stage.bm-plaster { --bm-ink: var(--bm-on-ground); --bm-ink2: var(--bm-on-ground2); }
+.bm-sheet, .bm-tag { --bm-ink: var(--bm-card-ink); --bm-ink2: var(--bm-card-ink2); }
 
 /* ---------- chữ ---------- */
 .bm-k { font-family: "BM Sans", sans-serif; font-weight: 500; font-size: 36px; line-height: 1.1; letter-spacing: .16em; text-transform: uppercase; color: var(--bm-ink2); white-space: nowrap; }

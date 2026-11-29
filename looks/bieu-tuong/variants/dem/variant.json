@@ -1,0 +1,55 @@
+{
+ "id": "dem",
+ "name_vi": "Bảng đêm",
+ "tagline_vi": "Cùng hình biểu tượng và biển báo, đặt trên nền mực đêm: hàng ô hoạ tiết năm sắc độ trầm, tấm chữ màu đêm chữ kem, biển và người biểu tượng sáng lên như biển phản quang. Hợp giải thích buổi tối, an toàn khi trời tối, kiến thức về bầu trời, giấc ngủ.",
+ "axis": "sang-toi",
+ "palette": {
+  "bg": "#161c33",
+  "paper": "#161c33",
+  "ink": "#f3eee2",
+  "accent": "#f7c548",
+  "accent-light": "#f7c548",
+  "kw-bg": "#f7c548",
+  "kw-ink": "#1a1f36",
+  "cap-on-paper": "#f3eee2",
+  "cap-key-dark": "#f7c548"
+ },
+ "energy": 2,
+ "keywords": [
+  "bảng đêm",
+  "biểu tượng nền tối",
+  "an toàn khi trời tối",
+  "đi đường buổi tối",
+  "phản quang",
+  "bầu trời đêm",
+  "giấc ngủ",
+  "night icons",
+  "dark pictogram"
+ ],
+ "avoid_for_vi": [
+  "chuyện vui ban ngày cho bé nhỏ",
+  "mùa hè rực rỡ"
+ ],
+ "fx": {},
+ "transitions": {
+  "default": "bt-o"
+ },
+ "prefer": {
+  "open": "mo-bien",
+  "roles": {
+   "hook": [
+    "mo-bien",
+    "mo-anh"
+   ],
+   "stat": [
+    "hang-hinh",
+    "dem-nguoi"
+   ],
+   "label": [
+    "khung-bien",
+    "toan-anh"
+   ]
+  }
+ },
+ "scenes": []
+}

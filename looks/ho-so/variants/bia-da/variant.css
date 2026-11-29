@@ -1,0 +1,43 @@
+/* Biến thể «Bìa da» của «Hồ sơ» – CHỈ ghi đè (nạp sau look.css). Màu chính sửa trong variant.json › palette.
+   Gỗ bàn → tấm lót bàn bằng da đỏ sẫm có vân hạt và một đường chỉ khâu vàng đồng quanh mép (đồ hoạ, không phải chữ); đèn bàn ấm
+   chiếu xiên. Giấy, mực, bút bi xanh trên giấy giữ nguyên; bìa manila trầm hơn một nấc; chữ đặt thẳng trên da là kem #f6f2e8. */
+:root {
+  --hs-desk: #4d1820;           /* da đỏ sẫm (đỏ rượu vang) */
+  --hs-desk-2: #62222a;         /* da bọc ván kẹp / đế lịch – sáng hơn một nấc để tách khỏi tấm lót */
+  --hs-stitch: #b8955a;         /* chỉ khâu vàng đồng (chỉ là đồ hoạ) */
+  --hs-manila: #d6bd8e;         /* bìa hồ sơ hơi trầm */
+  --hs-pen-light: #c9d5ff;      /* chữ nhấn trên da */
+  --hs-cal-top: #6a2a32;        /* đế lịch bọc da */
+  --hs-cal-bot: #4d1820;
+  --hs-string: #e8dcc4;         /* dây buộc */
+  --hs-label: #fbf9f3; --hs-print-white: #fbfaf6;
+  --hs-btn-hi: #a9824f; --hs-btn-mid: #8a6638; --hs-btn-lo: #6f4f28;
+  --hs-tab-hi: #dcc28f; --hs-tab-mid: #d2b67f; --hs-tab-lo: #c0a067; --hs-tab-flap: #e0c99a;
+  --hs-paper: #f6f2e8; --hs-ink: #1d1f24; --hs-form: #4a4f57; --hs-rule: #a3a29c; --hs-pen: #1b3fa0;
+}
+/* tấm lót bàn bằng da: quầng đèn bàn ấm từ trên trái + tối dần về góc + vân da */
+.hs-desk { background:
+    radial-gradient(70% 46% at 30% 22%, rgba(255, 170, 120, .22), rgba(0, 0, 0, 0) 72%),
+    radial-gradient(140% 100% at 50% 50%, rgba(0, 0, 0, 0) 50%, rgba(18, 2, 4, .55) 100%),
+    url("img/leather.jpg") center / 1080px 1920px, var(--hs-desk); color: #f6f2e8; }
+/* đường chỉ khâu viền quanh tấm lót + mép da dập nổi */
+.hs-desk::before { content: ""; position: absolute; inset: 30px; pointer-events: none; border-radius: 6px;
+  border: 4px dashed var(--hs-stitch); opacity: .92;
+  box-shadow: 0 0 0 14px rgba(0, 0, 0, .18), inset 0 0 0 14px rgba(255, 200, 170, .06); }
+/* ván kẹp hồ sơ bọc da */
+.hs-board { background:
+    radial-gradient(90% 60% at 30% 15%, rgba(255, 210, 170, .16), rgba(0, 0, 0, 0) 65%),
+    url("img/leather-2.jpg") center / 1080px 1920px, var(--hs-desk-2); }
+.hs-board::before { content: ""; position: absolute; inset: 22px; pointer-events: none; border-radius: 4px;
+  border: 4px dashed var(--hs-stitch); opacity: .85; }
+/* bìa manila trầm hơn một nấc (một lớp màu mỏng trên vân giấy) */
+.hs-manila { background:
+    linear-gradient(rgba(70, 40, 20, .07), rgba(70, 40, 20, .07)),
+    radial-gradient(110% 70% at 25% 10%, rgba(255, 248, 225, .32), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(120% 90% at 85% 110%, rgba(90, 60, 20, .24), rgba(0, 0, 0, 0) 70%),
+    url("img/manila.jpg") center / 1080px 1920px, var(--hs-manila); }
+.hs-manila-sheet { background:
+    linear-gradient(rgba(70, 40, 20, .07), rgba(70, 40, 20, .07)),
+    radial-gradient(110% 70% at 25% 10%, rgba(255, 248, 225, .32), rgba(255, 255, 255, 0) 60%),
+    url("img/manila.jpg") center / 1080px 1920px, var(--hs-manila); }
+.hs-on-dark .hs-t, .hs-on-dark .hs-lab, .hs-lab.hs-on-dark { color: #f6f2e8; }

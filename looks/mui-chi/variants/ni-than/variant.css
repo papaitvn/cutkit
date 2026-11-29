@@ -1,0 +1,30 @@
+/* Biến thể «Nỉ than» của «Mũi chỉ» – CHỈ ghi đè (nạp sau look.css). Bàn may phủ nỉ xám than (vân sợi nỉ lông mịn, img/ni.jpg),
+   một vệt đèn ấm ở 1/3 trên khung; mảnh cotton kem, denim, khuy ngà giữ nguyên. Chỉ khâu sáng hơn để còn thấy trên nỉ.
+   Chữ trên cotton vẫn mực nâu đen (--mc-ink); chữ / phụ đề nằm thẳng trên nỉ dùng kem (--ck-ink / --ck-cap-on-paper). */
+:root {
+  --mc-linen: #2d2b29;
+  --mc-wood: #8a6a45;
+  --mc-thread: #6f8fc6;         /* chỉ xanh sáng hơn: thấy trên nỉ (3,9:1) và vẫn rõ trên cotton */
+  --mc-shade: #050403;
+  --mc-hem: #b7c6e0;
+  --mc-hoop-1: #b48a5c; --mc-hoop-2: #8f6a41; --mc-hoop-3: #a67d50; --mc-hoop-4: #74532f; --mc-hoop-5: #5f4325;   /* khung thêu gỗ sẫm */
+  --mc-btn-1: #fffaf0; --mc-btn-2: #efe5cf; --mc-btn-3: #d2c2a2; --mc-btn-4: #a8977a;   /* khuy ngà sáng hơn trên nền tối */
+}
+
+/* nền nỉ than + vệt đèn bàn ấm */
+.mc-linen { background: radial-gradient(90% 46% at 50% 30%, rgba(255, 214, 160, .16), rgba(255, 214, 160, 0) 70%),
+  radial-gradient(150% 80% at 70% 112%, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 62%),
+  radial-gradient(130% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .35) 100%),
+  url("img/ni.jpg") 0 0 / 1080px 1920px, #2d2b29; }
+.mc-linen-flat { background: url("img/ni.jpg") 0 0 / 1080px 1920px, #2d2b29; }
+
+/* bóng đổ đậm, rộng hơn trên nền tối */
+.mc-sh { filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .62)) drop-shadow(0 3px 4px rgba(0, 0, 0, .5)); }
+.mc-sh-soft { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .55)) drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
+.mc-rib-w { filter: drop-shadow(0 7px 8px rgba(0, 0, 0, .55)); }
+
+/* cảnh vốn trải nền denim: cả bàn vẫn là nỉ than – denim chỉ còn là mảnh vải (túi quần, dải, ruy băng) đặt trên nỉ */
+.ck-stage.mc-denim { background: radial-gradient(90% 46% at 50% 30%, rgba(255, 214, 160, .14), rgba(255, 214, 160, 0) 70%),
+  radial-gradient(130% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .38) 100%),
+  url("img/ni.jpg") 0 0 / 1080px 1920px, #2d2b29; }
+.ck-stage.mc-denim .kn-tex { opacity: .12; }

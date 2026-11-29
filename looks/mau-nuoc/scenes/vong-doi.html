@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  vong-doi (Màu nước) – CHU TRÌNH (chữ ký): 3–5 giai đoạn xếp trên một vòng bầu dục; mỗi giai đoạn là một vệt màu loang (hoặc một
+  tiêu bản nhỏ nếu có «hinh») kèm nhãn chữ cọ; mũi tên cọ màu son vẽ dần nối giai đoạn này sang giai đoạn kế rồi khép vòng.
+  Giữa vòng có thể ghi chữ. Dưới vòng là vũng màu và một tiêu bản tràn đáy khung.
+  Ảnh: 0. Biến: title, items (; hoặc |), hinh (tên hình từng giai đoạn, ; hoặc |), mid, ve
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (một dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các giai đoạn (3–5, tách bằng ; hoặc |)","default":""},
+  {"id":"hinh","type":"string","label":"Hình từng giai đoạn (buom | la | hoa | giot | mat-troi | doi | cay | ca – bỏ trống = chấm màu)","default":""},
+  {"id":"mid","type":"string","label":"Chữ giữa vòng (| xuống dòng)","default":""},
+  {"id":"ve","type":"string","label":"Hình vẽ dưới đáy","default":"la"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .vd-t { left: 90px; top: 184px; width: 900px; font-size: 96px; }
+      .vd-l { position: absolute; z-index: 3; font-family: var(--ck-font-display); font-weight: 700; font-size: 60px; line-height: 1.1;
+        color: var(--mn-on-ground); white-space: nowrap; }
+      .vd-m { position: absolute; z-index: 3; left: 290px; width: 500px; text-align: center; font-family: var(--ck-font-display); font-weight: 600;
+        font-size: 50px; line-height: 1.2; color: var(--mn-on-ground-2); }
+    </style>
+    <div class="ck-stage mn-paper">
+      <div class="mn-title vd-t"></div>
+      <div class="vd-m" data-t="mid"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MN.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, t = s.$(".vd-t");
+        s.$$(".vd-l").forEach((r) => r.parentNode.removeChild(r));
+        MN.title(s, t, v.title, { w: 900, h: 125, min: 64, start: 96, t: s.at(0.05) });
+        const items = CK.list(v.items).slice(0, 5), n = Math.max(3, items.length), hinh = CK.list(v.hinh);
+        const cx = 540, cy = 790, rx = 320, ry = 350, R = n >= 5 ? 108 : 128;
+        const P = MN.painter(s, st, 0, 300, 1080, 1620, { res: 0.8 });
+        st.insertBefore(P.el, t);
+        /* vũng màu + tiêu bản dưới đáy (vẽ trước) */
+        P.wash(MN.puddle(121, 520, 1780, 1000, 300), "--mn-p1", { a: 0.32, soft: 14, jit: 14, blooms: 3, seed: 121, res: 0.5 }, s.at(-0.3), 1.0, { mode: "bloom", cx: 0.5, cy: 0.6 });
+        const ve = MN.MOTIFS.indexOf(v.ve) >= 0 ? v.ve : "la";
+        MN.motif(s, P, ve, 760, 1640, 520, s.at(0.2), 1.0, { seed: 123, rot: -0.15 });
+        const pig = ["--mn-p3", "--mn-p2", "--mn-p1", "--mn-p4", "--mn-p5"], ang = (i) => -Math.PI / 2 + (i / n) * Math.PI * 2;
+        const pos = (i) => [cx + Math.cos(ang(i)) * rx, cy + Math.sin(ang(i)) * ry];
+        const step = Math.min(0.75, (s.d - 1.4) / (n + 0.5));
+        for (let i = 0; i < n; i++) {
+          const [x, y] = pos(i), at = s.at(0.25 + i * step), h = hinh[i];
+          if (h && MN.MOTIFS.indexOf(h) >= 0) {
+            P.wash([MN.blob(130 + i, x, y, R * 0.95, R * 0.9, { wob: 0.14 })], pig[i % 5], { a: 0.28, soft: 6, jit: 6, blooms: 1, edge: 0.3, seed: 130 + i, res: 0.8 }, at - 0.15, 0.5, { mode: "bloom" });
+            MN.motif(s, P, h, x, y, R * 2.1, at, 0.7, { seed: 140 + i * 9, res: 0.8 });
+          } else P.wash([MN.blob(130 + i, x, y, R, R * 0.92, { wob: 0.13 })], pig[i % 5], { a: 0.74, soft: 4, jit: 4, blooms: 2, gran: 0.6, mix: [MN.rgb(s, pig[(i + 1) % 5])], seed: 130 + i, res: 0.8 }, at - 0.1, 0.6, { mode: "bloom" });
+          /* mũi tên son tới giai đoạn kế, đi ngoài vòng */
+          const a0 = ang(i) + 0.42, a1 = ang(i + 1) - 0.42, pts = [];
+          for (let k = 0; k <= 4; k++) { const a = MN.lerp(a0, a1, k / 4), f = 1.0 + 0.1 * Math.sin((k / 4) * Math.PI); pts.push([cx + Math.cos(a) * rx * f, cy + Math.sin(a) * ry * f]); }
+          MN.arrow(P, 150 + i * 4, pts, 15, "--ck-accent", at + step * 0.55, Math.max(0.45, step * 0.6));
+          /* nhãn: ra phía ngoài vòng */
+          if (items[i]) {
+            const lb = CK.el(st, "", "vd-l"); lb.removeAttribute("data-layout-ignore");
+            CK.text(lb, items[i], "line"); CK.fitBox(lb, { w: 400, min: 40, start: 60, wrap: false });
+            const w = lb.offsetWidth, hh = lb.offsetHeight, c = Math.cos(ang(i)), sn = Math.sin(ang(i));
+            let lx, ly;
+            if (Math.abs(c) < 0.3) { lx = x + R + 26; ly = y - hh / 2; if (lx + w > 990) lx = x - R - 26 - w; }
+            else { lx = x - w / 2; ly = y + R + 14; }
+            lx = Math.max(90, Math.min(990 - w, lx)); ly = Math.min(1180 - hh, ly);
+            lb.style.left = Math.round(lx) + "px"; lb.style.top = Math.round(ly) + "px";
+            CK.wipe(s.tl, lb.querySelectorAll(".ck-m"), at + 0.15, { dir: "right", dur: 0.55, ease: "power2.out" });
+          }
+        }
+        const m = s.$(".vd-m");
+        if (v.mid) { m.style.top = Math.round(cy - m.offsetHeight / 2) + "px"; MN.ink(s, m, s.at(0.2), { dur: 0.7 }); }
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  bien-chi (Biểu tượng) – MỘT KHÁI NIỆM, MỘT HÌNH: tên khái niệm lớn + một dòng giải thích ở trên; dưới là một hình biểu tượng
+  khổng lồ trên đĩa kem tràn gần hết nửa dưới khung. Cho cảnh không có ảnh: thuật ngữ, nhân vật, đồ vật cần gọi tên. Ảnh: 0.
+  Biến: kicker, title, sub, hinh, mau
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Nhãn đề","default":""},
+  {"id":"title","type":"string","label":"Tên khái niệm (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng giải thích","default":""},
+  {"id":"hinh","type":"string","label":"Hình: giot | cay | nha | bong-den | may | mua | la | tim…","default":"nguoi"},
+  {"id":"mau","type":"string","label":"Màu nền: troi | ot | la | nang | dem","default":"troi"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bc2-top { position: absolute; left: 90px; top: 176px; width: 900px; z-index: 10; }
+      .bc2-title { font-size: 150px; margin-top: 20px; }
+      .bc2-sub { margin-top: 22px; font-size: 44px; }
+      .bc2-disc { position: absolute; border-radius: 50%; background: var(--bt-plate); z-index: 4; }
+      .bc2-ring { position: absolute; border-radius: 50%; z-index: 3; }
+      .bc2-ic { z-index: 6; }
+    </style>
+    <div class="ck-stage">
+      <div class="bc2-ring"></div>
+      <div class="bc2-disc"></div>
+      <div class="bc2-top">
+        <div class="bt-k bc2-k" data-t="kicker"></div>
+        <div class="bt-t bc2-title"></div>
+        <div class="bt-b bc2-sub"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), hue = BT.hue(s.v.mau, "troi"), t0 = s.at(-0.3);
+        st.classList.add("bt-hue-" + hue); if (hue === "dem") st.classList.add("bt-on-dark");
+        const top = s.$(".bc2-top"), title = s.$(".bc2-title"), sub = s.$(".bc2-sub");
+        if (!s.v.kicker) title.style.marginTop = "0";
+        const lines = BT.text(s, title, s.v.title, { w: 900, h: 330, min: 80, start: 160 });
+        let subU = [];
+        if (s.v.sub) { subU = CK.text(sub, s.v.sub, "line"); subU = CK.fitBox(sub, { w: 900, h: 140, min: 36, start: 50 }); } else sub.style.display = "none";
+        const tb = Math.max(560, 176 + top.offsetHeight + 40), R = Math.min(540, (1900 - tb) / 2 + 40), cy = Math.max(tb + R - 20, 1920 - R + 40);
+        const set = (el, r) => { el.style.left = (540 - r) + "px"; el.style.top = (cy - r) + "px"; el.style.width = el.style.height = 2 * r + "px"; };
+        set(s.$(".bc2-disc"), R); set(s.$(".bc2-ring"), R + 40);
+        s.$(".bc2-ring").style.background = "var(--bt-" + hue + "-" + (hue === "dem" ? 3 : 1) + ")";
+        const ic = BT.icon(st, BT.iconName(s.v.hinh, "nguoi"), { x: 540, y: cy - R * 0.22, size: R * 1.5, cls: "bc2-ic" });
+        s.tl.fromTo([s.$(".bc2-ring"), s.$(".bc2-disc")], { scale: 0.6, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.6, ease: "expo.out", stagger: 0.05 }, 0);
+        BT.pop(s, ic, t0 + 0.4, { rot: -25 });
+        s.tl.fromTo(ic, { y: 0 }, { y: -18, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor((s.D - 1.2) / 1.3)), immediateRender: false }, t0 + 1.0);
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".bc2-k"), t0 + 0.1, { dir: "right", dur: 0.4 });
+        CK.rise(s.tl, lines, t0 + 0.2, { dur: 0.75, stagger: 0.1 });
+        if (subU.length) CK.wipe(s.tl, sub, t0 + 0.7, { dir: "right", dur: 0.5 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "id": "go-toi",
+  "name_vi": "Gỗ tối",
+  "tagline_vi": "Chuyện tiền cuối ngày: bàn gỗ óc chó dưới đèn bàn, nền tối, đồng xu lấp lánh, giấy tờ sáng nổi lên.",
+  "axis": "sang-toi",
+  "palette": {
+    "bg": "#1b1611",
+    "ink": "#f4efe4",
+    "accent": "#6cc13d",
+    "accent-light": "#6cc13d",
+    "accent-ink": "#8fd65e",
+    "cap-on-paper": "#f4efe4",
+    "cap-key-dark": "#8fd65e"
+  },
+  "energy": 2,
+  "keywords": ["cuối tháng", "tâm sự tiền bạc", "buổi tối", "podcast tài chính", "kể chuyện"],
+  "avoid_for_vi": ["ngân hàng", "quảng cáo sản phẩm"],
+  "fx": {"text": "troi", "accent": "gach-chan", "photo": "sang-len", "land": "nem-anh"},
+  "transitions": {"default": "tt-xu"},
+  "prefer": {
+    "open": "mo-dai",
+    "roles": {"list": ["hoa-don", "phong-bi"], "proof": ["hoa-don"], "stat": ["hu-tien"], "turn": ["cau-chot", "hoa-don"], "quote": ["cau-chot"], "payoff": ["cau-chot", "hu-tien"], "cta": ["ket"]}
+  },
+  "scenes": []
+}

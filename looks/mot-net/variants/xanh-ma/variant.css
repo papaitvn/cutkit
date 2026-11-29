@@ -1,0 +1,20 @@
+/* Biến thể «Một nét – Xanh mạ» – CHỈ ghi đè (nạp sau look.css): nền màu đặc xanh mạ non (token riêng, không dùng --ck-accent),
+   nét mực xanh rêu sẫm, vàng thóc sẫm thành màu rạ. */
+:root {
+  --mt-paper: #c5d1ad;
+  --mt-paper-2: #b3c197;
+  --mt-texture-o: .8;
+  --mt-line: #1f2a1c;
+  --mt-gold: #7d5a12;
+  --mt-on-ground: #1f2a1c;
+  --mt-on-ground-2: #3f4a38;
+  --mt-em: #5e4108;
+  --mt-photo-bg: #aebd92;
+  --mt-on-photo: #f7f2e8;
+  --mt-em-photo: #e2b25a;
+  --mt-strip: #c5d1ad;
+  --mt-on-strip: #1f2a1c;
+  --mt-pen: #1f2a1c;
+  --mt-pen-hi: #55654c;
+  --mt-pen-shadow: rgba(31, 42, 28, .22);
+}

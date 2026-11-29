@@ -123,8 +123,8 @@
     /* userSpaceOnUse: nét thẳng ngang / dọc có hộp bao cao 0 – objectBoundingBox sẽ làm nét biến mất */
     const w = Number(sv.getAttribute("width")) || 100, h = Number(sv.getAttribute("height")) || 100;
     defs.innerHTML = '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + (vertical ? w * 0.3 : w) + '" y2="' + (vertical ? h : Math.min(h, w * 0.35)) + '">' +
-      '<stop offset="0" stop-color="#a47624"/><stop offset=".22" stop-color="#f3d488"/><stop offset=".4" stop-color="#c99a3e"/>' +
-      '<stop offset=".55" stop-color="#fff0bf"/><stop offset=".72" stop-color="#b8862f"/><stop offset=".9" stop-color="#ecc870"/><stop offset="1" stop-color="#a47624"/></linearGradient>';
+      '<stop offset="0" style="stop-color:var(--tm-foil-1)"/><stop offset=".22" style="stop-color:var(--tm-foil-2)"/><stop offset=".4" style="stop-color:var(--tm-foil-3)"/>' +
+      '<stop offset=".55" style="stop-color:var(--tm-foil-4)"/><stop offset=".72" style="stop-color:var(--tm-foil-5)"/><stop offset=".9" style="stop-color:var(--tm-foil-6)"/><stop offset="1" style="stop-color:var(--tm-foil-1)"/></linearGradient>';
     sv.appendChild(defs); return "url(#" + id + ")";
   };
   TM.path = function (sv, d, stroke, wdt, fill) {
@@ -164,7 +164,7 @@
     s.tl.fromTo(st, { clipPath: "polygon(0% 0%, 100% 0%, 50% 0%)" }, { clipPath: "polygon(-110% 0%, 210% 0%, 50% 320%)", duration: s.pre, ease: "power2.inOut" }, 0);
   };
   CK.enters["tm-mo"] = function (s, st) {
-    const sh = div(s.root, "position:absolute;inset:0;z-index:41;pointer-events:none;background:linear-gradient(to right, rgba(40,8,20,.32), rgba(40,8,20,0) 60%)");
+    const sh = div(s.root, "position:absolute;inset:0;z-index:41;pointer-events:none;background:linear-gradient(to right, rgba(var(--tm-shade-rgb),.32), rgba(var(--tm-shade-rgb),0) 60%)");
     s.tl.fromTo(st, { rotationY: -96, transformPerspective: 2600, transformOrigin: "0% 50%" }, { rotationY: 0, duration: s.pre, ease: "power2.out" }, 0);
     s.tl.fromTo(sh, { opacity: 1 }, { opacity: 0, duration: s.pre, ease: "sine.in" }, 0);
   };

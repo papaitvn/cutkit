@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  khung-bien (Biểu tượng) – ẢNH NGANG THẤY TRỌN TRÊN BIỂN CHỈ DẪN: ảnh / clip ngang 3:2 nằm trọn trong một tấm biển xanh lớn
+  dựng trên hai cột; dưới chân biển là mặt đường có vạch qua đường, người biểu tượng đi ngang. Ảnh: 1.
+  Biến: kicker, title, mau (nền trời phía trên)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Nhãn đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề trên biển (| xuống dòng, *nhấn*)","default":""},
+  {"id":"mau","type":"string","label":"Màu nền: troi | ot | la | nang","default":"troi"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kb-k { position: absolute; left: 50px; top: 186px; z-index: 12; }
+      .kb-sign { position: absolute; left: 40px; top: 270px; width: 1000px; padding: 36px 40px 40px; z-index: 10; }
+      .kb-photo { position: relative; width: 920px; height: 613px; overflow: hidden; border-radius: 6px; }
+      .kb-photo > .ck-photo { position: absolute; inset: 0; }
+      .kb-title { margin-top: 30px; font-size: 92px; color: var(--bt-on-blue); }
+      .kb-pole { width: 40px; z-index: 4; }
+      .kb-road { position: absolute; left: 0; right: 0; top: 1380px; bottom: 0; background: var(--bt-night); z-index: 3; }
+      .kb-curb { position: absolute; left: 0; right: 0; top: 1360px; height: 28px; background: var(--bt-sign-face); z-index: 3; }
+      .kb-zebra { position: absolute; top: 1580px; height: 300px; width: 70px; background: var(--bt-sign-face); border-radius: 6px; z-index: 4; }
+      .kb-walk { position: absolute; inset: 0; z-index: 5; }
+    </style>
+    <div class="ck-stage">
+      <div class="kb-road"></div>
+      <div class="kb-curb"></div>
+      <div class="bt-pole kb-pole" style="left:230px;top:1100px;height:280px"></div>
+      <div class="bt-pole kb-pole" style="left:810px;top:1100px;height:280px"></div>
+      <div class="bt-k kb-k" data-t="kicker"></div>
+      <div class="bt-blue kb-sign">
+        <div class="kb-photo"><div class="ck-photo" data-slot="0"></div></div>
+        <div class="bt-t kb-title"></div>
+      </div>
+      <div class="kb-walk"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), hue = BT.hue(s.v.mau === "dem" ? "troi" : s.v.mau, "troi"), t0 = s.at(-0.3);
+        st.classList.add("bt-hue-" + hue);
+        BT.pattern(s, st, { hue: hue, seed: 41, y0: 0, y1: 1380, light: true, drift: 60 });
+        if (!s.v.kicker) s.$(".kb-sign").style.top = "200px";
+        const title = s.$(".kb-title"), lines = BT.text(s, title, s.v.title, { w: 920, h: 200, min: 64, start: 96 });
+        if (!s.v.title) title.style.display = "none";
+        const poles = () => { const b = s.$(".kb-sign").offsetTop + s.$(".kb-sign").offsetHeight;
+          s.$$(".kb-pole").forEach((p) => { p.style.top = (b - 20) + "px"; p.style.height = Math.max(40, 1380 - b + 20) + "px"; }); };
+        poles(); CK.ready(s, poles, {});
+        /* vạch qua đường + người đi ngang */
+        for (let i = 0; i < 7; i++) { const z = CK.el(st, "left:" + (110 + i * 130) + "px", "kb-zebra"); s.tl.fromTo(z, { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.3, ease: "power3.out" }, t0 + 0.2 + i * 0.05); }
+        const w = s.$(".kb-walk");
+        BT.walker(s, w, { x0: -140, x1: 1240, y: 1850, h: 260, t0: 0, t1: Math.max(4, s.D), cls: "bt-ic-light" });
+        BT.walker(s, w, { x0: 1220, x1: -200, y: 1820, h: 190, dir: -1, t0: s.at(0.4), t1: s.at(0.4) + Math.max(4, s.D) * 1.1, cls: "bt-ic-light" });
+        s.tl.fromTo(s.$(".kb-sign"), { y: -40 }, { y: 0, duration: 0.6, ease: "expo.out" }, t0);
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".kb-k"), t0 + 0.25, { dir: "right", dur: 0.4 });
+        CK.rise(s.tl, lines, t0 + 0.4, { dur: 0.7, stagger: 0.1 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

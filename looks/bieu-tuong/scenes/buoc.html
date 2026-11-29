@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  buoc (Biểu tượng) – CÁC BƯỚC TRÊN ĐƯỜNG ĐI: mỗi bước là một biển vuông xanh có hình, nối nhau bằng một con đường kem; dấu chân
+  bước dọc con đường tới biển đích ở chân khung. 2–5 bước, chữ tự to ra khi ít bước. Ảnh: 0.
+  Biến: title, items («bước; bước; …»), hinh («hình; hình; …» cho từng biển), dich (biển:hình ở đích), word («Bước»), mau
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các bước (cách nhau bằng ;)","default":""},
+  {"id":"hinh","type":"string","label":"Hình từng biển (cách nhau bằng ;)","default":""},
+  {"id":"dich","type":"string","label":"Biển đích (biển:hình)","default":"tron:di-bo"},
+  {"id":"word","type":"string","label":"Chữ đứng trước số","default":"Bước"},
+  {"id":"mau","type":"string","label":"Màu nền: la | troi | ot | nang","default":"la"},
+  {"id":"at","type":"string","label":"Mốc hiện từng bước (giây; cách nhau bằng ;)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bc-title { position: absolute; left: 90px; top: 176px; width: 900px; font-size: 104px; z-index: 10; }
+      .bc-road { position: absolute; width: 44px; background: var(--bt-sign-face); border-radius: 22px; z-index: 3; }
+      .bc-txt { position: absolute; z-index: 10; }
+      .bc-w { font-family: var(--ck-font-display); font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: .04em; margin-bottom: 10px; }
+      .bc-s { font-family: var(--ck-font-display); font-weight: 800; line-height: 1.04; }
+      .bc-signs { position: absolute; inset: 0; z-index: 8; }
+    </style>
+    <div class="ck-stage">
+      <div class="bt-t bc-title"></div>
+      <div class="bc-signs"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), hue = BT.hue(s.v.mau === "dem" ? "la" : s.v.mau, "la"), t0 = s.at(-0.3);
+        st.classList.add("bt-hue-" + hue);
+        const title = s.$(".bc-title"), lines = BT.text(s, title, s.v.title, { w: 900, h: 230, min: 64, start: 108 });
+        const items = CK.list(s.v.items).slice(0, 5), icons = CK.list(s.v.hinh), n = Math.max(1, items.length);
+        const y0 = s.v.title ? 176 + title.offsetHeight + 50 : 200, y1 = 1320, rh = (y1 - y0) / n;
+        const tile = Math.min(250, rh * 0.82), tx = 90 + tile / 2, host = s.$(".bc-signs");
+        const ts = CK.times(s.v.at, n, 0.2, Math.min(0.5, 1.6 / n));
+        const road = CK.el(st, "left:" + (tx - 22) + "px;top:" + (y0 + rh / 2) + "px;height:" + (1920 - y0) + "px", "bc-road");
+        s.tl.fromTo(road, { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 1.2, ease: "power2.inOut" }, t0 + 0.1);
+        const DEF = ["di-bo", "mui-ten", "tim", "nha", "mat-troi"];
+        const fsz = Math.min(92, Math.max(56, rh * 0.3)), word = s.v.word || "Bước";
+        items.forEach((it, i) => {
+          const cy = y0 + rh * i + rh / 2, t = s.at(ts[i]);
+          const sg = BT.sign(host, "vuong", BT.iconName(icons[i], DEF[i % DEF.length]), { x: tx, y: cy, size: tile });
+          const box = CK.el(st, "left:" + (90 + tile + 44) + "px;top:" + (cy - rh * 0.42) + "px;width:" + (900 - tile - 44) + "px;height:" + (rh * 0.84) + "px;display:flex;flex-direction:column;justify-content:center", "bc-txt");
+          box.removeAttribute("data-layout-ignore");
+          const w = CK.el(box, "", "bc-w"); w.textContent = word + " " + (i + 1); w.removeAttribute("data-layout-ignore");
+          const el = CK.el(box, "font-size:" + fsz + "px", "bc-s"); el.removeAttribute("data-layout-ignore");
+          let txt = it; CK.text(el, txt, "line"); el.style.fontSize = (fsz * 0.85) + "px";
+          if (txt.indexOf("|") < 0 && BT.lines(el)[0] && BT.lines(el)[0].offsetWidth > (900 - tile - 44)) {
+            const ws = txt.split(/\s+/); let best = 1, bd = 1e9; const tot = txt.length;
+            for (let k = 1; k < ws.length; k++) { const l = ws.slice(0, k).join(" ").length, d = Math.abs(tot / 2 - l); if (d < bd) { bd = d; best = k; } }
+            txt = ws.slice(0, best).join(" ") + "|" + ws.slice(best).join(" "); CK.text(el, txt, "line"); }
+          const bw = 900 - tile - 44, bh = rh * 0.84 - 60, fitS = () => { let f = fsz; el.style.fontSize = f + "px"; const ls = BT.lines(el);
+            while (f > 40 && (Math.max.apply(null, ls.map((u) => u.offsetWidth)) > bw || el.offsetHeight > bh)) { f -= 2; el.style.fontSize = f + "px"; } };
+          fitS(); CK.ready(s, fitS, {});
+          BT.pop(s, sg, t);
+          CK.wipe(s.tl, w, t + 0.15, { dir: "right", dur: 0.35 });
+          CK.rise(s.tl, BT.lines(el), t + 0.2, { dur: 0.6, stagger: 0.08 });
+        });
+        /* dấu chân dọc đường, tới biển đích */
+        const last = y0 + rh * (n - 1) + rh / 2 + tile / 2 + 30, pts = [];
+        for (let y = last; y < 1880; y += 62) pts.push([tx, y, Math.PI / 2]);
+        BT.footprints(s, st, pts, s.at(ts[n - 1]) + 0.4, { size: 40, gap: 0.16 });
+        const sp = BT.specs(s.v.dich || "tron:di-bo")[0], dsz = Math.min(420, Math.max(220, 1920 - last - 40));
+        const dst = BT.sign(host, sp.kind, sp.icon, { x: 700, y: Math.max(last + dsz / 2, 1920 - dsz / 2 - 60), size: dsz });
+        BT.pop(s, dst, s.at(ts[n - 1]) + 0.6);
+        CK.rise(s.tl, lines, t0 + 0.2, { dur: 0.7, stagger: 0.1 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

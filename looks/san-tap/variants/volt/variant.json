@@ -1,0 +1,63 @@
+{
+  "id": "volt",
+  "name_vi": "Volt",
+  "tagline_vi": "Volt phủ kín khung, chữ in hoa siêu hẹp đen, ảnh đen trắng in hai tông đen – volt, đồng hồ bấm giờ đen.",
+  "axis": "mau-dac",
+  "palette": {
+    "bg": "#c5ff12",
+    "ink": "#0a0b0b",
+    "accent": "#0a0b0b",
+    "accent-light": "#0a0b0b",
+    "on-accent": "#c5ff12",
+    "muted": "#3a4a10",
+    "cap-on-paper": "#0a0b0b",
+    "cap-key": "#c5ff12",
+    "cap-key-dark": "#0a0b0b",
+    "kw-bg": "#0a0b0b",
+    "kw-ink": "#c5ff12"
+  },
+  "energy": 3,
+  "keywords": [
+    "thử thách",
+    "giải chạy",
+    "giải đấu",
+    "ưu đãi hội viên"
+  ],
+  "avoid_for_vi": [
+    "phòng khám",
+    "spa",
+    "tang lễ"
+  ],
+  "fx": {
+    "text": "dap",
+    "accent": "gach-chan",
+    "photo": "nhay-gan",
+    "land": "truot-vao"
+  },
+  "transitions": {
+    "default": "st-giat"
+  },
+  "prefer": {
+    "open": "bam-gio",
+    "roles": {
+      "hook": [
+        "bam-gio",
+        "chu-lon"
+      ],
+      "payoff": [
+        "ba-nhip"
+      ],
+      "turn": [
+        "ba-nhip"
+      ],
+      "stat": [
+        "bang-diem",
+        "hiep"
+      ],
+      "cta": [
+        "ket"
+      ]
+    }
+  },
+  "scenes": []
+}

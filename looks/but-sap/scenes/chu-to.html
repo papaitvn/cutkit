@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  chu-to (Bút sáp) – CHỮ CHIẾM KHUNG (chữ ký «trang tô kín»): cả trang được tô kín bằng sáp vàng theo từng hàng nét qua lại
+  (xong trong ~0,8 s), câu chốt viết tay thật lớn lên trên, gạch chân sáp dưới *từ nhấn*; vài ngôi sao, trái tim sáp ở góc.
+  Ảnh: 0. Biến: kicker, title, by
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Câu chốt (| xuống dòng, *nhấn*)","default":""},
+  {"id":"by","type":"string","label":"Dòng ký tên / nguồn","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ct-b { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 3; }
+      .ct-box { position: absolute; left: 90px; width: 900px; top: 300px; }
+      .ct-k { position: relative; margin-bottom: 26px; color: var(--bs-on-fill); }
+      .ct-t { position: relative; width: 900px; font-size: 220px; line-height: 1.1; }
+      .ct-by { position: relative; margin-top: 40px; font-family: var(--ck-font-body); font-size: 40px; color: var(--bs-on-fill); }
+      .ct-t .ck-em { color: var(--bs-on-fill); }
+    </style>
+    <div class="ck-stage bs-paper">
+      <div class="ct-b">
+        <div class="ct-box">
+          <div class="bs-kicker bs-wax ct-k" data-t="kicker"></div>
+          <div class="bs-title bs-wax bs-on-fill ct-t"></div>
+          <div class="ct-by" data-t="by"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { BS.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, t = s.$(".ct-t"), box = s.$(".ct-box");
+        /* trang tô kín: hàng nét qua lại từ trên xuống */
+        const P = BS.pad(s, st, 0, 0, 1080, 1920, { res: 0.5, first: true, boil: 0.8 });
+        P.fill(BS.wrect(-40, -40, 1160, 2000, 91, 0), "--bs-page-fill", { gap: 17, w: 24, over: 0, ang: -0.18, press: 0.9, seed: 91 }, s.at(-0.35), 0.9);
+        P.fill(BS.wrect(-40, -40, 1160, 2000, 92, 0), "--bs-page-fill", { gap: 21, w: 16, over: 0, ang: 0.9, press: 0.45, seed: 92 }, s.at(0.25), 0.9);
+        P.run();
+        BS.title(s, t, v.title, { w: 900, h: 1250, min: 100, start: 220, pref: 176, t: s.at(0.3),
+          layout: () => { box.style.top = Math.max(190, Math.round(820 - box.offsetHeight / 2)) + "px"; } });
+        /* góc: sao + tim sáp (lớp trên nền tô) */
+        const D = BS.pad(s, st, 0, 0, 1080, 1920, { res: 0.7, z: 2 });
+        const st1 = BS.star(910, 1560, 95, 0.15), ht = BS.heart(190, 1690, 90), st2 = BS.star(840, 1800, 50, -0.2);
+        D.fill(st1, "c2", { gap: 9, w: 11, press: 0.9 }, s.at(1.0), 0.3); D.line(st1.concat([st1[0], st1[1]]), "line", 10, { taper: false }, s.at(0.85), 0.3);
+        D.fill(ht, "c1", { gap: 9, w: 11, press: 0.9 }, s.at(1.2), 0.3); D.line(ht.concat([ht[0], ht[1]]), "line", 10, {}, s.at(1.05), 0.3);
+        D.line(st2.concat([st2[0], st2[1]]), "c1", 9, { taper: false }, s.at(1.4), 0.25);
+        D.run();
+        if (v.kicker) BS.ink(s, s.$(".ct-k"), s.at(0.2));
+        if (v.by) BS.ink(s, s.$(".ct-by"), s.at(1.0));
+        BS.boil(s, s.$(".ct-b"), 1);
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -26,7 +26,7 @@
       .ts-shade-t { position: absolute; left: 0; right: 0; top: 0; height: 34%; pointer-events: none; background: linear-gradient(to bottom, rgba(20, 15, 9, .3), rgba(20, 15, 9, 0)); }
       .ts-rib { position: absolute; left: 512px; width: 56px; top: -10px; height: 1940px;
         background: linear-gradient(to right, rgba(0, 0, 0, .25), rgba(255, 255, 255, .12) 30%, rgba(255, 255, 255, 0) 60%, rgba(0, 0, 0, .28)),
-          repeating-linear-gradient(0deg, rgba(255, 255, 255, .08) 0 3px, rgba(0, 0, 0, .12) 3px 6px), #34558b;
+          repeating-linear-gradient(0deg, rgba(255, 255, 255, .08) 0 3px, rgba(0, 0, 0, .12) 3px 6px), var(--mc-denim);
         box-shadow: 0 0 18px rgba(20, 15, 9, .5); }
       .ts-fx { position: absolute; inset: 0; pointer-events: none; }
       .ts-labw { top: 200px; }
@@ -57,7 +57,7 @@
           [".ts-wa .ts-s", ".ts-wb .ts-s"].forEach(function (q) { if (s.$(q).textContent) MC.shrink(s.$(q), 372, 28); });
         });
         /* kim may dọc đường ghép, mảnh phải được may vào theo kim */
-        MC.sew(s, s.$(".ts-fx"), "M540 -20 L540 1940", s.at(-0.25), { dur: 1.6, dash: [26, 15], width: 6, color: "#efe6d2", thread: "#efe6d2", hi: "rgba(255,255,255,.5)", ease: "power1.inOut", park: false });
+        MC.sew(s, s.$(".ts-fx"), "M540 -20 L540 1940", s.at(-0.25), { dur: 1.6, dash: [26, 15], width: 6, color: MC.col("--mc-thread-cream"), thread: MC.col("--mc-thread-cream"), hi: "rgba(255,255,255,.5)", ease: "power1.inOut", park: false });
         s.tl.fromTo(s.$(".ts-bw"), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "power1.inOut" }, s.at(-0.25));
         s.tl.fromTo(s.$(".ts-wa"), { y: -30, rotation: -4, opacity: 0 }, { y: 0, rotation: -2, opacity: 1, duration: 0.7, ease: "power3.out" }, s.at(0.1));
         s.tl.fromTo(s.$(".ts-wb"), { y: -30, rotation: 4, opacity: 0 }, { y: 0, rotation: 1.8, opacity: 1, duration: 0.7, ease: "power3.out" }, s.at(0.75));

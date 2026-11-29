@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  nam-cham (Bảng trắng) – ẢNH IN GIỮ BẰNG NAM CHÂM, THẤY TRỌN ẢNH NGANG: tấm ảnh in ngang phủ hết bề ngang ở nửa dưới, hai nam châm tròn giữ
+  mép trên; phía trên bàn tay viết tiêu đề + một dòng ghi chú rồi khoanh cam vào chi tiết trong ảnh. Phụ đề chữ đen trên mặt bảng (y 1040).
+  Ảnh: 1 (1056×700 ngang – thấy trọn). Biến: title, sub, ringX, ringY (% ô ảnh; để trống = không khoanh)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Ghi chú","default":""},
+  {"id":"ringX","type":"string","label":"Vòng khoanh – x (% ô ảnh)","default":"50"},
+  {"id":"ringY","type":"string","label":"Vòng khoanh – y (% ô ảnh)","default":"50"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .nc-col { position: absolute; left: 90px; top: 200px; width: 900px; height: 790px; display: flex; flex-direction: column; justify-content: center; z-index: 5; }
+      .nc-s { margin-top: 34px; width: max-content; max-width: 900px; }
+      .nc-print { left: 0; top: 1196px; width: 1080px; height: 724px; }
+      .nc-print .ck-photo { inset: 12px; }
+    </style>
+    <div class="ck-stage">
+      <div class="nc-col"><div class="bt-hand bt-title nc-t"></div><div class="bt-sub nc-s"></div></div>
+      <div class="bt-print nc-print"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="bt-mag nc-m1" style="left: 190px; top: 1206px"></div>
+      <div class="bt-mag bt-mag-2 nc-m2" style="left: 890px; top: 1206px"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = BT.setup(s), t = s.$(".nc-t"), sb = s.$(".nc-s");
+        B.over.classList.add("bt-onphoto");
+        const refit = BT.fitText(t, s.v.title, { w: 900, h: 500, min: 90, start: 170, pref: 130 });
+        CK.text(sb, s.v.sub || "", "line"); if (!s.v.sub) sb.classList.add("ck-empty"); else CK.fitBox(sb, { w: 900, h: 220, min: 48, start: 72 });
+        const hasRing = s.v.ringX !== "" && s.v.ringY !== "" && s.v.ringX != null;
+        const cx = Math.max(200, Math.min(880, 12 + 1056 * (Number(s.v.ringX) || 50) / 100)), cy = Math.max(1400, Math.min(1720, 1208 + 700 * (Number(s.v.ringY) || 50) / 100));
+        const ring = hasRing ? BT.p(B.over, BT.R.ring(cx, cy, 175, 135, CK.rng(71)), "o", 14) : null;
+        BT.ready(s, refit);
+        CK.pop(s.tl, [s.$(".nc-m1"), s.$(".nc-m2")], s.at(-0.3), { from: 1.5, dur: 0.3, ease: "power3.out", stagger: 0.1 });
+        let at = s.at(-0.15);
+        at = B.pen.write(t, at, 1.1) + 0.05;
+        if (s.v.sub) at = B.pen.write(sb, at, 0.6, { ink: "k" }) + 0.05;
+        if (ring) B.pen.stroke(ring, at, 0.55);
+        B.pen.done();
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

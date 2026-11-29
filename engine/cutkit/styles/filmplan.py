@@ -29,8 +29,7 @@ def load(plan, work):
     if not os.path.exists(p):
         return None, None, {}
     film = C.load_json(p)
-    ld = LP.look_dir(film.get("look"))
-    look = C.load_json(os.path.join(ld, "look.json")) if ld else None
+    look = LP.load(film.get("look"), film.get("variant")) if film.get("look") else None
     return film, look, LP.scene_meta(look)
 
 
@@ -46,10 +45,23 @@ def texts(sc):
     return out
 
 
-def poster(look_id, scene):
-    ld = LP.look_dir(look_id)
-    p = os.path.join(ld, "posters", f"{scene}.jpg") if ld else ""
-    return p if p and os.path.exists(p) else None
+def poster(look_id, scene, look=None):
+    """Ảnh mẫu của một cảnh – của biến thể khi có (look đã gộp), không có thì của bản gốc."""
+    for d in ([LP.posters_dir(look)] if look and look.get("_vdir") else []) + [os.path.join(LP.look_dir(look_id) or "", "posters")]:
+        p = os.path.join(d, f"{scene}.jpg")
+        if d and os.path.exists(p):
+            return p
+    return None
+
+
+def preferred(look, role, ids):
+    """Xếp cảnh theo ưu tiên của biến thể (variant.json › prefer.roles.<vai>, prefer.open cho vai hook) – còn lại giữ thứ tự."""
+    pf = (look or {}).get("prefer") or {}
+    first = list((pf.get("roles") or {}).get(role) or [])
+    if role == "hook" and pf.get("open"):
+        first = [pf["open"]] + [x for x in first if x != pf["open"]]
+    rank = {x: i for i, x in enumerate(first)}
+    return sorted(ids, key=lambda x: rank.get(x, len(rank)))
 
 
 def summary(work, plan, out):
@@ -67,7 +79,7 @@ def summary(work, plan, out):
         return {"i": i, "at": round(float(sc.get("start", 0)), 1), "dur": round(float(sc.get("dur", 0)), 1),
                 "key": sc.get("scene") if not custom else "custom:" + os.path.basename(str(sc.get("src"))),
                 "name": "Cảnh riêng của phim" if custom else m.get("name_vi", sc.get("scene")), "lib": not custom,
-                "role": (m.get("roles") or sc.get("roles") or [""])[0], "poster": None if custom else poster(lid, sc.get("scene")),
+                "role": (m.get("roles") or sc.get("roles") or [""])[0], "poster": None if custom else poster(lid, sc.get("scene"), look),
                 "texts": texts(sc)[:3], "media": len(sc.get("media") or [])}
     has_end = bool(scs) and "cta" in (meta.get(scs[-1].get("scene"), {}).get("roles") or [])
     out["opening"] = dict(row(0), flashes=0, note="cảnh mở") if scs else {}
@@ -79,7 +91,7 @@ def summary(work, plan, out):
     out["motion"] = {"transitions": sum(1 for t in tr if t != "cut"), "moves": sum(len(s.get("media") or []) for s in scs),
                      "kinds": sorted(set(t for t in tr if t != "cut"))[:8]}
     ch = C.load_json(os.path.join(work, "choices.json"), {}) or {}
-    out["look"] = {"mode": look.get("name_vi"), "template": "look-hf", "lookId": lid,
+    out["look"] = {"mode": look.get("name_vi"), "template": "look-hf", "lookId": lid, "variant": look.get("variant"),
                    "music": ((plan.get("audio") or {}).get("music") or {}).get("src"), "voice": ch.get("voice"),
                    "captions": "off" if film.get("captions") is False else (look.get("captions") or {}).get("mode", "phrase")}
     kinds = [s.get("scene") for s in scs]
@@ -119,7 +131,10 @@ def options(work, plan, kind, at=None, limit=24):
         common = [r for r in roles if r in (m.get("roles") or [])]
         if common and int(m.get("media") or 0) <= have and m["id"] not in [x["key"] for x in out]:
             out.append({"key": m["id"], "name": m.get("name_vi", m["id"]), "desc": m.get("use_vi", ""), "source": look["id"], "fit": "high",
-                        "role": common[0], "poster": poster(look["id"], m["id"])})
+                        "role": common[0], "poster": poster(look["id"], m["id"], look)})
+    if look.get("prefer"):                       # biến thể: cảnh nó ưu tiên cho vai này lên trước
+        order = preferred(look, roles[0] if roles else "", [x["key"] for x in out])
+        out.sort(key=lambda x: order.index(x["key"]))
     return out[:limit]
 
 

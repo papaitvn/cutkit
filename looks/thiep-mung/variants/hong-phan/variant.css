@@ -1,0 +1,45 @@
+/* Biến thể «Hồng phấn» của «Thiệp mừng» – CHỈ ghi đè (nạp sau look.css). Màu chính trong variant.json › palette.
+   Dịu: giấy cotton hồng phấn, phong bì hồng nhạt, mận dịu cho cảnh tối, chỉ nhũ vàng sâm panh nhạt (ít tương phản), bóng mềm. */
+:root {
+  --tm-cream: #f7efea;
+  --tm-cream-2: #efe3dc;
+  --tm-blush: #f3e4e1;
+  --tm-night: #4a3540;          /* mận dịu */
+  --tm-rose: #d98c9c;
+  --tm-rose-2: #cf7f90;
+  --tm-rose-3: #b66478;
+  --tm-rose-ink: #a34a63;
+  --tm-pink: #f3cbd4;
+  --tm-gold: #cdb084;
+  --tm-foil: linear-gradient(115deg, #b89a6a 0%, #f1e0b8 22%, #cdb084 40%, #fff6e0 55%, #bfa173 72%, #ead7ab 90%, #b89a6a 100%);
+  --tm-foil-1: #b89a6a; --tm-foil-2: #f1e0b8; --tm-foil-3: #cdb084; --tm-foil-4: #fff6e0; --tm-foil-5: #bfa173; --tm-foil-6: #ead7ab;
+  --tm-on-night: #fbf1ef;
+  --tm-shade-rgb: 74, 53, 64;
+  --tm-env: #e3a5b1;            /* phong bì hồng nhạt */
+  --tm-env-in: #c47f8f;
+  --tm-cover: #e3a5b1;
+  --tm-env-in-1: #9c5d6c; --tm-env-in-2: #b9788a; --tm-env-in-3: #cf8e9d;
+  --tm-env-2: #dd9dab; --tm-env-hi: #ebb7c1; --tm-env-front-1: #e7aeb9; --tm-env-front-3: #d996a4;
+  --tm-env-text: #a34a63;
+  --tm-liner: #fbf3f1;
+  --tm-liner-dot-rgb: 217, 140, 156;
+  --tm-liner-gold-rgb: 205, 176, 132;
+  --tm-env-deep-rgb: 90, 50, 62; --tm-env-deep-rgb2: 90, 50, 62;
+  --tm-env-shade-rgb: 140, 70, 90; --tm-env-shade-rgb2: 140, 70, 90; --tm-env-shade2-rgb: 130, 70, 88;
+  --tm-env-flap-rgb: 120, 60, 78; --tm-env-light-rgb: 255, 225, 232;
+}
+/* bóng đổ mềm hơn */
+.tm-paper { box-shadow: 0 2px 2px rgba(80, 50, 60, .07), 0 16px 28px rgba(80, 50, 60, .14), 0 44px 70px rgba(80, 50, 60, .10); }
+.tm-print-sh { filter: drop-shadow(0 14px 20px rgba(80, 50, 60, .22)) drop-shadow(0 2px 3px rgba(80, 50, 60, .14)); }
+.tm-night { background:
+    radial-gradient(90% 55% at 50% 30%, rgba(217, 140, 156, .14), rgba(217, 140, 156, 0) 70%),
+    radial-gradient(120% 70% at 50% 110%, rgba(30, 15, 22, .35), rgba(30, 15, 22, 0) 70%),
+    var(--tm-night); color: #fbf1ef; }
+.tm-rose .tm-foil-frame, .tm-on-rose .tm-foil-frame { box-shadow: inset 2px 2px 3px rgba(140, 70, 90, .35), inset -2px -2px 2px rgba(255, 230, 236, .55); }
+.tm-seal { box-shadow: inset 3px 3px 5px rgba(140, 70, 90, .38), inset -3px -3px 4px rgba(255, 230, 236, .5), 0 0 0 2px rgba(205, 176, 132, .9), 0 8px 18px rgba(80, 40, 50, .2); }
+.tm-liner { background:
+    radial-gradient(circle at 50% 50%, rgba(217, 140, 156, .9) 0 7px, rgba(0, 0, 0, 0) 8px) 0 0 / 64px 64px,
+    radial-gradient(circle at 50% 50%, rgba(205, 176, 132, .8) 0 3px, rgba(0, 0, 0, 0) 4px) 32px 32px / 64px 64px,
+    repeating-linear-gradient(45deg, rgba(205, 176, 132, .35) 0 1px, rgba(0, 0, 0, 0) 1px 45px),
+    repeating-linear-gradient(-45deg, rgba(205, 176, 132, .35) 0 1px, rgba(0, 0, 0, 0) 1px 45px), #fbf3f1; }
+.ck-cap[data-tone="light"] { text-shadow: 0 2px 16px rgba(50, 30, 40, .85), 0 0 4px rgba(50, 30, 40, .6); }

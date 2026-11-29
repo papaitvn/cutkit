@@ -1,0 +1,25 @@
+{
+  "id": "nhe",
+  "name_vi": "Nhẹ",
+  "tagline_vi": "Giấy ngà xám nhạt, mực than mềm, thanh màu mảnh và dịu hơn; ảnh lớn, chữ thưa, nhịp chậm.",
+  "axis": "diu",
+  "palette": {
+    "bg": "#efece4",
+    "paper": "#efece4",
+    "paper-2": "#e2dfd4",
+    "ink": "#2a2a27",
+    "muted": "#5f5d55",
+    "muted-dark": "#cfcdc5",
+    "cap-on-paper": "#2a2a27"
+  },
+  "energy": 1,
+  "keywords": ["nhẹ nhàng", "gia đình", "chăm sóc", "tĩnh", "thư thái"],
+  "avoid_for_vi": ["khuyến mãi dồn dập", "sôi động", "giảm giá sốc"],
+  "fx": {"text": "hien", "accent": "gach-chan", "photo": "sang-len", "land": "truot-vao"},
+  "transitions": {"default": "dissolve"},
+  "prefer": {
+    "open": "mo-anh",
+    "roles": {"hook": ["mo-anh", "mo-chu"], "label": ["ngang-tron", "anh-nhan"], "quote": ["trich"], "list": ["buoc", "luoi"]}
+  },
+  "scenes": []
+}

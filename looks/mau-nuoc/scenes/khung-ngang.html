@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  khung-ngang (Màu nước) – ẢNH NGANG THẤY TRỌN: tiêu đề chữ cọ ở trên, ảnh ngang 3:2 nguyên khung nằm trong một vệt màu mép rách
+  giữa trang, quầng lục loang quanh ảnh, ghi chú viết tay trên mảnh giấy dán ở góc ảnh; dưới cùng một tiêu bản (lá) tự tô màu
+  tràn ra mép phải và vũng màu lam – phần ba dưới không trống.
+  Ảnh: 1 (ngang 3:2 – thấy trọn). Biến: kicker, title, note, ve
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"note","type":"string","label":"Ghi chú tay trên ảnh","default":""},
+  {"id":"ve","type":"string","label":"Hình vẽ góc dưới (buom | la | hoa | giot | mat-troi | doi | cay | ca)","default":"la"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kn-k { left: 96px; top: 200px; }
+      .kn-t { left: 90px; top: 252px; width: 900px; font-size: 104px; }
+      .kn-f { left: 44px; top: 520px; width: 992px; height: 662px; }
+      .kn-n { left: 560px; top: 1062px; z-index: 3; padding: 20px 34px 24px; transform-origin: 50% 50%; }
+      .kn-n .mn-hand { position: static; font-size: 46px; white-space: nowrap; color: var(--mn-on-patch); }
+    </style>
+    <div class="ck-stage mn-paper">
+      <div class="mn-frame kn-f"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="mn-kicker kn-k" data-t="kicker"></div>
+      <div class="mn-title kn-t"></div>
+      <div class="mn-patch kn-n"><div class="mn-hand" data-t="note"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MN.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, f = s.$(".kn-f"), t = s.$(".kn-t"), n = s.$(".kn-n");
+        if (!v.kicker) t.style.top = "206px";
+        MN.title(s, t, v.title, { w: 900, h: 250, min: 68, start: 104, t: s.at(0.05) });
+        const fy = Math.max(470, Math.min(520, t.offsetTop + t.offsetHeight + 40));
+        f.style.top = fy + "px";
+        /* tiêu bản + vũng màu ở phần ba dưới (vẽ trước để nằm dưới ảnh) */
+        const P = MN.painter(s, st, 0, 1150, 1080, 770, { res: 0.8 });
+        st.insertBefore(P.el, st.firstChild);
+        P.wash(MN.puddle(61, 330, 1720, 760, 330), "--mn-p1", { a: 0.34, soft: 14, jit: 14, blooms: 3, seed: 61, res: 0.5 }, s.at(-0.2), 1.0, { mode: "bloom", cx: 0.4, cy: 0.5 });
+        const name = MN.MOTIFS.indexOf(v.ve) >= 0 ? v.ve : "la";
+        MN.motif(s, P, name, 800, 1620, 600, s.at(0.2), 1.2, { seed: 63, rot: -0.2 });
+        MN.photo(s, f, { shape: "rag", amp: 18, col: "--mn-p3", mix: "--mn-p2", seed: 32, haloA: 0.5, haloAt: s.at(-0.35), haloDur: 1.0, reveal: s.at(-0.3), dur: 0.95, mode: "sweep", ang: 0 });
+        if (v.note) {
+          n.style.top = (fy + 662 - 70) + "px";
+          MN.patch(s, n, 34, 7);
+          s.tl.fromTo(n, { rotation: 2.5 }, { rotation: 1.6, duration: s.D, ease: "sine.inOut" }, 0);
+          MN.wet(s, n, s.at(0.7), { dur: 0.5, ang: 0, seed: 35 });
+        } else n.style.display = "none";
+        if (v.kicker) MN.ink(s, s.$(".kn-k"), s.at(0), { dur: 0.6 });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

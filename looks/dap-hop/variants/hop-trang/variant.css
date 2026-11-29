@@ -1,0 +1,83 @@
+/* Biến thể «Hộp trắng» của «Đập hộp» – CHỈ ghi đè (nạp sau look.css). Màu chính trong variant.json › palette.
+   Chất liệu: bìa trắng phủ bóng (không vân sóng carton, ánh bóng chéo, mép cắt lộ lõi xám), băng keo nhựa bóng in hồng phấn
+   có hàng chữ nhỏ lặp, giấy lụa trắng, màng xốp trắng, lòng hộp trong đèn rọi lạnh. mo-bang: hộp mailer nắp gập (scenes/). */
+:root {
+  --dh-card: #eceae6;
+  --dh-wall: #dedad4;
+  --dh-tissue: #ffffff;
+  --dh-night: #1f1d22;
+  --dh-night-2: #2a272e;
+  --dh-night-3: #141317;
+  --dh-muted: #57535a;
+  --dh-tape-ink: #1c1c1f;
+  --dh-on-night: #ffffff;
+  --dh-on-night-2: #e4dfe6;
+  --dh-on-ink: #fbe1e8;
+  --dh-mat: #ffffff;
+  --dh-print: #ffffff;
+  --dh-chip: #ffffff;
+  --dh-slit: #6e6870;
+  --dh-core: #cfcac2;           /* lõi xám lộ ra ở mép cắt của bìa trắng */
+}
+
+/* bìa trắng phủ bóng: ánh bóng chéo + bóng đổ góc, hạt rất mịn */
+.dh-card { background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, .62) 38%, rgba(255, 255, 255, .12) 47%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(130% 75% at 14% 4%, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(120% 90% at 90% 106%, rgba(60, 50, 64, .16) 0%, rgba(60, 50, 64, 0) 62%),
+    url("img/kraft.svg"), var(--dh-card);
+  background-size: auto, auto, auto, 480px 480px, auto; background-blend-mode: normal, normal, normal, luminosity, normal; color: var(--ck-ink); }
+.dh-wall { background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(0, 0, 0, .06)), var(--dh-wall); }
+/* mép cắt: hai lớp bìa trắng kẹp lõi xám */
+.dh-edge { background: linear-gradient(180deg, #fff 0 5px, var(--dh-core) 5px 17px, #f4f2ef 17px 22px); box-shadow: 0 2px 4px rgba(40, 36, 44, .25); }
+.dh-tissue { background: url("img/tissue.svg") center / cover no-repeat, var(--dh-tissue); background-blend-mode: luminosity; }
+.dh-night { background:
+    radial-gradient(60% 34% at 50% 46%, rgba(255, 246, 250, .26) 0%, rgba(255, 240, 246, .08) 55%, rgba(0, 0, 0, 0) 80%),
+    linear-gradient(180deg, var(--dh-night-2) 0%, var(--dh-night) 55%, var(--dh-night-3) 100%); }
+.dh-bubble { background:
+    url("img/bubble.svg") 0 0 / 92px 80px,
+    radial-gradient(120% 70% at 30% 20%, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, 0) 65%),
+    linear-gradient(rgba(246, 244, 242, .86), rgba(236, 233, 230, .86)), var(--dh-card);
+  background-size: 92px 80px, auto, auto, auto; }
+.dh-desk { background: radial-gradient(90% 60% at 50% 48%, #fbfafa 0%, #efedeb 60%, #e2dfdc 100%); }
+
+/* băng keo nhựa bóng in hồng phấn: vệt bóng gắt, không thớ giấy, hàng chữ nhỏ lặp sát hai mép */
+.dh-tape { filter: drop-shadow(0 3px 3px rgba(60, 30, 45, .26)); }
+.dh-tape-i { opacity: 1; background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='14'%3E%3Ctext x='0' y='11' font-family='sans-serif' font-size='10' font-weight='700' letter-spacing='2' fill='%23ffffff' fill-opacity='.55'%3ECẢM ƠN BẠN ♡ CẢM ƠN BẠN ♡%3C/text%3E%3C/svg%3E") 0 2px / 300px 14px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='14'%3E%3Ctext x='0' y='11' font-family='sans-serif' font-size='10' font-weight='700' letter-spacing='2' fill='%23ffffff' fill-opacity='.55'%3ECẢM ƠN BẠN ♡ CẢM ƠN BẠN ♡%3C/text%3E%3C/svg%3E") 150px calc(100% - 2px) / 300px 14px repeat-x,
+    linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .18) 10%, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0) 76%, rgba(120, 30, 60, .2) 100%),
+    linear-gradient(104deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 46%),
+    var(--ck-accent); }
+.dh-tape.v .dh-tape-i { background:
+    linear-gradient(90deg, rgba(120, 30, 60, .2) 0%, rgba(255, 255, 255, 0) 14%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, .6) 90%, rgba(120, 30, 60, .2) 100%),
+    linear-gradient(196deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .4) 40%, rgba(255, 255, 255, 0) 50%),
+    var(--ck-accent); }
+.dh-tl .ck-m-line > .ck-u { background:
+    linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .14) 12%, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0) 78%, rgba(120, 30, 60, .2) 100%),
+    linear-gradient(104deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .4) 40%, rgba(255, 255, 255, 0) 50%),
+    var(--ck-accent); }
+.dh-on-light .ck-em, .dh-card .ck-em, .dh-tissue .ck-em, .dh-bubble .ck-em {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 14%, rgba(255, 255, 255, .55) 14%, rgba(255, 255, 255, .1) 28%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0) 92%),
+              linear-gradient(180deg, rgba(0, 0, 0, 0) 14%, var(--ck-accent) 14%, var(--ck-accent) 92%, rgba(0, 0, 0, 0) 92%); }
+
+/* thùng carton thật (nang-len, chuyển cảnh) → hộp giấy trắng: bỏ màu nâu, sáng lên */
+.dh-bt, .dh-bf { filter: grayscale(1) brightness(1.5) contrast(.78); }
+html:not(#v) .ck-stage .nl-tint { background: linear-gradient(180deg, rgba(255, 246, 250, .12) 0%, rgba(40, 36, 46, .2) 30%, rgba(10, 8, 14, .55) 100%),
+  linear-gradient(90deg, rgba(10, 8, 14, .35) 0%, rgba(10, 8, 14, 0) 30%, rgba(10, 8, 14, 0) 70%, rgba(10, 8, 14, .45) 100%); }
+html:not(#v) .ck-stage .nl-cone { background: linear-gradient(180deg, rgba(255, 244, 250, .24) 0%, rgba(255, 240, 246, .1) 60%, rgba(255, 240, 246, .03) 100%); }
+html:not(#v) .ck-stage .nl-glow { background: radial-gradient(closest-side, rgba(255, 248, 252, .5), rgba(255, 236, 244, .12) 70%, rgba(255, 236, 244, 0)); }
+html:not(#v) .ck-stage .an-dim { background: linear-gradient(180deg, rgba(31, 29, 34, .86) 0%, rgba(31, 29, 34, .72) 30%, rgba(31, 29, 34, .62) 60%, rgba(31, 29, 34, .8) 100%); }
+
+.ck-cap[data-tone="light"] .ck-cap-in { background: rgba(28, 27, 31, .9); }
+.ck-cap[data-tone="dark"] .ck-cap-in { background: rgba(255, 255, 255, .95); }
+.dh-disc { box-shadow: 0 2px 0 rgba(28, 28, 31, .5), 0 6px 12px rgba(0, 0, 0, .16); }
+
+/* chữ mặc định «trồi lên từng chữ» (troi-tu) tách chữ theo TỪ: giữ mỗi dòng trên một dòng như lúc đo cỡ (không tự ngắt thêm),
+   và dòng chữ trên băng keo (mo-anh) thành từng mẩu băng keo hồng theo từ */
+.dh-t, .dh-tl { white-space: nowrap; }
+.dh-tl > .ck-m:not(.ck-m-line) > .ck-u { color: var(--dh-tape-ink); padding: .06em .22em .1em; margin-right: -.12em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .14) 12%, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0) 78%, rgba(120, 30, 60, .2) 100%),
+    var(--ck-accent); }
+.dh-tl > .ck-m:not(.ck-m-line) > .ck-u.ck-em { color: var(--ck-accent-light); background: var(--dh-tape-ink); }

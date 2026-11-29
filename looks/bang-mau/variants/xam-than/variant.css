@@ -1,0 +1,40 @@
+/* Biến thể «Xám than» của «Bảng mẫu» – CHỈ ghi đè (nạp sau look.css). Bức tường vữa xám than (vân vữa của bản gốc nhân lên
+   nền than), một vệt đèn ấm ở 1/3 trên khung; thẻ / nhãn / tờ in là giấy than chữ kem; chữ nhấn ô liu nhạt. Mẫu gỗ sồi, óc
+   chó, terrazzo, lanh, travertine giữ nguyên ảnh thật (tấm terrazzo của cảnh số vẫn sáng, chữ trên nó vẫn mực than).
+   Cảnh vốn trên gỗ óc chó (cau, danh-sach) cũng về tường vữa than – cả phim một nền. */
+:root {
+  --bm-plaster: #2a2b26;
+  --bm-paper: #36372f;
+  --bm-ink: #f1ede4;
+  --bm-ink2: #c3c1b4;
+  --bm-olive: #93a86a;
+  --bm-olive-deep: #b9c98f;
+  --bm-on-ground: #f1ede4;
+  --bm-on-ground2: #c3c1b4;
+  --bm-card-ink: #f1ede4;
+  --bm-card-ink2: #c3c1b4;
+  --bm-cta: #d6e0b8;
+  --bm-on-cta: #23241e;
+}
+.bm-plaster, .ck-stage.bm-walnut { background:
+    radial-gradient(70% 34% at 50% 30%, rgba(255, 214, 160, .17), rgba(255, 214, 160, 0) 70%),
+    radial-gradient(140% 90% at 85% 108%, rgba(0, 0, 0, .4), rgba(0, 0, 0, 0) 70%),
+    url("../assets/look/plaster.jpg") 0 0 / 900px 900px, #2a2b26;
+  background-blend-mode: normal, normal, multiply, normal; color: var(--bm-ink); }
+.bm-plastersw { background: linear-gradient(150deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, .2)), url("../assets/look/plaster.jpg") 0 0 / 700px 700px, #2a2b26;
+  background-blend-mode: normal, multiply, normal; }
+/* giấy than */
+.bm-sheet { background: radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 60%),
+    url("../assets/look/plaster.jpg") 0 0 / 1200px 1200px, #36372f; background-blend-mode: normal, multiply, normal;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .4), 0 30px 60px -8px rgba(0, 0, 0, .6); }
+.bm-tag { background: #36372f; box-shadow: 0 2px 3px rgba(0, 0, 0, .4), 0 12px 26px rgba(0, 0, 0, .45); }
+.bm-print { box-shadow: 0 2px 3px rgba(0, 0, 0, .5), 0 34px 64px -8px rgba(0, 0, 0, .65); }
+/* mẫu vật: bóng đổ đậm và rộng hơn trên tường tối */
+.bm-sw { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -6px 0 rgba(0, 0, 0, .2), inset -3px 0 0 rgba(0, 0, 0, .1),
+    0 3px 4px rgba(0, 0, 0, .45), 0 28px 54px -6px rgba(0, 0, 0, .6); }
+.bm-sw.bm-thick { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -14px 0 rgba(0, 0, 0, .25), inset -4px 0 0 rgba(0, 0, 0, .12),
+    0 4px 5px rgba(0, 0, 0, .5), 0 34px 60px -6px rgba(0, 0, 0, .65); }
+.ck-plate { background: #36372f; color: #f1ede4; border-left: 14px solid #93a86a; }
+/* (luật của cảnh có tiền tố [data-composition-id] – ghi đè cùng tiền tố) nhãn tên màu trên mảng sơn thử: giấy than, mép sơn có viền sáng mảnh */
+[data-composition-id] .bs-lab { background: rgba(54, 55, 47, .95) !important; --bm-ink: var(--bm-card-ink); --bm-ink2: var(--bm-card-ink2); }
+[data-composition-id] .bs-wall { filter: drop-shadow(0 0 1.5px rgba(241, 237, 228, .55)) drop-shadow(0 18px 30px rgba(0, 0, 0, .5)); }

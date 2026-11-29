@@ -38,15 +38,25 @@
   const hex = (c) => "#" + c.map((x) => ("0" + x.toString(16)).slice(-2)).join("");
   /* đẩy màu nhấn về phía «to» (đen / trắng) từng nấc cho tới khi đạt 4,5:1 trên nền «on» */
   const toward = function (acc, to, on, min) { let k = 0, c = acc; while (k < 1 && ratio(c, on) < (min || 4.5)) { k += 0.03; c = mix(acc, to, k); } return c; };
+  /* Nền sáng thì đẩy màu nhấn về đen, nền tối (biến thể «Mực đen», «Giấy màu») thì về trắng – chọn phía tương phản hơn với nền. */
+  const W3 = [255, 255, 255], K3 = [0, 0, 0];
+  const away = (g) => (ratio(g, W3) > ratio(g, K3) ? W3 : K3);
+  /* giảm bão hoà màu nhấn (biến thể «Nhẹ»: --gn-desat 0…1) – mặc định 0, bản gốc không đổi */
+  const desat = function (c, k) { const m = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; return c.map((x) => Math.round(x + (m - x) * k)); };
   GN.tones = function () {
     try {
-      const root = document.documentElement, cs = getComputedStyle(root);
-      const acc = parseHex(cs.getPropertyValue("--ck-accent")); if (!acc) return;
+      const root = document.documentElement;
+      const dk = parseFloat(getComputedStyle(root).getPropertyValue("--gn-desat")) || 0;
+      if (dk > 0) root.style.removeProperty("--ck-accent");            /* đọc lại màu nhấn gốc (thương hiệu) trước khi giảm bão hoà */
+      const cs = getComputedStyle(root);
+      let acc = parseHex(cs.getPropertyValue("--ck-accent")); if (!acc) return;
       const paper = parseHex(cs.getPropertyValue("--ck-paper")) || [244, 243, 238], ink = parseHex(cs.getPropertyValue("--ck-ink")) || [17, 17, 17];
-      const key = acc.join() + "|" + paper.join() + "|" + ink.join(); if (GN._tones === key) return; GN._tones = key;
-      root.style.setProperty("--gn-on-acc", ratio(acc, [255, 255, 255]) >= ratio(acc, [0, 0, 0]) ? "#ffffff" : "#000000");
-      root.style.setProperty("--gn-acc-paper", hex(toward(acc, [0, 0, 0], paper)));
-      root.style.setProperty("--gn-acc-dark", hex(toward(acc, [255, 255, 255], ink, 4.6)));
+      const key = acc.join() + "|" + paper.join() + "|" + ink.join() + "|" + dk;
+      if (dk > 0) { acc = desat(acc, dk); root.style.setProperty("--ck-accent", hex(acc)); }
+      if (GN._tones === key) return; GN._tones = key;
+      root.style.setProperty("--gn-on-acc", hex(ratio(acc, W3) >= ratio(acc, K3) ? W3 : K3));
+      root.style.setProperty("--gn-acc-paper", hex(toward(acc, away(paper), paper)));
+      root.style.setProperty("--gn-acc-dark", hex(toward(acc, away(ink), ink, 4.6)));
     } catch (e) { /* giữ giá trị mặc định trong look.css */ }
   };
   GN.tones();

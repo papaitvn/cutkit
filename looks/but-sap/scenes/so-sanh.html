@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  so-sanh (Bút sáp) – SO SÁNH / TRƯỚC – SAU: hai ảnh dán lệch trên tờ giấy vẽ (hơi nghiêng hai phía), mỗi ảnh có mép tô sáp
+  (cam / xanh lá) và nét viền sáp; nhãn viết tay trên mảnh giấy ở góc mỗi ảnh; mũi tên sáp hồng uốn từ ảnh trên xuống ảnh dưới.
+  Ảnh dưới tràn đáy khung, mảng sáp tím sẫm trong ảnh đỡ phụ đề. Ảnh: 2. Biến: title, a, b
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (*nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Nhãn ảnh trên","default":""},
+  {"id":"b","type":"string","label":"Nhãn ảnh dưới","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ss-t { left: 90px; top: 178px; width: 900px; font-size: 96px; }
+      .ss-g { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 1; }
+      .ss-a { left: 80px; top: 330px; width: 900px; height: 640px; }
+      .ss-bf { left: 100px; top: 1080px; width: 920px; height: 900px; }
+      .ss-l { z-index: 6; padding: 10px 28px 14px; font-family: var(--ck-font-display); font-weight: 700; font-size: 54px; line-height: 1.15; white-space: nowrap; }
+    </style>
+    <div class="ck-stage bs-paper">
+      <div class="ss-g ss-ga"><div class="bs-frame ss-a"><div class="ck-photo ck-full" data-slot="0"></div></div></div>
+      <div class="ss-g ss-gb"><div class="bs-frame ss-bf"><div class="ck-photo ck-full" data-slot="1"></div></div></div>
+      <div class="bs-title bs-wax ss-t"></div>
+      <div class="bs-card ss-l ss-la bs-wax" data-t="a"></div>
+      <div class="bs-card ss-l ss-lb bs-wax" data-t="b"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { BS.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, t = s.$(".ss-t");
+        BS.title(s, t, v.title, { w: 900, h: 120, min: 64, start: 96, t: s.at(0.05) });
+        const fa = s.$(".ss-a"), fb = s.$(".ss-bf");
+        if (!v.title) { fa.style.top = "200px"; fa.style.height = "760px"; }
+        BS.shade(s, fb, 0, 420, "band");
+        const A = BS.anh(s, fa, { col: "c2", seed: 161, band: 32, t: s.at(-0.3), dur: 0.6 });
+        const B = BS.anh(s, fb, { col: "c4", seed: 171, band: 32, t: null });
+        A.run(); B.run();
+        gsap.set(s.$(".ss-ga"), { rotation: -1.6, transformOrigin: "540px 650px" });
+        gsap.set(s.$(".ss-gb"), { rotation: 1.4, transformOrigin: "540px 1500px" });
+        /* mũi tên sáp hồng từ ảnh trên xuống ảnh dưới */
+        const D = BS.pad(s, st, 0, 0, 1080, 1920, { res: 0.7, z: 5 });
+        const ay = fa.offsetTop + fa.offsetHeight;
+        D.line(BS.curve([[940, ay - 90], [1010, ay + 10], [960, 1150]], 8), "accent", 14, { seed: 181 }, s.at(0.7), 0.45);
+        D.line([[912, 1110], [960, 1156], [1000, 1100]], "accent", 14, { seed: 182 }, s.at(1.1), 0.25);
+        D.run();
+        const tag = (sel, x, y, rot, at) => { const el = s.$(sel); if (el.classList.contains("ck-empty")) return;
+          el.style.left = x + "px"; el.style.top = y + "px"; BS.card(s, el, 190 + rot * 10, 4); gsap.set(el, { rotation: rot });
+          s.tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "steps(2)" }, at); };
+        tag(".ss-la", 60, fa.offsetTop - 30, -3, s.at(0.4));
+        tag(".ss-lb", 80, 1040, 2, s.at(0.9));
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

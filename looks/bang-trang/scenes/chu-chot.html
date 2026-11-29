@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  chu-chot (Bảng trắng) – CHỮ CHỐT CHIẾM KHUNG: bàn tay tô kín một mảng cam lớn bằng nét zích zắc (0,5 s), rồi viết câu chốt thật to bằng bút
+  đen lên mảng tô, gạch chân xanh hai nét dưới từ nhấn. Câu bước ngoặt / câu tuyên bố / câu kết luận. Không ảnh.
+  Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng đề (xanh, trên mảng tô)","default":""},
+  {"id":"title","type":"string","label":"Câu chốt (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cc-col { position: absolute; left: 110px; top: 300px; width: 860px; height: 1000px; display: flex; flex-direction: column; justify-content: center; z-index: 5; }
+      .cc-k { margin-bottom: 30px; }
+      .cc-t { color: var(--bt-on-soft); }
+      .cc-t .ck-em { color: var(--bt-on-soft); }
+    </style>
+    <div class="ck-stage">
+      <div class="cc-col"><div class="bt-kicker cc-k"></div><div class="bt-hand bt-title cc-t"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = BT.setup(s), k = s.$(".cc-k"), t = s.$(".cc-t");
+        CK.text(k, s.v.kicker || "", "line"); if (!s.v.kicker) k.classList.add("ck-empty");
+        const refit = BT.fitText(t, s.v.title, { w: 860, h: 860, min: 90, start: 230, pref: 160 });
+        const fill = BT.p(B.under, "", "fill-o", 56), u1 = BT.p(B.under, "", "mark", 11), u2 = BT.p(B.under, "", "mark", 9);
+        const layout = function () {
+          refit(); const r = CK.rng(157), c = BT.box(s, s.$(".cc-col")), L = BT.lines(s, t), top = Math.min(L[0].y, s.v.kicker ? BT.box(s, k).y : 1e9);
+          const bot = L[L.length - 1].y + L[L.length - 1].h, x0 = Math.max(40, Math.min.apply(null, L.map((q) => q.x)) - 70), x1 = Math.min(1040, Math.max.apply(null, L.map((q) => q.x + q.w)) + 70);
+          fill.setAttribute("d", BT.R.zig(Math.min(x0, 70), top - 70, Math.max(x1, 1010) - Math.min(x0, 70), Math.max(bot + 120, 1780) - top + 70, r, { step: 40 }));
+          const e = BT.em(s, t), y = e.y + e.h * 0.95;
+          u1.setAttribute("d", BT.R.under(e.x, e.x + e.w, y, r)); u2.setAttribute("d", BT.R.under(e.x + 16, e.x + e.w - 8, y + 22, r));
+          void c;
+        };
+        BT.ready(s, layout);
+        let at = s.at(-0.25);
+        at = B.pen.stroke(fill, at, 0.6, { ease: "power1.inOut" }) + 0.04;
+        if (s.v.kicker) at = B.pen.write(k, at, 0.36, { ink: "b" }) + 0.04;
+        at = B.pen.write(t, at, 1.25) + 0.05;
+        B.pen.stroke([u1, u2], at, 0.35);
+        B.pen.done({ rest: { x: 800, y: 1640 } });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

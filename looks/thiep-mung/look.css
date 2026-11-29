@@ -41,6 +41,36 @@
   --ck-kw-ink: #2a1520;
   --ck-kw-weight: 500;
   --ck-kw-size: 92px;
+  /* màu của đồ vật (biến thể đổi được) – cùng giá trị cũ */
+  --tm-foil-1: #a47624;          /* các nấc của dải nhũ vàng (SVG) */
+  --tm-foil-2: #f3d488;
+  --tm-foil-3: #c99a3e;
+  --tm-foil-4: #fff0bf;
+  --tm-foil-5: #b8862f;
+  --tm-foil-6: #ecc870;
+  --tm-on-night: #fff3ee;        /* chữ phụ trên nền mận tối */
+  --tm-shade-rgb: 40, 8, 20;
+  --tm-env: #f0567a;             /* giấy phong bì / bìa thiệp (cùng màu hồng nhấn ở bản gốc) */
+  --tm-env-in: #b8294f;
+  --tm-cover: #f0567a;
+  --tm-env-in-1: #7d1636;        /* lòng phong bì */
+  --tm-env-in-2: #a8264c;
+  --tm-env-in-3: #c93159;
+  --tm-env-2: #ec5177;           /* thân phong bì */
+  --tm-env-hi: #f4678a;
+  --tm-env-front-1: #f25e81;
+  --tm-env-front-3: #e84d75;
+  --tm-env-text: #c9395f;        /* chữ in chìm trên nắp */
+  --tm-liner: #fbefe9;           /* lót phong bì */
+  --tm-liner-dot-rgb: 240, 86, 122;
+  --tm-liner-gold-rgb: 196, 148, 56;
+  --tm-env-deep-rgb: 40, 0, 15;
+  --tm-env-deep-rgb2: 50, 0, 20;
+  --tm-env-shade-rgb: 120, 10, 45;
+  --tm-env-shade-rgb2: 120, 10, 40;
+  --tm-env-shade2-rgb: 110, 10, 40;
+  --tm-env-flap-rgb: 90, 0, 30;
+  --tm-env-light-rgb: 255, 190, 205;
 }
 
 /* ---------- nền ---------- */

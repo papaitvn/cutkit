@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  mo-bien (Biểu tượng) – MỞ BẰNG CHỮ (chữ ký): các hàng ô hoạ tiết trượt vào từ hai phía, tấm kem mang tiêu đề lớn,
+  biển chính đặt vào giữa khung, hai biển nhỏ theo sau. Ảnh: 0.
+  Biến: kicker, title, bien («biển:hình; …» – biển: tron | cam | tamgiac | vuong | dia), mau (troi | ot | la | nang | dem)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Nhãn đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"bien","type":"string","label":"Biển (biển:hình; tối đa 3)","default":"tron:nguoi"},
+  {"id":"mau","type":"string","label":"Màu nền: troi | ot | la | nang | dem","default":"troi"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .mb-band { position: absolute; left: 0; right: 0; top: 150px; height: 640px; z-index: 10; }
+      .mb-k { position: absolute; left: 90px; top: 60px; }
+      .mb-title { position: absolute; left: 90px; top: 150px; width: 900px; font-size: 150px; }
+      .mb-signs { position: absolute; inset: 0; z-index: 12; }
+    </style>
+    <div class="ck-stage">
+      <div class="mb-band bt-plate" style="border-radius:0">
+        <div class="bt-k mb-k" data-t="kicker"></div>
+        <div class="bt-t mb-title"></div>
+      </div>
+      <div class="mb-signs"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), hue = BT.hue(s.v.mau, "troi");
+        st.classList.add("bt-hue-" + hue); if (hue === "dem") st.classList.add("bt-on-dark");
+        const t0 = s.at(-0.3);
+        BT.pattern(s, st, { hue: hue, seed: 11, y0: 0, y1: 1920, slam: t0, drift: 70, mid: hue !== "dem" });
+        const band = s.$(".mb-band"), title = s.$(".mb-title");
+        const hasK = !!s.v.kicker;
+        if (!hasK) title.style.top = "70px";
+        const lines = BT.text(s, title, s.v.title, { w: 900, h: hasK ? 430 : 500, min: 80, start: 160 });
+        const fitBand = () => { band.style.height = Math.max(380, (hasK ? 150 : 70) + title.offsetHeight + 70) + "px"; };
+        fitBand(); CK.ready(s, fitBand, {});
+        const bandB = () => 150 + band.offsetHeight;
+        CK.wipe(s.tl, band, t0 + 0.15, { dir: "center-y", dur: 0.45, ease: "expo.out" });
+        if (hasK) CK.wipe(s.tl, s.$(".mb-k"), t0 + 0.4, { dir: "right", dur: 0.4 });
+        CK.rise(s.tl, BT.lines(title).length ? BT.lines(title) : lines, t0 + 0.42, { dur: 0.75, stagger: 0.1 });
+        /* biển: chính ở giữa phần dưới, phụ ở hai góc dưới */
+        const sp = BT.specs(s.v.bien || "tron:nguoi").slice(0, 3), host = s.$(".mb-signs");
+        const top = bandB(), free = 1900 - top, main = Math.min(660, free * 0.62);
+        const cy = top + 60 + main / 2;
+        const els = [];
+        if (sp[0]) els.push(BT.sign(host, sp[0].kind, sp[0].icon, { x: 540, y: cy, size: main }));
+        const small = Math.min(300, main * 0.46), sy = Math.min(1920 - small * 0.42, cy + main * 0.5 + small * 0.12);
+        if (sp[1]) els.push(BT.sign(host, sp[1].kind, sp[1].icon, { x: 190, y: sy, size: small }));
+        if (sp[2]) els.push(BT.sign(host, sp[2].kind, sp[2].icon, { x: 890, y: sy, size: small }));
+        BT.pop(s, els, t0 + 0.55, { stagger: 0.18 });
+        if (els[0]) s.tl.fromTo(els[0], { rotation: 0 }, { rotation: 4, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: Math.max(0, Math.floor((s.D - t0 - 1.1) / 1.4) - 1), immediateRender: false }, t0 + 1.1);
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

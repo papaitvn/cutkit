@@ -86,7 +86,7 @@
   BT.print = function (tl, units, t, o) {
     o = o || {}; units = arr(units); if (!units.length) return t;
     const masks = units.map((u) => u.parentNode);
-    tl.fromTo(masks, { clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% 0% -20% 0)", duration: o.dur || 0.62, ease: o.ease || "power1.inOut", stagger: o.stagger == null ? 0.2 : o.stagger }, t);
+    tl.fromTo(masks, { clipPath: "inset(-60% 100% -20% 0)" }, { clipPath: "inset(-60% 0% -20% 0)", duration: o.dur || 0.62, ease: o.ease || "power1.inOut", stagger: o.stagger == null ? 0.2 : o.stagger }, t);
     tl.fromTo(units, { opacity: 0.55 }, { opacity: 1, duration: 0.5, ease: "none", stagger: o.stagger == null ? 0.2 : o.stagger }, t + (o.dur || 0.62) * 0.6);
     return t + (o.dur || 0.62) + (units.length - 1) * (o.stagger == null ? 0.2 : o.stagger);
   };
@@ -109,10 +109,10 @@
   CK.enters["bt-khan"] = function (s, st) {
     const d = s.pre, L = 2600;
     const cloth = div(s.root, "position:absolute;left:" + ((W - L) / 2) + "px;top:" + ((H - L) / 2) + "px;width:" + L + "px;height:" + L + "px;z-index:40;pointer-events:none;" +
-      "background-color:#ebe3d2;background-image:linear-gradient(90deg, rgba(0,0,0,0) 0 46%, rgba(255,255,255,.6) 47%, rgba(120,95,60,.16) 49%, rgba(0,0,0,0) 51%)," +
+      "background-color:var(--bt-cloth);background-image:linear-gradient(90deg, rgba(0,0,0,0) 0 46%, rgba(255,255,255,.6) 47%, rgba(120,95,60,.16) 49%, rgba(0,0,0,0) 51%)," +
       "linear-gradient(90deg, rgba(120,95,60,.22) 0, rgba(0,0,0,0) 6%, rgba(0,0,0,0) 94%, rgba(120,95,60,.22) 100%)," +
       "repeating-linear-gradient(0deg, rgba(90,70,40,.06) 0 1px, rgba(0,0,0,0) 1px 3px),repeating-linear-gradient(90deg, rgba(90,70,40,.05) 0 1px, rgba(0,0,0,0) 1px 4px);" +
-      "box-shadow:-40px 0 80px rgba(0,0,0,.45), inset 14px 0 0 #e0a100, inset 26px 0 0 #ebe3d2, inset 29px 0 0 rgba(133,92,0,.7);transform-origin:50% 50%");
+      "box-shadow:-40px 0 80px rgba(0,0,0,.45), inset 14px 0 0 var(--bt-cloth-trim), inset 26px 0 0 var(--bt-cloth), inset 29px 0 0 rgba(133,92,0,.7);transform-origin:50% 50%");
     s.tl.fromTo(cloth, { rotation: -28, xPercent: 105, yPercent: 30 }, { rotation: -28, xPercent: -105, yPercent: -30, duration: d, ease: "power2.inOut" }, 0);
     s.tl.fromTo(st, { opacity: 0 }, { opacity: 1, duration: 0.02, ease: "none" }, d * 0.48);
   };
@@ -123,7 +123,7 @@
     const pr = { r: 0 };
     const paint = function () {
       const r = pr.r;
-      veil.style.background = "radial-gradient(circle at 50% 52%, rgba(20,22,25,0) " + r + "px, rgba(255,184,80,.38) " + (r + 60) + "px, rgba(22,25,28,.96) " + (r + 260) + "px, #141619 " + (r + 520) + "px)";
+      veil.style.background = "radial-gradient(circle at 50% 52%, rgba(20,22,25,0) " + r + "px, rgba(255,184,80,.38) " + (r + 60) + "px, rgba(22,25,28,.96) " + (r + 260) + "px, var(--bt-veil) " + (r + 520) + "px)";
     };
     paint();
     const a = d * 0.4;

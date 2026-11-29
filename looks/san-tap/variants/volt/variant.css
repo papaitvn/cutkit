@@ -1,0 +1,54 @@
+/* Biến thể «Volt» của «Sân tập» – CHỈ ghi đè (nạp sau look.css). Màu chính trong variant.json › palette.
+   Đảo vai: volt phủ kín khung (nền là token riêng, không trỏ vào màu nhấn), chữ đen; khối / nhãn đen chữ volt; ảnh đen trắng
+   in hai tông đen – volt (lớp volt nhân màu); vạch sân đen; ô bảng điểm than giữ nguyên. */
+:root {
+  --st-volt: #c5ff12;           /* volt của bộ áo – nền, lớp phủ, mặt sân (cố định: màu thương hiệu khách chỉ đổi màu nhấn) */
+  --st-on-ground: #0a0b0b;
+  --st-veil: #c5ff12;
+  --st-photo-bg: #0a0b0b;
+  --st-echo: #b2e80c;
+  --st-key-on-black: #c5ff12;
+}
+/* khối đen: chữ trong khối là volt */
+html:not(#v) .ps-bar, html:not(#v) .bd-panel, html:not(#v) .bb-name, html:not(#v) .dc-ca .dc-res { --st-on-ground: #c5ff12; }
+html:not(#v) .ps-bar .ck-em, html:not(#v) .bd-panel .ck-em, html:not(#v) .bb-name .ck-em { color: var(--ck-white); }
+
+/* ảnh đen trắng in hai tông: trắng → volt, đen giữ đen */
+html:not(#v) .st-bw::after { content: ""; position: absolute; inset: 0; background: var(--st-volt); mix-blend-mode: multiply; pointer-events: none; }
+
+/* vạch sân đen */
+:where(.st-line), :where(.st-line-v) { background: var(--ck-black); }
+:where(.st-court) * { stroke: var(--ck-black); }
+html:not(#v) .ck-stage .ps-rule, html:not(#v) .ck-stage .lt-rule { background: var(--ck-black); }
+
+/* nhãn đen chữ volt */
+html:not(#v) .st-tab-k { color: var(--st-volt); }
+/* chữ nhấn nằm trên nền volt: khối đen chữ volt */
+html:not(#v) .st-t .ck-em, html:not(#v) .st-q .ck-em { color: var(--st-volt); background: var(--ck-black); box-shadow: .08em 0 0 var(--ck-black), -.08em 0 0 var(--ck-black); }
+html:not(#v) .ps-bar .st-t .ck-em, html:not(#v) .bd-panel .st-t .ck-em, html:not(#v) .bb-name .st-t .ck-em { background: none; box-shadow: none; }
+
+/* chu-lon: chữ khổng lồ đen trên ảnh phủ volt; dải tiêu đề đen chữ volt */
+html:not(#v) .cl-band .cl-bar { background: var(--ck-black); }
+html:not(#v) .cl-band .cl-title { color: var(--st-volt); }
+html:not(#v) .cl-band .cl-title .ck-em { background: var(--st-volt); color: var(--ck-black); box-shadow: .1em 0 0 var(--st-volt), -.1em 0 0 var(--st-volt); }
+/* ba-nhip: trang volt, chữ đen, dòng đảo = dải đen chữ volt */
+html:not(#v) .ck-stage.bn-stage { background: var(--st-volt); }
+html:not(#v) .bn-box .bn-t, html:not(#v) .bn-box .bn-t .ck-em { color: var(--ck-black); background: none; box-shadow: none; }
+html:not(#v) .bn-box .bn-inv .bn-t, html:not(#v) .bn-box .bn-inv .bn-t .ck-em { color: var(--st-volt); }
+/* mặt sân, lớp rửa ảnh: volt */
+html:not(#v) .ck-stage .ts-field, html:not(#v) .ck-stage .dc-wash { background: var(--st-volt); }
+/* bảng điểm: nhãn và đơn vị trong khối đen */
+html:not(#v) .bd-panel .st-tab { background: var(--st-volt); color: var(--ck-black); }
+html:not(#v) .bd-panel .bd-unit { color: var(--st-volt); }
+/* ba-bai: số bài volt cạnh tên bài đen */
+html:not(#v) .bb-lab .bb-n { background: var(--st-volt); color: var(--ck-black); }
+/* khung kết: nút đen chữ volt, mũi tên volt */
+html:not(#v) .kt-cta .kt-arrow { background: var(--st-volt); }
+/* rãnh đồng hồ / thanh / ô tuần: đen mờ trên volt */
+html:not(#v) .ck-stage .bg-track, html:not(#v) .ck-stage .hi-pip, html:not(#v) .ck-stage .lt-sq { background: rgba(10, 11, 11, .2); }
+html:not(#v) .ck-stage .hi-trk { stroke: rgba(10, 11, 11, .2); }
+html:not(#v) .lt-off .lt-day { background: rgba(10, 11, 11, .2); }
+html:not(#v) .lt-off .lt-day span, html:not(#v) .lt-off .lt-w { color: var(--ck-muted); }
+html:not(#v) .hi-set .hi-of { color: var(--ck-muted); }
+html:not(#v) .kt-head .kt-sub { margin-top: 22px; }
+/* (độ ưu tiên: cảnh của HyperFrames được bọc theo id cảnh – ghi đè lớp riêng của cảnh dùng tiền tố html:not(#v)) */

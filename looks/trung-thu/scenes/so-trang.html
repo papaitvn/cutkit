@@ -24,19 +24,19 @@
       .st-halo { left: 40px; top: 50px; width: 1000px; height: 1000px; }
       .st-mw { position: absolute; left: 270px; top: 270px; width: 540px; height: 540px; border-radius: 50%; overflow: hidden; }
       .st-mw .tt-moon { inset: 0; box-shadow: none; }
-      .st-shadow { position: absolute; left: 0; top: 0; width: 540px; height: 540px; border-radius: 50%; background: #191d48; }
-      .st-ring { position: absolute; left: 270px; top: 270px; width: 540px; height: 540px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(251, 231, 166, .35); }
+      .st-shadow { position: absolute; left: 0; top: 0; width: 540px; height: 540px; border-radius: 50%; background: var(--tt-shadow); }
+      .st-ring { position: absolute; left: 270px; top: 270px; width: 540px; height: 540px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(var(--tt-moon-rgb), .35); }
       .st-row { position: absolute; left: 90px; width: 900px; top: 850px; display: flex; justify-content: center; align-items: baseline; gap: 22px; }
-      .st-num { font-size: 260px; color: var(--ck-moon); text-shadow: 0 0 60px rgba(242, 140, 40, .35); }
+      .st-num { font-size: 260px; color: var(--tt-moon-text); text-shadow: 0 0 60px rgba(var(--tt-lantern-rgb), .35); }
       .st-unit { font-family: var(--ck-font-body); font-weight: 700; font-size: 64px; color: var(--ck-accent); white-space: nowrap; }
       .st-label { position: absolute; left: 96px; width: 888px; top: 1138px; text-align: center; font-size: 76px; }
-      .st-ph { position: absolute; top: 1440px; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; background: #fbe7a6; }
-      .st-ph i { position: absolute; top: 0; width: 120px; height: 120px; border-radius: 50%; background: #191d48; }
+      .st-ph { position: absolute; top: 1440px; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; background: var(--ck-moon); }
+      .st-ph i { position: absolute; top: 0; width: 120px; height: 120px; border-radius: 50%; background: var(--tt-shadow); }
       .st-glow { left: -100px; top: 1180px; width: 1280px; height: 760px; }
       .st-cl { position: absolute; height: 190px; pointer-events: none; }
       .st-cl1 { left: -140px; top: 1600px; width: 820px; }
       .st-cl2 { left: 380px; top: 1660px; width: 840px; }
-      .st-sea { position: absolute; left: 0; top: 1800px; width: 1080px; height: 120px; background: #2a2f6e; }
+      .st-sea { position: absolute; left: 0; top: 1800px; width: 1080px; height: 120px; background: var(--tt-cloud); }
     </style>
     <div class="ck-stage tt-sky">
       <div class="tt-halo st-halo" data-layout-ignore></div>
@@ -59,8 +59,8 @@
       (function () {
       const tl = gsap.timeline({ paused: true });
       CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
-        s.$(".st-cl1").innerHTML = TT.cloudSVG("#232868", "#f28c28");
-        s.$(".st-cl2").innerHTML = TT.cloudSVG("#2a2f6e", "#fbe7a6");
+        s.$(".st-cl1").innerHTML = TT.cloudSVG("var(--tt-cloud-2)", "var(--tt-cloud-line)");
+        s.$(".st-cl2").innerHTML = TT.cloudSVG("var(--tt-cloud)", "var(--tt-cloud-line-2)");
         TT.cloud(s.tl, s.$$(".st-cl"), s.D, { dx: 110 });
         const num = s.$(".st-num"), row = s.$(".st-row"), label = s.$(".st-label");
         const pre = s.v.prefix ? String(s.v.prefix) : "";

@@ -1,0 +1,65 @@
+{
+  "id": "hop-trang",
+  "name_vi": "Hộp trắng",
+  "tagline_vi": "Mở hộp mỹ phẩm, thời trang: hộp giấy trắng phủ bóng, băng keo in hồng phấn, giấy lụa trắng – sạch và sáng.",
+  "axis": "chat-lieu",
+  "palette": {
+    "bg": "#eceae6",
+    "ink": "#1c1c1f",
+    "accent": "#e58aa3",
+    "accent-ink": "#a3304f",
+    "accent-light": "#f2a7bb",
+    "cap-on-paper": "#1c1c1f",
+    "cap-key": "#f2a7bb",
+    "cap-key-dark": "#a3304f",
+    "kw-bg": "#e58aa3",
+    "kw-ink": "#1c1c1f"
+  },
+  "energy": 2,
+  "keywords": [
+    "mỹ phẩm",
+    "son phấn",
+    "chăm sóc da",
+    "thời trang",
+    "phụ kiện",
+    "nước hoa"
+  ],
+  "avoid_for_vi": [
+    "thùng hàng lớn",
+    "đồ gia dụng nặng"
+  ],
+  "fx": {
+    "text": "troi-tu",
+    "accent": "but-da",
+    "photo": "anh-luot",
+    "land": "dan-nhan"
+  },
+  "transitions": {
+    "default": "dh-bang"
+  },
+  "prefer": {
+    "open": "mo-anh",
+    "roles": {
+      "hook": [
+        "mo-anh",
+        "mo-bang"
+      ],
+      "list": [
+        "trong-hop",
+        "bay-mon"
+      ],
+      "proof": [
+        "the-sp",
+        "nhan-xet"
+      ],
+      "label": [
+        "the-sp",
+        "trong-hop"
+      ],
+      "cta": [
+        "gio-hang"
+      ]
+    }
+  },
+  "scenes": []
+}

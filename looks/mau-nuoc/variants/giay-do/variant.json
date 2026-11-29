@@ -1,0 +1,57 @@
+{
+ "id": "giay-do",
+ "name_vi": "Giấy dó",
+ "tagline_vi": "Cùng trang sổ vẽ, nhưng trên giấy dó mộc: thớ sợi dài lộ rõ, mực nho loang xám thay cho lam, chàm – thổ hoàng – lục trà trầm, chỉ màu son đỏ là còn tươi như dấu triện.",
+ "axis": "chat-lieu",
+ "palette": {
+  "bg": "#e9e3d3",
+  "paper": "#e9e3d3",
+  "ink": "#221911",
+  "muted": "#4f4235",
+  "accent": "#c23f26",
+  "accent-light": "#f0a68c",
+  "kw-bg": "#e9e3d3",
+  "kw-ink": "#221911",
+  "cap-on-paper": "#221911",
+  "cap-key-dark": "#a1361f"
+ },
+ "energy": 1,
+ "keywords": [
+  "giấy dó",
+  "tranh giấy dó",
+  "thuỷ mặc",
+  "thủy mặc",
+  "mực nho",
+  "tranh mực",
+  "màu nước giấy dó",
+  "truyện cổ tích việt nam",
+  "ink wash"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi",
+  "công nghệ",
+  "thiếu nhi vui nhộn"
+ ],
+ "fx": {
+  "text": "hien"
+ },
+ "transitions": {
+  "default": "mn-loang"
+ },
+ "prefer": {
+  "open": "trang-mo",
+  "roles": {
+   "hook": [
+    "trang-mo",
+    "toan-tranh"
+   ],
+   "payoff": [
+    "chu-lon"
+   ],
+   "term": [
+    "tieu-ban"
+   ]
+  }
+ },
+ "scenes": []
+}

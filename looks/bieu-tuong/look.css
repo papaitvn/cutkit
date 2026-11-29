@@ -1,0 +1,124 @@
+/* Phong cách «Biểu tượng» – đồ hoạ biểu tượng giải thích: người hình khối đầu tròn, biển tròn – tam giác – vuông, mũi tên,
+   hàng người đếm số (isotype), nền ô hoạ tiết hình học năm sắc độ của MỘT màu, các hàng ô trượt ngang.
+   Phẳng tuyệt đối: không bóng đổ, không gradient, không nét viền mảnh; mọi hình là khối màu đặc góc bo vừa.
+   Mọi màu là token (biến thể chỉ đổi token) – nền / mực / chữ trên nền / chữ trên thẻ / chữ trên nền tối tách riêng.
+   Khác «Gọn» (giấy trắng, đỏ cam, chữ Swiss, ảnh thật làm chủ) và «Số liệu» (xanh lá – đen, biểu đồ cột, chữ máy). */
+@font-face { font-family: "BT Hinh"; font-style: normal; font-weight: 700; src: url("fonts/Prompt-Bold.ttf"); }
+@font-face { font-family: "BT Hinh"; font-style: normal; font-weight: 800; src: url("fonts/Prompt-ExtraBold.ttf"); }
+@font-face { font-family: "BT Hinh"; font-style: normal; font-weight: 900; src: url("fonts/Prompt-Black.ttf"); }
+@font-face { font-family: "BT Chu"; font-style: normal; font-weight: 500; src: url("fonts/BeVietnamPro-Medium.ttf"); }
+@font-face { font-family: "BT Chu"; font-style: normal; font-weight: 600; src: url("fonts/BeVietnamPro-SemiBold.ttf"); }
+
+:root {
+  --ck-bg: #fbf6ec;
+  --ck-paper: #fbf6ec;
+  --ck-ink: #1a1f36;
+  --ck-accent: #f7c548;          /* MÀU NHẤN – vàng biển báo: khối sau từ nhấn, từ nhấn trên nền tối, biển tam giác */
+  --ck-accent-light: #f7c548;
+  --ck-font-display: "BT Hinh", "Helvetica Neue", Arial, sans-serif;
+  --ck-font-body: "BT Chu", "Helvetica Neue", Arial, sans-serif;
+
+  /* nền + chữ – tách theo chỗ đặt */
+  --bt-cream: #fbf6ec;           /* nền kem (giấy) */
+  --bt-plate: #fbf6ec;           /* tấm chữ / mặt biển màu kem */
+  --bt-ink: #1a1f36;             /* mực của hình biểu tượng */
+  --bt-on-ground: #1a1f36;       /* chữ trên nền kem */
+  --bt-on-plate: #1a1f36;        /* chữ trên tấm kem */
+  --bt-on-hue: #1a1f36;          /* chữ trên nền màu chương (trời / ớt / lá / nắng) */
+  --bt-night: #1c2340;           /* nền tối (mực đêm) */
+  --bt-on-night: #fbf6ec;        /* chữ trên nền tối */
+  --bt-key-night: #f7c548;       /* từ nhấn trên nền tối */
+  --bt-em-bg: #f7c548;           /* khối sau từ nhấn trên nền sáng */
+  --bt-em-ink: #1a1f36;
+  --bt-k-bg: #1a1f36;            /* nhãn đề: khối mực, chữ kem */
+  --bt-k-ink: #fbf6ec;
+  --bt-line: #1a1f36;            /* mũi tên / nét vẽ trên nền sáng */
+  --bt-sign-face: #fbf6ec;       /* mặt / viền kem của biển */
+  --bt-sign-red: #d7261e;        /* biển cấm (việc riêng: «đừng») */
+  --bt-sign-blue: #1f5fc8;       /* biển xanh (việc riêng: «hãy», chỉ dẫn) */
+  --bt-sign-yel: #f7c548;        /* lòng biển tam giác */
+  --bt-on-blue: #fbf6ec;         /* chữ trên biển xanh */
+  --bt-pole: #4a5682;            /* cột biển */
+  --bt-dim: rgba(26, 31, 54, .2);/* hình chưa tô trong hàng người đếm */
+
+  /* năm sắc độ của mỗi màu chương (t0 đậm → t4 nhạt) – nền ô hoạ tiết đọc các token này */
+  --bt-troi: #62a0ec;
+  --bt-troi-0: #2f6fd0; --bt-troi-1: #4586e0; --bt-troi-2: #62a0ec; --bt-troi-3: #87b9f2; --bt-troi-4: #b2d3f7;
+  --bt-ot: #f06d5b;
+  --bt-ot-0: #c8352b; --bt-ot-1: #e0503f; --bt-ot-2: #f06d5b; --bt-ot-3: #f68e7e; --bt-ot-4: #fab3a6;
+  --bt-la: #4dc395;
+  --bt-la-0: #1f9468; --bt-la-1: #2fae7f; --bt-la-2: #4dc395; --bt-la-3: #7ad5b0; --bt-la-4: #aae6cc;
+  --bt-nang: #f7c548;
+  --bt-nang-0: #d99a12; --bt-nang-1: #edb028; --bt-nang-2: #f7c548; --bt-nang-3: #fad574; --bt-nang-4: #fce4a2;
+  /* màu cột hình trên nền tối (hang-hinh) */
+  --bt-col-troi: #62a0ec; --bt-col-ot: #f06d5b; --bt-col-la: #4dc395; --bt-col-nang: #f7c548;
+  --bt-dem: #1c2340;
+  --bt-dem-0: #141a2e; --bt-dem-1: #1c2340; --bt-dem-2: #262f52; --bt-dem-3: #344068; --bt-dem-4: #4a5682;
+
+  /* phụ đề: Prompt đậm */
+  --ck-cap-font: "BT Hinh", Arial, sans-serif;
+  --ck-cap-weight: 700;
+  --ck-cap-size: 56px;
+  --ck-cap-on-photo: #fbf6ec;
+  --ck-cap-on-paper: #1a1f36;
+  --ck-cap-key: #f7c548;
+  --ck-cap-key-dark: #1f5fc8;
+  /* từ khoá quanh người nói: biển xanh chữ kem */
+  --ck-kw-bg: #1f5fc8;
+  --ck-kw-ink: #fbf6ec;
+  --ck-kw-weight: 800;
+  --ck-kw-size: 92px;
+}
+
+/* ---------- nền ---------- */
+.bt-cream { background: var(--bt-cream); color: var(--bt-on-ground); }
+.bt-night { background: var(--bt-night); color: var(--bt-on-night); }
+.bt-hue-troi { background: var(--bt-troi); color: var(--bt-on-hue); }
+.bt-hue-ot { background: var(--bt-ot); color: var(--bt-on-hue); }
+.bt-hue-la { background: var(--bt-la); color: var(--bt-on-hue); }
+.bt-hue-nang { background: var(--bt-nang); color: var(--bt-on-hue); }
+.bt-hue-dem { background: var(--bt-dem); color: var(--bt-on-night); }
+
+/* nền ô hoạ tiết: mỗi hàng một canvas, trượt ngang */
+.bt-pat { position: absolute; left: 0; right: 0; overflow: hidden; pointer-events: none; }
+.bt-row { position: absolute; left: 0; display: block; }
+
+/* ---------- chữ ---------- */
+.bt-t { font-family: var(--ck-font-display); font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; }
+.bt-t .ck-em, .bt-b .ck-em { background: var(--bt-em-bg); color: var(--bt-em-ink); padding: 0 .1em; margin: 0 -.04em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.bt-on-dark .bt-t .ck-em, .bt-t.bt-on-dark .ck-em, .bt-on-dark .bt-b .ck-em { background: none; color: var(--bt-key-night); padding: 0; margin: 0; }
+.bt-b { font-family: var(--ck-font-body); font-weight: 600; font-size: 40px; line-height: 1.3; }
+/* nhãn đề: chữ in trên khối mực góc vuông (như nhãn dưới biển) */
+.bt-k { display: inline-block; font-family: var(--ck-font-display); font-weight: 700; font-size: 34px; line-height: 1;
+  letter-spacing: .06em; text-transform: uppercase; padding: 12px 18px 12px; background: var(--bt-k-bg); color: var(--bt-k-ink); }
+.bt-on-dark .bt-k { background: var(--bt-sign-face); color: var(--bt-ink); }
+/* tấm chữ kem (biển phụ) */
+.bt-plate { background: var(--bt-plate); color: var(--bt-on-plate); border-radius: 18px; }
+/* biển chỉ dẫn xanh: viền kem trong */
+.bt-blue { background: var(--bt-sign-blue); color: var(--bt-on-blue); border-radius: 20px; box-shadow: inset 0 0 0 10px var(--bt-sign-blue), inset 0 0 0 16px var(--bt-sign-face); }
+.bt-blue .ck-em { background: none; color: var(--bt-sign-yel); }
+
+/* ---------- hình biểu tượng ---------- */
+.bt-svg { position: absolute; display: block; overflow: visible; }
+.bt-svg svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.bt-ic { color: var(--bt-ink); }
+.bt-ic .i2 { fill: var(--bt-sign-face); }
+.bt-ic.bt-ic-light { color: var(--bt-sign-face); }
+.bt-ic.bt-ic-light .i2 { fill: var(--bt-sign-blue); }
+.bt-sg .s-face { fill: var(--bt-sign-face); }
+.bt-sg .s-red { fill: var(--bt-sign-red); }
+.bt-sg .s-blue { fill: var(--bt-sign-blue); }
+.bt-sg .s-yel { fill: var(--bt-sign-yel); }
+.bt-sg .s-ink { fill: var(--bt-ink); }
+.bt-sg .s-cut { fill: var(--bt-sign-blue); }
+.bt-sg .s-on-face .i2, .bt-sg .s-on-red .i2, .bt-sg .s-on-yel .i2 { fill: var(--bt-sign-face); }
+.bt-sg .s-on-yel .i2 { fill: var(--bt-sign-yel); }
+.bt-sg .s-on-blue .i2 { fill: var(--bt-sign-blue); }
+.bt-pole { position: absolute; background: var(--bt-pole); border-radius: 12px; }
+
+/* ảnh trong hình biển */
+.bt-shape { position: absolute; overflow: hidden; }
+.bt-shape > .ck-photo { position: absolute; inset: 0; }
+
+/* phụ đề: Prompt, trên nền sáng thì chữ mực */
+.ck-cap[data-tone="light"] { text-shadow: 0 2px 12px rgba(10, 14, 30, .75), 0 0 3px rgba(10, 14, 30, .7); }

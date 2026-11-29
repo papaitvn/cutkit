@@ -62,7 +62,7 @@
         let tt = s.at(0.1);
         if (s.v.kicker) { CK.wipe(s.tl, s.$(".ga-rib"), tt, { dir: "right", dur: 0.6 }); tt += 0.25; }
         if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 0.9, stagger: 0.13 });
-        if (tU.length) MC.sew(s, s.$(".ga-ul"), "M0 11 L888 11", tt - 0.55, { w: 888, h: 22, dur: 1.3, dash: [24, 14], width: 6, color: "#efe6d2", thread: "#efe6d2", hi: "rgba(255,255,255,.5)", park: false });
+        if (tU.length) MC.sew(s, s.$(".ga-ul"), "M0 11 L888 11", tt - 0.55, { w: 888, h: 22, dur: 1.3, dash: [24, 14], width: 6, color: MC.col("--mc-thread-cream"), thread: MC.col("--mc-thread-cream"), hi: "rgba(255,255,255,.5)", park: false });
         if (s.v.sub) CK.fade(s.tl, s.$(".ga-sub"), tt - 0.2, { dur: 0.6 });
       });
       window.__timelines["{{ID}}"] = tl;

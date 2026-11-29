@@ -1,0 +1,26 @@
+{
+  "id": "muc-den",
+  "name_vi": "Mực đen",
+  "tagline_vi": "Trang giấy nhuộm mực đen có vân giấy, chữ trắng ngà rất lớn sát lề và vẫn một thanh màu thương hiệu chạy theo lưới.",
+  "axis": "sang-toi",
+  "palette": {
+    "bg": "#171614",
+    "paper": "#171614",
+    "paper-2": "#26251f",
+    "ink": "#f2f0e9",
+    "muted": "#b3b1a8",
+    "muted-dark": "#5e5e59",
+    "cap-on-paper": "#f2f0e9"
+  },
+  "energy": 2,
+  "keywords": ["tông tối", "buổi tối", "cao cấp", "sang trọng tối giản", "nền đen"],
+  "avoid_for_vi": ["khuyến mãi dồn dập", "trẻ em", "gia đình ấm áp"],
+  "fx": {"text": "troi", "accent": "gach-chan", "photo": "anh-luot", "land": "truot-vao"},
+  "transitions": {"default": "cut"},
+  "prefer": {
+    "open": "mo-anh",
+    "roles": {"hook": ["mo-anh", "mo-chu"], "label": ["ngang-tron", "anh-nhan"], "turn": ["chu-lon"], "payoff": ["chu-lon"]}
+  },
+  "contrast_runtime": [],
+  "scenes": []
+}

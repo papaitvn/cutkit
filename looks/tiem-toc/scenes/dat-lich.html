@@ -44,7 +44,7 @@
       <div class="dl-lea"><div class="tt-leather"></div></div>
       <div class="tt-chrome-h dl-rail"></div>
       <div class="dl-card">
-        <div class="dl-head"><div class="tt-lab dl-k"></div><div class="tt-d tt-on-blue dl-title"></div></div>
+        <div class="dl-head"><div class="tt-lab dl-k"></div><div class="tt-d tt-on-dark dl-title"></div></div>
         <div class="dl-grid"></div>
         <div class="tt-bb tt-on-light dl-note"></div>
       </div>
@@ -81,7 +81,7 @@
         cells.forEach(function (o) {
           if (!o.f) return;
           s.tl.fromTo(o.f, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.28, ease: "expo.out" }, tp);
-          s.tl.set(o.n, { color: "#1d4e9e" }, 0); s.tl.set(o.n, { color: "#f4ecdc" }, tp + 0.08);
+          s.tl.set(o.n, { color: TT.tok("--tt-blue") }, 0); s.tl.set(o.n, { color: TT.tok("--tt-cream") }, tp + 0.08);
           s.tl.fromTo(o.c, { scale: 1 }, { scale: 1.04, duration: 0.12, ease: "power2.out" }, tp);
           s.tl.fromTo(o.c, { scale: 1.04 }, { scale: 1, duration: 0.22, ease: "power2.in", immediateRender: false }, tp + 0.12);
           if (o.m) CK.wipe(s.tl, o.m, tp + 0.18, { dir: "right", dur: 0.3, ease: "expo.out" });

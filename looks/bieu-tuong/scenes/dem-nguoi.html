@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  dem-nguoi (Biểu tượng) – HÀNG NGƯỜI ĐẾM SỐ (chữ ký): con số thật đếm lên, cùng lúc từng hình biểu tượng được tô lần lượt –
+  «7 trên 10» thành 10 người, 7 người tô mực; không có «trên» thì mỗi hình là một đơn vị (tối đa 20 hình), có «moi» thì ghi
+  chú thích «mỗi hình = …». Ảnh: 0.
+  Biến: kicker, value, unit, label, tren, moi, hinh (nguoi, giot, cay, nha, xe…), mau
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Nhãn đề","default":""},
+  {"id":"value","type":"string","label":"Con số (giữ cách viết 1.250 / 4,8)","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị cạnh số","default":""},
+  {"id":"label","type":"string","label":"Dòng giải thích (| xuống dòng, *nhấn*)","default":""},
+  {"id":"tren","type":"string","label":"Trên bao nhiêu (vd 10) – để trống nếu không","default":""},
+  {"id":"moi","type":"string","label":"Chú thích mỗi hình (vd mỗi hình = 100 người)","default":""},
+  {"id":"hinh","type":"string","label":"Hình đếm: nguoi | giot | cay | nha | xe | tim…","default":"nguoi"},
+  {"id":"mau","type":"string","label":"Màu nền: nang | troi | ot | la | dem","default":"nang"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .dn-top { position: absolute; left: 90px; top: 176px; width: 900px; z-index: 10; }
+      .dn-row { display: flex; align-items: baseline; gap: 26px; margin-top: 4px; }
+      .dn-num { font-family: var(--ck-font-display); font-weight: 900; font-size: 290px; line-height: .98; letter-spacing: -0.03em; white-space: nowrap; }
+      .dn-unit { font-family: var(--ck-font-display); font-weight: 800; font-size: 72px; line-height: 1; white-space: nowrap; }
+      .dn-label { font-size: 70px; margin-top: 18px; }
+      .dn-moi { margin-top: 18px; font-size: 38px; }
+      .dn-grid { position: absolute; inset: 0; z-index: 6; }
+      .dn-off { opacity: 1; }
+      .dn-off svg { opacity: .22; }
+    </style>
+    <div class="ck-stage">
+      <div class="dn-top">
+        <div class="bt-k dn-k" data-t="kicker"></div>
+        <div class="dn-row"><div class="dn-num"></div><div class="dn-unit" data-t="unit"></div></div>
+        <div class="bt-t dn-label"></div>
+        <div class="bt-b dn-moi" data-t="moi"></div>
+      </div>
+      <div class="dn-grid"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), hue = BT.hue(s.v.mau, "nang"), t0 = s.at(-0.3);
+        st.classList.add("bt-hue-" + hue); if (hue === "dem") st.classList.add("bt-on-dark");
+        const num = s.$(".dn-num"), label = s.$(".dn-label"), top = s.$(".dn-top");
+        num.textContent = s.v.value || "";
+        if (!s.v.value) s.$(".dn-row").style.display = "none";
+        const lines = BT.text(s, label, s.v.label, { w: 900, h: 240, min: 52, start: 76 });
+        CK.ready(s, function () { CK.fitLine(num, 900 - (s.v.unit ? s.$(".dn-unit").offsetWidth + 26 : 0), 140, 290); }, { fonts: ['900 200px "BT Hinh"'] });
+        /* số hình */
+        const p = CK.parseNum(s.v.value), tp = CK.parseNum(s.v.tren);
+        let N, fill;
+        if (tp.ok && tp.abs >= 1 && tp.abs <= 20 && p.ok && p.abs <= tp.abs) { N = Math.round(tp.abs); fill = p.abs; }
+        else if (p.ok && p.abs >= 1 && p.abs <= 20) { N = Math.ceil(p.abs); fill = p.abs; }
+        else { N = 10; fill = 10; }
+        const cols = N <= 4 ? N : N <= 10 ? 5 : N <= 15 ? 5 : 5, rows = Math.ceil(N / cols);
+        const gy0 = Math.max(820, 176 + top.offsetHeight + 60), gy1 = 1880, cw = 940 / cols, rh = (gy1 - gy0) / rows;
+        const size = Math.min(cw / 0.72, rh * 0.96), icon = BT.iconName(s.v.hinh, "nguoi"), host = s.$(".dn-grid"), figs = [];
+        for (let k = 0; k < N; k++) {
+          const c = k % cols, r = Math.floor(k / cols), inRow = Math.min(cols, N - r * cols), off = (cols - inRow) * cw / 2;
+          const x = 70 + off + c * cw + cw / 2, y = gy0 + r * rh + rh / 2;
+          const e = BT.icon(host, icon, { x: x, y: y, size: size, cls: hue === "dem" ? "bt-ic-light" : "" });
+          const part = Math.max(0, Math.min(1, fill - k));
+          if (part < 1) {
+            const ghost = BT.icon(host, icon, { x: x, y: y, size: size, cls: "dn-off" + (hue === "dem" ? " bt-ic-light" : "") });
+            host.insertBefore(ghost, e);
+            if (part <= 0) e.style.display = "none"; else e.style.clipPath = "inset(0 " + ((1 - (0.2 + part * 0.6)) * 100).toFixed(1) + "% 0 0)";
+            figs.push({ on: e, ghost: ghost });
+          } else figs.push({ on: e });
+        }
+        const tc = t0 + 0.45, step = Math.min(0.12, 1.5 / N);
+        figs.forEach((f, k) => {
+          if (f.ghost) s.tl.fromTo(f.ghost, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t0 + 0.2);
+          if (f.on.style.display !== "none") s.tl.fromTo(f.on, { scale: 0.4, opacity: 0, transformOrigin: "50% 100%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, tc + k * step);
+        });
+        BT.count(s, num, s.v.value, tc, Math.max(0.8, N * step));
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".dn-k"), t0 + 0.1, { dir: "right", dur: 0.4 });
+        if (s.v.unit) CK.wipe(s.tl, s.$(".dn-unit"), tc + 0.3, { dir: "right", dur: 0.4 });
+        CK.rise(s.tl, lines, t0 + 0.35, { dur: 0.7, stagger: 0.1 });
+        if (s.v.moi) CK.fade(s.tl, s.$(".dn-moi"), tc + 0.8, { dur: 0.4 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

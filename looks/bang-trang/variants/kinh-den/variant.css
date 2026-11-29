@@ -1,0 +1,26 @@
+/* Biến thể «Bảng trắng – Kính đen»: tấm kính đen, bút dạ sáng màu (trắng – xanh lơ – cam) hơi toả sáng. CHỈ ghi đè token + ánh sáng nét. */
+:root {
+  --bt-board: #15171c;
+  --bt-board-2: #0e0f13;
+  --bt-glare: rgba(255, 255, 255, .09);
+  --bt-texture: url("img/board.png");
+  --bt-k: #f2f2ec;
+  --bt-b: #6cc6ff;
+  --bt-b-text: #6cc6ff;
+  --bt-mark: #6cc6ff;
+  --bt-o-soft: #5a2a14;
+  --bt-b-soft: #1d3550;
+  --bt-on-ground: #f2f2ec;
+  --bt-on-ground-2: #b9bec8;
+  --bt-on-soft: #fff3ea;
+  --bt-photo-bg: #f2f2ec;
+  --bt-shade: rgba(6, 7, 10, .7);
+  --bt-hand-shadow: rgba(0, 0, 0, .55);
+  --bt-strip-shadow: rgba(0, 0, 0, .5);
+  --bt-mag-shadow: rgba(0, 0, 0, .55);
+}
+/* nét bút dạ sáng trên kính: quầng sáng nhẹ quanh nét và chữ */
+.bt-svg { filter: drop-shadow(0 0 7px rgba(255, 255, 255, .22)); }
+.bt-svg.bt-onphoto { filter: drop-shadow(0 0 4px rgba(0, 0, 0, .6)) drop-shadow(0 0 8px rgba(255, 255, 255, .25)); }
+.bt-hand, .bt-kicker, .bt-sub, .bt-label, .bt-tag { text-shadow: 0 0 16px rgba(255, 255, 255, .2); }
+.bt-strip .bt-hand, .bt-strip .bt-label { text-shadow: none; }

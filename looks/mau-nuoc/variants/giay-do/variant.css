@@ -1,0 +1,25 @@
+/* «Màu nước – Giấy dó»: giấy dó mộc có thớ sợi, mực nho xám + chàm, thổ hoàng, lục trà; son đỏ giữ nguyên. Chỉ ghi đè token + ảnh giấy. */
+:root {
+  --mn-accent-text: #a1361f;
+  --mn-on-ground: #221911;
+  --mn-on-ground-2: #4f4235;
+  --mn-on-wash: #1c140d;
+  --mn-on-patch: #221911;
+  --mn-em: #221911;
+  --mn-patch: #efe9da;
+  --mn-glaze: #2f3236;
+  --mn-p1: #4b5f7e;     /* chàm */
+  --mn-p2: #c6984a;     /* thổ hoàng */
+  --mn-p3: #7b8a4c;     /* lục trà */
+  --mn-p4: #7d6676;     /* tím than nhạt */
+  --mn-p5: #9b5a35;     /* nâu đất */
+  --mn-sepia: #2a221c;  /* mực tàu cho nét chi tiết */
+  --mn-swash: #d7ac5a;
+  --mn-ground-wash: #a7abad;   /* mực nho pha loãng */
+  --mn-pool: #d3ad66;
+  --mn-end-wash: #8f9a6a;
+  --mn-tooth-o: 0.75;
+  --ck-cap-on-photo: #f6f1e4;
+  --ck-cap-key: #f3b49c;
+}
+.mn-paper, .mn-patch, .mn-tooth, .ck-kw-t { background-image: url("img/paper-do.jpg"); }

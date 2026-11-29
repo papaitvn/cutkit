@@ -1,0 +1,28 @@
+{
+  "id": "giay-mau",
+  "name_vi": "Giấy màu",
+  "tagline_vi": "Cả trang là tờ giấy màu thương hiệu, chữ trắng to sát lề, và thanh chạy theo lưới giờ là một thanh mực đen.",
+  "axis": "mau-dac",
+  "palette": {
+    "bg": "#d8360f",
+    "paper": "#d8360f",
+    "paper-2": "#b82d0b",
+    "ink": "#ffffff",
+    "muted": "#ffffff",
+    "muted-dark": "#4a4a46",
+    "accent": "#111111",
+    "cap-on-paper": "#ffffff",
+    "kw-bg": "#111111",
+    "kw-ink": "#ffffff"
+  },
+  "energy": 3,
+  "keywords": ["nổi bật", "trẻ trung", "ra mắt", "mở bán", "màu thương hiệu"],
+  "avoid_for_vi": ["sang trọng tĩnh lặng", "y tế", "tang lễ"],
+  "fx": {"text": "dap", "accent": "but-da", "photo": "che-mo", "land": "truot-vao"},
+  "transitions": {"default": "gn-nhay"},
+  "prefer": {
+    "open": "mo-chu",
+    "roles": {"hook": ["mo-chu", "mo-anh"], "turn": ["chu-lon"], "stat": ["so"], "compare": ["doi-chieu"], "list": ["luoi", "buoc"], "term": ["chi-tiet"]}
+  },
+  "scenes": []
+}

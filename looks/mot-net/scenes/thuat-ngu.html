@@ -1,0 +1,68 @@
+<!doctype html>
+<!--
+  thuat-ngu (Một nét) – THUẬT NGỮ / SỰ VẬT: từ khoá serif rất lớn + lời giải thích ở trên; nét bút vẽ hình của sự vật (ve) thật
+  to trên mặt đất, rồi men mép phải leo lên khoanh một vòng vàng thóc quanh từ khoá, quay về mặt đất và đi ra mép phải.
+  Ảnh: 0. Biến: kicker, term, def, ve
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"term","type":"string","label":"Từ khoá","default":""},
+  {"id":"def","type":"string","label":"Lời giải thích","default":""},
+  {"id":"ve","type":"string","label":"Hình vẽ một nét (xem mo-ve)","default":"la"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tn-k { left: 96px; top: 206px; }
+      .tn-w { left: 120px; top: 330px; width: 840px; }
+      .tn-d { left: 96px; width: 800px; }
+    </style>
+    <div class="ck-stage mt-paper">
+      <div class="mt-cam">
+        <div class="mt-kicker tn-k" data-t="kicker"></div>
+        <div class="mt-term tn-w"></div>
+        <div class="mt-body tn-d" data-t="def"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MT.build(s0, function (s) {
+        const v = s.v, w = s.$(".tn-w"), d = s.$(".tn-d"), B = MT.base(s), J = MT.J, st = B.st;
+        if (!v.kicker) w.style.top = "260px";
+        const units = MT.write(s, w, v.term, { w: 820, h: 330, min: 80, start: 150, t: s.at(-0.35) });
+        d.style.top = (w.offsetTop + w.offsetHeight + 70) + "px";
+        if (v.kicker) MT.show(s, s.$(".tn-k"), s.at(-0.4));
+        MT.show(s, d, s.at(0.5), { dur: 0.7 });
+        const name = MT.motif(v.ve) || "la", L = new MT.Line(-40, J, { seed: 71 });
+        const top = Math.max(d.offsetTop + d.offsetHeight + 90, 900);
+        const size = Math.min(620, (J - top) / 1.12, 760 * 100 / (MT.MOTIFS[name].w || 100)), mw = L.width(name, size), x0 = Math.round(500 - mw / 2);
+        L.L(x0 * 0.5, J + 4).L(x0, J).motif(name, size).seg();
+        /* vòng vàng quanh từ khoá: men mép phải lên, khoanh, rồi xuống lại */
+        let ring = null;
+        if (v.term && units.length) {
+          const [ux, uy] = MT.off(w, st), ww = Math.max.apply(null, units.map((u) => u.offsetWidth)), wh = w.offsetHeight;
+          const cx = ux + ww / 2, cy = uy + wh * 0.5, rx = Math.min(470, ww / 2 + 56), ry = wh / 2 + 34;
+          ring = { cx, cy, rx, ry };
+          L.L(1012, J, 0.4).C(1030, J, 1032, J - 60, 1032, J - 160).L(1030, cy + 40, 0.5).C(1030, cy + 10, cx + rx + 10, cy + 6, cx + rx, cy).seg("mt-gold");
+          L.ell(cx, cy, rx, ry, 0, -380).seg();
+          L.C(cx + rx * 1.02, cy + ry * 0.7, 1036, cy + 60, 1036, cy + 140).L(1036, J - 150, 0.5).C(1036, J - 40, 1050, J, 1080, J).seg().L(1120, J);
+        } else L.seg().L(1120, J);
+        const t0 = s.at(-0.25), draw = MT.span(s, 1.7), plan = [[t0, draw, "power1.inOut"]], k = Math.max(0.5, Math.min(1.2, (s.d - draw - 0.5) / 1.75));
+        let tt = t0 + draw;
+        if (ring) { plan.push([tt, 0.55 * k, "sine.in"]); plan.push([tt + 0.55 * k, 0.8 * k, "sine.inOut"]); plan.push([tt + 1.35 * k, 0.4 * k, "sine.out"]); tt += 1.75 * k; }
+        plan.push(MT.tail(s, tt));
+        MT.ink(s, B.svg, L, plan, { pen: B.pen });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

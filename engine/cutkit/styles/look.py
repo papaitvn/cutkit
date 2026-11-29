@@ -5,6 +5,10 @@
   look.py show <id>                         bảng cảnh: vai câu, số ảnh, biến, vùng phụ đề, ảnh mẫu
   look.py posters <id> [--only a,b] [--mid] [--reel]   ảnh mẫu từng cảnh (chữ tiếng Việt trong look.json) → looks/<id>/posters/
   look.py check <id>                        kiểm hợp đồng của phong cách (đủ vai câu, biến khai báo, phông, tệp)
+  look.py show|check <id>/<vid>             BIẾN THỂ (cùng phong cách, khác bộ áo – looks/<id>/variants/<vid>/): bảng cảnh / kiểm
+                                            (tương phản ≥ 4,5:1, phông, cảnh thay giữ biến, hiệu ứng mặc định, cảnh ưu tiên)
+  look.py posters <id> --variant <vid>      ảnh mẫu của biến thể → looks/<id>/variants/<vid>/posters/
+  look.py new-variant <id> <vid> [--name …] [--axis …]   khung biến thể
   look.py fx [<id>]                         thư viện HIỆU ỨNG CÓ TÊN (chữ, dấu nhấn, ảnh, đặt xuống, chuyển cảnh, số liệu) – người dùng gọi tên,
                                             trợ lý ghi vào film.json; có <id> thì kê cảnh nào nhận loại nào
   look.py posters <id> --fx                 clip mẫu của từng hiệu ứng chữ trên phong cách đó
@@ -45,16 +49,31 @@ def all_looks():
 
 
 def get(look_id):
+    """«id» → look.json của bản gốc; «id/vid» → look đã gộp biến thể (lookpath.merge_variant)."""
+    lid, vid = LP.split_id(look_id)
     for lk in all_looks():
-        if lk["id"] == look_id:
-            return lk
-    C.die(LP.missing_note(look_id))
+        if lk["id"] == lid:
+            if not vid:
+                return lk
+            v = LP.load(lid, vid)
+            if v is None:
+                C.die(LP.variant_note(lid, vid))
+            return v
+    C.die(LP.missing_note(lid))
+
+
+def look_variants(lk):
+    """→ [look đã gộp] mọi biến thể của một phong cách (bản gốc)."""
+    out = []
+    for vid, vd in LP.variants(lk["id"], lk.get("_dir")):
+        out.append(LP.merge_variant(dict(lk), C.load_json(os.path.join(vd, "variant.json")), vd))
+    return out
 
 
 def _has(needle, hay, hay_folded, accented):
     """Từ khoá có trong đề bài không. Đề bài viết CÓ DẤU thì so có dấu («quán» không khớp «quần»); viết không dấu thì gập dấu."""
     n = unicodedata.normalize("NFC", str(needle).lower())
-    if accented and fold(n) != n:
+    if accented:     # đề bài viết có dấu: so đúng chữ (từ khoá «sang» không khớp «sáng», «quán» không khớp «quần»)
         return re.search(r"(?<![\w])" + re.escape(n) + r"(?![\w])", hay, re.UNICODE) is not None
     return re.search(r"(?<![a-z0-9])" + re.escape(fold(n)) + r"(?![a-z0-9])", hay_folded) is not None
 
@@ -67,10 +86,10 @@ def score(look, brief, industry):
     feel = [k for k in look.get("feel_vi", []) if fold(k) in b]
     avoid = [k for k in look.get("avoid_for_vi", []) if fold(k) in b]
     ind = 0
-    if industry:
+    if industry and look.get("group") != "ve":     # phong cách vẽ (Xưởng Phim) chọn theo LOẠI NỘI DUNG, không theo ngành
         i = fold(industry)
         ind = max((3 if fold(x) == i else 2 if fold(x).startswith(i) or i.startswith(fold(x).split("/")[0]) else 0)
-                  for x in look.get("industries", [""]))
+                  for x in (look.get("industries") or [""]))      # phong cách trung tính (gon) không gắn ngành: industries = []
     return 2.0 * len(hits) + 1.0 * len(feel) + 3.0 * ind - 2.0 * len(avoid), hits, feel
 
 
@@ -100,6 +119,8 @@ def cmd_list(a):
     for lk in all_looks():
         print(f"{lk['id']:<16} {lk['name_vi']:<18} năng lượng {lk.get('energy', '?')} · {len(lk.get('scenes', []))} cảnh · {lk.get('tagline_vi', '')}")
         print(f"{'':<16} ngành: {', '.join(lk.get('industries', []))}")
+        for v in look_variants(lk):
+            print(f"{'':<16} └ biến thể {lk['id']}/{v['variant']:<10} {v['name_vi']} · {v.get('axis', '')} · năng lượng {v.get('energy', '?')} · {v.get('tagline_vi', '')}")
 
 
 NEUTRAL = "gon"          # phong cách trung tính: dùng khi đề bài không khớp ngành nào; luôn là một phương án phụ
@@ -108,7 +129,9 @@ NEUTRAL = "gon"          # phong cách trung tính: dùng khi đề bài không 
 def pick(brief, industry=None, alternates=2):
     """→ {main, why, alternates, looks: {id: look}} | None khi chưa có phong cách nào. Hai phương án còn lại phải KHÁC HẲN."""
     looks = all_looks()
-    ranked = sorted(((score(lk, brief, industry), lk) for lk in looks), key=lambda x: -x[0][0])
+    # hoà điểm → phong cách trúng từ khoá CỤ THỂ hơn (tổng độ dài các từ trúng) thắng, không phải theo bảng chữ cái:
+    # «sale 11.11» thắng «sale» + «cửa hàng», «giáng sinh» thắng «cửa hàng»
+    ranked = sorted(((score(lk, brief, industry), lk) for lk in looks), key=lambda x: (-x[0][0], -sum(len(h) for h in x[0][1])))
     if not ranked:
         return None
     (s0, hits, feel), main = ranked[0]
@@ -120,8 +143,26 @@ def pick(brief, industry=None, alternates=2):
     rest = sorted(ranked[1:], key=lambda x: (-(x[0][0] > 0), -(abs(x[1].get("energy", 2) - main.get("energy", 2)) > 0), -x[0][0]))[:alternates]
     if neutral and main["id"] != NEUTRAL and neutral not in rest and rest and rest[-1][0][0] <= 0:
         rest[-1] = neutral                       # phương án phụ không khớp gì thì nhường chỗ cho phong cách trung tính
-    return {"main": main["id"], "why": {"keywords": hits, "feel": feel, "score": s0, "confident": s0 >= 4},
-            "alternates": [x[1]["id"] for x in rest], "looks": {lk["id"]: lk for lk in [main] + [x[1] for x in rest]}}
+    vmain, vhits = pick_variant(main, brief)
+    out = {"main": main["id"], "why": {"keywords": hits, "feel": feel, "score": s0, "confident": s0 >= 4},
+           "alternates": [x[1]["id"] for x in rest], "looks": {lk["id"]: lk for lk in [main] + [x[1] for x in rest]}}
+    out["variant"] = vmain["variant"] if vmain else None
+    if vmain:
+        out["why"]["variant"] = vhits
+        out["looks"][main["id"] + "/" + vmain["variant"]] = vmain
+    return out
+
+
+def pick_variant(lk, brief):
+    """Biến thể chỉ thắng bản gốc khi đề bài trúng từ khoá RIÊNG của nó («sang trọng», «buổi tối»…) → (look gộp | None, [từ])."""
+    raw = unicodedata.normalize("NFC", str(brief).lower())
+    b, accented = fold(brief), fold(raw) != raw
+    best = (0, None, [])
+    for v in look_variants(lk):
+        hits = [k for k in v.get("_vkeywords") or [] if _has(k, raw, b, accented)]
+        if len(hits) > best[0]:
+            best = (len(hits), v, hits)
+    return best[1], best[2]
 
 
 def cmd_pick(a):
@@ -131,7 +172,7 @@ def cmd_pick(a):
     main = got["looks"][got["main"]]
     s0, hits, feel = got["why"]["score"], got["why"]["keywords"], got["why"]["feel"]
     rest = [(None, got["looks"][i]) for i in got["alternates"]]
-    res = {k: got[k] for k in ("main", "why", "alternates")}
+    res = {k: got[k] for k in ("main", "variant", "why", "alternates")}
     if a.json:
         print(json.dumps(res, ensure_ascii=False, indent=1))
         return
@@ -139,6 +180,10 @@ def cmd_pick(a):
     print(f"Phong cách chính: {main['name_vi']} (`{main['id']}`){conf}")
     print(f"  vì: {', '.join(hits + feel) or 'gần nhất'} · {main.get('tagline_vi', '')}")
     print(f"  ảnh mẫu: {os.path.join(main['_dir'], 'posters', '_sheet.jpg')}")
+    if got.get("variant"):
+        v = got["looks"][main["id"] + "/" + got["variant"]]
+        print(f"  biến thể hợp hơn: {v['name_vi']} (`{main['id']}/{v['variant']}` – film.json \"variant\": \"{v['variant']}\") vì: {', '.join(got['why']['variant'])}")
+        print(f"  ảnh mẫu: {os.path.join(LP.posters_dir(v), '_sheet.jpg')}")
     for (_, lk) in [(x[0], x[1]) for x in rest]:
         print(f"Khác hẳn:      {lk['name_vi']} (`{lk['id']}`) – {lk.get('tagline_vi', '')}")
         print(f"  ảnh mẫu: {os.path.join(lk['_dir'], 'posters', '_sheet.jpg')}")
@@ -147,7 +192,20 @@ def cmd_pick(a):
 
 def cmd_show(a):
     lk = get(a.id)
-    print(f"# {lk['name_vi']} (`{lk['id']}`) – {lk.get('tagline_vi', '')}")
+    print(f"# {lk['name_vi']} (`{lk['id']}{'/' + lk['variant'] if lk.get('variant') else ''}`) – {lk.get('tagline_vi', '')}")
+    if lk.get("variant"):
+        print(f"Biến thể của «{lk['_base_name_vi']}» · trục: {lk.get('axis', '')} · năng lượng {lk.get('energy', '?')} · film.json: \"look\": \"{lk['id']}\", \"variant\": \"{lk['variant']}\"")
+        fxd = lk.get("fx_defaults") or {}
+        if fxd:
+            print("Hiệu ứng mặc định (cảnh không ghi \"fx\" loại đó thì nhận): " + ", ".join(f"{k}={json.dumps(v, ensure_ascii=False)}" for k, v in fxd.items()))
+        pf = lk.get("prefer") or {}
+        if pf:
+            print("Ưu tiên cảnh: " + (f"mở bằng `{pf['open']}`; " if pf.get("open") else "")
+                  + "; ".join(f"{r}: {', '.join(x)}" for r, x in (pf.get("roles") or {}).items()))
+    else:
+        vs = look_variants(lk)
+        if vs:
+            print("Biến thể: " + " · ".join(f"`{lk['id']}/{v['variant']}` {v['variant_name_vi']} ({v.get('axis', '')})" for v in vs))
     print(f"Chuyển động: {lk.get('motion_vi', '')}")
     p = lk.get("pace") or {}
     print(f"Nhịp: cảnh {p.get('shot_len_s', ['?', '?'])[0]}–{p.get('shot_len_s', ['?', '?'])[1]} s · {p.get('note_vi', '')}")
@@ -167,7 +225,7 @@ def cmd_show(a):
     if lk.get("signatures"):
         print()
         print_signatures(lk)
-    print(f"\nẢnh mẫu từng cảnh: {os.path.join(lk['_dir'], 'posters')}/<cảnh>.jpg · cả bộ: _sheet.jpg")
+    print(f"\nẢnh mẫu từng cảnh: {LP.posters_dir(lk)}/<cảnh>.jpg · cả bộ: _sheet.jpg")
     print("Câu nào không có cảnh hợp → tự viết cảnh riêng (scene: custom) theo looks/README.md.")
 
 
@@ -183,7 +241,9 @@ def print_signatures(lk):
 
 
 def sample_media(lk):
-    d = os.path.join(lk["_dir"], "sample", "media")
+    d = os.path.join(lk.get("_vdir") or "", "sample", "media")
+    if not lk.get("_vdir") or not os.path.isdir(d):                 # biến thể không có ảnh mẫu riêng → ảnh của bản gốc
+        d = os.path.join(lk["_dir"], "sample", "media")
     if not os.path.isdir(d):
         return []
     return [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.lower().endswith(MEDIA_EXT)]
@@ -197,10 +257,11 @@ def fx_registry():
 
 def scene_takes_text_fx(lk, scene_id):
     """Cảnh dựng chữ bằng CK.text thì đổi được hiệu ứng chữ (film.json → "fx": {"text": …})."""
-    if (lk.get("fx") or {}).get("text") == "all":            # phong cách có cách dựng chữ riêng và tự theo hiệu ứng được yêu cầu
-        return True
-    p = os.path.join(lk["_dir"], "scenes", f"{scene_id}.html")
-    return os.path.exists(p) and "CK.text(" in open(p, encoding="utf-8").read()
+    decl = (lk.get("fx") or {}).get("text")
+    if decl == "all" or decl == "none" or isinstance(decl, list):   # khai báo của phong cách (lookpath.text_support)
+        return LP.text_support(lk, scene_id)[0]
+    p = LP.scene_file(lk, scene_id) if (lk.get("_vdir") or os.path.exists(os.path.join(lk["_dir"], "scenes", f"{scene_id}.html"))) else None
+    return bool(p) and "CK.text(" in open(p, encoding="utf-8").read()
 
 
 def cmd_fx(a):
@@ -263,6 +324,8 @@ def cmd_fx(a):
 
 
 def cmd_posters(a):
+    if getattr(a, "variant", None):
+        a.id = LP.split_id(a.id)[0] + "/" + a.variant
     lk = get(a.id)
     fxkind = getattr(a, "fx", None) or ""
     if fxkind and fxkind not in ("text", "accent"):
@@ -290,8 +353,9 @@ def cmd_posters(a):
         cand.sort(key=lambda s: (int(s.get("media", 0)) > 0, not (set(s.get("roles", [])) & {"turn", "quote", "payoff"})))
         if not cand:
             C.die(f"phong cách «{lk['id']}» chưa có cảnh nào dựng chữ bằng CK.text – chưa đổi được hiệu ứng chữ")
-        base = cand[0]
-        key = next((k for k in ("lines", "title", "text", "label") if k in (base.get("vars") or {})), None)
+        keyed = [(c, next((k for k in ("lines", "title", "text", "label") if k in (c.get("vars") or {})), None)) for c in cand]
+        keyed = [x for x in keyed if x[1]] or [(cand[0], None)]          # cảnh đầu không có biến chữ chính → thử cảnh kế
+        base, key = keyed[0]
         if not key:
             C.die(f"cảnh «{base['id']}» không có biến chữ chính (lines / title / text)")
         scenes = []
@@ -322,7 +386,11 @@ def cmd_posters(a):
         shots.append((s["id"], round(t + D - 0.25, 3), mid))
         t += D
     work = tempfile.mkdtemp(prefix=f"cutkit-posters-{lk['id']}-")
-    C.save_json(os.path.join(work, "film.json"), {"look": lk["id"], "scenes": film})
+    import atexit
+    import shutil
+    atexit.register(shutil.rmtree, work, True)          # bản dựng tạm (ảnh / clip đã chép) – không để lại vài chục MB mỗi lần
+    fhead = {"look": lk["id"], "variant": lk["variant"]} if lk.get("variant") else {"look": lk["id"]}
+    C.save_json(os.path.join(work, "film.json"), dict(fhead, scenes=film))
     C.save_json(os.path.join(work, "plan.json"), {"version": 1, "slug": "posters", "engine": "hyperframes", "template": "look-hf",
                                                    "format": {"w": 1080, "h": 1920, "fps": 30}, "duration": round(t, 3), "audio": {},
                                                    "words": [], "film": "film.json", "_preview": True})
@@ -339,7 +407,7 @@ def cmd_posters(a):
     except OSError:
         C.info("  máy đang chụp / quay việc khác – chờ lượt (SYS-01)…")
         fcntl.flock(lock, fcntl.LOCK_EX)
-    out = os.path.abspath(a.out) if getattr(a, "out", None) else os.path.join(lk["_dir"], "posters")   # --out: thử nghiệm ngoài thư mục phong cách
+    out = os.path.abspath(a.out) if getattr(a, "out", None) else LP.posters_dir(lk)   # --out: thử nghiệm ngoài thư mục phong cách
     os.makedirs(out, exist_ok=True)
     for tag, col in (("", 1), ("_mid", 2)) if a.mid else (("", 1),):
         snap = os.path.join(work, "snap" + tag)
@@ -372,7 +440,7 @@ def cmd_posters(a):
             # ảnh mẫu ở trên chụp trên phim CẮT THẲNG (không dính khung chuyển cảnh của cảnh kế); phim mẫu mới dùng chuyển cảnh của phong cách
             for e in film:
                 e["in"] = e.get("_reel_in", "cut")
-            C.save_json(os.path.join(work, "film.json"), {"look": lk["id"], "scenes": film})
+            C.save_json(os.path.join(work, "film.json"), dict(fhead, scenes=film))
             hf, _ = mod.build(os.path.join(work, "plan.json"))
         reel = os.path.join(out, ("_fx-accent.mp4" if fxkind == "accent" else "_fx.mp4") if fxmode else "_reel.mp4")
         r = subprocess.run([HF_BIN, "render", "--output", reel, "--fps", "30", "--quality", "draft", "--workers", "2", hf], cwd=hf,
@@ -421,11 +489,13 @@ def check_look(lk):
         if not os.path.exists(os.path.join(d, f)):
             err.append(f"thiếu {f}")
     for k in ("name_vi", "tagline_vi", "industries", "keywords", "energy", "fonts", "palette", "transitions", "captions", "scenes"):
-        if not lk.get(k) and not (k == "industries" and k in lk and lk.get("id") == NEUTRAL):   # phong cách trung tính không gắn ngành
+        if not lk.get(k) and not (k == "industries" and (lk.get("id") == NEUTRAL or lk.get("group") == "ve")):   # trung tính / vẽ: không gắn ngành
             err.append(f"look.json thiếu «{k}»")
     roles = {}
     for s in lk.get("scenes", []):
         p = os.path.join(d, "scenes", f"{s['id']}.html")
+        if lk.get("_vdir") and os.path.exists(os.path.join(lk["_vdir"], "scenes", f"{s['id']}.html")):
+            p = os.path.join(lk["_vdir"], "scenes", f"{s['id']}.html")
         if not os.path.exists(p):
             err.append(f"cảnh «{s['id']}» không có tệp scenes/{s['id']}.html")
             continue
@@ -463,11 +533,12 @@ def check_look(lk):
             err.append(f"cần ít nhất {n} cảnh cho vai «{r}», mới có {roles.get(r, 0)}")
     if not (roles.get("turn") or roles.get("quote") or roles.get("payoff")):
         err.append("cần ít nhất 1 cảnh chữ chiếm khung (turn / quote / payoff)")
-    fd = os.path.join(d, "fonts")
-    fonts = [f for f in os.listdir(fd)] if os.path.isdir(fd) else []
-    if not any(f.lower().endswith((".ttf", ".otf", ".woff2")) for f in fonts):
+    fonts = []
+    for fd in [os.path.join(d, "fonts")] + ([os.path.join(lk["_vdir"], "fonts")] if lk.get("_vdir") else []):
+        fonts += [(fd, f) for f in os.listdir(fd)] if os.path.isdir(fd) else []
+    if not any(f.lower().endswith((".ttf", ".otf", ".woff2")) for _, f in fonts):
         err.append("fonts/ chưa có tệp phông")
-    for f in fonts:
+    for fd, f in fonts:
         if f.lower().endswith((".ttf", ".otf")):
             try:
                 cm = font_cmap(os.path.join(fd, f))
@@ -477,8 +548,218 @@ def check_look(lk):
             miss = [c for c in VN_CHARS if ord(c) not in cm]
             if miss:
                 err.append(f"phông {f} thiếu dấu tiếng Việt: {''.join(miss)} (VIS-05)")
-    if not os.path.exists(os.path.join(d, "posters", "_sheet.jpg")):
-        warn.append("chưa có ảnh mẫu – chạy look.py posters " + lk["id"])
+    if not os.path.exists(os.path.join(LP.posters_dir(lk), "_sheet.jpg")):
+        warn.append("chưa có ảnh mẫu – chạy look.py posters " + lk["id"] + (f" --variant {lk['variant']}" if lk.get("variant") else ""))
+    if lk.get("variant"):
+        e2, w2 = check_variant(lk)
+        err += e2
+        warn += w2
+    return err, warn
+
+
+# ---------- kiểm một biến thể (variants-plan Phần A.3) ----------
+AXES = ("sang-toi", "mau-dac", "diu", "mua-dip", "chat-lieu")
+_CSS_VAR = re.compile(r"(--[\w-]+)\s*:\s*([^;}]+)")
+
+
+def _root_vars(css):
+    """{--tên: giá trị} khai báo trong các khối :root của một tệp CSS (bỏ chú thích)."""
+    out = {}
+    for body in re.findall(r":root\s*\{([^}]*)\}", re.sub(r"/\*.*?\*/", "", css, flags=re.S)):
+        for k, v in _CSS_VAR.findall(body):
+            out[k] = v.strip()
+    return out
+
+
+def _resolve(val, env, depth=0):
+    """giá trị CSS → hex (lần theo var(--x) / var(--x, dự phòng)) hoặc None."""
+    val = str(val or "").strip()
+    m = re.fullmatch(r"var\(\s*(--[\w-]+)\s*(?:,\s*(.+))?\)", val)
+    if m and depth < 8:
+        return _resolve(env.get(m.group(1)), env, depth + 1) or (_resolve(m.group(2), env, depth + 1) if m.group(2) else None)
+    if re.fullmatch(r"#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3}", val):
+        return val.lower()
+    return None
+
+
+def text_pairs(lk):
+    """Cặp chữ / nền mà BẢN GỐC khai báo: (1) look.json "contrast": [["ink", "bg"], …] nếu có; (2) mỗi luật CSS của look.css
+    có cả `color: var(--…)` lẫn `background(-color): var(--…)` một màu; (3) phụ đề trên nền giấy (--ck-cap-on-paper / --ck-bg).
+    → [(tên chữ, tên nền, nơi khai báo)] – tên là biến CSS --…"""
+    pairs = []
+    extra = C.load_json(os.path.join(lk["_vdir"], "variant.json")).get("contrast") if lk.get("_vdir") else None
+    for a_, b_ in list(C.load_json(os.path.join(lk["_dir"], "look.json")).get("contrast") or []) + list(extra or []):
+        pairs.append(("--ck-" + a_.lstrip("-").replace("ck-", "", 1) if not a_.startswith("--") else a_,
+                      "--ck-" + b_.lstrip("-").replace("ck-", "", 1) if not b_.startswith("--") else b_, "look.json contrast"))
+    lc = os.path.join(lk["_dir"], "look.css")
+    css = re.sub(r"/\*.*?\*/", "", open(lc, encoding="utf-8").read(), flags=re.S) if os.path.exists(lc) else ""
+    for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        c = re.search(r"(?:^|;)\s*color\s*:\s*var\((--[\w-]+)\)\s*(?:;|$)", body)
+        g = re.search(r"(?:^|;)\s*background(?:-color)?\s*:\s*var\((--[\w-]+)\)\s*(?:;|$)", body)
+        if c and g and c.group(1) != g.group(1):
+            pairs.append((c.group(1), g.group(1), sel.strip()[:60]))
+    for fg, bg, where in (("--ck-ink", "--ck-bg", "mực trên nền"), ("--ck-ink", "--ck-paper", "mực trên giấy"),
+                          ("--ck-muted", "--ck-bg", "chữ phụ trên nền"), ("--ck-muted", "--ck-paper", "chữ phụ trên giấy"),
+                          ("--ck-cap-on-paper", "--ck-bg", "phụ đề trên nền giấy"), ("--ck-kw-ink", "--ck-kw-bg", "từ khoá phụ đề")):
+        pairs.append((fg, bg, where))
+    seen, out = set(), []
+    for p in pairs:
+        if (p[0], p[1]) not in seen:
+            seen.add((p[0], p[1]))
+            out.append(p)
+    return out
+
+
+def variant_env(lk):
+    """Biến CSS sau khi mặc bộ áo: :root của look.css → bảng màu variant.json (--ck-*) → :root của variant.css."""
+    env = {}
+    lc = os.path.join(lk["_dir"], "look.css")
+    if os.path.exists(lc):
+        env.update(_root_vars(open(lc, encoding="utf-8").read()))
+    base_env = dict(env)
+    vd = lk.get("_vdir")
+    if vd:
+        vj = C.load_json(os.path.join(vd, "variant.json"))
+        env.update({f"--ck-{k}": v for k, v in (vj.get("palette") or {}).items()})
+        vc = os.path.join(vd, "variant.css")
+        if os.path.exists(vc):
+            env.update(_root_vars(open(vc, encoding="utf-8").read()))
+    return base_env, env
+
+
+def hard_colours(lk):
+    """{tệp: số mã hex viết thẳng} trong cảnh (bản biến thể nếu có, không thì bản gốc) và look.js – ngoài khối :root / chú thích."""
+    out = {}
+    files = [(s["id"], LP.scene_file(lk, s["id"])) for s in lk.get("scenes", [])] + [("look.js", os.path.join(lk["_dir"], "look.js"))]
+    if lk.get("_vdir"):
+        files.append(("variant.js", os.path.join(lk["_vdir"], "variant.js")))
+    for name, p in files:
+        if not p or not os.path.exists(p) or p.startswith(LP.KIT):
+            continue
+        txt = re.sub(r"/\*.*?\*/|<!--.*?-->", "", open(p, encoding="utf-8").read(), flags=re.S)
+        txt = re.sub(r":root\s*\{[^}]*\}", "", txt)
+        n = len(re.findall(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![0-9a-fA-F])", txt))
+        if n:
+            out[name] = n
+    return out
+
+
+def check_variant(lk):
+    """Biến thể: tên, trục, tương phản ≥ 4,5 : 1 cho mọi cặp chữ / nền của bản gốc, cảnh thay giữ đủ biến của bản gốc,
+    hiệu ứng mặc định có trong thư viện và không mạnh hơn năng lượng, cảnh ưu tiên có thật. → (lỗi, cảnh báo)."""
+    from cutkit.pipeline import contrast as CT
+    err, warn = [], []
+    vd = lk["_vdir"]
+    vj = C.load_json(os.path.join(vd, "variant.json"))
+    for k in ("name_vi", "tagline_vi", "axis", "palette"):
+        if not vj.get(k):
+            err.append(f"variant.json thiếu «{k}»")
+    if vj.get("axis") and vj["axis"] not in AXES:
+        err.append(f"trục «{vj['axis']}» lạ – chọn một trong: {', '.join(AXES)}")
+    if vj.get("id") and vj["id"] != lk["variant"]:
+        err.append(f"variant.json id «{vj['id']}» khác tên thư mục «{lk['variant']}»")
+    if lk["_base_name_vi"] not in lk["name_vi"]:
+        err.append("tên biến thể phải giữ tên phong cách gốc")
+    if str(vj.get("name_vi") or "").startswith(lk["_base_name_vi"]):
+        err.append(f"variant.json › name_vi chỉ ghi tên bộ áo («{vj['name_vi']}» → bỏ «{lk['_base_name_vi']} – »; tên đầy đủ tự ghép)")
+    if not 1 <= int(lk.get("energy", 2)) <= 3:
+        err.append("năng lượng phải là 1–3")
+    base_e = int(C.load_json(os.path.join(lk["_dir"], "look.json")).get("energy", 2))
+    if abs(int(lk.get("energy", base_e)) - base_e) > 1:
+        err.append(f"năng lượng {lk.get('energy')} lệch quá một bậc so với bản gốc ({base_e})")
+    for k, v in (vj.get("palette") or {}).items():
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(v)):
+            err.append(f"bảng màu «{k}» = {v} – cần hex 6 chữ số")
+    base_env, env = variant_env(lk)
+    for k in (vj.get("palette") or {}):
+        if f"--ck-{k}" not in base_env:
+            warn.append(f"bảng màu «{k}»: bản gốc không có biến --ck-{k} – không cảnh nào dùng tới (đổi tên cho khớp look.css)")
+    for fg, bg, where in text_pairs(lk):
+        a_, b_ = _resolve(env.get(fg), env), _resolve(env.get(bg), env)
+        if not a_ or not b_:
+            continue
+        r = CT.ratio(CT.lum_hex(a_), CT.lum_hex(b_))
+        if r < CT.AA:
+            a0, b0 = _resolve(base_env.get(fg), base_env), _resolve(base_env.get(bg), base_env)
+            r0 = CT.ratio(CT.lum_hex(a0), CT.lum_hex(b0)) if a0 and b0 else None
+            if r0 is not None and r0 < CT.AA and (a_, b_) == (a0, b0):
+                continue                                   # cặp không dùng cho chữ đọc ở bản gốc (bản gốc cũng không đạt) – không xét
+            if f"{fg}/{bg}" in (vj.get("contrast_runtime") or []):     # look.js tự tính lại cặp này lúc dựng (vd GN.tones) – chỉ nhắc
+                warn.append(f"tương phản tĩnh {fg} trên {bg} = {r:.2f} : 1 – look.js tính lại lúc dựng (contrast_runtime); nhìn ảnh mẫu")
+                continue
+            err.append(f"tương phản {fg} {a_} trên {bg} {b_} = {r:.2f} : 1 < 4,5 ({where})")
+    # cảnh thay của biến thể giữ đủ biến của cảnh gốc
+    for f in sorted(os.listdir(os.path.join(vd, "scenes"))) if os.path.isdir(os.path.join(vd, "scenes")) else []:
+        if not f.endswith(".html"):
+            continue
+        sid = f[:-5]
+        bp = os.path.join(lk["_dir"], "scenes", f)
+        if not os.path.exists(bp):
+            if sid not in {s["id"] for s in vj.get("scenes") or []}:
+                err.append(f"cảnh mới scenes/{f} chưa khai trong variant.json › scenes (vai câu, số ảnh, biến)")
+            continue
+        def decl(p):
+            m = re.search(r"data-composition-variables='(.*?)'", open(p, encoding="utf-8").read(), re.S)
+            try:
+                return {v["id"] for v in json.loads(m.group(1))} if m else set()
+            except ValueError:
+                return set()
+        miss = decl(bp) - decl(os.path.join(vd, "scenes", f))
+        if miss:
+            err.append(f"cảnh thay {sid}: thiếu biến của cảnh gốc: {', '.join(sorted(miss))}")
+    lc = os.path.join(lk["_dir"], "look.css")
+    own = {k: v for k, v in _root_vars(open(lc, encoding="utf-8").read()).items() if not k.startswith("--ck-")} if os.path.exists(lc) else {}
+    vc = os.path.join(vd, "variant.css")
+    vov = _root_vars(open(vc, encoding="utf-8").read()) if os.path.exists(vc) else {}
+    left = [k for k, v in own.items() if re.fullmatch(r"#[0-9a-fA-F]{3,8}", v.strip()) and k not in vov]
+    if left:
+        warn.append("biến màu riêng của phong cách chưa mặc áo (ghi đè trong variant.css nếu nó là nền / mực): " + ", ".join(left[:10]))
+    vjs = os.path.join(vd, "variant.js")
+    if os.path.exists(vjs):
+        code = open(vjs, encoding="utf-8").read()
+        if re.search(r"Math\.random|Date\.now|setTimeout|setInterval|repeat:\s*-1", code):
+            err.append("variant.js: có Math.random / Date.now / hẹn giờ / repeat -1 (không tất định) – dùng CK.rng(seed)")
+        if re.search(r"\b(?:tl|gsap)\.from\(", code):
+            err.append("variant.js: dùng from() – đổi sang fromTo()")
+    hexes = hard_colours(lk)
+    if hexes:
+        warn.append("mã màu cứng không đổi theo bộ áo (đổi thành var(--…) của bản gốc, ảnh mẫu bản gốc phải y hệt): "
+                    + ", ".join(f"{k} ({v})" for k, v in sorted(hexes.items(), key=lambda x: -x[1])[:8]))
+    reg = fx_registry()
+    en = int(lk.get("energy", 2))
+    for kind, val in (lk.get("fx_defaults") or {}).items():
+        fid, opts = LP.fx_req(val)
+        kinds = {"text": "text", "accent": "accent", "photo": "photo", "land": "land"}
+        if kind not in kinds:
+            err.append(f"fx mặc định «{kind}» lạ – chỉ text, accent, photo, land")
+            continue
+        ent = next((x for x in reg.get(kind, []) if x["id"] == fid), None)
+        if not ent:
+            err.append(f"fx mặc định {kind} «{fid}» không có trong thư viện (look.py fx)")
+            continue
+        if kind == "text" and fid in LP.FX_NEEDS_ALT:
+            err.append(f"fx mặc định text «{fid}» cần từ thay thế riêng từng câu – không làm mặc định được")
+        e = LP.land_energy(ent, opts) if kind == "land" else int(ent.get("energy", 1))
+        if e > en:
+            err.append(f"fx mặc định {kind} «{fid}» mạnh hơn năng lượng của biến thể ({e} > {en})")
+    tr = lk.get("transitions") or {}
+    known = set((tr.get("kinds") or {})) | {x["id"] for x in reg.get("transition", [])} | {"cut"}
+    if tr.get("default") and tr["default"] not in known:
+        err.append(f"chuyển cảnh mặc định «{tr['default']}» không có trong phong cách / thư viện")
+    for t_ in (tr.get("kinds") or {}):
+        ent = next((x for x in reg.get("transition", []) if x["id"] == t_), None)
+        if ent and int(ent.get("energy", 1)) > en:
+            warn.append(f"chuyển cảnh «{t_}» mạnh hơn năng lượng của biến thể")
+    ids = {s["id"] for s in lk.get("scenes", [])} | {s["id"] for s in LP.kit_scenes()}
+    pf = lk.get("prefer") or {}
+    if pf.get("open") and pf["open"] not in ids:
+        err.append(f"prefer.open «{pf['open']}» không phải cảnh của phong cách")
+    elif pf.get("open") and "hook" not in (next((s for s in lk["scenes"] if s["id"] == pf["open"]), {}).get("roles") or []):
+        err.append(f"prefer.open «{pf['open']}» không mang vai «hook»")
+    for r, xs in (pf.get("roles") or {}).items():
+        for x in xs:
+            if x not in ids:
+                err.append(f"prefer.roles.{r}: «{x}» không phải cảnh của phong cách")
     return err, warn
 
 
@@ -590,6 +871,32 @@ def cmd_new(a):
     print(f"  4. `look.py posters {lid} --mid` → mở posters/_sheet.jpg và NHÌN → sửa → lặp lại; cuối cùng `--reel`, `--fx`")
 
 
+def cmd_new_variant(a):
+    """Khung biến thể looks/<id>/variants/<vid>/: variant.json (bảng màu của bản gốc để sửa), variant.css trống, scenes/ trống."""
+    lid = LP.split_id(a.id)[0]
+    lk = get(lid)
+    vid = a.vid.strip().lower()
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,30}", vid):
+        C.die("id biến thể chỉ gồm chữ thường không dấu, số và gạch nối (vd «dem»)")
+    dst = os.path.join(lk["_dir"], LP.VARIANTS, vid)
+    if os.path.exists(dst):
+        C.die(f"đã có {dst}")
+    os.makedirs(os.path.join(dst, "scenes"))
+    base_env = variant_env(lk)[0]
+    pal = {k[5:]: v for k, v in base_env.items() if k.startswith("--ck-") and re.fullmatch(r"#[0-9a-fA-F]{6}", v)
+           and not k.startswith(("--ck-cap", "--ck-font"))}
+    C.save_json(os.path.join(dst, "variant.json"), {
+        "id": vid, "name_vi": a.name or vid, "tagline_vi": "", "axis": a.axis or "",
+        "palette": pal, "energy": int(lk.get("energy", 2)), "keywords": [], "avoid_for_vi": [],
+        "fx": {}, "transitions": {}, "prefer": {"open": "", "roles": {}}, "scenes": []})
+    open(os.path.join(dst, "variant.css"), "w", encoding="utf-8").write(
+        f"/* Biến thể «{a.name or vid}» của «{lk['name_vi']}» – CHỈ ghi đè (nạp sau look.css). Màu chính sửa trong variant.json › palette.\n"
+        f"   Cảnh cần bố cục lại: chép scenes/<cảnh>.html của bản gốc vào variants/{vid}/scenes/ rồi sửa (giữ đủ biến). */\n")
+    print(f"✓ khung biến thể {lid}/{vid} ở {dst}")
+    print(f"  sửa variant.json (tên, trục, bảng màu, năng lượng, hiệu ứng mặc định, cảnh ưu tiên) → look.py check {lid}/{vid}"
+          f" → look.py posters {lid} --variant {vid}")
+
+
 def cmd_check(a):
     lk = get(a.id)
     err, warn = check_look(lk)
@@ -597,7 +904,8 @@ def cmd_check(a):
         print(f"  ! {m}")
     for m in err:
         print(f"  ✗ {m}")
-    print(f"{lk['id']}: {'ĐẠT' if not err else f'{len(err)} lỗi'} ({len(lk.get('scenes', []))} cảnh, {len(warn)} cảnh báo)")
+    name = lk["id"] + ("/" + lk["variant"] if lk.get("variant") else "")
+    print(f"{name}: {'ĐẠT' if not err else f'{len(err)} lỗi'} ({len(lk.get('scenes', []))} cảnh, {len(warn)} cảnh báo)")
     sys.exit(1 if err else 0)
 
 
@@ -626,9 +934,16 @@ def main():
     p.add_argument("--scene", help="--fx: dùng cảnh này làm nền (mặc định: cảnh chữ chiếm khung)")
     p.add_argument("--out", help="ghi ảnh / phim mẫu vào thư mục này thay vì looks/<id>/posters/ (thử nghiệm, so sánh trước / sau)")
     p.set_defaults(fn=cmd_posters)
+    p.add_argument("--variant", help="ảnh mẫu của biến thể này (looks/<id>/variants/<vid>/posters/)")
     p = sub.add_parser("check")
-    p.add_argument("id")
+    p.add_argument("id", help="<id> hoặc <id>/<biến thể>")
     p.set_defaults(fn=cmd_check)
+    p = sub.add_parser("new-variant", help="khung biến thể looks/<id>/variants/<vid>/")
+    p.add_argument("id")
+    p.add_argument("vid")
+    p.add_argument("--name", help="tên tiếng Việt của biến thể (vd «Đêm»)")
+    p.add_argument("--axis", choices=AXES, help="trục: sang-toi, mau-dac, diu, mua-dip, chat-lieu")
+    p.set_defaults(fn=cmd_new_variant)
     p = sub.add_parser("fx")
     p.add_argument("id", nargs="?", help="phong cách (để biết hiệu ứng nào hợp và cảnh nào đổi được)")
     p.set_defaults(fn=cmd_fx)

@@ -32,6 +32,45 @@
   --ck-kw-bg: #f28c28;
   --ck-kw-ink: #1b1f4b;
   --ck-kw-weight: 400;
+  /* màu của đồ vật (biến thể đổi được) – cùng giá trị cũ */
+  --tt-moon-hi: #fff8dc;         /* lõi trăng sáng nhất */
+  --tt-lantern: #f28c28;         /* thân đèn lồng / đèn ông sao (trang trí, không phải chữ) */
+  --tt-lantern-hi: #ffc562;
+  --tt-lantern-lo: #d9661a;
+  --tt-lantern-cap: #ffa54a;
+  --tt-lantern-rim: #ffb25c;
+  --tt-lantern-trim: #fbe7a6;
+  --tt-glow: #ffe7a0;
+  --tt-paper-edge: #ffe2a6;      /* giấy kiếng đèn ông sao */
+  --tt-paper-in: #ffd37a;
+  --tt-paper-rib: #fff1c9;
+  --tt-paper-core: #fff4cf;
+  --tt-string: #fbe7a6;          /* dây treo đèn */
+  --tt-gold: #c9a35a;            /* dây, sào, nan vàng */
+  --tt-gold-hi: #e2c07a;
+  --tt-gold-lo: #9c7a3c;
+  --tt-cloud: #2a2f6e;           /* mây chàm */
+  --tt-cloud-2: #232868;
+  --tt-cloud-line: #f28c28;
+  --tt-cloud-line-2: #fbe7a6;
+  --tt-shadow: #191d48;          /* bóng tuần trăng */
+  --tt-box: #11143a;             /* thân hộp quà */
+  --tt-panel: #161a48;           /* tấm chữ trên ảnh */
+  --tt-shade-rgb: 17, 20, 58;    /* lớp tối đỡ chữ / ảnh */
+  --tt-shade2-rgb: 22, 25, 66;
+  --tt-shade3-rgb: 27, 31, 75;
+  --tt-drop-rgb: 5, 6, 25;       /* bóng đổ */
+  --tt-moon-rgb: 251, 231, 166;
+  --tt-lantern-rgb: 242, 140, 40;
+  --tt-gold-rgb: 201, 163, 90;
+  --tt-lantern-warm-rgb: 255, 210, 140;
+  --tt-lantern-rib-rgb: 255, 214, 150;
+  --tt-lantern-glow-rgb: 255, 178, 92;
+  /* chữ: tách khỏi token nền để biến thể trỏ lại */
+  --tt-on-moon: var(--ck-night);     /* chữ trong lòng trăng / trên đĩa sáng */
+  --tt-on-accent: var(--ck-night);   /* chữ trên khối cam */
+  --tt-moon-text: var(--ck-moon);    /* chữ đề / con số màu trăng trên nền đêm */
+  --tt-ribbon: var(--ck-night);      /* ruy băng hộp quà */
 }
 
 /* ---------- nền: trời đêm có sao (chấm cố định, không lấp lánh) ---------- */
@@ -84,11 +123,11 @@
 .tt-t .ck-m-line + .ck-m-line, .tt-q .ck-m-line + .ck-m-line { margin-top: -.62em; }
 .tt-t { font-family: var(--ck-font-display); font-weight: 400; line-height: 1.16; letter-spacing: .005em; color: var(--ck-ink); font-variant-numeric: lining-nums; }
 .tt-t .ck-em, .tt-q .ck-em { color: var(--ck-accent); }
-.tt-on-moon, .tt-on-moon .tt-t { color: var(--ck-night); }
+.tt-on-moon, .tt-on-moon .tt-t { color: var(--tt-on-moon); }
 .tt-on-moon .ck-em, .tt-on-moon .tt-t .ck-em { color: var(--ck-accent-deep); }
 .tt-on-photo .ck-em { color: var(--ck-accent-light); }
 .tt-q { font-family: var(--ck-font-display); font-weight: 400; line-height: 1.18; color: var(--ck-ink); }
-.tt-k { font-family: var(--ck-font-body); font-weight: 700; font-size: 34px; letter-spacing: .16em; text-transform: uppercase; color: var(--ck-moon); white-space: nowrap; line-height: 1.3; }
+.tt-k { font-family: var(--ck-font-body); font-weight: 700; font-size: 34px; letter-spacing: .16em; text-transform: uppercase; color: var(--tt-moon-text); white-space: nowrap; line-height: 1.3; }
 .tt-on-moon .tt-k, .tt-k-dark { color: var(--ck-accent-deep); }
 .tt-body { font-family: var(--ck-font-body); font-weight: 600; font-size: 38px; line-height: 1.32; color: var(--ck-muted); }
 .tt-num { font-family: var(--ck-font-display); font-weight: 400; line-height: 1; white-space: nowrap; font-variant-numeric: lining-nums; }
@@ -96,7 +135,7 @@
 .tt-soft { text-shadow: 0 2px 22px rgba(10, 12, 40, .85), 0 0 3px rgba(10, 12, 40, .6); }
 
 /* nhãn chữ nhật cam (góc vuông) */
-.tt-tag { display: inline-block; background: var(--ck-accent); color: var(--ck-night); font-family: var(--ck-font-body); font-weight: 700;
+.tt-tag { display: inline-block; background: var(--ck-accent); color: var(--tt-on-accent); font-family: var(--ck-font-body); font-weight: 700;
   font-size: 34px; letter-spacing: .08em; text-transform: uppercase; padding: 10px 24px 12px; white-space: nowrap; }
 
 /* phụ đề */

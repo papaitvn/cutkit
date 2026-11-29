@@ -17,14 +17,14 @@
     <style>
       #root { position: absolute; inset: 0; overflow: hidden; }
       .pk-top { position: absolute; left: 0; right: 0; top: 0; height: 1000px; pointer-events: none;
-        background: linear-gradient(to bottom, rgba(17, 20, 58, .95) 0%, rgba(22, 25, 66, .90) 42%, rgba(27, 31, 75, .55) 70%, rgba(27, 31, 75, 0) 100%); }
+        background: linear-gradient(to bottom, rgba(var(--tt-shade-rgb), .95) 0%, rgba(var(--tt-shade2-rgb), .90) 42%, rgba(var(--tt-shade3-rgb), .55) 70%, rgba(var(--tt-shade3-rgb), 0) 100%); }
       .pk-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; pointer-events: none;
-        background: linear-gradient(to top, rgba(17, 20, 58, .92) 0%, rgba(17, 20, 58, .70) 40%, rgba(17, 20, 58, 0) 100%); }
+        background: linear-gradient(to top, rgba(var(--tt-shade-rgb), .92) 0%, rgba(var(--tt-shade-rgb), .70) 40%, rgba(var(--tt-shade-rgb), 0) 100%); }
       .pk-moonhalo { left: 620px; top: 20px; width: 520px; height: 520px; }
       .pk-moon { left: 760px; top: 160px; width: 240px; height: 240px; }
       /* khối chàm đặc sau chữ (chữ luôn ≥ 4,5:1 dù ảnh sáng tới đâu) */
-      .pk-box { position: absolute; left: 50px; top: 180px; width: 742px; padding: 38px 46px 44px; background: #161a48; border-left: 10px solid var(--ck-accent);
-        box-shadow: 0 24px 60px rgba(5, 6, 25, .45); }
+      .pk-box { position: absolute; left: 50px; top: 180px; width: 742px; padding: 38px 46px 44px; background: var(--tt-panel); border-left: 10px solid var(--ck-accent);
+        box-shadow: 0 24px 60px rgba(var(--tt-drop-rgb), .45); }
       .pk-k { margin-bottom: 24px; }
       .pk-title { font-size: 120px; }
       .pk-band { top: 1770px; height: 150px; }

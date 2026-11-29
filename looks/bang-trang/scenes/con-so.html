@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  con-so (Bảng trắng) – CON SỐ: dòng đề + câu dẫn, rồi con số rất to được viết ra (đếm lên đúng kiểu Việt «1.250», «4,8»), bàn tay khoanh
+  hai vòng cam quanh số, viết nhãn bên dưới. Số chỉ lấy từ đề bài / lời đọc. Phụ đề chữ đen ở dưới. Không ảnh.
+  Biến: kicker, title, value, unit, label, icon (hình vẽ ở chân khung, tuỳ chọn)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng đề (xanh)","default":""},
+  {"id":"title","type":"string","label":"Câu dẫn (*nhấn*)","default":""},
+  {"id":"value","type":"string","label":"Con số","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị (%, triệu…)","default":""},
+  {"id":"label","type":"string","label":"Nhãn dưới số (*nhấn*)","default":""},
+  {"id":"icon","type":"string","label":"Hình vẽ ở chân khung (trống = không; bong-den, kinh-lup, giot-nuoc, la, trai-dat, co-dich, dong-ho)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cs-k { position: absolute; left: 90px; top: 196px; width: 900px; }
+      .cs-t { position: absolute; left: 90px; top: 280px; width: 900px; z-index: 5; }
+      .cs-nb { position: absolute; left: 90px; top: 560px; width: 900px; height: 420px; display: flex; align-items: center; justify-content: center; z-index: 5; }
+      .cs-num { font-family: var(--bt-font-hand); font-size: 360px; line-height: 1; color: var(--bt-on-ground); -webkit-text-stroke: .02em currentColor; display: inline-block; white-space: nowrap; }
+      .cs-u { font-size: .5em; margin-left: .06em; color: var(--bt-o); }
+      .cs-l { position: absolute; left: 90px; top: 1000px; width: 900px; text-align: center; z-index: 5; }
+    </style>
+    <div class="ck-stage">
+      <div class="bt-kicker cs-k"></div>
+      <div class="bt-hand cs-t"></div>
+      <div class="cs-nb"><div class="cs-num"><span class="cs-v"></span><span class="cs-u" data-t="unit"></span></div></div>
+      <div class="bt-label cs-l"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = BT.setup(s), k = s.$(".cs-k"), t = s.$(".cs-t"), num = s.$(".cs-num"), v = s.$(".cs-v"), l = s.$(".cs-l");
+        CK.text(k, s.v.kicker || "", "line"); if (!s.v.kicker) k.classList.add("ck-empty");
+        const refitT = BT.fitText(t, s.v.title, { w: 900, h: 250, min: 66, start: 116 });
+        const refitL = BT.fitText(l, s.v.label, { w: 900, h: 180, min: 52, start: 88 });
+        v.textContent = CK.parseNum(s.v.value).final || String(s.v.value || "");
+        if (!s.v.value) num.style.display = "none";
+        const ring1 = BT.p(B.under, "", "o", 13), ring2 = BT.p(B.under, "", "o", 10);
+        const layout = function () {
+          refitT(); refitL();
+          num.style.fontSize = "360px"; let fs = 360; while (num.offsetWidth > 820 && fs > 160) { fs *= 0.95; num.style.fontSize = fs + "px"; }
+          const rr = CK.rng(139), b = BT.box(s, num), cx = b.x + b.w / 2, cy = b.y + b.h * 0.56, rx = b.w / 2 + 60, ry = b.h * 0.5;
+          ring1.setAttribute("d", BT.R.ring(cx, cy, rx, ry, rr)); ring2.setAttribute("d", BT.R.ring(cx + 6, cy - 4, rx + 22, ry + 16, rr, { a0: -1.9, lap: 0.2 }));
+        };
+        BT.ready(s, layout);
+        let at = s.at(-0.2);
+        if (s.v.kicker) at = B.pen.write(k, at, 0.3, { ink: "b" }) + 0.04;
+        if (s.v.title) at = B.pen.write(t, at, 0.55) + 0.04;
+        if (s.v.value) { CK.countTo(s.tl, v, s.v.value, at, { dur: 1.0 }); at = B.pen.write(num, at, 0.55) + 0.04; at = B.pen.stroke([ring1, ring2], at, 0.45) + 0.04; }
+        if (s.v.label) at = B.pen.write(l, at, 0.5) + 0.04;
+        const ic = s.v.icon ? BT.icon(B.under, s.v.icon, 540, 1600, 500, 23) : [];
+        if (ic.length) B.pen.stroke(ic, at, 0.6);
+        B.pen.done(ic.length ? {} : { rest: { x: 760, y: 1580 } });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

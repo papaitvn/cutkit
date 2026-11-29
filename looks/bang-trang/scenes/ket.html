@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  ket (Bảng trắng) – KHUNG KẾT: bàn tay viết lời mời lớn, logo trên băng nam châm trắng, lời kêu gọi đóng khung cam vẽ tay, liên hệ (chỉ khi
+  thương hiệu có – tự lấy từ brand.json, DAT-01); một mũi tên xanh lớn từ chân khung vòng lên chỉ vào lời kêu gọi. Phụ đề chữ đen ở dưới.
+  Biến: title, cta, logo (tự điền từ thương hiệu)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Lời mời (| xuống dòng, *nhấn*)","default":""},
+  {"id":"cta","type":"string","label":"Lời kêu gọi","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-col { position: absolute; left: 90px; top: 196px; width: 900px; height: 960px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 5; }
+      .kt-t { width: 900px; text-align: center; }
+      .kt-logo { position: relative; margin-top: 44px; padding: 22px 40px; }
+      .kt-logo img { display: block; height: 120px; max-width: 520px; object-fit: contain; }
+      .kt-cta { margin-top: 58px; width: max-content; max-width: 820px; text-align: center; }
+      .kt-ct { margin-top: 40px; }
+    </style>
+    <div class="ck-stage">
+      <div class="kt-col">
+        <div class="bt-hand bt-title kt-t"></div>
+        <div class="bt-strip kt-logo"><img class="kt-img" alt="" src="" /><div class="bt-mag" style="left: 50%; top: 0"></div></div>
+        <div class="bt-label kt-cta"></div>
+        <div class="bt-text kt-ct"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = BT.setup(s), t = s.$(".kt-t"), cta = s.$(".kt-cta"), lg = s.$(".kt-logo"), ct = s.$(".kt-ct");
+        const Br = window.CK_BRAND || {}, c = Br.contact || {}, line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("   ·   ");
+        if (s.v.logo) s.$(".kt-img").src = s.v.logo; else lg.style.display = "none";
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        const fT = BT.fitText(t, s.v.title, { w: 900, h: 470, min: 84, start: 176 });
+        const fC = BT.fitText(cta, s.v.cta, { w: 760, h: 200, min: 56, start: 96 });
+        const box = BT.p(B.under, "", "o", 13), sh = BT.p(B.under, "", "b", 13), hd = BT.p(B.under, "", "b", 13);
+        const layout = function () {
+          fT(); fC(); const r = CK.rng(163);
+          if (!s.v.cta) return; const b = BT.box(s, cta);
+          box.setAttribute("d", BT.R.box(b.x - 46, b.y - 18, b.w + 92, b.h + 36, r, { over: 18 }));
+          const a = BT.R.arrow([[860, 1780], [990, 1520], [1000, 1250], [b.x + b.w + 70, b.y + b.h * 0.55]], r, { head: 44 });
+          sh.setAttribute("d", a[0]); hd.setAttribute("d", a[1]);
+        };
+        BT.ready(s, layout);
+        let at = s.at(-0.2);
+        at = B.pen.write(t, at, 1.05) + 0.05;
+        if (s.v.logo) CK.wipe(s.tl, lg, at - 0.3, { dir: "right", dur: 0.3, ease: "power2.out" });
+        if (s.v.cta) { at = B.pen.write(cta, at, 0.6) + 0.04; at = B.pen.stroke(box, at, 0.42) + 0.04; at = B.pen.stroke([sh, hd], at, 0.45); }
+        if (line) CK.fade(s.tl, ct, at - 0.4, { dur: 0.5 });
+        B.pen.done({ rest: { x: 820, y: 1760 } });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

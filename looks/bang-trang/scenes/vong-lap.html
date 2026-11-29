@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  vong-lap (Bảng trắng) – VÒNG LẶP: 3–5 chặng xếp quanh một vòng lớn, bàn tay viết từng chặng rồi nối bằng cung tên cam chạy vòng (chữ ký
+  của phong cách); giữa vòng là chữ chính màu xanh. Dùng cho chu trình, vòng đời, quy trình lặp. Không ảnh.
+  Biến: title, items (a|b|c), core (chữ giữa vòng), at (mốc từng chặng)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (*nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Các chặng (a|b|c)","default":""},
+  {"id":"core","type":"string","label":"Chữ giữa vòng","default":""},
+  {"id":"at","type":"string","label":"Mốc từng chặng (giây)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .vl-t { position: absolute; left: 90px; top: 196px; width: 900px; z-index: 5; }
+      .vl-n { position: absolute; width: 400px; height: 150px; display: flex; align-items: center; justify-content: center; z-index: 5; }
+      .vl-n .bt-label { text-align: center; width: max-content; max-width: 400px; padding: 6px 26px 10px; background: radial-gradient(closest-side, var(--bt-board) 72%, rgba(255, 255, 255, 0)); }
+      .vl-c { position: absolute; left: 330px; width: 420px; height: 200px; display: flex; align-items: center; justify-content: center; z-index: 5; }
+      .vl-c .bt-hand { color: var(--bt-b-text); text-align: center; width: max-content; max-width: 400px; }
+    </style>
+    <div class="ck-stage">
+      <div class="bt-hand bt-title vl-t"></div>
+      <div class="vl-c"><div class="bt-hand vl-core"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = BT.setup(s), st = B.st, t = s.$(".vl-t"), r = CK.rng(113);
+        const refitT = BT.fitText(t, s.v.title, { w: 900, h: 250, min: 76, start: 136, pref: 112 });
+        const items = CK.list(s.v.items).slice(0, 5), n = Math.max(3, items.length);
+        const cx = 540, cy = s.v.title ? 975 : 900, RX = 350, RY = 370;
+        const A0 = { 3: -90, 4: -135, 5: -90 }[n] || -90, ang = items.map((x, i) => (A0 + 360 * i / n) * Math.PI / 180);
+        s.$(".vl-c").style.top = (cy - 100) + "px";
+        const core = s.$(".vl-core"), refitC = BT.fitText(core, s.v.core || "", { w: 380, h: 190, min: 56, start: 104 });
+        const nodes = items.map(function (txt, i) {
+          const x = Math.max(290, Math.min(790, cx + Math.cos(ang[i]) * RX)), y = cy + Math.sin(ang[i]) * RY;
+          const box = CK.el(st, "left:" + (x - 200) + "px;top:" + (y - 75) + "px", "vl-n"); box.removeAttribute("data-layout-ignore");
+          const el = CK.el(box, "", "bt-label"); el.removeAttribute("data-layout-ignore");
+          return { el: el, refit: BT.fitText(el, txt, { w: 340, h: 140, min: 52, start: 118 }) };
+        });
+        BT.ready(s, () => { refitT(); refitC(); nodes.forEach((o) => o.refit()); });
+        /* cung tên cam giữa hai chặng liền nhau (chừa chỗ chữ) */
+        /* một vòng cam liền chạy qua mọi chặng (chữ có quầng mặt bảng che vòng phía sau), mỗi cung một đầu tên ở giữa */
+        const arcs = items.map(function (x, i) {
+          const a0 = ang[i], a1 = ang[i] + 2 * Math.PI / n, pts = [];
+          for (let k = 0; k <= 12; k++) { const a = a0 + (a1 - a0) * k / 12, q = 1 + (r() - 0.5) * 0.02; pts.push([cx + Math.cos(a) * RX * q, cy + Math.sin(a) * RY * q]); }
+          const am = (a0 + a1) / 2, mx = cx + Math.cos(am) * RX, my = cy + Math.sin(am) * RY, tx = -Math.sin(am) * RX, ty = Math.cos(am) * RY, tl = Math.hypot(tx, ty), ux = tx / tl, uy = ty / tl, h = 34;
+          const head = "M" + (mx - ux * h - uy * h * 0.8) + " " + (my - uy * h + ux * h * 0.8) + " L" + mx + " " + my + " L" + (mx - ux * h + uy * h * 0.8) + " " + (my - uy * h - ux * h * 0.8);
+          return [BT.p(B.under, BT.curve(pts), "o", 12), BT.p(B.under, head, "o", 12)];
+        });
+        const ringC = s.v.core ? BT.p(B.under, BT.R.ring(cx, cy, 200, 115, r), "b", 10) : null;
+        let at = s.at(-0.2);
+        if (s.v.title) at = B.pen.write(t, at, 0.55) + 0.05;
+        const T = CK.times(s.v.at, items.length, null, 0), per = Math.max(0.32, Math.min(1.0, (s.d - (at - s.pre) - 1.35) / Math.max(1, items.length)));
+        nodes.forEach(function (o, i) {
+          if (s.v.at && T[i] != null && !isNaN(T[i])) at = Math.max(at, s.at(T[i]));
+          at = B.pen.write(o.el, at, per * 0.5) + 0.03;
+          at = B.pen.stroke(arcs[i], at, per * 0.42) + 0.03;
+        });
+        if (s.v.core) { at = B.pen.write(core, at, 0.3, { ink: "b" }) + 0.03; B.pen.stroke(ringC, at, 0.26); }
+        B.pen.done({ rest: { x: 820, y: 1720 } });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

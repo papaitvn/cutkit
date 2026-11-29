@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  anh-loang (Màu nước) – MỞ BẰNG ẢNH: chữ đề + tiêu đề chữ cọ trên giấy ở trên; ảnh lớn hiện trong một vệt màu nước mép rách
+  tràn xuống đáy khung, quầng lam loang ra ngoài mép ảnh, lớp màu chàm láng ở đáy ảnh đỡ phụ đề.
+  Ảnh: 1 (dọc hoặc vuông – ô 1000×1240). Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .al-k { left: 96px; top: 196px; }
+      .al-t { left: 90px; top: 250px; width: 900px; font-size: 112px; }
+      .al-f { left: 30px; top: 610px; width: 1020px; height: 1290px; }
+    </style>
+    <div class="ck-stage mn-paper">
+      <div class="mn-frame al-f"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="mn-kicker al-k" data-t="kicker"></div>
+      <div class="mn-title al-t"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MN.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, f = s.$(".al-f"), t = s.$(".al-t");
+        if (!v.kicker) t.style.top = "200px";
+        MN.title(s, t, v.title, { w: 900, h: 300, min: 72, start: 112, t: s.at(0.05) });
+        const fy = Math.max(470, t.offsetTop + t.offsetHeight + 34);   /* ảnh bắt đầu ngay dưới tiêu đề */
+        f.style.top = fy + "px"; f.style.height = (1910 - fy) + "px";
+        MN.photo(s, f, { shape: "rag", amp: 22, col: "--mn-p1", mix: "--mn-p3", seed: 12, haloA: 0.55, haloAt: s.at(-0.35), haloDur: 1.1 });
+        MN.glaze(s, f, 0, 1196 - fy - 60, f.offsetWidth, 1920 - 1196 + 60, 15, 0.55);
+        if (v.kicker) MN.ink(s, s.$(".al-k"), s.at(0), { dur: 0.6 });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

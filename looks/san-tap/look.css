@@ -19,6 +19,12 @@
   --ck-accent-light: #c5ff12;
   --ck-on-accent: #0a0b0b;       /* chữ trên khối volt */
   --ck-muted: #a3a8a3;           /* chữ phụ trên nền đen (≥ 7:1) */
+  --st-on-ground: #f5f5f0;       /* chữ nằm trên nền / lớp tối / khối đen (biến thể nền sáng – màu đặc trỏ lại; khối đen tự đặt lại) */
+  --st-veil: #0a0b0b;            /* lớp phủ phẳng trên ảnh (st-dim, màn ảnh) */
+  --st-photo-bg: #000000;        /* nền ô ảnh khi ảnh chưa phủ kín */
+  --st-echo: #16191a;            /* số khổng lồ chìm sau đồng hồ (hiep) */
+  --st-volt: var(--ck-accent);   /* màu của lớp phủ duotone */
+  --st-key-on-black: var(--ck-accent);  /* từ khoá phụ đề: khối đen chữ volt */
   --ck-font-display: "ST Display", sans-serif;
   --ck-font-body: "ST Body", sans-serif;
   /* phụ đề */
@@ -45,16 +51,16 @@
 .st-bw .ck-img, .st-bw .ck-vid { filter: grayscale(1) contrast(1.32) brightness(.97); }
 .st-fill { position: absolute; inset: 0; }
 /* lớp tối PHẲNG trên ảnh (không gradient) */
-:where(.st-dim) { position: absolute; inset: 0; background: #0a0b0b; opacity: .6; pointer-events: none; }
+:where(.st-dim) { position: absolute; inset: 0; background: var(--st-veil); opacity: .6; pointer-events: none; }
 /* lớp phủ volt kiểu duotone: trắng → volt, đen giữ đen */
-.st-duo { position: absolute; inset: 0; background: var(--ck-accent); mix-blend-mode: multiply; pointer-events: none; }
+.st-duo { position: absolute; inset: 0; background: var(--st-volt); mix-blend-mode: multiply; pointer-events: none; }
 
 /* ---------- chữ ---------- */
 /* dòng của CK.text có lề âm bị gộp – dòng thứ hai trở đi bù lại để bước dòng = đúng line-height */
 .st-t .ck-m-line + .ck-m-line, .st-q .ck-m-line + .ck-m-line, .st-b .ck-m-line + .ck-m-line { margin-top: -.62em; }
 /* tiêu đề: League Gothic in hoa, rất hẹp, rất to */
 :where(.st-t) { display: flow-root; font-family: var(--ck-font-display); font-weight: 400; font-stretch: 100%; text-transform: uppercase; line-height: 1.02;
-  letter-spacing: .004em; color: var(--ck-white); font-kerning: normal; }
+  letter-spacing: .004em; color: var(--st-on-ground); font-kerning: normal; }
 :where(.st-t) .ck-em { color: var(--ck-accent); }
 /* chữ «đập vào» từ cỡ lớn không bị mặt nạ cắt (chỉ khi không đổi hiệu ứng chữ theo yêu cầu) */
 .st-open .ck-m { overflow: visible; }
@@ -67,8 +73,8 @@
 .st-tab-k { background: var(--ck-black); color: var(--ck-white); }
 .st-tab-w { background: var(--ck-white); color: var(--ck-black); }
 /* chữ đọc: Be Vietnam Pro */
-:where(.st-b) { font-family: var(--ck-font-body); font-weight: 700; font-size: 38px; line-height: 1.3; color: var(--ck-white); }
-:where(.st-q) { display: flow-root; font-family: var(--ck-font-body); font-weight: 800; line-height: 1.24; letter-spacing: -.012em; color: var(--ck-white); }
+:where(.st-b) { font-family: var(--ck-font-body); font-weight: 700; font-size: 38px; line-height: 1.3; color: var(--st-on-ground); }
+:where(.st-q) { display: flow-root; font-family: var(--ck-font-body); font-weight: 800; line-height: 1.24; letter-spacing: -.012em; color: var(--st-on-ground); }
 :where(.st-q) .ck-em { color: var(--ck-accent); }
 /* chữ số đồng hồ / bảng điểm: mỗi chữ số một ô rộng bằng nhau để số chạy không giật ngang */
 .st-dg { display: inline-block; width: .372em; text-align: center; }
@@ -91,7 +97,7 @@
 /* trên nền volt / trắng: chữ đen đặt thẳng, từ khoá là khối đen chữ volt */
 .ck-cap[data-tone="dark"] { text-shadow: none; }
 .ck-cap[data-tone="dark"] .ck-cap-in { background: none; }
-.ck-cap[data-tone="dark"] .ck-key { color: var(--ck-accent); background: var(--ck-black); padding: 2px 12px 4px; }
+.ck-cap[data-tone="dark"] .ck-key { color: var(--st-key-on-black); background: var(--ck-black); padding: 2px 12px 4px; }
 
 /* ---------- người nói trước camera (cảnh dùng chung nguoi-noi) ---------- */
 .ck-kw-t { font-stretch: 100%; letter-spacing: .01em; line-height: 1.0; padding: .1em .2em .04em; }

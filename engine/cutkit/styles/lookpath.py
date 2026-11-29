@@ -82,6 +82,134 @@ def is_sealed(look_id):
     return found
 
 
+# ---------- biến thể («variants») – cùng phong cách, khác bộ áo (pro/notes/variants-plan.md) ----------
+# looks/<id>/variants/<vid>/variant.json (+ variant.css chỉ ghi đè, scenes/<cảnh>.html thay / thêm cảnh, fonts/, img/, sample/, posters/).
+# film.json: "look": "cho-pho", "variant": "dem" (không có = bản gốc). Dòng lệnh nhận cả «cho-pho/dem».
+VARIANTS = "variants"
+
+
+def split_id(s):
+    """«cho-pho/dem» → ("cho-pho", "dem"); «cho-pho» → ("cho-pho", None)."""
+    s = str(s or "").strip()
+    if "/" in s:
+        a, b = s.split("/", 1)
+        return a, (b or None)
+    return s, None
+
+
+def variant_dir(look_id, vid, base_dir=None):
+    """→ thư mục biến thể `vid` của phong cách `look_id` (có variant.json), hoặc None."""
+    import re
+    if not vid or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,30}", str(vid)):
+        return None
+    d = base_dir or look_dir(look_id)
+    p = os.path.join(d, VARIANTS, str(vid)) if d else ""
+    return p if p and os.path.exists(os.path.join(p, "variant.json")) else None
+
+
+def variants(look_id, base_dir=None):
+    """→ [(vid, thư mục)] biến thể của một phong cách, xếp theo id."""
+    d = base_dir or look_dir(look_id)
+    vd = os.path.join(d, VARIANTS) if d else ""
+    if not vd or not os.path.isdir(vd):
+        return []
+    return [(n, os.path.join(vd, n)) for n in sorted(os.listdir(vd))
+            if not n.startswith(("_", ".")) and os.path.exists(os.path.join(vd, n, "variant.json"))]
+
+
+def _uniq(xs):
+    out = []
+    for x in xs:
+        if x not in out:
+            out.append(x)
+    return out
+
+
+def merge_variant(base, v, vdir):
+    """look.json của bản gốc + variant.json → look của biến thể. Giữ id, cảnh, chữ ký, ngữ pháp chuyển động của bản gốc;
+    đổi bảng màu, năng lượng, (phông), hiệu ứng mặc định, chuyển cảnh, cảnh ưu tiên, cảnh thay / thêm."""
+    import copy
+    lk = copy.deepcopy(base)
+    vid = v.get("id") or os.path.basename(os.path.normpath(vdir))
+    lk["variant"] = vid
+    lk["_vdir"] = vdir
+    lk["_base_name_vi"] = base.get("name_vi", base.get("id"))
+    lk["variant_name_vi"] = v.get("name_vi") or vid
+    lk["name_vi"] = f"{lk['_base_name_vi']} – {lk['variant_name_vi']}"
+    lk["axis"] = v.get("axis") or ""
+    for k in ("tagline_vi", "motion_vi", "pace", "music_vi", "voice"):
+        if v.get(k):
+            lk[k] = copy.deepcopy(v[k])
+    if "energy" in v:
+        lk["energy"] = v["energy"]
+    lk["palette"] = dict(base.get("palette") or {}, **(v.get("palette") or {}))
+    if v.get("fonts"):
+        lk["fonts"] = dict(base.get("fonts") or {}, **v["fonts"])
+    lk["_vkeywords"] = list(v.get("keywords") or [])
+    lk["keywords"] = _uniq(list(base.get("keywords") or []) + lk["_vkeywords"])
+    lk["feel_vi"] = _uniq(list(base.get("feel_vi") or []) + list(v.get("feel_vi") or []))
+    lk["avoid_for_vi"] = _uniq(list(base.get("avoid_for_vi") or []) + list(v.get("avoid_for_vi") or []))
+    if v.get("transitions"):
+        tr = dict(base.get("transitions") or {})
+        vt = v["transitions"]
+        for k, val in vt.items():
+            tr[k] = dict(tr.get("kinds") or {}, **val) if k == "kinds" else val
+        lk["transitions"] = tr
+    if v.get("captions"):
+        lk["captions"] = dict(base.get("captions") or {}, **v["captions"])
+    lk["fx_defaults"] = dict(v.get("fx") or {})
+    lk["prefer"] = copy.deepcopy(v.get("prefer") or {})
+    scenes = list(lk.get("scenes") or [])
+    idx = {s["id"]: i for i, s in enumerate(scenes)}
+    for s in v.get("scenes") or []:
+        if s.get("id") in idx:                          # cảnh của bản gốc được dựng lại cho bộ áo này: meta ghi đè từng khoá
+            scenes[idx[s["id"]]] = dict(scenes[idx[s["id"]]], **s, _vscene=True)
+        else:                                           # cảnh MỚI của biến thể (vẫn giữ hợp đồng vai câu)
+            scenes.append(dict(s, _vscene=True))
+            idx[s["id"]] = len(scenes) - 1
+    lk["scenes"] = scenes
+    return lk
+
+
+def load(look_id, variant=None):
+    """→ look.json (đã gộp biến thể khi có) với _dir (bản gốc) và _vdir (biến thể), hoặc None khi không có phong cách.
+    `look_id` có thể là «id/vid». Biến thể không có → None (người gọi báo lỗi bằng variant_note)."""
+    lid, v2 = split_id(look_id)
+    variant = variant or v2
+    d = look_dir(lid)
+    if not d:
+        return None
+    lk = C.load_json(os.path.join(d, "look.json"))
+    lk["_dir"] = d
+    if not variant:
+        return lk
+    vd = variant_dir(lid, variant, d)
+    if not vd:
+        return None
+    return merge_variant(lk, C.load_json(os.path.join(vd, "variant.json")), vd)
+
+
+def variant_note(look_id, vid):
+    have = [v for v, _ in variants(look_id)]
+    return (f"phong cách «{look_id}» không có biến thể «{vid}» – "
+            + (f"đang có: {', '.join(have)}" if have else "phong cách này chưa có biến thể nào (bỏ \"variant\" để dùng bản gốc)"))
+
+
+def scene_file(look, scene_id):
+    """Tệp cảnh của phong cách (biến thể thắng bản gốc, bản gốc thắng cảnh dùng chung) → đường dẫn hoặc None."""
+    for d in ((look or {}).get("_vdir"), (look or {}).get("_dir"), KIT):
+        if d:
+            p = os.path.join(d, "scenes", f"{scene_id}.html")
+            if os.path.exists(p):
+                return p
+    return None
+
+
+def posters_dir(look):
+    """Ảnh mẫu của phong cách – của biến thể nằm trong thư mục biến thể."""
+    return os.path.join((look or {}).get("_vdir") or (look or {}).get("_dir") or "", "posters")
+
+
 def kit_scenes():
     """Cảnh dùng chung cho mọi phong cách (looks/_kit/scenes.json) → [meta]."""
     p = os.path.join(KIT, "scenes.json")
@@ -178,16 +306,30 @@ def _js_owners(js):
     return own & public                          # cảnh chỉ gọi được hàm công khai (NS.tên) – hàm riêng truyền «quyền» qua hàm gọi nó
 
 
+def text_support(look, scene_id, txt=None):
+    """→ (nhận hiệu ứng chữ có tên?, lý do). look.json "fx": {"text": "all" | "none" | [cảnh nhận được]} ghi đè; mặc định: cảnh
+    dựng chữ bằng CK.text. Phong cách tự vẽ chữ (ô điền tay, khối nền chữ) mà hiệu ứng làm vỡ thì khai "none" hoặc danh sách."""
+    decl = ((look or {}).get("fx") or {}).get("text")
+    if decl == "all":
+        return True, ""
+    if decl == "none":
+        return False, "phong cách tự dựng chữ riêng – không nhận hiệu ứng chữ có tên"
+    if isinstance(decl, list):
+        return (scene_id in decl, "" if scene_id in decl else "phong cách chỉ nhận hiệu ứng chữ ở: " + ", ".join(decl))
+    if txt is None:
+        p = scene_file(look, scene_id)
+        txt = _read(p) if p else ""
+    return ("CK.text(" in txt, "" if "CK.text(" in txt else "cảnh không dựng chữ bằng CK.text")
+
+
 def accent_support(look, scene_id, txt=None):
     """→ (nhận được?, lý do). Mặc định: cảnh dựng chữ bằng CK.text. look.json "fx": {"accent": "all" | [cảnh]} ghi đè.
     Cảnh TỰ vẽ dấu lên .ck-em (CSS nền / viền / gạch, mã nhắm .ck-em, hàm look.js làm vậy) → cảnh thắng, hiệu ứng bị bỏ qua."""
     decl = ((look or {}).get("fx") or {}).get("accent")
     d = (look or {}).get("_dir") or ""
     if txt is None:
-        p = os.path.join(d, "scenes", f"{scene_id}.html")
-        if not os.path.exists(p):
-            p = os.path.join(KIT, "scenes", f"{scene_id}.html")
-        txt = _read(p) if os.path.exists(p) else ""
+        p = scene_file(look, scene_id)
+        txt = _read(p) if p else ""
     if isinstance(decl, list):
         return (scene_id in decl, "" if scene_id in decl else "phong cách chỉ nhận dấu nhấn ở: " + ", ".join(decl))
     if decl != "all" and "CK.text(" not in txt:
@@ -196,8 +338,8 @@ def accent_support(look, scene_id, txt=None):
     css = "\n".join(_re.findall(r"<style[^>]*>(.*?)</style>", txt, flags=_re.S))
     if _css_marks(css) or _re.search(r"ck-em(?![\w-])", _js_code(code)):
         return False, "cảnh tự vẽ dấu riêng lên chữ nhấn"
-    lcss = os.path.join(d, "look.css")
-    for sel in (_css_marks(_read(lcss)) if os.path.exists(lcss) else []):
+    lcss = [os.path.join(d, "look.css"), os.path.join((look or {}).get("_vdir") or d, "variant.css")]
+    for sel in [x for f in lcss if os.path.exists(f) for x in _css_marks(_read(f))]:
         scope = [c for c in _re.findall(r"\.([\w-]+)", sel) if not c.startswith("ck-")]   # lớp của phong cách (không tính lớp của kit)
         if all(_re.search(r"(?<![\w-])" + _re.escape(c) + r"(?![\w-])", txt) for c in scope):
             return False, f"phong cách tự vẽ dấu lên chữ nhấn ({sel})"
@@ -335,11 +477,8 @@ def own_media(look):
 def _scene_txt(look, scene_id, txt):
     if txt is not None:
         return txt
-    d = (look or {}).get("_dir") or ""
-    p = os.path.join(d, "scenes", f"{scene_id}.html")
-    if not os.path.exists(p):
-        p = os.path.join(KIT, "scenes", f"{scene_id}.html")
-    return _read(p) if os.path.exists(p) else ""
+    p = scene_file(look, scene_id)
+    return _read(p) if p else ""
 
 
 def _free_slots(look, txt):

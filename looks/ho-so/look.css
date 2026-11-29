@@ -25,6 +25,19 @@
   --hs-pen-light: #bfcdfa;      /* chữ nhấn trên ảnh / gỗ tối */
   --hs-manila: #dcc08c;         /* bìa hồ sơ giấy manila */
   --hs-desk: #3a281b;           /* gỗ bàn làm việc */
+  /* màu vật liệu đi theo bộ áo (biến thể ghi đè trong variant.css) */
+  --hs-label: #fbf9f3;          /* nhãn giấy trắng dán trên bìa / tai phân mục */
+  --hs-print-white: #fbfaf6;    /* viền giấy ảnh in */
+  --hs-string: #efe7d6;         /* dây buộc bìa */
+  --hs-btn-hi: #a9824f;         /* khuy bìa cứng */
+  --hs-btn-mid: #8a6638;
+  --hs-btn-lo: #6f4f28;
+  --hs-cal-top: #55585e;        /* tấm đế lịch bloc */
+  --hs-cal-bot: #3d4045;
+  --hs-tab-hi: #e2c894;         /* tấm phân mục của chuyển cảnh hs-ngan */
+  --hs-tab-mid: #d9bd84;
+  --hs-tab-lo: #c8a96d;
+  --hs-tab-flap: #e8d2a2;
   --ck-accent: #1b3fa0;
   --ck-accent-light: #bfcdfa;
   --ck-muted: #4a4f57;

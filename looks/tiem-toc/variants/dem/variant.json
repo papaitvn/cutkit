@@ -1,0 +1,26 @@
+{
+  "id": "dem",
+  "name_vi": "Đêm",
+  "tagline_vi": "Tiệm lúc đã lên đèn: ván sơn đen bóng, crôm sáng, xanh tiệm tóc chỉ còn ở bảng giá và khối chữ, cột đèn xoay rực lên.",
+  "axis": "sang-toi",
+  "palette": {
+    "bg": "#15171c",
+    "ink": "#f4ecdc",
+    "accent": "#1d4e9e",
+    "accent-light": "#f4ecdc",
+    "cap-on-paper": "#f4ecdc",
+    "cap-key-dark": "#bcd3ff",
+    "kw-bg": "#1d4e9e",
+    "kw-ink": "#f4ecdc"
+  },
+  "energy": 2,
+  "keywords": ["quý ông", "mở khuya", "buổi tối", "barber cao cấp", "tiệm xăm"],
+  "avoid_for_vi": ["trẻ em", "giá rẻ"],
+  "fx": {"accent": "gach-chan", "photo": "anh-luot", "land": "truot-vao"},
+  "transitions": {"default": "tt-soc"},
+  "prefer": {
+    "open": "guong",
+    "roles": {"hook": ["guong", "coc-xoay"], "compare": ["chai-luot"], "term": ["bang-gia"], "turn": ["chai-luot", "cau-chot"]}
+  },
+  "scenes": []
+}

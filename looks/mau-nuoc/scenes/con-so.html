@@ -1,0 +1,68 @@
+<!doctype html>
+<!--
+  con-so (Màu nước) – SỐ LIỆU: một vũng màu vàng nghệ lớn nở ra từ tâm, vài dòng màu chảy xuống tới đáy khung; con số chữ cọ
+  thật lớn đếm lên giữa vũng, nét cọ son gạch dưới, đơn vị và nhãn ở dưới.
+  Ảnh: 0. Biến: kicker, num, unit, label
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"num","type":"string","label":"Con số (vd 1.250, 4,8, 28)","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị","default":""},
+  {"id":"label","type":"string","label":"Nhãn (| xuống dòng)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cs-k { left: 0; width: 1080px; top: 230px; text-align: center; }
+      .cs-n { position: absolute; z-index: 3; left: 90px; width: 900px; top: 430px; text-align: center; font-family: var(--ck-font-display);
+        font-weight: 800; font-size: 400px; line-height: 1.1; color: var(--mn-on-wash); white-space: nowrap; font-variant-numeric: lining-nums; }
+      .cs-u { position: absolute; z-index: 3; left: 90px; width: 900px; text-align: center; font-family: var(--ck-font-display); font-weight: 700;
+        font-size: 84px; line-height: 1.15; color: var(--mn-on-wash); }
+      .cs-l { left: 140px; width: 800px; text-align: center; font-size: 42px; color: var(--mn-on-wash); font-weight: 600; }
+    </style>
+    <div class="ck-stage mn-paper">
+      <div class="mn-kicker cs-k" data-t="kicker"></div>
+      <div class="cs-n"></div>
+      <div class="cs-u" data-t="unit"></div>
+      <div class="mn-body cs-l" data-t="label"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MN.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, n = s.$(".cs-n"), u = s.$(".cs-u"), l = s.$(".cs-l");
+        const P = MN.painter(s, st, 0, 120, 1080, 1800, { res: 0.55 });
+        st.insertBefore(P.el, st.firstChild);
+        P.wash([MN.blob(81, 540, 900, 540, 680, { wob: 0.12, f: 6 })], "--mn-pool", { a: 0.6, soft: 14, jit: 16, blooms: 5, gran: 0.5, mix: [MN.rgb(s, "--mn-p5")], seed: 81, res: 0.55 }, s.at(-0.35), 1.0, { mode: "bloom", cx: 0.5, cy: 0.45, seed: 82, ease: "power2.out" });
+        /* vũng thứ hai loang ướt vào vũng đầu + vài giọt bắn */
+        P.wash(MN.puddle(84, 700, 1580, 640, 420), "--mn-p1", { a: 0.3, soft: 12, jit: 14, blooms: 3, gran: 0.5, seed: 84, res: 0.55 }, s.at(0.2), 1.0, { mode: "bloom", cx: 0.3, cy: 0.3, seed: 85 });
+        [[230, 1500, 18], [180, 1600, 10], [900, 1250, 14], [330, 1770, 22], [960, 1820, 12]].forEach(([x, y, r], i) => P.wash([MN.blob(86 + i, x, y, r, r * 0.9, { wob: 0.25 })], "--mn-pool", { a: 0.7, soft: 1, jit: 1, blooms: 0, gran: 0.3, seed: 86 + i, res: 0.55 }, s.at(0.5 + i * 0.08), 0.3, { mode: "bloom" }));
+        /* con số */
+        if (v.num) {
+          n.textContent = String(v.num); CK.fitLine(n, 900, 120, 400);
+          CK.countTo(s.tl, n, v.num, s.at(0.1), { dur: 1.1 });
+          s.tl.fromTo(n, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power1.out" }, s.at(0.05));
+        } else n.style.display = "none";
+        const nb = n.offsetTop + n.offsetHeight;
+        u.style.top = (nb + 6) + "px";
+        if (v.unit) MN.ink(s, u, s.at(0.6), { dur: 0.6 });
+        const ub = v.unit ? u.offsetTop + u.offsetHeight : nb;
+        const Q = MN.painter(s, st, 140, nb - 40, 800, 80, { res: 1, cls: "mn-swash" });
+        Q.stroke(87, [[220, nb - 6], [420, nb - 16], [660, nb - 10], [860, nb - 22]], 18, "--ck-accent", { prof: "taper", a: 0.88 }, s.at(1.0), 0.55);
+        l.style.top = (ub + 30) + "px";
+        if (v.label) MN.ink(s, l, s.at(0.85), { dur: 0.7 });
+        if (v.kicker) MN.ink(s, s.$(".cs-k"), s.at(0), { dur: 0.6 });
+        CK.drift(s.tl, P.el, s.D, { s0: 1.0, s: 1.025 });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

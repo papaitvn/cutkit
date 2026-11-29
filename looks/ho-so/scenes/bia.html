@@ -24,18 +24,18 @@
       .bi-back { position: absolute; left: 0; top: 70px; right: 0; bottom: 0; filter: brightness(.9); }
       .bi-tab { position: absolute; left: 540px; top: 0; width: 440px; height: 120px; border-radius: 22px 22px 0 0; filter: brightness(.9); }
       .bi-tabl { position: absolute; left: 34px; top: 22px; width: 372px; height: 76px; display: flex; align-items: center; justify-content: center;
-        background: #fbf9f3; box-shadow: 0 1px 2px rgba(40, 25, 5, .35); }
-      .bi-tabt { font-family: "HS Serif", serif; font-weight: 600; font-size: 46px; color: #1d1f24; white-space: nowrap; }
+        background: var(--hs-label); box-shadow: 0 1px 2px rgba(40, 25, 5, .35); }
+      .bi-tabt { font-family: "HS Serif", serif; font-weight: 600; font-size: 46px; color: var(--hs-ink); white-space: nowrap; }
       .bi-pp { position: absolute; height: 400px; }
       .bi-front { position: absolute; left: 0; right: 0; top: 150px; bottom: 0; box-shadow: 0 -6px 14px rgba(40, 25, 5, .28); }
-      .bi-label { position: absolute; left: 64px; top: 130px; width: 892px; background: #fbf9f3;
+      .bi-label { position: absolute; left: 64px; top: 130px; width: 892px; background: var(--hs-label);
         box-shadow: 0 1px 2px rgba(40, 25, 5, .3), 0 6px 14px rgba(40, 25, 5, .14); }
       .bi-label::before { content: ""; position: absolute; inset: 18px; border: 3px solid rgba(74, 79, 87, .55); pointer-events: none; }
-      .bi-k { position: relative; margin: 58px 60px 0; padding-bottom: 18px; border-bottom: 4px solid #4a4f57; }
+      .bi-k { position: relative; margin: 58px 60px 0; padding-bottom: 18px; border-bottom: 4px solid var(--hs-form); }
       .bi-t { position: relative; margin: 34px 60px 0; width: 772px; font-size: 150px; }
       .bi-note { position: relative; margin: 26px 60px 56px; font-size: 54px; }
       .bi-btn { position: absolute; width: 132px; height: 132px; border-radius: 50%;
-        background: radial-gradient(circle at 40% 35%, #a9824f, #8a6638 60%, #6f4f28);
+        background: radial-gradient(circle at 40% 35%, var(--hs-btn-hi), var(--hs-btn-mid) 60%, var(--hs-btn-lo));
         box-shadow: 0 3px 4px rgba(30, 15, 0, .45), inset 0 2px 3px rgba(255, 230, 190, .35), inset 0 -3px 5px rgba(40, 20, 0, .4); }
       .bi-btn::after { content: ""; position: absolute; left: 56px; top: 56px; width: 20px; height: 20px; border-radius: 50%;
         background: radial-gradient(circle at 40% 35%, #e9e6df, #9a958c); box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
@@ -67,7 +67,7 @@
         if (!s.v.title) t.style.display = "none";
         if (!s.v.note) note.style.display = "none";
         const btn = [s.$(".bi-b1"), s.$(".bi-b2")];
-        const sv = HS.svg(front, 0, 0, 1020, 1750), str = [HS.path(sv, "M0 0", "#efe7d6", 9), HS.path(sv, "M0 0", "#efe7d6", 9)];
+        const sv = HS.svg(front, 0, 0, 1020, 1750), str = [HS.path(sv, "M0 0", HS.tok("--hs-string"), 9), HS.path(sv, "M0 0", HS.tok("--hs-string"), 9)];
         str.forEach(function (p) { p.style.filter = "drop-shadow(0 3px 2px rgba(40,25,5,.4))"; });
         front.appendChild(btn[0]); front.appendChild(btn[1]);
         /* bìa trượt lên vào chỗ, máy đẩy rất chậm */

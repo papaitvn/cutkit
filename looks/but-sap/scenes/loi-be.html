@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  loi-be (Bút sáp) – LỜI NHÂN VẬT / CÂU NÓI: trang tô sáp hồng nhạt; một bong bóng lời nói bằng giấy vẽ to gần nửa trang, viền sáp,
+  câu nói viết tay thật lớn bên trong; đuôi bong bóng chỉ xuống một nhân vật bé vẽ (biến «ve», mặc định em bé) tự vẽ ở nửa dưới,
+  tên người nói viết bên cạnh. Ảnh: 0. Biến: quote, by, role, ve
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"quote","type":"string","label":"Câu nói (| xuống dòng, *nhấn*)","default":""},
+  {"id":"by","type":"string","label":"Người nói","default":""},
+  {"id":"role","type":"string","label":"Vai / mô tả ngắn","default":""},
+  {"id":"ve","type":"string","label":"Nhân vật (be | mat-troi | sao | tim | may | ca | cay | hoa)","default":"be"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .lb-c { left: 60px; top: 200px; width: 960px; height: 1100px; z-index: 2; }
+      .lb-q { left: 150px; top: 330px; width: 780px; font-size: 118px; color: var(--bs-on-card); text-align: center; }
+      .lb-q .ck-em { color: var(--bs-em); }
+      .lb-n { left: 560px; top: 1400px; width: 440px; font-family: var(--ck-font-display); font-weight: 700; font-size: 66px; line-height: 1.1; color: var(--bs-on-fill); }
+      .lb-r { left: 560px; width: 440px; font-family: var(--ck-font-body); font-size: 38px; line-height: 1.3; color: var(--bs-on-fill); }
+    </style>
+    <div class="ck-stage bs-paper">
+      <div class="bs-card lb-c"></div>
+      <div class="bs-title bs-wax lb-q"></div>
+      <div class="lb-n bs-wax" data-t="by" style="position:absolute;z-index:3"></div>
+      <div class="lb-r" data-t="role" style="position:absolute;z-index:3"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { BS.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, c = s.$(".lb-c"), q = s.$(".lb-q"), n = s.$(".lb-n"), r = s.$(".lb-r");
+        const G = BS.pad(s, st, 0, 0, 1080, 1920, { res: 0.5, first: true, boil: 0.6 });
+        G.fill(BS.wrect(-40, -40, 1160, 2000, 221, 0), "--bs-peach", { gap: 14, w: 18, over: 0, ang: -0.6, press: 0.55, seed: 221 });
+        G.run();
+        BS.title(s, q, v.quote, { w: 780, h: 640, min: 72, start: 118, pref: 92, t: s.at(0.2),
+          layout: () => { const h = q.offsetHeight; q.style.top = Math.round(200 + 440 - h / 2) + "px"; } });
+        /* bong bóng: bầu dục + đuôi chỉ xuống nhân vật (mặt nạ của mảnh giấy) */
+        const bx = 540, by = 640, rx = 470, ry = 410, tail = [[380, by + ry - 60], [300, 1230], [500, by + ry - 20]];
+        const ov = BS.ell(bx, by, rx, ry, 0, 223), doc = s.root.ownerDocument;
+        const m = doc.createElement("canvas"); m.width = 480; m.height = 550; const g = m.getContext("2d"); g.scale(0.5, 0.5); g.translate(-60, -200);
+        [ov, tail].forEach((Q) => { g.beginPath(); Q.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); });
+        const url = "url(" + m.toDataURL() + ")"; c.style.webkitMaskImage = url; c.style.maskImage = url; c.style.webkitMaskSize = "100% 100%"; c.style.maskSize = "100% 100%";
+        const P = BS.pad(s, st, 0, 0, 1080, 1920, { res: 0.7, z: 3 });
+        const lp = BS.loop(bx, by, rx + 4, ry + 4, 224, 0.06, 0);
+        P.line(lp, "line", 13, { seed: 225 }, s.at(-0.3), 0.6);
+        P.line([tail[0], tail[1], tail[2]], "line", 13, { seed: 226 }, s.at(0.2), 0.25);
+        P.fill(tail, "--bs-card", { gap: 6, w: 9, over: 0, press: 1 }, null);
+        const name = ["be", "mat-troi", "sao", "tim", "may", "ca", "cay", "hoa"].indexOf(v.ve) >= 0 ? v.ve : "be";
+        BS.ve(P, name, 300, 1580, 660, s.at(0.3), 1.1, { seed: 227 });
+        P.run();
+        r.style.top = (n.offsetTop + n.offsetHeight + 12) + "px";
+        if (v.by) BS.ink(s, n, s.at(0.9));
+        if (v.role) BS.ink(s, r, s.at(1.1));
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

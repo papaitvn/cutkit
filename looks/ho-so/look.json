@@ -487,5 +487,8 @@
   "name_vi": "Doanh nghiệp",
   "write": "Trang trọng, chắc chắn, đều nhịp – giới thiệu năng lực công ty, không thân mật, không kể chuyện.",
   "genre": "doanh-nghiep"
+ },
+ "fx": {
+  "text": "none"
  }
 }

@@ -1,0 +1,509 @@
+{
+ "id": "mot-net",
+ "name_vi": "Một nét",
+ "group": "ve",
+ "tagline_vi": "Một nét bút liền không nhấc lên vẽ sự vật đúng lúc được nói: nét đi vào từ mép trái trên mặt đất, leo lên vẽ hình, thắt vòng quanh ảnh, khoanh chữ nhấn bằng nét vàng thóc rồi đi ra mép phải sang cảnh sau – cả phim là một bức tranh vẽ một mạch trên giấy mộc.",
+ "industries": [
+  "education/early-childhood-and-preschool-education",
+  "education/primary-and-secondary-education-and-k-12",
+  "education/other-education",
+  "news-and-entertainment/culture-and-art"
+ ],
+ "keywords": [
+  "một nét",
+  "vẽ một nét",
+  "nét liền",
+  "nét vẽ liền",
+  "tranh một nét",
+  "vẽ không nhấc bút",
+  "line art",
+  "one line drawing",
+  "continuous line",
+  "single line drawing",
+  "minimal line",
+  "tối giản",
+  "hành trình",
+  "một hành trình",
+  "từ hạt thóc đến bát cơm",
+  "quá trình biến đổi",
+  "nguồn gốc",
+  "từ đâu mà có",
+  "ra đời như thế nào",
+  "câu chuyện hành trình",
+  "kể chuyện tối giản",
+  "truyện ngắn ý nghĩa",
+  "bài học cuộc sống",
+  "bài học nhẹ nhàng",
+  "câu chuyện ý nghĩa",
+  "suy ngẫm",
+  "lời khuyên nhẹ nhàng",
+  "câu nói hay",
+  "danh ngôn",
+  "tục ngữ",
+  "ca dao",
+  "trích dẫn",
+  "biết ơn",
+  "trân trọng",
+  "tự nhiên và xã hội",
+  "đạo đức",
+  "giáo dục công dân",
+  "quote",
+  "life lesson",
+  "mindful",
+  "minimalist story",
+  "kể câu chuyện",
+  "hạt thóc",
+  "câu chuyện nhỏ",
+  "kể chuyện chậm"
+ ],
+ "energy": 1,
+ "feel_vi": [
+  "tối giản",
+  "điềm tĩnh",
+  "tinh tế",
+  "liền mạch",
+  "ấm áp",
+  "suy ngẫm"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi",
+  "giảm giá",
+  "tin nóng",
+  "thể thao sôi động",
+  "công nghệ dồn dập",
+  "bất động sản cao cấp",
+  "đồ ăn bắt mắt",
+  "sơ đồ nhiều nhánh"
+ ],
+ "fonts": {
+  "display": "Newsreader 300–460 (OFL, biến thiên opsz) – serif sách mảnh ở cỡ hiển thị: tiêu đề, câu chiếm khung, con số, nhãn, lời trích",
+  "body": "Be Vietnam Pro 300 / 400 / 600 (OFL) – chỉ chữ nhỏ: chữ đề in hoa, lời giải thích, liên hệ, phụ đề",
+  "note_vi": "Nét vẽ đã là «chữ viết tay» của phong cách nên chữ là serif sách mảnh, đứng thẳng – khác chữ bút lông của «Bảng trắng», serif nghiêng của «Mũi chỉ» và sans đậm của «Gọn». Từ nhấn chỉ đổi màu vàng thóc sẫm (không nghiêng)."
+ },
+ "palette": {
+  "paper": "#f3ede1",
+  "paper-2": "#e9e0cf",
+  "ink": "#2a241e",
+  "line": "#2a241e",
+  "muted": "#5e554a",
+  "accent": "#8a5f10",
+  "accent-light": "#e2b25a",
+  "gold": "#b9852a"
+ },
+ "palette_note_vi": "Giấy mộc ấm #f3ede1 có thớ; nét và chữ mực nâu đen #2a241e. Màu nhấn DUY NHẤT là vàng thóc chín: nét vàng #b9852a (vòng quanh chữ nhấn, bông lúa chín, trái tim cuối phim) và chữ vàng sẫm #8a5f10 (chữ đề, từ nhấn, lời mời – 4,8 : 1 trên giấy); vàng sáng #e2b25a chỉ trên ảnh.",
+ "motion_vi": "Chậm và liền: MỘT nét bút vẽ dần (sine.inOut) với đầu bút mảnh chạy đúng đầu nét; nét vào ở mép trái trên mặt đất, ra ở mép phải lúc cảnh sắp hết, nên hai cảnh nối nhau thành một đường. Ảnh tràn ra trong vòng nét như mực loang; chữ hiện theo chiều viết (quét từ trái sang); máy quay trôi rất chậm. Không nảy, không rung, không chớp.",
+ "pace": {
+  "shot_len_s": [
+   3.2,
+   6.5
+  ],
+  "note_vi": "Phim kể chuyện / bài học đi chậm (3–6,5 s mỗi cảnh) – nét cần thời gian. Mở bằng mo-ve (chữ + hình) hoặc mo-anh (ảnh trong vòng); hanh-trinh cho một quá trình / một hành trình nhiều chặng (chữ ký, một lần mỗi phim); thuat-ngu khi gọi tên một sự vật; cac-buoc cho các bước; con-so cho con số thật; chu-lon cho câu đáng nhớ; chan-dung cho câu nói của một người; xen ảnh (anh-tran, khung-ngang, chuoi-anh, hai-ben) giữa các trang vẽ; kết bằng ket. Không dùng một kiểu cảnh hai lần liền; đan giấy trơn – ảnh phủ khung – ảnh trong vòng."
+ },
+ "transitions": {
+  "default": "theo-net",
+  "kinds": {
+   "theo-net": {
+    "pre": 0.8,
+    "name_vi": "Theo nét – tờ giấy mới trượt vào như máy quay lia theo nét bút"
+   },
+   "lui-ra": {
+    "pre": 0.7,
+    "name_vi": "Lùi ra – từ cận cảnh đầu nét lùi về toàn cảnh"
+   },
+   "dissolve": {
+    "pre": 0.6,
+    "name_vi": "Hoà tan"
+   },
+   "cut": {
+    "pre": 0,
+    "name_vi": "Cắt thẳng"
+   }
+  },
+  "note_vi": "Mặc định «theo-net»: nét của cảnh trước ra ở mép phải, nét của cảnh sau vào ở mép trái cùng một mặt đất – trông như một nét chạy liền. «lui-ra» khi mở phần mới hoặc vào khung kết; cắt thẳng khi hai câu nối sát."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "fade",
+  "note_vi": "Be Vietnam Pro 600, 50 px, hiện dịu. Trên giấy: chữ mực nâu đen, từ khoá vàng thóc sẫm. Trên ảnh: chữ giấy trên quầng tối có sẵn trong cảnh, từ khoá vàng sáng. Nhiều cảnh vẽ để cap off – chữ của cảnh đã nói đúng câu đó."
+ },
+ "fx": {
+  "text": "all",
+  "accent": [
+   "mo-ve",
+   "mo-anh",
+   "anh-tran",
+   "khung-ngang",
+   "chuoi-anh",
+   "hanh-trinh",
+   "con-so",
+   "cac-buoc",
+   "hai-ben",
+   "chan-dung",
+   "ket"
+  ]
+ },
+ "music_vi": [
+  "piano thưa nốt, đàn tranh hoặc sáo trúc một dòng 60–80 bpm",
+  "guitar mộc chậm cho chuyện kể",
+  "tiếng ngòi bút sột soạt trên giấy làm sfx lúc nét chạy"
+ ],
+ "signatures": [
+  {
+   "id": "mot-net-lien",
+   "name_vi": "Một nét không nhấc bút",
+   "desc_vi": "Mọi hình, vòng, khung trong cảnh là MỘT nét liền: đi vào ở mép trái trên mặt đất, vẽ xong rồi đi ra mép phải nối sang cảnh sau; đầu bút mảnh chạy đúng đầu nét.",
+   "scenes": [
+    "mo-ve",
+    "mo-anh",
+    "anh-tran",
+    "khung-ngang",
+    "chuoi-anh",
+    "hanh-trinh",
+    "thuat-ngu",
+    "chu-lon",
+    "con-so",
+    "cac-buoc",
+    "hai-ben",
+    "chan-dung",
+    "ket"
+   ]
+  },
+  {
+   "id": "hanh-trinh",
+   "name_vi": "Hành trình một nét",
+   "desc_vi": "Nét chạy trên mặt đất qua nhiều chặng, ở mỗi chặng vẽ một hình và máy quay lia theo đầu bút – cả quá trình là một bức tranh vẽ một mạch.",
+   "scenes": [
+    "hanh-trinh",
+    "ket"
+   ]
+  },
+  {
+   "id": "anh-trong-vong",
+   "name_vi": "Ảnh trong vòng nét",
+   "desc_vi": "Nét thắt một vòng (hay kẻ một khung, một đường chân trời) và ảnh của bạn tràn ra trong đó như mực loang, vân giấy in lên ảnh.",
+   "scenes": [
+    "mo-anh",
+    "anh-tran",
+    "khung-ngang",
+    "chuoi-anh",
+    "hai-ben"
+   ]
+  },
+  {
+   "id": "vong-vang",
+   "name_vi": "Vòng vàng thóc",
+   "desc_vi": "Nét đổi sang vàng thóc để khoanh từ khoá, từ nhấn hay con số đang đếm, rồi lại trở về màu mực.",
+   "scenes": [
+    "thuat-ngu",
+    "chu-lon",
+    "con-so",
+    "hanh-trinh",
+    "ket"
+   ]
+  },
+  {
+   "id": "chan-dung-mot-net",
+   "name_vi": "Chân dung một nét",
+   "desc_vi": "Một gương mặt nhìn nghiêng vẽ bằng một nét liền bên dưới câu nói của người đó.",
+   "scenes": [
+    "chan-dung"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "storytelling",
+  "name_vi": "Kể chậm",
+  "write": "Kể hoặc giảng chậm rãi như đang vẽ từng nét: mỗi câu gọi tên MỘT sự vật để nét kịp vẽ nó, câu ngắn, có một câu chốt đáng nhớ; xưng «bạn» hay «con» khi nói với trẻ em.",
+  "genre": "ke-chuyen"
+ },
+ "contrast": [
+  [
+   "--mt-on-ground",
+   "--mt-paper"
+  ],
+  [
+   "--mt-on-ground-2",
+   "--mt-paper"
+  ],
+  [
+   "--mt-em",
+   "--mt-paper"
+  ],
+  [
+   "--ck-accent",
+   "--mt-paper"
+  ],
+  [
+   "--mt-on-strip",
+   "--mt-strip"
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "mo-ve",
+   "name_vi": "Mở – chữ + hình một nét",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu mở bằng chữ: tiêu đề serif lớn hiện theo chiều viết, bên dưới nét bút vẽ một hình thật to (ve: hat · mam · lua · cay · hoa · la · bong-den · sach · nha · tim · mat-troi · chim · ca · bat-com · dong-ho · nui · ngoi-sao · cau-hoi · coc · nguoi · mat). Không cần ảnh. Cũng dùng mở một phần mới.",
+   "vars": {
+    "kicker": "Câu chuyện nhỏ",
+    "title": "Một ý tưởng|bắt đầu *từ đâu*?",
+    "ve": "bong-den"
+   },
+   "slots": []
+  },
+  {
+   "id": "mo-anh",
+   "name_vi": "Mở – ảnh tràn trong vòng nét",
+   "roles": [
+    "hook",
+    "label"
+   ],
+   "media": 1,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu mở bằng ảnh: tiêu đề ở trên, nét bút thắt một vòng lớn và ảnh tràn ra trong vòng như mực loang (thấy ảnh trong ~1 s).",
+   "vars": {
+    "kicker": "Chuyện nhà nông",
+    "title": "Cây mạ non|cần *ba tháng* để thành lúa"
+   },
+   "sample": [
+    0
+   ],
+   "slots": [
+    "~936×820 (vuông / dọc) – vòng mềm, mép trên ngay dưới tiêu đề"
+   ]
+  },
+  {
+   "id": "anh-tran",
+   "name_vi": "Ảnh phủ khung, nét là chân trời",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "use_vi": "Ảnh của bạn phủ gần kín khung; mép dưới ảnh chính là nét bút chạy từ trái sang phải như đường chân trời, dưới nét là giấy. Tiêu đề trên quầng tối ở trên, phụ đề trên ảnh.",
+   "vars": {
+    "kicker": "Mùa hè năm ấy",
+    "title": "Con diều giấy|bay qua *cánh đồng*"
+   },
+   "sample": [
+    3
+   ],
+   "slots": [
+    "1080×1600 (dọc) – mép dưới lượn theo nét"
+   ]
+  },
+  {
+   "id": "khung-ngang",
+   "name_vi": "Ảnh ngang trong khung kẻ tay",
+   "roles": [
+    "proof",
+    "locate",
+    "label"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "dark",
+   "use_vi": "Ảnh ngang thấy TRỌN: nét leo theo mép trái, kẻ một khung chữ nhật tay quanh ảnh 3:2 rồi ảnh tràn ra từ góc bút. Tiêu đề ở trên, phụ đề trên giấy dưới ảnh.",
+   "vars": {
+    "kicker": "Ngày đầu lên núi",
+    "title": "Hồ nước dưới chân núi|*trong vắt*"
+   },
+   "sample": [
+    2
+   ],
+   "slots": [
+    "900×600 (ngang 3:2 – thấy trọn)"
+   ]
+  },
+  {
+   "id": "chuoi-anh",
+   "name_vi": "Hai, ba ảnh như hạt trên một sợi",
+   "roles": [
+    "list",
+    "proof"
+   ],
+   "media": 3,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "2–3 ảnh / ý song song: nét leo lên như sợi chỉ rồi thắt lần lượt từng vòng so le, mỗi vòng một ảnh, nhãn ngắn bên cạnh (items: a|b|c). Ảnh thứ ba bỏ trống thì chỉ còn hai vòng.",
+   "vars": {
+    "kicker": "Ba điều nhỏ",
+    "title": "Mỗi ngày *một niềm vui*",
+    "items": "Một trang sách|Một bông hoa|Một chuyến đò"
+   },
+   "sample": [
+    7,
+    1,
+    8
+   ],
+   "slots": [
+    "~476×344 (ngang / vuông)",
+    "~476×344",
+    "~476×344"
+   ]
+  },
+  {
+   "id": "hanh-trinh",
+   "name_vi": "Hành trình một nét (chữ ký)",
+   "roles": [
+    "list",
+    "chapter"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Một quá trình / hành trình 2–5 chặng: nét chạy trên mặt đất, vẽ hình từng chặng (ve: a|b|c cùng thứ tự với steps), máy quay lia theo đầu bút; tên chặng hiện đúng lúc được nói (at). *Chặng nhấn* vẽ bằng nét vàng. Dùng một lần mỗi phim, cảnh dài 5–9 s.",
+   "vars": {
+    "kicker": "Tự nhiên và xã hội",
+    "steps": "Hạt thóc|Cây mạ|*Bông lúa chín*|Bát cơm thơm",
+    "ve": "hat|mam|lua|bat-com",
+    "title": "Hành trình|của *một hạt thóc*"
+   },
+   "slots": []
+  },
+  {
+   "id": "thuat-ngu",
+   "name_vi": "Thuật ngữ + hình + vòng vàng",
+   "roles": [
+    "term",
+    "label"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Gọi tên một sự vật / khái niệm: từ khoá serif rất lớn, lời giải thích ngắn, nét vẽ hình của nó (ve) rồi leo lên khoanh vòng vàng quanh từ khoá.",
+   "vars": {
+    "kicker": "Từ khoá hôm nay",
+    "term": "Quang hợp",
+    "def": "Lá cây dùng ánh nắng, nước và khí trời để tự làm ra thức ăn.",
+    "ve": "la"
+   },
+   "slots": []
+  },
+  {
+   "id": "chu-lon",
+   "name_vi": "Chữ chiếm khung + vòng quanh từ nhấn",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu bước ngoặt / câu chốt bằng serif rất lớn; *từ nhấn* ở dòng cuối được nét khoanh vòng vàng (từ nhấn ở dòng khác thì nét lượn dưới cả câu).",
+   "vars": {
+    "lines": "Mỗi hạt cơm|là công sức|của *người nông dân*"
+   },
+   "slots": []
+  },
+  {
+   "id": "con-so",
+   "name_vi": "Con số trong vòng xoắn",
+   "roles": [
+    "stat"
+   ],
+   "media": 0,
+   "cap": "low",
+   "capTone": "dark",
+   "use_vi": "Một con số thật: số serif rất lớn đếm lên trong lúc nét vẽ vòng xoắn vàng quanh nó; dòng trên nói số đó là gì, dòng dưới là đơn vị; hình nhỏ trên mặt đất tuỳ chọn (ve).",
+   "vars": {
+    "kicker": "Bạn có biết?",
+    "label": "Một bông lúa|có khoảng",
+    "value": "150",
+    "unit": "hạt thóc chắc mẩy",
+    "ve": "lua"
+   },
+   "slots": []
+  },
+  {
+   "id": "cac-buoc",
+   "name_vi": "Các bước trên lối zích zắc",
+   "roles": [
+    "list"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "2–5 bước: nét đi zích zắc xuống như lối mòn, mỗi đoạn ngang một bước («Bước 1…» + lời bước, có nút thắt đầu bước), hiện đúng lúc được nói (at); prefix đổi được (Lý do, Mẹo). Hình nhỏ cuối lối tuỳ chọn (ve).",
+   "vars": {
+    "kicker": "Gieo một hạt đậu",
+    "title": "Ba bước *tự trồng cây*",
+    "items": "Ngâm hạt qua một đêm|Gieo vào chậu đất ẩm|Tưới nước mỗi sáng",
+    "ve": "mam"
+   },
+   "slots": []
+  },
+  {
+   "id": "hai-ben",
+   "name_vi": "So sánh – hai vòng hai bên",
+   "roles": [
+    "compare"
+   ],
+   "media": 2,
+   "cap": 1216,
+   "capTone": "dark",
+   "use_vi": "So sánh trước / sau, hai cách, hai nơi: nét dựng đường chia lượn ở giữa rồi thắt hai vòng cao, mỗi vòng một ảnh; hai nhãn ngắn đứng trên một nét kẻ (a, b).",
+   "vars": {
+    "kicker": "Một mùa lúa",
+    "title": "Lúc gieo và *lúc gặt*",
+    "a": "Tháng Ba",
+    "b": "Tháng Sáu"
+   },
+   "sample": [
+    0,
+    4
+   ],
+   "slots": [
+    "~436×600 (dọc)",
+    "~436×600 (dọc)"
+   ]
+  },
+  {
+   "id": "chan-dung",
+   "name_vi": "Câu nói + chân dung một nét",
+   "roles": [
+    "quote",
+    "person"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu nói / lời trích của một người hay một câu tục ngữ: chữ serif lớn ở trên, tên người nói nhỏ bên dưới (name, role – để trống nếu đề bài không cho), một gương mặt nhìn nghiêng vẽ một nét ở dưới.",
+   "vars": {
+    "quote": "Muốn đi nhanh, hãy đi|một mình. Muốn đi xa,|hãy *đi cùng nhau*.",
+    "name": "Tục ngữ",
+    "role": "Lời ông bà dặn"
+   },
+   "slots": []
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết – hành trình thu nhỏ + trái tim",
+   "roles": [
+    "cta"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Khung kết: logo, lời kết, dòng phụ, lời mời; liên hệ chỉ lấy từ thương hiệu. Dưới cùng nét đi lại cả hành trình thu nhỏ (ve: a|b|c) rồi vẽ trái tim vàng – lần duy nhất bút nhấc lên.",
+   "vars": {
+    "title": "Trân trọng|*từng hạt gạo*",
+    "sub": "Mỗi tuần một câu chuyện nhỏ cho bé",
+    "cta": "Theo dõi để nghe chuyện tiếp",
+    "ve": "mam|lua"
+   },
+   "slots": []
+  }
+ ]
+}

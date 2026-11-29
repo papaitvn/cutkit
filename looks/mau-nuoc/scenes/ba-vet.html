@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  ba-vet (Màu nước) – BA ẢNH như ba vệt màu thử trên tờ giấy: mỗi ảnh nằm trong một vệt loang tròn mép gợn với quầng màu riêng
+  (lam, vàng nghệ, lục), xếp so le xuống đáy khung; nhãn chữ cọ trên mảnh giấy dán cạnh từng ảnh. Ảnh thứ ba lớn, tràn đáy,
+  có lớp màu láng đỡ phụ đề.
+  Ảnh: 3. Biến: title, a, b, c
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (một dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Nhãn ảnh 1","default":""},
+  {"id":"b","type":"string","label":"Nhãn ảnh 2","default":""},
+  {"id":"c","type":"string","label":"Nhãn ảnh 3","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bv-t { left: 90px; top: 186px; width: 900px; font-size: 96px; }
+      .bv-f1 { left: 34px; top: 330px; width: 640px; height: 560px; }
+      .bv-f2 { left: 410px; top: 716px; width: 640px; height: 480px; }
+      .bv-f3 { left: 20px; top: 1150px; width: 1040px; height: 760px; }
+      .bv-l { z-index: 3; padding: 16px 30px 20px; }
+      .bv-l .mn-hand { position: static; font-size: 52px; white-space: nowrap; color: var(--mn-on-patch); }
+      .bv-l1 { left: 600px; top: 470px; }
+      .bv-l2 { left: 90px; top: 900px; }
+      .bv-l3 { left: 590px; top: 1110px; }
+    </style>
+    <div class="ck-stage mn-paper">
+      <div class="mn-frame bv-f3"><div class="ck-photo" data-slot="2"></div></div>
+      <div class="mn-frame bv-f2"><div class="ck-photo" data-slot="1"></div></div>
+      <div class="mn-frame bv-f1"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="mn-title bv-t"></div>
+      <div class="mn-patch bv-l bv-l1"><div class="mn-hand" data-t="a"></div></div>
+      <div class="mn-patch bv-l bv-l2"><div class="mn-hand" data-t="b"></div></div>
+      <div class="mn-patch bv-l bv-l3"><div class="mn-hand" data-t="c"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MN.build(s0, function (s) {
+        const v = s.v;
+        MN.title(s, s.$(".bv-t"), v.title, { w: 900, h: 125, min: 64, start: 96, t: s.at(0.05) });
+        /* ảnh 3 có sẵn từ khung đầu (nằm dưới phụ đề); ảnh 1, 2 loang ra lần lượt */
+        MN.photo(s, s.$(".bv-f3"), { shape: "blob", amp: 20, col: "--mn-p3", seed: 43, haloA: 0.45, haloAt: s.at(-0.3), haloDur: 1.0 });
+        MN.glaze(s, s.$(".bv-f3"), 0, -20, 1040, 800, 44, 0.55);
+        MN.photo(s, s.$(".bv-f2"), { shape: "blob", amp: 18, col: "--mn-p2", seed: 42, haloA: 0.5, haloAt: s.at(0.05), haloDur: 0.9, reveal: s.at(0.1), dur: 0.8 });
+        MN.photo(s, s.$(".bv-f1"), { shape: "blob", amp: 18, col: "--mn-p1", seed: 41, haloA: 0.5, haloAt: s.at(-0.3), haloDur: 0.9, reveal: s.at(-0.25), dur: 0.8 });
+        [["a", ".bv-l1", 0.55, -2.4], ["b", ".bv-l2", 0.85, 2.0], ["c", ".bv-l3", 1.1, -1.6]].forEach(([k, sel, t0, r], i) => {
+          const el = s.$(sel); if (!v[k]) { el.style.display = "none"; return; }
+          MN.patch(s, el, 50 + i, 7);
+          s.tl.set(el, { rotation: r }, 0);
+          MN.wet(s, el, s.at(t0), { dur: 0.5, ang: 0, seed: 52 + i });
+        });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

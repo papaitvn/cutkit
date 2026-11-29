@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  ba-o (Biểu tượng) – BA ẢNH TRONG BA HÌNH BIỂN: ảnh tròn · ảnh vuông · ảnh tam giác, mỗi hình một vành màu chương, xếp so le
+  trên nền kem, nhãn đặt cạnh từng hình; mỗi hình đặt vào đúng lúc được nhắc (at). Ảnh: 3.
+  Biến: title, a, b, c, at («0.2;0.9;1.6» giây sau khi vào)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Nhãn ảnh tròn","default":""},
+  {"id":"b","type":"string","label":"Nhãn ảnh vuông","default":""},
+  {"id":"c","type":"string","label":"Nhãn ảnh tam giác","default":""},
+  {"id":"at","type":"string","label":"Mốc hiện từng ảnh (giây; cách nhau bằng ;)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bo-title { position: absolute; left: 90px; top: 170px; width: 900px; font-size: 100px; z-index: 10; }
+      .bo-rim { position: absolute; z-index: 4; }
+      .bo-shape { z-index: 5; }
+      .bo-l { position: absolute; font-family: var(--ck-font-display); font-weight: 800; font-size: 66px; line-height: 1.04; z-index: 10; color: var(--bt-on-ground); }
+      .bo-c1 { border-radius: 50%; }
+      .bo-c2 { border-radius: 34px; }
+    </style>
+    <div class="ck-stage bt-cream">
+      <div class="bt-t bo-title"></div>
+      <div class="bo-rim bo-c1 bo-r1"></div>
+      <div class="bt-shape bo-shape bo-c1 bo-s1"><div class="ck-photo" data-slot="0"></div></div>
+      <div class="bo-rim bo-c2 bo-r2"></div>
+      <div class="bt-shape bo-shape bo-c2 bo-s2"><div class="ck-photo" data-slot="1"></div></div>
+      <div class="bo-rim bo-r3"></div>
+      <div class="bt-shape bo-shape bo-s3"><div class="ck-photo" data-slot="2"></div></div>
+      <div class="bo-l bo-la"></div>
+      <div class="bo-l bo-lb"></div>
+      <div class="bo-l bo-lc"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const t0 = s.at(-0.3), title = s.$(".bo-title");
+        const lines = BT.text(s, title, s.v.title, { w: 900, h: 220, min: 64, start: 104 });
+        const put = (el, x, y, w, h) => { el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = w + "px"; el.style.height = h + "px"; };
+        const tri = (cx, top, side) => { const h = side * 0.866; return "polygon(" + (cx) + "px " + top + "px," + (cx + side / 2) + "px " + (top + h) + "px," + (cx - side / 2) + "px " + (top + h) + "px)"; };
+        /* hình 1: tròn trái trên · hình 2: vuông phải giữa · hình 3: tam giác trái dưới */
+        const RIM = 20;
+        put(s.$(".bo-r1"), 70, 410, 520, 520); put(s.$(".bo-s1"), 70 + RIM, 410 + RIM, 520 - 2 * RIM, 520 - 2 * RIM);
+        put(s.$(".bo-r2"), 620, 860, 390, 390); put(s.$(".bo-s2"), 620 + RIM, 860 + RIM, 390 - 2 * RIM, 390 - 2 * RIM);
+        put(s.$(".bo-r3"), 10, 1300, 640, 555); put(s.$(".bo-s3"), 10, 1300, 640, 555);
+        s.$(".bo-r3").style.clipPath = tri(320, 0, 640); s.$(".bo-s3").style.clipPath = tri(320, RIM * 2, 640 - RIM * 3.46);
+        s.$(".bo-r1").style.background = "var(--bt-troi)"; s.$(".bo-r2").style.background = "var(--bt-la)"; s.$(".bo-r3").style.background = "var(--bt-nang)";
+        /* nhãn */
+        const lab = (el, txt, x, y, w, align) => { if (!txt) { el.style.display = "none"; return null; } el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = w + "px"; el.style.textAlign = align;
+          const u = CK.text(el, txt, "line"); CK.fitBox(el, { w: w, h: 150, min: 44, start: 66 }); return el; };
+        const la = lab(s.$(".bo-la"), s.v.a, 660, 590, 340, "left"), lb = lab(s.$(".bo-lb"), s.v.b, 70, 1000, 460, "right"), lc = lab(s.$(".bo-lc"), s.v.c, 660, 1262, 360, "left");
+        if (lc) { CK.fitBox(lc, { w: 360, h: 70, min: 44, start: 66, wrap: false }); }
+        /* chú giải: chấm hình + màu của từng hình trước / sau nhãn */
+        const bul = (shape, hue, x, y) => { const e = CK.el(s.$(".ck-stage"), "position:absolute;z-index:10;left:" + x + "px;top:" + y + "px;width:44px;height:44px;background:var(--bt-" + hue + ");" +
+          (shape === "o" ? "border-radius:50%" : shape === "v" ? "border-radius:8px" : "clip-path:polygon(50% 4%,100% 92%,0 92%)")); return e; };
+        const ba = s.v.a ? bul("o", "troi", 604, 606) : null, bb = s.v.b ? bul("v", "la", 548, 1016) : null, bcl = s.v.c ? bul("t", "nang", 604, 1275) : null;
+        const ts = CK.times(s.v.at, 3, -0.25, 0.5);
+        const grp = [[".bo-r1", ".bo-s1", la], [".bo-r2", ".bo-s2", lb], [".bo-r3", ".bo-s3", lc]];
+        grp.forEach((g, i) => {
+          const t = s.at(ts[i]), sh = [s.$(g[0]), s.$(g[1])];
+          if (i < 2) s.tl.fromTo(sh, { scale: 0.2, rotation: -30, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, rotation: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, t);
+          else s.tl.fromTo(sh, { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, t);
+          if (g[2]) CK.rise(s.tl, BT.lines(g[2]), t + 0.15, { dur: 0.6, stagger: 0.08 });
+          const bu = [ba, bb, bcl][i]; if (bu) s.tl.fromTo(bu, { scale: 0 }, { scale: 1, duration: 0.35, ease: "expo.out" }, t + 0.1);
+        });
+        CK.rise(s.tl, lines, t0 + 0.2, { dur: 0.7, stagger: 0.1 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

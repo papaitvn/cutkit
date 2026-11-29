@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  con-so (Một nét) – SỐ LIỆU: dòng nói con số là gì ở trên; con số serif rất lớn đếm lên trong lúc nét bút vẽ một vòng xoắn
+  vàng thóc quanh nó (vòng khép đúng lúc số dừng). Nét vào ở mặt đất, vẽ một hình nhỏ (ve, tuỳ chọn), men mép phải lên vòng số,
+  xuống theo mép trái rồi đi ra mép phải.
+  Ảnh: 0. Biến: kicker, label, value, unit, ve
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"label","type":"string","label":"Con số nói về điều gì (| xuống dòng, *nhấn*)","default":""},
+  {"id":"value","type":"string","label":"Con số (vd 1.250 · 4,8 · 70%)","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị / dòng dưới số","default":""},
+  {"id":"ve","type":"string","label":"Hình nhỏ trên mặt đất (tuỳ chọn, xem mo-ve)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cs-k { left: 96px; top: 206px; }
+      .cs-l { left: 90px; top: 258px; width: 900px; font-size: 84px; }
+      .cs-n { left: 90px; width: 900px; text-align: center; }
+      .cs-u { left: 140px; width: 800px; text-align: center; font-size: 60px; }
+    </style>
+    <div class="ck-stage mt-paper">
+      <div class="mt-cam">
+        <div class="mt-kicker cs-k" data-t="kicker"></div>
+        <div class="mt-title cs-l"></div>
+        <div class="mt-num cs-n"></div>
+        <div class="mt-label cs-u" data-t="unit"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MT.build(s0, function (s) {
+        const v = s.v, lab = s.$(".cs-l"), num = s.$(".cs-n"), unit = s.$(".cs-u"), B = MT.base(s), J = MT.J;
+        if (!v.kicker) lab.style.top = "210px";
+        MT.write(s, lab, v.label, { w: 900, h: 290, min: 60, start: 84, t: s.at(-0.35) });
+        if (v.kicker) MT.show(s, s.$(".cs-k"), s.at(-0.4));
+        num.textContent = v.value || ""; num.style.whiteSpace = "nowrap"; num.style.width = "max-content";
+        let fs = 300; num.style.fontSize = fs + "px"; while (fs > 120 && num.offsetWidth > 760) { fs *= 0.95; num.style.fontSize = fs + "px"; }
+        num.style.width = "900px";
+        const nw = Math.min(760, (function () { num.style.width = "max-content"; const x = num.offsetWidth; num.style.width = "900px"; return x; })());
+        const labBot = lab.style.display === "none" ? 260 : lab.offsetTop + lab.offsetHeight;
+        const cy = Math.max(labBot + 80 + fs * 0.62, 700), rx = Math.min(480, nw / 2 + 90), ry = fs * 0.5 + 70;
+        num.style.top = Math.round(cy - fs * 0.56) + "px";
+        unit.style.top = Math.round(cy + ry + 26) + "px";
+        const ringB = cy + ry, uB = v.unit ? unit.offsetTop + unit.offsetHeight : ringB;
+        const L = new MT.Line(-40, J, { seed: 91 }), name = MT.motif(v.ve);
+        if (name) { const size = Math.min(310, J - uB - 60), mw = L.width(name, size); L.L(110, J).motif(name, size); }
+        L.L(1006, J, 0.4).C(1030, J, 1034, J - 50, 1034, J - 150).L(1032, cy + 40, 0.5).C(1032, cy + 8, 540 + rx + 20, cy + 4, 540 + rx, cy).seg("mt-gold");
+        L.ell(540, cy, rx, ry, 0, -360).ell(540, cy, rx * 1.035, ry * 1.06, -360, -540).seg();
+        L.C(L.cx - 20, cy + 40, 46, cy + 60, 46, cy + 160).L(46, J - 130, 0.5).C(46, J - 30, 80, J, 160, J).seg().L(1120, J);
+        const t0 = s.at(-0.25), k = Math.max(0.6, Math.min(1.2, s.d / 4)), a = (name ? 1.0 : 0.6) * k, ring = 1.3 * k;
+        const plan = [[t0, a, "power1.inOut"], [t0 + a, ring, "sine.inOut"], [t0 + a + ring, 0.55 * k, "sine.inOut"]];
+        plan.push(MT.tail(s, t0 + a + ring + 0.55 * k));
+        MT.ink(s, B.svg, L, plan, { pen: B.pen });
+        CK.countTo(s.tl, num, v.value || "", t0 + a, { dur: ring, ease: "power2.out" });
+        MT.show(s, num, t0 + a * 0.6, { dur: 0.4 });
+        if (v.unit) MT.show(s, unit, t0 + a + ring * 0.7, { dur: 0.6 });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

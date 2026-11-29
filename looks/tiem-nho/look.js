@@ -102,16 +102,16 @@
   /* ly cà phê nhìn từ trên xuống: đĩa, ly, lớp crema, quai */
   TN.cup = function (host, o) {
     o = o || {}; const S = o.size || 520, dk = !!o.dark;
-    const plate = dk ? "#3a281f" : "#fbf8f2", rim = dk ? "#4b352a" : "#e4dacb", cup = dk ? "#f3ede3" : "#fffdf8";
+    const plate = dk ? "var(--tn-plate-dk)" : "var(--tn-plate)", rim = dk ? "var(--tn-rim-dk)" : "var(--tn-rim)", cup = dk ? "var(--tn-cup-dk)" : "var(--tn-cup)";
     host.innerHTML = '<svg viewBox="0 0 200 200" width="' + S + '" height="' + S + '" style="display:block;overflow:visible">' +
       '<circle cx="100" cy="100" r="96" fill="' + plate + '" />' +
       '<circle cx="100" cy="100" r="80" fill="none" stroke="' + rim + '" stroke-width="2" />' +
       '<rect x="146" y="88" width="40" height="24" rx="12" fill="' + cup + '" stroke="' + rim + '" stroke-width="2" />' +
       '<circle cx="100" cy="100" r="58" fill="' + cup + '" stroke="' + rim + '" stroke-width="2" />' +
-      '<circle cx="100" cy="100" r="47" fill="#4a2c1c" />' +
+      '<circle cx="100" cy="100" r="47" fill="var(--tn-coffee)" />' +
       '<circle cx="100" cy="100" r="44" fill="var(--ck-crema)" opacity=".75" />' +
-      '<path d="M100 72 C 84 84 84 104 100 124 C 116 104 116 84 100 72 Z" fill="#f6ead9" opacity=".9" />' +
-      '<path d="M100 124 L 100 132" stroke="#f6ead9" stroke-width="3" stroke-linecap="round" opacity=".9" />' +
+      '<path d="M100 72 C 84 84 84 104 100 124 C 116 104 116 84 100 72 Z" fill="var(--tn-latte)" opacity=".9" />' +
+      '<path d="M100 124 L 100 132" stroke="var(--tn-latte)" stroke-width="3" stroke-linecap="round" opacity=".9" />' +
       '</svg>';
     return host.firstChild;
   };
@@ -120,8 +120,8 @@
   CK.enters["tn-giay"] = function (s, st) {
     const d = s.pre, a = d * 0.5, b = d - a, bw = 860, bh = H + 260;
     const strip = div(s.root, "position:absolute;left:" + ((W - bw) / 2) + "px;top:0;width:" + bw + "px;height:" + bh + "px;z-index:40;pointer-events:none;" +
-      "background:linear-gradient(to bottom,#fffdf8,#fbf8f2 50%,#f2ece2);box-shadow:0 0 0 9999px rgba(43,29,22,0);");
-    const side = div(s.root, "position:absolute;inset:0;z-index:39;pointer-events:none;background:#2b1d16");
+      "background:linear-gradient(to bottom,var(--tn-slip-hi),var(--ck-paper-2) 50%,var(--tn-slip-lo));box-shadow:0 0 0 9999px rgba(var(--tn-esp-rgb),0);");
+    const side = div(s.root, "position:absolute;inset:0;z-index:39;pointer-events:none;background:var(--tn-side)");
     /* mép răng cưa trên và dưới */
     const n = 40, st_ = bw / n, dd = 14, pts = [];
     for (let i = 0; i <= n; i++) pts.push((i * st_).toFixed(1) + "px " + (i % 2 ? 0 : dd) + "px");
@@ -135,7 +135,7 @@
   };
   CK.enters["tn-trang"] = function (s, st) {
     const edge = div(s.root, "position:absolute;top:0;left:0;width:90px;height:" + H + "px;z-index:40;pointer-events:none;" +
-      "background:linear-gradient(to right, rgba(43,29,22,0), rgba(43,29,22,.28) 70%, rgba(43,29,22,.05));");
+      "background:linear-gradient(to right, rgba(var(--tn-esp-rgb),0), rgba(var(--tn-esp-rgb),.28) 70%, rgba(var(--tn-esp-rgb),.05));");
     s.tl.fromTo(st, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: s.pre, ease: "power3.inOut" }, 0);
     s.tl.fromTo(edge, { x: W }, { x: -90, duration: s.pre, ease: "power3.inOut" }, 0);
   };

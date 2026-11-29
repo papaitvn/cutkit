@@ -1,0 +1,74 @@
+{
+  "id": "reu",
+  "name_vi": "Rêu",
+  "tagline_vi": "Xếp hạng dịu trên nền xanh rêu: vàng nhạt, bóng đèn chạy chậm, khối hạng trượt xuống thay vì đập – gợi ý nhẹ nhàng.",
+  "axis": "diu",
+  "palette": {
+    "bg": "#2f5654",
+    "ink": "#fbf7ee",
+    "teal": "#2f5654",
+    "teal-d": "#1f3d3c",
+    "teal-l": "#44706d",
+    "cream": "#f6eedb",
+    "accent": "#e2bf5c",
+    "accent-light": "#e2bf5c",
+    "gold-d": "#b39543",
+    "cap-key": "#e2bf5c",
+    "cap-on-paper": "#1f3d3c",
+    "cap-key-dark": "#1f3d3c",
+    "kw-bg": "#e2bf5c",
+    "kw-ink": "#1f3d3c"
+  },
+  "energy": 2,
+  "keywords": [
+    "gợi ý nhẹ nhàng",
+    "sách hay",
+    "góc yên tĩnh",
+    "chậm rãi"
+  ],
+  "avoid_for_vi": [
+    "giảm giá sốc",
+    "sôi động"
+  ],
+  "fx": {
+    "text": "troi",
+    "accent": "gach-chan",
+    "photo": "anh-luot",
+    "land": "truot-vao"
+  },
+  "transitions": {
+    "default": "dissolve"
+  },
+  "prefer": {
+    "open": "mo-man",
+    "roles": {
+      "hook": [
+        "mo-man",
+        "hang-anh"
+      ],
+      "label": [
+        "hang-anh",
+        "man-hinh"
+      ],
+      "proof": [
+        "hang-anh",
+        "man-hinh"
+      ],
+      "payoff": [
+        "toan-khung"
+      ],
+      "quote": [
+        "toan-khung"
+      ],
+      "cta": [
+        "ket"
+      ]
+    }
+  },
+  "scenes": [],
+  "contrast_runtime": [
+    "--ck-cap-on-paper/--ck-bg"
+  ],
+  "contrast_note_vi": "Phụ đề tông tối luôn nằm trên dải kem riêng của nó (look.css: .ck-cap[data-tone=dark] .ck-cap-in nền kem) và chỉ dùng ở cảnh nền kem / vàng – không bao giờ chữ rêu đậm trên nền rêu.",
+  "fx_note_vi": "Hiệu ứng chữ chọn loại dựng THEO DÒNG: hiệu ứng tách theo từ (bat / troi-tu) làm dấu móc của Ể / Ẩ trong phông Bungee nhảy lên dòng trên (KHÔNG → «KHỘNG», BIỂN → «BIÊN») – lỗi VIS-05, đã thấy trên ảnh mẫu."
+}

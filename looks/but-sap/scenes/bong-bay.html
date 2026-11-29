@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  bong-bay (Bút sáp) – NHIỀU ẢNH (chữ ký): cả trang là bầu trời tô sáp xanh; hai hoặc ba ảnh nằm trong những quả bóng bay vẽ sáp
+  (mép tô đỏ / vàng / hồng, nét viền quanh), dây bóng chụm về tay một em bé vẽ tay ở đáy trang, bóng đung đưa chậm; nhãn viết tay trên
+  mảnh giấy cạnh mỗi quả bóng. Ảnh: 3 (ô thứ ba để trống «c» thì vẫn hiện ảnh – chọn cảnh khác khi chỉ có 2 ảnh). Biến: title, a, b, c
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Tiêu đề (*nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Nhãn ảnh 1","default":""},
+  {"id":"b","type":"string","label":"Nhãn ảnh 2","default":""},
+  {"id":"c","type":"string","label":"Nhãn ảnh 3","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bb-t { left: 90px; top: 176px; width: 900px; font-size: 92px; text-align: center; color: var(--bs-on-fill); }
+      .bb-g { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; }
+      .bb-1 { left: 90px; top: 330px; width: 420px; height: 480px; }
+      .bb-2 { left: 590px; top: 290px; width: 400px; height: 450px; }
+      .bb-3 { left: 340px; top: 720px; width: 440px; height: 490px; }
+      .bb-l { z-index: 6; padding: 10px 26px 14px; font-family: var(--ck-font-display); font-weight: 700; font-size: 48px; line-height: 1.15; white-space: nowrap; }
+    </style>
+    <div class="ck-stage bs-paper">
+      <div class="bb-g bb-g1"><div class="bs-frame bb-1"><div class="ck-photo ck-full" data-slot="0"></div></div></div>
+      <div class="bb-g bb-g2"><div class="bs-frame bb-2"><div class="ck-photo ck-full" data-slot="1"></div></div></div>
+      <div class="bb-g bb-g3"><div class="bs-frame bb-3"><div class="ck-photo ck-full" data-slot="2"></div></div></div>
+      <div class="bs-title bs-wax bb-t"></div>
+      <div class="bs-card bb-l bb-la bs-wax" data-t="a"></div>
+      <div class="bs-card bb-l bb-lb bs-wax" data-t="b"></div>
+      <div class="bs-card bb-l bb-lc bs-wax" data-t="c"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { BS.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v;
+        /* bầu trời tô sáp – có sẵn từ khung đầu */
+        const Sky = BS.pad(s, st, 0, 0, 1080, 1920, { res: 0.5, first: true, boil: 0.6 });
+        Sky.fill(BS.wrect(-40, -40, 1160, 2000, 61, 0), "--bs-sky", { gap: 15, w: 19, over: 0, ang: -0.35, press: 0.55, seed: 61 });
+        Sky.run();
+        BS.title(s, s.$(".bb-t"), v.title, { w: 900, h: 120, min: 60, start: 92, t: s.at(0.1) });
+        const cols = ["c1", "c3", "c8"], knots = [];
+        [1, 2, 3].forEach((i) => {
+          const g = s.$(".bb-g" + i), f = s.$(".bb-" + i), x = f.offsetLeft, y = f.offsetTop, w = f.offsetWidth, h = f.offsetHeight;
+          const P = BS.anh(s, f, { shape: "oval", col: cols[i - 1], seed: 60 + i * 7, band: 38, t: s.at(-0.3 + i * 0.12), dur: 0.6, bandPress: 0.95 });
+          /* nút bóng */
+          const kx = x + w / 2, ky = y + h - 4;
+          P.fill([[kx - 18, ky + 30], [kx, ky - 4], [kx + 18, ky + 30]], cols[i - 1], { gap: 5, w: 7, over: 2, press: 1 }, s.at(0.1 + i * 0.1), 0.15);
+          P.line([[kx - 20, ky + 32], [kx, ky - 2], [kx + 20, ky + 32], [kx - 20, ky + 32]], "line", 7, { taper: false }, s.at(0.1 + i * 0.1), 0.15);
+          P.run();
+          knots.push([kx, ky + 30]);
+          const amp = 7 + i * 2, per = 2.2 + i * 0.35;
+          s.tl.fromTo(g, { y: -amp, rotation: -0.6 }, { y: amp, rotation: 0.6, duration: per, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(s.D / per), transformOrigin: kx + "px " + (ky + 400) + "px" }, 0);
+        });
+        /* dây bóng + em bé cầm dây */
+        const S = BS.pad(s, st, 0, 0, 1080, 1920, { res: 0.7, z: 1 });
+        const hand = [652, 1600];
+        knots.forEach((k, i) => S.line(BS.curve([k, [lerp(k[0], hand[0], 0.5) + (i - 1) * 40, lerp(k[1], hand[1], 0.5)], hand], 10), "line", 6, { seed: 70 + i, taper: false, wob: 2.5 }, s.at(0.3 + i * 0.1), 0.5));
+        BS.ve(S, "be", 540, 1700, 390, s.at(0.5), 1.1, { seed: 75 });
+        S.run();
+        /* nhãn cạnh mỗi quả bóng */
+        const tag = (sel, x, y, rot, t) => { const el = s.$(sel); if (el.classList.contains("ck-empty")) return;
+          el.style.left = Math.max(70, Math.min(1010 - el.offsetWidth, x)) + "px"; el.style.top = y + "px"; BS.card(s, el, 80 + rot * 10, 4); gsap.set(el, { rotation: rot });
+          s.tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "steps(2)" }, t); };
+        tag(".bb-la", 70, 820, -3, s.at(0.6));
+        tag(".bb-lb", 690, 742, 2.5, s.at(0.75));
+        tag(".bb-lc", 800, 1080, -2, s.at(0.9));
+      }); });
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

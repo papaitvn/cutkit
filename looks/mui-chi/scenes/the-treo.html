@@ -30,7 +30,7 @@
       .tt-tag { position: absolute; inset: 0; clip-path: polygon(110px 0, 690px 0, 800px 110px, 800px 800px, 0 800px, 0 110px); }
       .tt-tag::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 40%, rgba(80, 60, 30, .1)); }
       .tt-eye { position: absolute; left: 362px; top: 34px; width: 76px; height: 76px; border-radius: 50%;
-        background: radial-gradient(circle, #d4c9b3 0 17px, #6b4f1e 18px, #f1d48d 21px, #c49a45 27px, #8a6a2c 33px, rgba(0, 0, 0, 0) 34px);
+        background: radial-gradient(circle, var(--mc-linen) 0 17px, #6b4f1e 18px, #f1d48d 21px, #c49a45 27px, #8a6a2c 33px, rgba(0, 0, 0, 0) 34px);
         filter: drop-shadow(0 2px 2px rgba(40, 28, 12, .45)); }
       .tt-in { position: absolute; left: 70px; right: 70px; top: 130px; bottom: 50px; justify-content: center; display: flex; flex-direction: column; align-items: center; text-align: center; }
       .tt-k { font-family: var(--ck-font-body); font-weight: 700; font-size: 40px; letter-spacing: .1em; text-transform: uppercase; color: var(--mc-denim-d); white-space: nowrap; }
@@ -82,7 +82,7 @@
         MC.sew(s, s.$(".tt-sfx"), d, s.at(0.1), { w: 800, h: 800, dur: 2.4, dash: [20, 12], width: 5, park: false });
         /* sợi chỉ treo: từ khoen lên kim gút (toạ độ của thẻ) – vòng chỉ đi lên, nằm yên */
         const lp = MC.svg(s.$(".tt-loop"), -200, -260, 1200, 400);
-        MC.el(lp, "path", { d: "M582 330 C 566 270, 588 210, 600 170 M618 330 C 634 270, 612 210, 600 170", fill: "none", stroke: "#34558b", "stroke-width": 5, "stroke-linecap": "round" });
+        MC.el(lp, "path", { d: "M582 330 C 566 270, 588 210, 600 170 M618 330 C 634 270, 612 210, 600 170", fill: "none", stroke: MC.col("--mc-thread"), "stroke-width": 5, "stroke-linecap": "round" });
         MC.el(lp, "path", { d: "M582 330 C 566 270, 588 210, 600 170", fill: "none", stroke: "rgba(255,255,255,.35)", "stroke-width": 1.5, transform: "translate(-1 -1)" });
         MC.pin(s.$(".tt-pin"), 540, 146, 205, { len: 120 });
         /* đung đưa nhẹ rồi đứng yên (năng lượng 1–2: không nảy) */

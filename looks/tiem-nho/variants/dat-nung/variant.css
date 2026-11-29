@@ -1,0 +1,49 @@
+/* Biến thể «Đất nung» của «Tiệm nhỏ» – CHỈ ghi đè (nạp sau look.css). Màu chính trong variant.json › palette.
+   Nền = bức tường gạch đất nung (màu riêng, KHÔNG trỏ --ck-accent: màu thương hiệu chỉ đổi màu nhấn); chữ kem trên tường
+   (--tn-on-clay). Thực đơn, thẻ và hoá đơn là giấy ngà nổi trên tường, chữ espresso và chữ nhấn đất nung như bản gốc.
+   Máy in hoá đơn giữ espresso. */
+:root {
+  --tn-clay: #9a4730;                 /* tường – màu riêng */
+  --tn-on-clay: #fbf3ea;              /* chữ kem trên tường (5,8:1) */
+  --tn-sheet: #f3ede3;                /* giấy ngà của thực đơn / thẻ */
+  --tn-on-ground: var(--tn-on-clay);
+  --tn-cta-bg: #2b1d16;               /* nút espresso trên tường */
+  --tn-card-bg: var(--tn-sheet);
+  --tn-card-line-rgb: 43, 29, 22;
+  --tn-glow-rgb: 255, 236, 220;
+}
+
+/* tường gạch đất nung: hàng gạch so le, mạch vữa nhám rất nhẹ */
+.ck-stage.tn-paper, .ck-stage.tn-esp { color: var(--tn-on-clay); background:
+    radial-gradient(120% 65% at 50% 10%, rgba(255, 220, 190, .12), rgba(255, 220, 190, 0) 62%),
+    radial-gradient(140% 70% at 50% 110%, rgba(40, 12, 4, .32), rgba(40, 12, 4, 0) 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'><g fill='none' stroke='%23C9785F' stroke-opacity='.30' stroke-width='3'><path d='M0 1.5H240M0 81.5H240'/><path d='M60 0V80M180 0V80M0 80V160M120 80V160M240 80V160'/></g><g fill='%23000000' fill-opacity='.045'><rect x='62' y='4' width='116' height='75'/><rect x='2' y='84' width='116' height='75'/></g></svg>") 0 0 / 240px 160px,
+    radial-gradient(rgba(60, 20, 8, .12) 1px, rgba(60, 20, 8, 0) 1.6px) 0 0 / 19px 23px,
+    var(--tn-clay); }
+
+/* chữ trực tiếp trên tường: kem; chữ nhấn / viết tay hồng đất nhạt */
+.ck-stage.tn-paper .tn-t, .ck-stage.tn-esp .tn-t { color: var(--tn-on-clay); }
+.ck-stage.tn-paper .tn-t .ck-em, .ck-stage.tn-esp .tn-t .ck-em { color: var(--ck-accent-light); }
+.ck-stage.tn-paper .tn-k, .ck-stage.tn-esp .tn-k { color: var(--ck-accent-light); text-shadow: 0 -1px 0 rgba(40, 12, 4, .35); }
+.ck-stage.tn-paper .tn-h, .ck-stage.tn-esp .tn-h { color: var(--ck-accent-light); }
+.ck-stage.tn-esp .tn-body { color: var(--ck-muted); }
+.tn-paper .tn-pic, .tn-esp .tn-pic { box-shadow: 0 22px 46px rgba(40, 12, 4, .38); }
+
+/* giấy ngà nổi trên tường: thực đơn, dải chữ trên ảnh, thẻ tích điểm, nhãn ảnh – chữ espresso như bản gốc */
+.ck-stage .tm-card, .ck-stage .ma-band, .ck-stage .td-card, .ck-stage .ka-slip, .ck-stage .ts-tag, .ck-stage .bn-tag, .ck-stage .hd-slip {
+  --ck-muted: #6f5f53; --ck-accent-light: #9a4730; color: #2b1d16; }
+.ck-stage .td-card { --ck-paper-2: #2b1d16; }                 /* chữ «trên nền tối» của thẻ thành espresso trên giấy ngà */
+.ck-stage .tm-card.tn-paper, .ck-stage .ma-band.tn-paper { background:
+    radial-gradient(130% 70% at 50% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 62%),
+    repeating-linear-gradient(91deg, rgba(90, 60, 40, .018) 0 2px, rgba(0, 0, 0, 0) 2px 7px),
+    var(--tn-sheet) !important; }
+.ck-stage .bn-tag, .ck-stage .ka-slip, .ck-stage .ts-tag { background: #fbf8f2 !important; }
+.ck-stage .tm-card .tn-t, .ck-stage .ma-band .tn-t, .ck-stage .td-card .tn-t, .ck-stage .hd-slip .tn-t { color: #2b1d16; }
+.ck-stage .tm-card .tn-t .ck-em, .ck-stage .ma-band .tn-t .ck-em, .ck-stage .td-card .tn-t .ck-em, .ck-stage .hd-slip .tn-t .ck-em { color: var(--ck-accent); }
+.ck-stage .tm-card .tn-k, .ck-stage .ma-band .tn-k, .ck-stage .td-card .tn-k, .ck-stage .hd-slip .tn-k { color: var(--ck-accent); text-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
+.ck-stage .tm-card .tn-h, .ck-stage .ma-band .tn-h, .ck-stage .td-card .tn-h, .ck-stage .hd-slip .tn-h,
+.ck-stage .ka-slip .tn-h, .ck-stage .ts-tag .tn-h { color: var(--ck-accent); }
+.ck-stage .td-card { background: var(--tn-card-bg) !important; }
+
+/* đơn vị con số: màu nhấn = màu tường → hồng đất nhạt */
+.ck-stage .so-unit { color: var(--ck-accent-light) !important; }

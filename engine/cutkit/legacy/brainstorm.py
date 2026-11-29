@@ -2054,6 +2054,31 @@ def to_jsonable(res):
 
 
 # ------------------------------------------------------------------ CLI
+def variant_lines(LK, look_pick, vi):
+    """Dòng biến thể cho kịch bản phân cảnh: biến thể đề bài trúng (nếu có) kèm cảnh mở + hiệu ứng mặc định, và các biến thể khác của
+    phong cách chính để người dùng xem cùng (variants-plan Phần A)."""
+    main = look_pick["looks"][look_pick["main"]]
+    vs = LK.look_variants(main)
+    if not vs:
+        return []
+    out = []
+    vid = look_pick.get("variant")
+    if vid:
+        v = next(x for x in vs if x["variant"] == vid)
+        pf, fxd = v.get("prefer") or {}, v.get("fx_defaults") or {}
+        out.append(("  - Biến thể hợp hơn: " if vi else "  - Better variant: ") + f"`{main['id']}/{vid}` **{v['name_vi']}** – {v.get('tagline_vi', '')}"
+                   + (f" · vì: {', '.join(look_pick['why'].get('variant') or [])}" if vi else f" · because: {', '.join(look_pick['why'].get('variant') or [])}"))
+        out.append(("    film.json ghi `\"variant\": \"" if vi else "    film.json: `\"variant\": \"") + vid + "\"`"
+                   + ((f"; mở bằng cảnh `{pf['open']}`" if vi else f"; open on `{pf['open']}`") if pf.get("open") else "")
+                   + ((f"; hiệu ứng mặc định tự áp: {', '.join(f'{k}={LK.LP.fx_req(x)[0]}' for k, x in fxd.items())}" if vi
+                       else f"; default effects apply: {', '.join(f'{k}={LK.LP.fx_req(x)[0]}' for k, x in fxd.items())}") if fxd else ""))
+    others = [x for x in vs if x["variant"] != vid]
+    if others:
+        out.append(("  - Bộ áo khác của phong cách này: " if vi else "  - Other dresses of this look: ")
+                   + " · ".join(f"`{main['id']}/{x['variant']}` {x['variant_name_vi']} ({x.get('axis', '')})" for x in others))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="Brainstorm + storyboard từ brief và cảnh quay (đề xuất để duyệt)")
     ap.add_argument("brief", help="mô tả ngắn video cần làm (tiếng Việt hoặc tiếng Anh)")
@@ -2156,6 +2181,8 @@ def main():
         look_pick = LK and LK.pick(a.brief + " " + " ".join(str((res.get(k) or {}).get("id") or "") for k in ("video_type", "style")), None, 2)
         if look_pick:
             plan["lookPick"] = {k: look_pick[k] for k in ("main", "why", "alternates")}
+            if look_pick.get("variant"):          # biến thể thắng chỉ khi đề bài trúng từ khoá riêng của nó (look.py pick_variant)
+                plan["lookPick"]["variant"] = look_pick["variant"]
             res["template"] = dict(res["template"], template="look-hf", mode=None)
     apply_genre(res, plan, a, (plan.get("lookPick") or {}).get("main"), lang, getattr(bs.kb, "data_dir", None))
     check = validate_plan(plan, work or ROOT)
@@ -2175,7 +2202,7 @@ def main():
              else "The style section above is pacing advice only; the film's visuals come from the LOOK."),
             ("- Phong cách đề xuất: " if vi else "- Proposed look: ") + row(look_pick["main"])
             + ("" if look_pick["why"]["confident"] else (" _(đề bài không khớp rõ ngành nào – để người dùng chọn bằng mắt)_" if vi else " _(no clear industry match – let the user pick by eye)_")),
-        ] + [("- Khác hẳn: " if vi else "- Clearly different: ") + row(i) for i in look_pick["alternates"]] + [
+        ] + variant_lines(LK, look_pick, vi) + [("- Khác hẳn: " if vi else "- Clearly different: ") + row(i) for i in look_pick["alternates"]] + [
             ("1. Cho người dùng XEM ba tờ ảnh mẫu rồi chọn (STO-05); `look.py show <id>` in bảng cảnh của phong cách đã chọn." if vi
              else "1. Show the user the three poster sheets and let them pick (STO-05); `look.py show <id>` prints the chosen look's scene table."),
             ("2. Sau khi có giọng + mốc từng chữ: viết `film.json` (looks/README.md) – mỗi câu một cảnh, đổi kiểu cảnh liên tục, câu không có "

@@ -1,0 +1,53 @@
+{
+  "id": "xanh-reu",
+  "name_vi": "Xanh rêu",
+  "tagline_vi": "Tạp chí in trên giấy mỹ thuật nhuộm xanh rêu có vân nỉ: chữ serif ngà, đường chỉ đồng thau, ảnh trong khung vòm.",
+  "axis": "chat-lieu",
+  "palette": {
+    "night": "#1f2a24",
+    "coal": "#26332c",
+    "ink": "#f6f1e7",
+    "accent": "#c29a5b",
+    "accent-light": "#e6c891"
+  },
+  "energy": 1,
+  "keywords": [
+    "khách sạn boutique",
+    "spa cao cấp",
+    "sân golf",
+    "biệt thự vườn"
+  ],
+  "avoid_for_vi": [
+    "khuyến mãi dồn dập",
+    "giáng sinh"
+  ],
+  "fx": {
+    "text": "gian",
+    "accent": "gach-chan",
+    "photo": "sang-len",
+    "land": "truot-vao"
+  },
+  "transitions": {
+    "default": "dissolve"
+  },
+  "prefer": {
+    "open": "bia",
+    "roles": {
+      "hook": [
+        "bia",
+        "mo-vom"
+      ],
+      "label": [
+        "khung-vom",
+        "dai-ngang"
+      ],
+      "payoff": [
+        "cau"
+      ],
+      "quote": [
+        "cau"
+      ]
+    }
+  },
+  "scenes": []
+}

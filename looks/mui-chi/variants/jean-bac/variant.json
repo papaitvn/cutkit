@@ -1,0 +1,28 @@
+{
+  "id": "jean-bac",
+  "name_vi": "Jean bạc",
+  "tagline_vi": "Vải lanh sáng hơn, denim đã giặt bạc, chỉ xanh xám nhạt; nhịp khâu chậm, êm.",
+  "axis": "diu",
+  "palette": {
+    "bg": "#dfd8c8",
+    "ink": "#3a332b",
+    "muted": "#5a5145",
+    "accent": "#5d7499",
+    "accent-light": "#d3deee",
+    "cap-on-paper": "#3a332b",
+    "cap-key": "#d3deee",
+    "cap-key-dark": "#3d5273",
+    "kw-bg": "#4f6589",
+    "kw-ink": "#f8f3e8"
+  },
+  "energy": 1,
+  "keywords": ["nhẹ nhàng", "quà tặng", "tiệm hoa", "đồ cho bé", "mộc mạc"],
+  "avoid_for_vi": ["khuyến mãi dồn dập", "sôi động"],
+  "fx": {"text": "hien", "accent": "gach-chan", "photo": "sang-len", "land": "dan-nhan"},
+  "transitions": {"default": "dissolve"},
+  "prefer": {
+    "open": "khau-vien",
+    "roles": {"label": ["toan-anh", "khung-ngang"], "proof": ["loi-khach", "toan-anh", "khung-ngang"], "quote": ["loi-khach"], "locate": ["khung-ngang", "toan-anh"], "cta": ["ket"]}
+  },
+  "scenes": []
+}

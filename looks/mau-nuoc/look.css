@@ -1,0 +1,90 @@
+/* Phong cách «Màu nước» – sổ tay vẽ màu nước: giấy vân nổi (cold-press), vệt màu loang có mép đọng và hạt màu lắng,
+   tiêu bản tự tô màu, ảnh hiện ra trong vệt loang mép rách, mũi tên cọ màu son. Nguồn: tự viết.
+   MỌI màu là token: biến thể chỉ đổi token (+ ảnh giấy). Chữ trên nền giấy (--mn-on-ground), trên vệt màu (--mn-on-wash),
+   trên mảnh giấy dán lên ảnh (--mn-on-patch) và trên ảnh (--mn-on-photo) tách riêng. */
+@font-face { font-family: "MN Brush"; font-style: normal; font-weight: 300 900; src: url("fonts/Merienda.ttf"); }
+@font-face { font-family: "MN Text"; font-style: normal; font-weight: 400; src: url("fonts/Livvic-Regular.ttf"); }
+@font-face { font-family: "MN Text"; font-style: normal; font-weight: 600; src: url("fonts/Livvic-SemiBold.ttf"); }
+
+:root {
+  --ck-bg: #f7f4ed;               /* giấy vẽ trắng ngà lạnh */
+  --ck-paper: #f7f4ed;
+  --ck-ink: #2d2119;              /* mực nâu đỏ sậm (sepia) */
+  --ck-muted: #5c4a3c;
+  --ck-accent: #c8442a;           /* son đỏ – mũi tên cọ, vòng số, chữ đề, con số */
+  --ck-accent-light: #f2a891;     /* son nhạt trên nền tối / ảnh */
+  --mn-accent-text: #ab3a22;      /* son làm CHỮ trên giấy (5,6 : 1) */
+  --mn-on-ground: #2d2119;        /* chữ trên nền giấy */
+  --mn-on-ground-2: #5c4a3c;      /* chữ phụ trên nền giấy */
+  --mn-on-wash: #23180f;          /* chữ trên vệt màu loang */
+  --mn-on-patch: #2d2119;         /* chữ trên mảnh giấy dán lên ảnh */
+  --mn-em: #2d2119;               /* từ nhấn: cùng màu mực, vệt màu loang phía sau làm điểm nhấn */
+  --mn-patch: #f7f4ed;            /* mảnh giấy */
+  --mn-glaze: #3b3a52;            /* lớp màu chàm–nâu láng dưới ảnh để đỡ phụ đề */
+  /* hộp màu (sắc tố) */
+  --mn-p1: #3f7fb8;               /* lam xê-ru-lê-an */
+  --mn-p2: #e2a62c;               /* vàng nghệ (gamboge) */
+  --mn-p3: #6a9a3a;               /* lục nhựa cây */
+  --mn-p4: #8a6fb0;               /* tím hoa cà */
+  --mn-p5: #b4652e;               /* nâu đất nung */
+  --mn-sepia: #4a3528;            /* nét vẽ chi tiết */
+  --mn-swash: #e9b23c;            /* vệt màu sau từ nhấn */
+  --mn-ground-wash: #6f9fcd;      /* tấm vệt lớn phủ khung (chữ chiếm khung) */
+  --mn-pool: #e8b445;             /* vũng màu sau con số */
+  --mn-end-wash: #7aa64a;         /* vũng màu khung kết */
+  --mn-blend: multiply;           /* màu nước chồng lên giấy kiểu nhân (giấy tối: screen) */
+  --mn-tooth-o: 0.7;              /* độ hiện vân giấy trên ảnh */
+  --ck-font-display: "MN Brush", cursive;
+  --ck-font-body: "MN Text", sans-serif;
+  /* phụ đề */
+  --ck-cap-font: "MN Text", sans-serif;
+  --ck-cap-weight: 600;
+  --ck-cap-size: 52px;
+  --ck-cap-on-photo: #fbf8f1;
+  --ck-cap-on-paper: #2d2119;
+  --ck-cap-key: #f6c1ae;
+  --ck-cap-key-dark: #ab3a22;
+  /* từ khoá quanh người nói */
+  --ck-kw-bg: #f7f4ed;
+  --ck-kw-ink: #2d2119;
+  --ck-kw-weight: 700;
+}
+
+/* nền giấy vân nổi: ảnh vân trung tính × màu giấy */
+.mn-paper { background-color: var(--ck-paper); background-image: url("img/paper.jpg"); background-size: 1080px 1920px;
+  background-blend-mode: multiply; color: var(--mn-on-ground); }
+.mn-patch { position: absolute; background-color: var(--mn-patch); background-image: url("img/paper.jpg"); background-size: 1080px 1920px;
+  background-blend-mode: multiply; color: var(--mn-on-patch); }
+
+/* lớp màu nước */
+.mn-paint { position: absolute; pointer-events: none; mix-blend-mode: var(--mn-blend); z-index: 1; }
+.mn-paint.mn-swash { z-index: 2; }
+.mn-paint.mn-top { z-index: 4; }
+
+/* ảnh qua màu nước */
+.mn-frame { position: absolute; z-index: 1; }
+.mn-frame .ck-photo { position: absolute; inset: 0; background: var(--ck-paper); }
+.mn-tooth { position: absolute; inset: 0; pointer-events: none; background-image: url("img/paper.jpg"); background-size: 1080px 1920px;
+  mix-blend-mode: multiply; opacity: var(--mn-tooth-o); }
+.mn-edge { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; }
+
+/* chữ */
+.mn-title { position: absolute; z-index: 3; font-family: var(--ck-font-display); font-weight: 700; line-height: 1.14; letter-spacing: -0.005em;
+  color: var(--mn-on-ground); }
+.mn-title .ck-em { color: var(--mn-em); }
+.mn-kicker { position: absolute; z-index: 3; font-family: var(--ck-font-body); font-weight: 600; font-size: 34px; line-height: 1.2;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--mn-accent-text); white-space: nowrap; }
+.mn-body { position: absolute; z-index: 3; font-family: var(--ck-font-body); font-weight: 400; font-size: 38px; line-height: 1.4;
+  color: var(--mn-on-ground-2); }
+.mn-hand { position: absolute; z-index: 3; font-family: var(--ck-font-display); font-weight: 500; font-size: 44px; line-height: 1.25;
+  color: var(--mn-on-ground); }
+.mn-label { font-family: var(--ck-font-body); font-weight: 600; font-size: 32px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mn-accent-text); }
+.mn-on-wash, .mn-on-wash .ck-em { color: var(--mn-on-wash); }
+.mn-on-patch, .mn-on-patch .ck-em { color: var(--mn-on-patch); }
+
+/* phụ đề */
+.ck-cap[data-tone="light"] { text-shadow: 0 2px 16px rgba(20, 14, 10, .8), 0 0 4px rgba(20, 14, 10, .6); }
+.ck-cap .ck-key { font-weight: 600; }
+
+/* từ khoá quanh người nói: mảnh giấy vân + chữ cọ */
+.ck-kw-t { background-image: url("img/paper.jpg"); background-size: 1080px 1920px; background-blend-mode: multiply; }

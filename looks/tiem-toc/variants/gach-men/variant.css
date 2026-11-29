@@ -1,0 +1,21 @@
+/* Biến thể «Gạch men» của «Tiệm tóc» – CHỈ ghi đè. Chất liệu: tường ván gỗ sơn xanh → tường gạch thẻ men trắng (mạch vữa, cạnh
+   vát, bóng men) có nẹp crôm; chữ trên tường là mực than, chữ nhấn xanh tiệm tóc; khối chữ xanh chữ kem, sọc cột đèn, ghế da giữ nguyên.
+   Dòng có chữ nhấn (TT.hot) đổi thành khối xanh chữ kem vì khối kem chìm trên gạch trắng. */
+:root {
+  --tt-on-wall: #1a1a1e;
+  --tt-em-wall: #1d4e9e;
+  --tt-wall: #f6f4ef;
+  --tt-tint: #1d4e9e;
+  --tt-cream: #f6f4ef; --tt-cream-d: #e6e1d6;
+  --tt-blue: #1d4e9e; --tt-blue-l: #bcd3ff; --tt-blue-d: #12356f; --tt-ink: #1a1a1e; --tt-red: #c8312e; --tt-leather: #5e211b;
+  --tt-tile: #efebe2;
+  --tt-glass-1: #2f4058; --tt-glass-2: #1c2638; --tt-glass-3: #10151f;
+}
+/* tường gạch thẻ men trắng: đèn rọi từ trên + tối nhẹ về chân tường + nẹp crôm ở chân */
+.tt-wall { background-color: var(--tt-tile); background-image:
+    radial-gradient(110% 60% at 50% -6%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 65%),
+    linear-gradient(to bottom, rgba(40, 30, 10, 0) 55%, rgba(40, 30, 10, .14) 100%),
+    url("img/tile.svg");
+  background-size: auto, auto, 320px 160px; }
+.tt-hotline .ck-u.tt-hot { background: var(--tt-blue); color: var(--tt-cream); }
+.bp-dots { border-bottom-color: rgba(26, 26, 30, .55) !important; }

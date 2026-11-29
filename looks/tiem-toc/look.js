@@ -17,6 +17,8 @@
   const CK = window.CK; if (!CK) return;
   const W = 1080, H = 1920;
   const TT = {};
+  /* màu đọc từ token của look.css (biến thể đổi token) – không ghi mã màu trong cảnh */
+  TT.tok = function (name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); };
   const arr = (x) => (x == null ? [] : (x.length != null && !x.nodeType ? Array.from(x) : [x]));
   const div = function (host, cls, css) { const e = document.createElement("div"); e.setAttribute("data-layout-ignore", ""); if (cls) e.className = cls; if (css) e.style.cssText = css; host.appendChild(e); return e; };
   TT.div = div;

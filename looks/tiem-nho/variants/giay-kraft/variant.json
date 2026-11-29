@@ -1,0 +1,27 @@
+{
+  "id": "giay-kraft",
+  "name_vi": "Giấy kraft",
+  "tagline_vi": "Thực đơn in trên giấy kraft như túi bánh mang đi: chữ espresso, con dấu đất nung, hoá đơn trắng vẫn in ra.",
+  "axis": "chat-lieu",
+  "palette": {
+    "bg": "#cfb08a",
+    "paper": "#cfb08a",
+    "card": "#b8956b",
+    "ink": "#2b1d16",
+    "muted": "#4c3729",
+    "accent": "#6c2d18",
+    "accent-light": "#db8f70",
+    "cap-on-paper": "#2b1d16",
+    "cap-key-dark": "#6c2d18"
+  },
+  "energy": 1,
+  "keywords": ["mang đi", "takeaway", "bánh mang đi", "bánh mì", "túi giấy"],
+  "avoid_for_vi": ["sang trọng", "nông sản"],
+  "fx": {"text": "viet-tay", "accent": "gach-chan", "photo": "anh-luot", "land": "dan-nhan"},
+  "transitions": {"default": "cut"},
+  "prefer": {
+    "open": "hoa-don",
+    "roles": {"hook": ["hoa-don", "mo-anh"], "list": ["thuc-don", "hoa-don"], "proof": ["the-tich-diem", "khung-anh"]}
+  },
+  "scenes": []
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  ve-tua (Bảng trắng) – CÂU MỞ VIẾT LÊN BẢNG: bàn tay viết dòng đề (xanh) rồi tựa lớn (đen, từ nhấn cam), gạch chân cam hai nét,
+  rồi vẽ một hình to chiếm nửa dưới khung (bóng đèn, kính lúp, giọt nước, chiếc lá, trái đất, lá cờ, đồng hồ). Không ảnh.
+  Biến: kicker, title, icon
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng đề (xanh)","default":""},
+  {"id":"title","type":"string","label":"Tựa (| xuống dòng, *nhấn*)","default":""},
+  {"id":"icon","type":"string","label":"Hình vẽ (bong-den, kinh-lup, giot-nuoc, la, trai-dat, co-dich, dong-ho)","default":"bong-den"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .vt-k { position: absolute; left: 96px; top: 196px; width: 888px; }
+      .vt-t { position: absolute; left: 90px; top: 290px; width: 900px; text-align: left; z-index: 5; }
+    </style>
+    <div class="ck-stage">
+      <div class="bt-kicker vt-k"></div>
+      <div class="bt-hand bt-title vt-t"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = BT.setup(s), k = s.$(".vt-k"), t = s.$(".vt-t");
+        CK.text(k, s.v.kicker || "", "line"); if (!s.v.kicker) k.classList.add("ck-empty");
+        const refit = BT.fitText(t, s.v.title, { w: 900, h: 560, min: 96, start: 196, pref: 140 });
+        if (!s.v.kicker) t.style.top = "230px";
+        const u1 = BT.p(B.under, "", "o", 10), u2 = BT.p(B.under, "", "o", 9);
+        const layout = function () {
+          refit(); const r = CK.rng(31), e = BT.em(s, t), y = e.y + e.h * 0.93;
+          u1.setAttribute("d", BT.R.under(e.x, e.x + e.w, y, r)); u2.setAttribute("d", BT.R.under(e.x + 18, e.x + e.w - 10, y + 24, r));
+        };
+        BT.ready(s, layout);
+        const icon = BT.icon(B.under, s.v.icon || "bong-den", 540, 1330, 800, 11);
+        let at = s.at(-0.15);
+        if (s.v.kicker) at = B.pen.write(k, at, 0.42, { ink: "b" }) + 0.06;
+        at = B.pen.write(t, at, 1.15) + 0.05;
+        at = B.pen.stroke([u1, u2], at, 0.4) + 0.08;
+        B.pen.stroke(icon, at, Math.max(0.9, Math.min(1.8, s.d - (at - s.pre) - 0.5)));
+        B.pen.done();
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

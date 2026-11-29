@@ -1,0 +1,60 @@
+{
+  "id": "nang",
+  "name_vi": "Nắng",
+  "tagline_vi": "Số tạp chí ban ngày: mọi trang là giấy ngà sáng, ảnh trong khung vòm, chữ than và đường chỉ đồng thau đậm hơn.",
+  "axis": "sang-toi",
+  "palette": {
+    "bg": "#f3ede2",
+    "night": "#e7dfd0",
+    "coal": "#2a2620",
+    "ink": "#1d1b18",
+    "muted": "#6b6254",
+    "accent": "#7a5a28",
+    "accent-light": "#b38b4d",
+    "cap-on-paper": "#2a2620",
+    "cap-key-dark": "#7a5a28",
+    "cap-on-photo": "#fbf7ef"
+  },
+  "energy": 1,
+  "keywords": [
+    "nghỉ dưỡng",
+    "resort",
+    "ban ngày",
+    "biển",
+    "tươi sáng"
+  ],
+  "avoid_for_vi": [
+    "khuyến mãi dồn dập",
+    "về đêm"
+  ],
+  "fx": {
+    "text": "gian",
+    "accent": "gach-chan",
+    "photo": "anh-luot",
+    "land": "truot-vao"
+  },
+  "transitions": {
+    "default": "dissolve"
+  },
+  "prefer": {
+    "open": "mo-vom",
+    "roles": {
+      "hook": [
+        "mo-vom",
+        "bia"
+      ],
+      "label": [
+        "khung-vom",
+        "doi",
+        "anh-nhan"
+      ],
+      "chapter": [
+        "mo-vom"
+      ],
+      "locate": [
+        "anh-nhan"
+      ]
+    }
+  },
+  "scenes": []
+}

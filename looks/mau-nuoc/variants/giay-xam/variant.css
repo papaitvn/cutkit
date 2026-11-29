@@ -1,0 +1,28 @@
+/* «Màu nước – Giấy xám»: giấy than tối; màu bột sáng chồng kiểu screen; chữ kem. Chỉ ghi đè token + ảnh giấy. */
+:root {
+  --mn-accent-text: #f4ab95;
+  --mn-on-ground: #f4efe5;
+  --mn-on-ground-2: #d6cfc2;
+  --mn-on-wash: #f7f3ea;
+  --mn-on-patch: #f4efe5;
+  --mn-em: #f7f3ea;
+  --mn-patch: #3b4049;
+  --mn-glaze: #1a1c21;
+  --mn-p1: #6f9fcc;
+  --mn-p2: #d9ad4c;
+  --mn-p3: #86ad5c;
+  --mn-p4: #a68cc4;
+  --mn-p5: #c98458;
+  --mn-sepia: #efe6d2;          /* nét chi tiết màu kem (bút trắng) */
+  --mn-swash: #5a4416;          /* vệt nhấn tối để chữ kem vẫn đọc rõ */
+  --mn-ground-wash: #24395a;
+  --mn-pool: #5c4518;
+  --mn-end-wash: #2c4a2c;
+  --mn-blend: screen;
+  --mn-tooth-o: 0.55;
+  --ck-cap-on-photo: #f7f3ea;
+  --ck-cap-key: #f4ab95;
+}
+.mn-paper, .mn-patch, .ck-kw-t { background-image: url("img/paper-xam.jpg"); }
+/* lớp màu đỡ phụ đề trên ảnh vẫn phải làm TỐI ảnh */
+html:not(#v) .mn-paint.mn-glaze { mix-blend-mode: multiply; }

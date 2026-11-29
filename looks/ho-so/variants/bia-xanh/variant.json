@@ -1,0 +1,37 @@
+{
+  "id": "bia-xanh",
+  "name_vi": "Bìa xanh",
+  "tagline_vi": "Bìa hồ sơ nhựa xanh lam quen thuộc ở mọi văn phòng làm nền cả khung; phiếu trắng ngà nổi lên, chữ kem trên bìa.",
+  "axis": "mau-dac",
+  "palette": {
+    "bg": "#1b3fa0",
+    "ink": "#f6f2e8",
+    "muted": "#d9e1f6",
+    "accent": "#1b3fa0",
+    "accent-light": "#bfcdfa",
+    "cap-on-paper": "#f6f2e8",
+    "cap-key": "#ffe08a",
+    "cap-key-dark": "#ffe08a",
+    "kw-bg": "#f6f2e8",
+    "kw-ink": "#1b3fa0"
+  },
+  "energy": 2,
+  "keywords": ["thủ tục nhanh", "dịch vụ trọn gói", "kế toán dịch vụ", "nhanh gọn"],
+  "avoid_for_vi": ["sang trọng", "tang lễ"],
+  "fx": {"photo": "che-mo", "land": "dong-dau"},
+  "transitions": {"default": "hs-ngan"},
+  "prefer": {
+    "open": "mo-anh",
+    "roles": {
+      "hook": ["mo-anh", "bia"],
+      "proof": ["phieu", "so"],
+      "list": ["phieu", "giay-to", "ngan"],
+      "stat": ["so", "lich"],
+      "chapter": ["ngan", "bia"]
+    }
+  },
+  "scenes": [
+    {"id": "bia", "use_vi": "Câu mở bằng chữ: bìa hồ sơ nhựa xanh có tai nhựa trong mang nhãn, nhãn giấy trắng lớn với tiêu đề và ô điền tay bút xanh; nắp gài nhựa với cúc bấm kim loại ở nửa dưới."},
+    {"id": "dinh-kem", "use_vi": "Ảnh ngang cần thấy TRỌN: bìa nhựa trong nằm trên bìa xanh, nhãn đánh máy mang tiêu đề, ảnh in 3:2 ghim bấm; xấp bìa khác ló ở đáy. Phụ đề chữ kem trên nền xanh, giữa bìa và xấp bìa."}
+  ]
+}

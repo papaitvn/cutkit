@@ -1,0 +1,55 @@
+{
+  "id": "kem",
+  "name_vi": "Kem",
+  "tagline_vi": "Gameshow ban ngày trên nền kem: khối «HẠNG» vàng viền mòng két đập xuống, số lăn, viền bóng đèn chạy quanh thẻ xanh đậm.",
+  "axis": "sang-toi",
+  "palette": {
+    "bg": "#fff6dc",
+    "ink": "#06343d",
+    "cap-on-paper": "#06343d",
+    "cap-key-dark": "#06343d"
+  },
+  "energy": 3,
+  "keywords": [
+    "đồ dùng gia đình",
+    "mẹ bỉm",
+    "ban ngày",
+    "sáng sủa"
+  ],
+  "avoid_for_vi": [
+    "tin buồn",
+    "pháp lý, y tế"
+  ],
+  "fx": {
+    "text": "lat",
+    "accent": "khoanh",
+    "photo": "xep-chong",
+    "land": "dong-dau"
+  },
+  "transitions": {
+    "default": "xh-lat"
+  },
+  "prefer": {
+    "open": "hang",
+    "roles": {
+      "list": [
+        "thang",
+        "buc-nhan-giai"
+      ],
+      "payoff": [
+        "buc-nhan-giai",
+        "thang",
+        "toan-khung"
+      ],
+      "stat": [
+        "dua-so",
+        "con-so"
+      ],
+      "cta": [
+        "ket"
+      ]
+    }
+  },
+  "scenes": [],
+  "fx_note_vi": "Hiệu ứng chữ chọn loại dựng THEO DÒNG: hiệu ứng tách theo từ (bat / troi-tu) làm dấu móc của Ể / Ẩ trong phông Bungee nhảy lên dòng trên (KHÔNG → «KHỘNG», BIỂN → «BIÊN») – lỗi VIS-05, đã thấy trên ảnh mẫu."
+}

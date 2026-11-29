@@ -1,0 +1,39 @@
+/* Biến thể «Bàn đá» của «Túi tiền» – CHỈ ghi đè (nạp sau look.css). Cùng đồ vật (hũ xu, phong bì, hoá đơn, đồng xu), khác mặt
+   bàn: gỗ sồi → đá trắng vân xám (img/da.jpg), ánh sáng ban ngày, bóng đổ lạnh; phong bì và giấy trắng tinh thay kem. */
+:root {
+  --tt-sweep: #f2f3f1;
+  --tt-paper: #ffffff;
+  --tt-muted: #4a5548;
+  --tt-night: #12201b;
+  --tt-band: #ffffff;
+  --tt-paper-ink: #18211c;
+  --tt-k-oak: #2b3a33;
+}
+.tt-sweep { background:
+  radial-gradient(120% 70% at 22% 18%, rgba(255, 255, 255, .8) 0%, rgba(255, 255, 255, 0) 60%),
+  linear-gradient(180deg, #f4f5f3 0%, #eceeec 52%, #dfe2df 74%, #d5d9d6 100%); }
+.tt-night { background:
+  radial-gradient(70% 46% at 50% 40%, rgba(150, 175, 160, .26) 0%, rgba(40, 60, 50, .10) 55%, rgba(0, 0, 0, 0) 80%),
+  linear-gradient(180deg, #16261f 0%, #12201b 60%, #0d1814 100%); }
+/* mặt bàn đá trắng vân xám, ánh sáng ban ngày từ cửa sổ */
+.tt-oak { background:
+  linear-gradient(118deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .28) 40%, rgba(255, 255, 255, 0) 54%),
+  url("img/da.jpg") 0 0 / 1080px 1920px, #eef0ee; }
+.tt-oak::after { background: radial-gradient(110% 80% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(40, 52, 58, .2) 100%); }
+/* giấy, phong bì trắng; bóng đổ lạnh */
+.tt-paper { background: linear-gradient(175deg, #ffffff 0%, #f6f7f6 100%); box-shadow: 0 16px 34px rgba(25, 35, 40, .24), 0 3px 6px rgba(25, 35, 40, .16); }
+.tt-print { background: #ffffff; box-shadow: 0 18px 36px rgba(25, 35, 40, .28), 0 3px 6px rgba(25, 35, 40, .18); }
+.tt-env { background: linear-gradient(170deg, #ffffff 0%, #f5f6f6 60%, #e7eaea 100%);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, .8) inset, 0 18px 30px rgba(25, 35, 40, .26), 0 4px 8px rgba(25, 35, 40, .16); }
+.tt-env-flap { background: linear-gradient(to bottom right, rgba(0, 0, 0, 0) calc(50% - 2px), rgba(80, 95, 100, .22) 50%, rgba(255, 255, 255, .7) calc(50% + 2px), rgba(0, 0, 0, 0) calc(50% + 4px)) left / 50.2% 100% no-repeat,
+              linear-gradient(to bottom left, rgba(0, 0, 0, 0) calc(50% - 2px), rgba(80, 95, 100, .22) 50%, rgba(255, 255, 255, .7) calc(50% + 2px), rgba(0, 0, 0, 0) calc(50% + 4px)) right / 50.2% 100% no-repeat; }
+.tt-envb { background: linear-gradient(170deg, #ffffff 0%, #f1f3f3 100%); box-shadow: 0 18px 30px rgba(25, 35, 40, .26), 0 4px 8px rgba(25, 35, 40, .16); }
+.tt-envb > .sl { background: linear-gradient(100deg, #e9ecec 0%, #f6f7f7 100%); }
+.tt-envb > .sr { background: linear-gradient(260deg, #e4e8e8 0%, #f4f6f6 100%); }
+.tt-envb > .bw > .bt { background: linear-gradient(180deg, #fbfcfc 0%, #edf0f0 100%); }
+.tt-envb > .fw > .fl { background: linear-gradient(180deg, #eef1f1 0%, #fbfcfc 100%); }
+.tt-label { background:
+    linear-gradient(90deg, rgba(60, 70, 75, .14) 0%, rgba(60, 70, 75, 0) 10%, rgba(255, 255, 255, .0) 60%, rgba(60, 70, 75, .16) 100%),
+    linear-gradient(180deg, var(--ck-accent) 0 14px, #ffffff 14px calc(100% - 14px), var(--ck-accent) calc(100% - 14px)); box-shadow: 0 6px 14px rgba(25, 35, 40, .2); }
+.tt-shadow { background: radial-gradient(closest-side, rgba(25, 35, 40, .36), rgba(25, 35, 40, .14) 60%, rgba(25, 35, 40, 0)); }
+.tt-jar-shadow { background: radial-gradient(closest-side, rgba(25, 35, 40, .38), rgba(25, 35, 40, .16) 60%, rgba(25, 35, 40, 0)); }

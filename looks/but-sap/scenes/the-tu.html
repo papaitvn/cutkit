@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  the-tu (Bút sáp) – THUẬT NGỮ / TỪ MỚI: trang tô sáp xanh lá nhạt, trên đó một tấm thẻ giấy vẽ như sách tranh của bé: chữ đề, TỪ viết
+  tay thật lớn, một – hai dòng giải thích ở trên; phụ đề ở giữa (cap 720); hình bé vẽ (biến «ve») tự vẽ rồi tô kín, to tới đáy thẻ.
+  Ảnh: 0. Biến: kicker, word, def, ve
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"word","type":"string","label":"Từ / sự vật (*nhấn*)","default":""},
+  {"id":"def","type":"string","label":"Giải thích (| xuống dòng)","default":""},
+  {"id":"ve","type":"string","label":"Hình vẽ (mat-troi | nha | hoa | cay | cau-vong | ca | sao | tim | may | be)","default":"cay"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .tt-c { left: 70px; top: 170px; width: 940px; height: 1660px; z-index: 2; }
+      .tt-k { left: 140px; top: 220px; }
+      .tt-w { left: 130px; top: 278px; width: 820px; font-size: 150px; color: var(--bs-on-card); }
+      .tt-d { left: 140px; width: 800px; font-size: 42px; color: var(--bs-on-card); }
+    </style>
+    <div class="ck-stage bs-paper">
+      <div class="bs-card tt-c"></div>
+      <div class="bs-kicker bs-wax tt-k" data-t="kicker"></div>
+      <div class="bs-title bs-wax tt-w"></div>
+      <div class="bs-body tt-d" data-t="def"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { BS.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, c = s.$(".tt-c"), w = s.$(".tt-w"), d = s.$(".tt-d");
+        /* trang tô xanh nhạt – có sẵn từ đầu */
+        const G = BS.pad(s, st, 0, 0, 1080, 1920, { res: 0.5, first: true, boil: 0.6 });
+        G.fill(BS.wrect(-40, -40, 1160, 2000, 201, 0), "--bs-mint", { gap: 14, w: 18, over: 0, ang: 0.55, press: 0.6, seed: 201 });
+        G.run();
+        BS.card(s, c, 203, 7);
+        BS.title(s, w, v.word, { w: 820, h: 190, min: 80, start: 150, t: s.at(0.5) });
+        const wb = w.offsetTop + w.offsetHeight; d.style.top = (wb + 18) + "px";
+        if (v.def) BS.ink(s, d, s.at(1.0));
+        if (v.kicker) BS.ink(s, s.$(".tt-k"), s.at(0.35));
+        const P = BS.pad(s, st, 40, 140, 1000, 1720, { res: 0.7, z: 3 });
+        P.line(BS.box(84, 184, 912, 1632, 205, { over: 18 }), "line", 12, { seed: 206 }, s.at(-0.3), 0.5);
+        const name = BS.MOTIFS.indexOf(v.ve) >= 0 ? v.ve : "cay";
+        const db = v.def ? d.offsetTop + d.offsetHeight : wb, top = Math.max(880, db + 300), sz = Math.min(900, 1790 - top);
+        BS.ve(P, name, 540, top + sz / 2, sz, s.at(-0.1), 1.3, { seed: 207 });
+        P.run();
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

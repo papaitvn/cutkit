@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  tranh-anh (Bút sáp) – ẢNH PHỦ KHUNG như bé tô viền: ảnh tràn khung, vân giấy in lên ảnh, bốn mép khung bị tô sáp bốn màu tràn vào
+  (đỏ, vàng, xanh lá, xanh trời); vài ngôi sao, trái tim sáp trắng vẽ thẳng lên ảnh; mảnh giấy vẽ dán góc trên mang chữ đề + tiêu đề,
+  mảng sáp tím sẫm dưới đáy đỡ phụ đề. Ảnh: 1. Biến: kicker, title
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ta-f { left: 0; top: 0; width: 1080px; height: 1920px; }
+      .ta-c { z-index: 5; left: 84px; top: 190px; width: 760px; padding: 34px 40px 40px; transform-origin: 0 0; }
+      .ta-k { position: static; margin-bottom: 8px; }
+      .ta-t { position: relative; width: 680px; font-size: 104px; color: var(--bs-on-card); }
+    </style>
+    <div class="ck-stage bs-paper">
+      <div class="bs-frame ta-f"><div class="ck-photo ck-full" data-slot="0"></div></div>
+      <div class="bs-card ta-c">
+        <div class="bs-kicker bs-wax ta-k" data-t="kicker"></div>
+        <div class="bs-title bs-wax ta-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { BS.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, f = s.$(".ta-f"), c = s.$(".ta-c"), t = s.$(".ta-t");
+        BS.title(s, t, v.title, { w: 680, h: 380, min: 66, start: 104, t: s.at(0.15) });
+        if (!v.title && !v.kicker) c.style.display = "none";
+        BS.shade(s, f, 1080, 840);
+        BS.anh(s, f, { band: 0, line: false, seed: 41 });
+        /* bốn mép tô sáp bốn màu (vẽ trên một trang phủ khung, có sẵn từ đầu để phụ đề luôn có nền) */
+        const P = BS.pad(s, st, 0, 0, 1080, 1920, { res: 0.6, z: 3 });
+        const B = 56;
+        P.fill(BS.wrect(-30, -30, 1140, 30 + B, 1, 10), "c1", { gap: 10, w: 13, over: 10, ang: 1.2, press: 0.85, seed: 3 }, s.at(-0.3), 0.5);
+        P.fill(BS.wrect(1080 - B, -30, B + 30, 1980, 2, 10), "c3", { gap: 10, w: 13, over: 10, ang: -0.3, press: 0.9, seed: 5 }, s.at(-0.15), 0.5);
+        P.fill(BS.wrect(-30, 1920 - B, 1140, B + 30, 3, 10), "c4", { gap: 10, w: 13, over: 10, ang: 1.2, press: 0.85, seed: 7 }, s.at(0), 0.5);
+        P.fill(BS.wrect(-30, -30, 30 + B, 1980, 4, 10), "c5", { gap: 10, w: 13, over: 10, ang: -0.3, press: 0.85, seed: 9 }, s.at(0.15), 0.5);
+        /* hình sáp trắng / vàng vẽ lên ảnh */
+        const st1 = BS.star(905, 300, 62, 0.2), st2 = BS.star(170, 1040, 46, -0.3), ht = BS.heart(900, 960, 56);
+        P.line(st1.concat([st1[0], st1[1]]), "c3", 11, { seed: 11, taper: false }, s.at(0.6), 0.45);
+        P.line(st2.concat([st2[0], st2[1]]), "white", 10, { seed: 12, taper: false }, s.at(0.8), 0.4);
+        P.line(ht.concat([ht[0], ht[1]]), "white", 10, { seed: 13 }, s.at(1.0), 0.45);
+        P.run();
+        /* mảnh giấy dán góc trên, hơi nghiêng */
+        if (c.style.display !== "none") {
+          BS.card(s, c, 43, 6);
+          gsap.set(c, { rotation: -2.2 });
+          const Q = BS.pad(s, st, c.offsetLeft - 30, c.offsetTop - 30, c.offsetWidth + 60, c.offsetHeight + 80, { res: 0.7, z: 6 });
+          Q.line(BS.box(c.offsetLeft + 4, c.offsetTop + 6, c.offsetWidth - 8, c.offsetHeight - 10, 45), "accent", 10, { seed: 46 }, s.at(0.05), 0.5);
+          Q.el.style.transformOrigin = (30) + "px " + (30) + "px"; Q.el.style.transform = "rotate(-2.2deg)";
+          Q.run();
+          s.tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "steps(2)" }, s.at(-0.1));
+        }
+        if (v.kicker) BS.ink(s, s.$(".ta-k"), s.at(0.05));
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

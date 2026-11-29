@@ -101,7 +101,7 @@
     o = o || {}; units = arr(units); if (!units.length) return t;
     const masks = units.map((u) => u.parentNode);
     const st = o.stagger == null ? 0.26 : o.stagger, d = o.dur || 1.15;
-    tl.fromTo(masks, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% 0% -20% 0%)", duration: d, ease: o.ease || "power2.inOut", stagger: st }, t);
+    tl.fromTo(masks, { clipPath: "inset(-60% 100% -20% 0%)" }, { clipPath: "inset(-60% 0% -20% 0%)", duration: d, ease: o.ease || "power2.inOut", stagger: st }, t);
     return t + d + (masks.length - 1) * st;
   };
   /* chữ viết tay (một khối): lộ dần từ trái sang phải; khối có đệm trên / dưới nên dấu chồng không bị cắt */

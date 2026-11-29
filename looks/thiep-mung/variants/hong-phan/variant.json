@@ -1,0 +1,29 @@
+{
+  "id": "hong-phan",
+  "name_vi": "Hồng phấn",
+  "tagline_vi": "Thiệp giấy cotton hồng phấn, phong bì hồng nhạt, chỉ vàng sâm panh; lời chúc mở ra chậm và êm.",
+  "axis": "diu",
+  "palette": {
+    "bg": "#f7efea",
+    "paper": "#f7efea",
+    "ink": "#3a2630",
+    "muted": "#6f5a63",
+    "accent": "#d98c9c",
+    "accent-light": "#f3cbd4",
+    "cap-on-paper": "#3a2630",
+    "cap-key": "#f3cbd4",
+    "cap-key-dark": "#a34a63",
+    "kw-bg": "#e9b3bf",
+    "kw-ink": "#3a2630"
+  },
+  "energy": 1,
+  "keywords": ["tri ân", "20/11", "ngày của mẹ", "spa", "nhẹ nhàng"],
+  "avoid_for_vi": ["khai trương rộn ràng", "giảm giá sốc"],
+  "fx": {"text": "troi", "accent": "gach-chan", "photo": "sang-len", "land": "dan-nhan"},
+  "transitions": {"default": "dissolve"},
+  "prefer": {
+    "open": "mo-thiep",
+    "roles": {"hook": ["mo-thiep", "phong-bi"], "quote": ["loi-chuc"], "label": ["gui-toi", "anh-phu"]}
+  },
+  "scenes": []
+}

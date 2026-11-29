@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  ban-do-y (Bảng trắng) – BẢN ĐỒ Ý / THUẬT NGỮ: thuật ngữ viết to giữa khung, khoanh cam, rồi tỏa ra 2–4 nhánh xanh, mỗi nhánh một ý ngắn
+  (đặc điểm, ví dụ, từ liên quan). Phụ đề chữ đen ở y 1220. Không ảnh.
+  Biến: kicker, term (thuật ngữ, | xuống dòng), items (a;b;c;d – | xuống dòng trong một nhánh), at (mốc từng nhánh), icon (hình vẽ ở chân khung, tuỳ chọn)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Dòng đề (xanh)","default":""},
+  {"id":"term","type":"string","label":"Thuật ngữ (| xuống dòng)","default":""},
+  {"id":"items","type":"string","label":"Các nhánh (a|b|c|d)","default":""},
+  {"id":"at","type":"string","label":"Mốc từng nhánh (giây)","default":""},
+  {"id":"icon","type":"string","label":"Hình vẽ ở chân khung (trống = không; bong-den, kinh-lup, giot-nuoc, la, trai-dat, co-dich, dong-ho)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .bd-k { position: absolute; left: 90px; top: 196px; width: 900px; text-align: center; }
+      .bd-c { position: absolute; left: 190px; top: 610px; width: 700px; height: 300px; display: flex; align-items: center; justify-content: center; z-index: 5; }
+      .bd-term { text-align: center; width: max-content; max-width: 700px; }
+      .bd-n { position: absolute; width: 410px; height: 190px; display: flex; align-items: center; z-index: 5; }
+      .bd-n .bt-label { width: max-content; max-width: 410px; }
+      .bd-l { justify-content: flex-start; } .bd-r { justify-content: flex-end; } .bd-r .bt-label { text-align: right; }
+    </style>
+    <div class="ck-stage">
+      <div class="bt-kicker bd-k"></div>
+      <div class="bd-c"><div class="bt-hand bt-title bd-term"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = BT.setup(s), st = B.st, k = s.$(".bd-k"), term = s.$(".bd-term"), r = CK.rng(127);
+        CK.text(k, s.v.kicker || "", "line"); if (!s.v.kicker) k.classList.add("ck-empty");
+        const refitT = BT.fitText(term, s.v.term, { w: 640, h: 280, min: 80, start: 150 });
+        const items = CK.list(s.v.items).slice(0, 4);
+        const SLOT = [[92, 320, "l"], [578, 320, "r"], [92, 1000, "l"], [578, 1000, "r"]];
+        const order = items.length === 2 ? [0, 3] : items.length === 3 ? [0, 1, 2] : [0, 1, 2, 3];
+        const nodes = items.map(function (txt, i) {
+          const sl = SLOT[order[i]], box = CK.el(st, "left:" + sl[0] + "px;top:" + sl[1] + "px", "bd-n bd-" + sl[2]); box.removeAttribute("data-layout-ignore");
+          const el = CK.el(box, "", "bt-label"); el.removeAttribute("data-layout-ignore");
+          return { el: el, sl: sl, refit: BT.fitText(el, txt, { w: 410, h: 190, min: 52, start: 96 }), br: BT.p(B.under, "", "b", 10) };
+        });
+        const ring = BT.p(B.under, "", "o", 13);
+        const layout = function () {
+          refitT(); nodes.forEach((o) => o.refit()); const rr = CK.rng(131), c = BT.box(s, term);
+          const cx = c.x + c.w / 2, cy = c.y + c.h / 2, rx = c.w / 2 + 70, ry = c.h / 2 + 60;
+          ring.setAttribute("d", BT.R.ring(cx, cy, rx, ry, rr));
+          nodes.forEach(function (o) {
+            const b = BT.box(s, o.el), left = o.sl[2] === "l", up = o.sl[1] < 700;
+            const ex = left ? b.x + b.w * 0.5 : b.x + b.w * 0.5, ey = up ? b.y + b.h + 14 : b.y - 14;
+            const sx = cx + (left ? -1 : 1) * rx * 0.62, sy = cy + (up ? -1 : 1) * ry * 0.8;
+            o.br.setAttribute("d", BT.R.line(sx, sy, ex, ey, rr, { bow: 0.08, shake: 2 }));
+          });
+        };
+        BT.ready(s, layout);
+        let at = s.at(-0.2);
+        if (s.v.kicker) at = B.pen.write(k, at, 0.3, { ink: "b" }) + 0.04;
+        at = B.pen.write(term, at, 0.55) + 0.04;
+        at = B.pen.stroke(ring, at, 0.36) + 0.04;
+        const T = CK.times(s.v.at, items.length, null, 0), per = Math.max(0.28, Math.min(0.9, (s.d - (at - s.pre) - (s.v.icon ? 1.45 : 0.9)) / Math.max(1, items.length)));
+        nodes.forEach(function (o, i) {
+          if (s.v.at && T[i] != null && !isNaN(T[i])) at = Math.max(at, s.at(T[i]));
+          at = B.pen.stroke(o.br, at, per * 0.35) + 0.02;
+          at = B.pen.write(o.el, at, per * 0.6) + 0.02;
+        });
+        const ic = s.v.icon ? BT.icon(B.under, s.v.icon, 540, 1590, 480, 29) : [];
+        if (ic.length) B.pen.stroke(ic, at, 0.55);
+        B.pen.done(ic.length ? {} : { rest: { x: 700, y: 1590 } });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

@@ -65,7 +65,7 @@
         if (tU.length) tt = CK.rise(s.tl, tU, tt, { dur: 0.95, stagger: 0.14 });
         if (s.v.sub) CK.fade(s.tl, s.$(".kv-sub"), tt - 0.35, { dur: 0.6 });
         /* đường chỉ dưới tiêu đề (chỉ xanh nhạt trên ảnh tối) */
-        if (tU.length) MC.sew(s, s.$(".kv-ul"), "M0 11 L836 11", tt - 0.5, { w: 836, h: 22, dur: 1.2, dash: [24, 14], width: 6, color: "#c9d6ec", thread: "#c9d6ec", park: false });
+        if (tU.length) MC.sew(s, s.$(".kv-ul"), "M0 11 L836 11", tt - 0.5, { w: 836, h: 22, dur: 1.2, dash: [24, 14], width: 6, color: MC.col("--mc-denim-l"), thread: MC.col("--mc-denim-l"), park: false });
         else s.$(".kv-ul").style.display = "none";
       });
       window.__timelines["{{ID}}"] = tl;

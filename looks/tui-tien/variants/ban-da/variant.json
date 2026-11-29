@@ -1,0 +1,23 @@
+{
+  "id": "ban-da",
+  "name_vi": "Bàn đá",
+  "tagline_vi": "Tiền bạc chỉn chu: mặt bàn đá trắng vân xám, phong bì trắng, đồng xu sáng – cho ngân hàng, bảo hiểm.",
+  "axis": "chat-lieu",
+  "palette": {
+    "bg": "#eef0ee",
+    "ink": "#18211c",
+    "accent-ink": "#2f6e14",
+    "accent-pale": "#dff0cf",
+    "cap-on-paper": "#18211c"
+  },
+  "energy": 2,
+  "keywords": ["ngân hàng", "bảo hiểm", "ví điện tử", "app tài chính", "kế toán gia đình"],
+  "avoid_for_vi": ["chuyện bếp núc", "chợ"],
+  "fx": {"text": "in-xuong", "accent": "but-da", "photo": "anh-luot", "land": "truot-vao"},
+  "transitions": {"default": "tt-giay"},
+  "prefer": {
+    "open": "mo-xu",
+    "roles": {"list": ["hu-ngan-sach", "ba-phong-bi"], "compare": ["hu-ngan-sach", "ba-phong-bi"], "stat": ["hu-tien", "hu-ngan-sach"], "cta": ["ket"]}
+  },
+  "scenes": []
+}

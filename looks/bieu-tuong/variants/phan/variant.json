@@ -1,0 +1,55 @@
+{
+ "id": "phan",
+ "name_vi": "Màu phấn",
+ "tagline_vi": "Hình biểu tượng dịu lại: nền giấy ngà, các màu chương nhạt như phấn – xanh trời nhạt, hồng đào, xanh bạc hà, vàng bơ – mực nâu tím mềm, biển đỏ và xanh bớt gắt. Nhịp chậm, cắt thẳng; hợp bài học nhẹ cho bé nhỏ, thói quen tốt, kể chuyện có hình.",
+ "axis": "diu",
+ "palette": {
+  "bg": "#f7f1e6",
+  "paper": "#f7f1e6",
+  "ink": "#3b3346",
+  "accent": "#f2d27e",
+  "accent-light": "#f2d27e",
+  "kw-bg": "#4a6fa8",
+  "kw-ink": "#f7f1e6",
+  "cap-on-paper": "#3b3346",
+  "cap-key-dark": "#4a6fa8",
+  "cap-key": "#f2d27e"
+ },
+ "energy": 1,
+ "keywords": [
+  "màu phấn",
+  "biểu tượng màu phấn",
+  "hình biểu tượng nhẹ nhàng",
+  "thói quen tốt cho bé",
+  "bài học nhẹ cho bé",
+  "pastel icons",
+  "soft pictogram"
+ ],
+ "avoid_for_vi": [
+  "tin khẩn",
+  "cảnh báo nguy hiểm gấp",
+  "khuyến mãi dồn dập"
+ ],
+ "fx": {},
+ "transitions": {
+  "default": "cut"
+ },
+ "prefer": {
+  "open": "mo-anh",
+  "roles": {
+   "hook": [
+    "mo-anh",
+    "mo-bien"
+   ],
+   "list": [
+    "buoc",
+    "ba-o"
+   ],
+   "label": [
+    "bien-chi",
+    "toan-anh"
+   ]
+  }
+ },
+ "scenes": []
+}

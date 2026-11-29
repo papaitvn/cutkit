@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  khung-ngang (Bút sáp) – ẢNH NGANG THẤY TRỌN: tiêu đề viết sáp ở trên; ảnh 3:2 nguyên khung dán giữa trang, mép tô sáp vàng tràn vào,
+  khung sáp xanh dương hai lượt vẽ quanh; ghi chú tay trên mảnh giấy ở góc ảnh; dưới cùng hai tranh bé vẽ (ve, ve2) tự tô, to tới đáy.
+  Ảnh: 1. Biến: kicker, title, note, ve, ve2
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"note","type":"string","label":"Ghi chú tay ở góc ảnh","default":""},
+  {"id":"ve","type":"string","label":"Hình vẽ trái (mat-troi | nha | hoa | cay | cau-vong | ca | sao | tim | may | be)","default":"cay"},
+  {"id":"ve2","type":"string","label":"Hình vẽ phải","default":"hoa"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kn-b { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 3; pointer-events: none; }
+      .kn-k { left: 96px; top: 190px; }
+      .kn-t { left: 90px; top: 250px; width: 900px; font-size: 112px; }
+      .kn-f { left: 70px; top: 540px; width: 940px; height: 627px; }
+      .kn-n { z-index: 6; padding: 14px 30px 18px; font-family: var(--ck-font-display); font-weight: 700; font-size: 50px; line-height: 1.15; white-space: nowrap; }
+    </style>
+    <div class="ck-stage bs-paper">
+      <div class="bs-frame kn-f"><div class="ck-photo ck-full" data-slot="0"></div></div>
+      <div class="kn-b">
+        <div class="bs-kicker bs-wax kn-k" data-t="kicker"></div>
+        <div class="bs-title bs-wax kn-t"></div>
+      </div>
+      <div class="bs-card kn-n bs-wax" data-t="note"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { BS.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, t = s.$(".kn-t"), f = s.$(".kn-f"), n = s.$(".kn-n");
+        if (!v.kicker) t.style.top = "200px";
+        BS.title(s, t, v.title, { w: 900, h: 270, min: 70, start: 112, t: s.at(0.05) });
+        const tb = v.title ? t.offsetTop + t.offsetHeight : 260;
+        const top = Math.max(430, tb + 60);
+        f.style.top = top + "px";
+        const P = BS.anh(s, f, { col: "c3", seed: 51, band: 30, line: "c6", lineW: 14, t: s.at(-0.3), dur: 0.7, pad: 60 });
+        P.line(BS.box(f.offsetLeft - 22, top - 20, 984, 667, 53), "c6", 9, { seed: 54 }, s.at(0.3), 0.6);
+        P.run();
+        if (v.note) {
+          n.style.left = (f.offsetLeft + 940 - n.offsetWidth + 24) + "px"; n.style.top = (top - 48) + "px";
+          BS.card(s, n, 57, 5); gsap.set(n, { rotation: 2.5 });
+          s.tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "steps(2)" }, s.at(0.7));
+        }
+        /* hai tranh bé vẽ ở nửa dưới, to tới đáy */
+        const fb = top + 627, Q = BS.pad(s, st, 0, fb + 120, 1080, 1920 - fb - 120, { res: 0.7 });
+        const sz = Math.min(620, 1920 - fb - 170), ok = (x) => BS.MOTIFS.indexOf(x) >= 0;
+        BS.ve(Q, ok(v.ve) ? v.ve : "cay", 290, 1920 - sz * 0.5 - 30, sz, s.at(0.4), 1.2, { seed: 55 });
+        BS.ve(Q, ok(v.ve2) ? v.ve2 : "hoa", 800, 1920 - sz * 0.42 - 10, sz * 0.85, s.at(0.8), 1.1, { seed: 56 });
+        Q.run();
+        if (v.kicker) BS.ink(s, s.$(".kn-k"), s.at(0));
+        BS.boil(s, s.$(".kn-b"), 1);
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

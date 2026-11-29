@@ -20,16 +20,16 @@
     <style>
       #root { position: absolute; inset: 0; overflow: hidden; }
       .ket-dim { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(16, 18, 22, .78), rgba(16, 18, 22, .66) 45%, rgba(16, 18, 22, .86)); }
-      .ket-box { position: absolute; left: 110px; width: 860px; top: 330px; height: 800px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fbf7ef; }
+      .ket-box { position: absolute; left: 110px; width: 860px; top: 330px; height: 800px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--tc-on-ground); }
       .ket-logo { height: 120px; margin-bottom: 44px; object-fit: contain; }
       .ket-k { margin-bottom: 40px; }
       .ket-title { font-size: 132px; }
       .ket-r { width: 150px; margin: 48px 0 36px; }
-      .ket-sub { color: #efe7d8; max-width: 800px; }
+      .ket-sub { color: var(--tc-on-ground-2); max-width: 800px; }
       .ket-cta { margin-top: 56px; border: 2px solid var(--ck-accent-light); padding: 26px 58px 25px; position: relative; overflow: hidden; }
-      .ket-cta span { position: relative; font-family: var(--ck-font-body); font-weight: 600; font-size: 34px; letter-spacing: .24em; text-transform: uppercase; color: #fbf7ef; white-space: nowrap; }
+      .ket-cta span { position: relative; font-family: var(--ck-font-body); font-weight: 600; font-size: 34px; letter-spacing: .24em; text-transform: uppercase; color: var(--tc-on-ground); white-space: nowrap; }
       .ket-fill { position: absolute; inset: 0; background: var(--ck-accent-light); }
-      .ket-contact { margin-top: 34px; font-family: var(--ck-font-body); font-weight: 500; font-size: 32px; letter-spacing: .06em; color: #efe7d8; }
+      .ket-contact { margin-top: 34px; font-family: var(--ck-font-body); font-weight: 500; font-size: 32px; letter-spacing: .06em; color: var(--tc-on-ground-2); }
     </style>
     <div class="ck-stage tc-night">
       <div class="ck-photo ck-full" data-slot="0"></div>
@@ -61,7 +61,7 @@
         CK.rise(s.tl, lines, s.at(0.25), { dur: 1.1, stagger: 0.16 });
         CK.grow(s.tl, s.$(".ket-r"), s.at(0.8), { dur: 0.9, origin: "50% 50%" });
         if (s.v.sub) CK.fade(s.tl, s.$(".ket-sub"), s.at(0.95), { dur: 0.8 });
-        if (s.v.cta) { CK.wipe(s.tl, s.$(".ket-cta"), s.at(1.25), { dir: "center-x", dur: 0.9 }); CK.grow(s.tl, s.$(".ket-fill"), s.at(1.9), { dur: 0.8, origin: "0% 50%", ease: "power3.inOut" }); s.tl.fromTo(s.$(".ket-cta span"), { color: "#fbf7ef" }, { color: "#1d1b18", duration: 0.5, ease: "power1.inOut" }, s.at(2.1)); }
+        if (s.v.cta) { CK.wipe(s.tl, s.$(".ket-cta"), s.at(1.25), { dir: "center-x", dur: 0.9 }); CK.grow(s.tl, s.$(".ket-fill"), s.at(1.9), { dur: 0.8, origin: "0% 50%", ease: "power3.inOut" }); const tcs = getComputedStyle(s.root); s.tl.fromTo(s.$(".ket-cta span"), { color: tcs.getPropertyValue("--tc-on-ground").trim() }, { color: tcs.getPropertyValue("--tc-cta-on").trim(), duration: 0.5, ease: "power1.inOut" }, s.at(2.1)); }
         if (line) CK.fade(s.tl, ct, s.at(1.7), { dur: 0.7 });
       });
       window.__timelines["{{ID}}"] = tl;

@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  so-do-anh (Bảng trắng) – SƠ ĐỒ BA ẢNH: ba ảnh tròn chiếu lên bảng xếp zích zắc từ trên xuống, bàn tay khoanh từng ảnh, viết nhãn bên cạnh
+  và nối bằng mũi tên xanh – sơ đồ lớn dần theo lời. Phụ đề ở trên (y 300), chữ đen trên mặt bảng.
+  Ảnh: 3 (vuông, cắt tròn). Biến: a, b, c (nhãn từng ảnh, *nhấn*), at (mốc từng ảnh, giây sau khi cảnh vào – «0;1;2»)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"a","type":"string","label":"Nhãn ảnh 1","default":""},
+  {"id":"b","type":"string","label":"Nhãn ảnh 2","default":""},
+  {"id":"c","type":"string","label":"Nhãn ảnh 3","default":""},
+  {"id":"at","type":"string","label":"Mốc từng ảnh (giây, «0;1;2»)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .sda-n { border-radius: 50%; }
+      .sda-l { position: absolute; width: 440px; height: 220px; display: flex; flex-direction: column; justify-content: center; z-index: 5; }
+      .sda-l .bt-label { width: 100%; }
+      .sda-r .bt-label { text-align: right; }
+    </style>
+    <div class="ck-stage">
+      <div class="bt-proj sda-n" style="left: 100px; top: 450px; width: 400px; height: 400px"><div class="ck-photo" data-slot="0"></div><div class="bt-proj-tex"></div></div>
+      <div class="bt-proj sda-n" style="left: 580px; top: 790px; width: 400px; height: 400px"><div class="ck-photo" data-slot="1"></div><div class="bt-proj-tex"></div></div>
+      <div class="bt-proj sda-n" style="left: 85px; top: 1185px; width: 430px; height: 430px"><div class="ck-photo" data-slot="2"></div><div class="bt-proj-tex"></div></div>
+      <div class="sda-l" style="left: 548px; top: 540px"><div class="bt-label sda-a"></div></div>
+      <div class="sda-l sda-r" style="left: 92px; top: 880px"><div class="bt-label sda-b"></div></div>
+      <div class="sda-l" style="left: 552px; top: 1196px; height: 134px"><div class="bt-label sda-c"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = BT.setup(s), r = CK.rng(83), nodes = s.$$(".sda-n");
+        const C = [[300, 650, 200], [780, 990, 200], [300, 1400, 215]];
+        const labs = [s.$(".sda-a"), s.$(".sda-b"), s.$(".sda-c")], vals = [s.v.a, s.v.b, s.v.c], refits = [];
+        labs.forEach((el, i) => refits.push(BT.fitText(el, vals[i] || "", { w: 440, h: i === 2 ? 134 : 220, min: 50, start: 84 })));
+        BT.ready(s, () => refits.forEach((f) => f()));
+        const rings = C.map((c, i) => BT.p(B.under, BT.R.ring(c[0], c[1], c[2] + 16, c[2] + 12, r, { a0: -2.2 + i }), "k", 10));
+        const ar1 = BT.R.arrow([[455, 805], [560, 800], [632, 846]], r, { head: 30 }), ar2 = BT.R.arrow([[640, 1150], [560, 1210], [470, 1236]], r, { head: 30 });
+        const arrows = [[BT.p(B.under, ar1[0], "b", 10), BT.p(B.under, ar1[1], "b", 10)], [BT.p(B.under, ar2[0], "b", 10), BT.p(B.under, ar2[1], "b", 10)]];
+        const T = CK.times(s.v.at, 3, -0.25, 1.05);
+        nodes.forEach(function (n, i) {
+          const t0 = s.at(T[i]);
+          s.tl.fromTo(n, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(52% at 50% 50%)", duration: 0.4, ease: "power2.out" }, t0);
+          let at = B.pen.stroke(rings[i], t0, 0.38) + 0.04;
+          if (vals[i]) at = B.pen.write(labs[i], at, 0.42) + 0.04;
+          if (i < 2) B.pen.stroke(arrows[i], at, 0.24);
+        });
+        B.pen.done({ rest: { x: 780, y: 1700 } });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

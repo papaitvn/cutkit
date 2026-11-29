@@ -1,0 +1,112 @@
+<!doctype html>
+<!--
+  mo-bang (Đập hộp – Hộp trắng) – CẢNH CHỮ KÝ, MỞ PHIM: hộp mailer bìa trắng phủ bóng nhìn từ trên xuống, nắp gập liền một tấm
+  đang đóng, băng keo hồng in chữ dán ngang mép mở. Dao rọc chạy dọc mép, nắp nhấc khẽ rồi lật về phía máy quanh bản lề dưới
+  (nằm ra ngoài khung), lộ giấy lụa trắng và sản phẩm trong quầng sáng. Sản phẩm lộ ra từ giây ~1,1. Ảnh: 1.
+  Biến: kicker (chữ trên mẩu băng keo nhỏ), title, disclose (nhãn «Có tiếp thị liên kết») – y như bản gốc.
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề trên mẩu băng keo","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"disclose","type":"string","label":"Nhãn tiếp thị liên kết (trống = ẩn)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .mw-sh { position: absolute; left: 96px; top: 612px; width: 890px; height: 900px; pointer-events: none;
+        box-shadow: 16px 28px 56px rgba(50, 44, 58, .30), 3px 7px 12px rgba(50, 44, 58, .22); }
+      /* khay hộp: vành bìa trắng, bốn vách nhìn từ trên, đáy lót giấy lụa */
+      .mw-base { position: absolute; left: 96px; top: 606px; width: 890px; height: 900px; z-index: 1; background: var(--dh-tissue);
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .9), inset 0 -3px 0 rgba(60, 54, 66, .12); }
+      .mw-wall { position: absolute; left: 22px; top: 22px; right: 22px; bottom: 22px;
+        background: linear-gradient(180deg, var(--dh-wall) 0%, var(--dh-card) 9%, var(--dh-card) 91%, var(--dh-wall) 100%);
+        box-shadow: inset 0 0 0 1px rgba(60, 54, 66, .18), 0 0 0 1px rgba(60, 54, 66, .12); }
+      .mw-in { position: absolute; left: 52px; top: 62px; right: 52px; bottom: 44px; overflow: hidden;
+        box-shadow: inset 0 56px 46px -18px rgba(50, 44, 58, .5), inset 26px 0 30px -18px rgba(50, 44, 58, .22), inset -26px 0 30px -18px rgba(50, 44, 58, .22); }
+      .mw-glow { position: absolute; left: 40px; top: 40px; right: 40px; bottom: 40px; pointer-events: none;
+        background: radial-gradient(closest-side, rgba(255, 255, 255, .9), rgba(255, 255, 255, .4) 60%, rgba(255, 255, 255, 0)); }
+      .mw-phw { position: absolute; left: 24px; top: 20px; right: 24px; bottom: 20px; }
+      .mw-phw .ck-photo { inset: 0; }
+      .mw-ribbon { position: absolute; left: -10px; right: -10px; top: 70%; height: 36px; transform: rotate(-4deg);
+        background: linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 40%, rgba(120, 30, 60, .18)), var(--ck-accent); opacity: .9; }
+      /* nắp gập: một tấm bìa trắng phủ bóng, bản lề ở mép dưới; mặt trong in viền hồng */
+      .mw-lid { position: absolute; left: 90px; top: 640px; width: 902px; height: 870px; z-index: 6; transform-style: preserve-3d; }
+      .mw-face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+      .mw-out { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .8), inset 0 0 0 30px rgba(255, 255, 255, .0), inset 0 -4px 0 rgba(60, 54, 66, .1); }
+      .mw-out::after { content: ""; position: absolute; left: 36px; top: 36px; right: 36px; bottom: 36px; pointer-events: none;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, .9), inset 0 1px 2px rgba(60, 54, 66, .14); }
+      .mw-back { transform: rotateX(180deg);
+        background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .62) 40%, rgba(255, 255, 255, .45)), var(--ck-accent);
+        box-shadow: inset 0 0 0 22px var(--dh-card), inset 0 0 0 24px rgba(120, 30, 60, .18); }
+      .mw-tape { position: absolute; left: -24px; top: -30px; width: 950px; height: 60px; z-index: 7; }
+      .mw-slit { position: absolute; left: 40px; top: 637px; width: 1020px; height: 6px; z-index: 8; transform-origin: 0% 50%;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .7) 0 1px, var(--dh-slit) 1px 5px, rgba(255, 255, 255, .5) 5px 6px); }
+      .mb-cut { position: absolute; left: 0; top: 0; width: 80px; height: 340px; z-index: 9; transform-origin: 50% 100%; }
+      .mb-blade { position: absolute; left: 22px; top: 230px; width: 36px; height: 110px;
+        clip-path: polygon(20% 0, 80% 0, 80% 62%, 50% 100%, 20% 62%);
+        background: linear-gradient(90deg, rgb(125, 133, 140) 0%, rgb(232, 236, 239) 38%, rgb(255, 255, 255) 48%, rgb(185, 192, 198) 62%, rgb(108, 116, 123) 100%); }
+      .mb-handle { position: absolute; left: 6px; top: 0; width: 68px; height: 240px; border-radius: 12px 12px 6px 6px;
+        background: linear-gradient(90deg, rgba(90, 20, 45, .35) 0%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .45) 46%, rgba(255, 255, 255, 0) 62%, rgba(90, 20, 45, .4) 100%), var(--ck-accent);
+        box-shadow: 10px 14px 22px rgba(50, 30, 40, .3); }
+      .mb-title { position: absolute; left: 90px; width: 750px; font-size: 124px; color: var(--ck-ink); z-index: 10; }
+    </style>
+    <div class="ck-stage dh-desk">
+      <div class="mw-sh"></div>
+      <div class="mw-base"><div class="mw-wall"></div>
+        <div class="mw-in dh-tissue">
+          <div class="mw-ribbon"></div>
+          <div class="mw-glow"></div>
+          <div class="mw-phw"><div class="ck-photo dh-cut dh-fade-soft" data-slot="0"></div></div>
+        </div>
+      </div>
+      <div class="mw-lid"><div class="mw-face mw-out dh-card"></div><div class="mw-face mw-back"></div></div>
+      <div class="mw-slit"></div>
+      <div class="mb-cut"><div class="mb-handle"></div><div class="mb-blade"></div></div>
+      <div class="dh-t mb-title"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), title = s.$(".mb-title"), lid = s.$(".mw-lid");
+        const k = Math.max(0.62, Math.min(1, s.d / 3.4)), at = (x) => s.at(x * k);
+        /* băng keo hồng dán ngang mép mở: nửa trên nằm trên vành sau của khay, nửa dưới trên nắp (đi theo nắp) */
+        const tBase = DH.div(st, "dh-tape mw-tape", "left:66px;top:608px;width:950px;height:30px;z-index:5"); DH.div(tBase, "dh-tape-i", "");
+        const tLid = DH.div(s.$(".mw-out"), "dh-tape mw-tape", "top:0;height:32px"); DH.div(tLid, "dh-tape-i", "");
+        gsap.set(lid, { transformPerspective: 2600, transformOrigin: "50% 100%", rotationX: 0 });
+        const kick = s.v.kicker ? DH.tape(st, { x: 90, y: 262, w: 360, h: 66, rot: -2, seed: 4, z: 10 }) : null;
+        if (kick) { kick.text.className = "dh-tape-t dh-k"; kick.text.style.cssText = "position:absolute;left:30px;top:13px"; kick.text.textContent = s.v.kicker; }
+        let lines = s.v.title ? CK.text(title, s.v.title, "line") : [];
+        if (s.v.title) lines = DH.wrap(title, lines, 750, 72, 250, 124);
+        DH.ready(s, function () {
+          if (s.v.title) DH.fit(title, 750, 72, 250, 124);
+          if (kick) DH.resize(kick, Math.min(740, kick.text.offsetWidth + 60), 66);
+          title.style.top = (kick ? 346 : 268) + "px";
+        });
+        DH.disclose(s);
+        /* dao rọc chạy ngang theo mép mở, vết rọc theo sau */
+        const cut = s.$(".mb-cut"), slit = s.$(".mw-slit");
+        gsap.set(cut, { rotation: 28 });
+        s.tl.fromTo(cut, { x: -140, y: 640 - 340 }, { x: 1120, y: 640 - 340, duration: 0.62 * k, ease: "power1.inOut" }, at(0.08));
+        s.tl.fromTo(slit, { scaleX: 0 }, { scaleX: 1, duration: 0.62 * k, ease: "power1.inOut" }, at(0.08) + 0.05);
+        s.tl.set(slit, { opacity: 0 }, at(0.8));
+        /* nắp nhấc khẽ ở mép mở rồi lật về phía máy, nằm ra ngoài mép dưới khung */
+        s.tl.fromTo(lid, { rotationX: 0 }, { rotationX: 9, duration: 0.14, ease: "power2.out", immediateRender: false }, at(0.72));
+        s.tl.fromTo(lid, { rotationX: 9 }, { rotationX: 178, duration: 0.95 * k, ease: "power2.inOut", immediateRender: false }, at(0.86));
+        /* sản phẩm nhích lên trong quầng sáng trên giấy lụa */
+        s.tl.fromTo(s.$(".mw-phw"), { scale: 0.88 }, { scale: 1, duration: 1.2 * k, ease: "power3.out" }, at(0.95));
+        if (kick) DH.lay(s.tl, kick, at(1.45), { dur: 0.35 });
+        DH.lines(s.tl, lines, at(1.5), { dur: 0.6, stagger: 0.1 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

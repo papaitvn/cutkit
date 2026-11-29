@@ -1,0 +1,30 @@
+{
+  "id": "do-ruou",
+  "name_vi": "Đỏ rượu",
+  "tagline_vi": "Trang album bọc giấy màu đỏ rượu: ảnh in viền trắng, giấy can và hoa ép đặt lên nền đậm, chữ hồng phấn.",
+  "axis": "mau-dac",
+  "palette": {
+    "bg": "#5e1727",
+    "paper": "#5e1727",
+    "ink": "#fbeee9",
+    "muted": "#e0c4bf",
+    "accent-light": "#f6cdd4",
+    "cap-on-paper": "#fbeee9",
+    "cap-key": "#f6cdd4",
+    "cap-key-dark": "#f2c4cc",
+    "kw-bg": "#fdfbf7",
+    "kw-ink": "#5e1727"
+  },
+  "energy": 1,
+  "keywords": ["ăn hỏi", "đính hôn", "tiệc tối", "kỷ niệm ngày cưới", "tiệc cưới buổi tối"],
+  "avoid_for_vi": ["tươi sáng", "ngoài trời ban ngày"],
+  "fx": {"text": "viet-tay", "accent": "gach-chan"},
+  "transitions": {"default": "nv-vellum"},
+  "prefer": {
+    "open": "bia-cuoi",
+    "roles": {"hook": ["bia-cuoi", "album"], "chapter": ["thiep", "bia-cuoi"], "turn": ["cau-vellum"], "payoff": ["cau-vellum"], "list": ["album", "bo-ba"]}
+  },
+  "scenes": [
+    {"id": "cau-vellum", "use_vi": "Chữ chiếm khung: trên nền đỏ rượu một tờ giấy can TRẮNG MỜ, câu serif lớn chữ mực, chữ nhấn viết tay đỏ rượu; hoa ép ở góc. tone = linen cũng là nền đỏ rượu."}
+  ]
+}

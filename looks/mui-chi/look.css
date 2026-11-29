@@ -20,6 +20,15 @@
   --mc-denim-d: #233b63;        /* denim sẫm – chữ nhấn nhỏ trên lanh (6,8:1) */
   --mc-denim-l: #c9d6ec;        /* chỉ xanh nhạt – chữ nhấn trên denim / ảnh */
   --mc-wood: #c99b62;
+  /* màu đồ vật theo bộ áo (look.js / cảnh đọc qua MC.col hoặc var()) */
+  --mc-thread: #34558b;         /* sợi chỉ khâu mặc định (kim, khuy, đường khâu) */
+  --mc-thread-cream: #efe6d2;   /* chỉ kem khâu trên denim / ảnh */
+  --mc-thread-sand: #e9dcc0;    /* chỉ kem sẫm (chu-theu) */
+  --mc-hem: #9fb3d4;            /* đường viền gấu khâu quanh khung denim (chu-theu) */
+  --mc-shade: #2a1e0e;          /* màu bóng đổ của kim, khuy, khung thêu */
+  --mc-btn-1: #fbf6ea; --mc-btn-2: #e8dcc3; --mc-btn-3: #c4b291; --mc-btn-4: #9c8a69;   /* khuy áo ngà */
+  --mc-btn-hole: #5a4a34;
+  --mc-hoop-1: #e8c591; --mc-hoop-2: #d1a56b; --mc-hoop-3: #e3bb82; --mc-hoop-4: #b98a52; --mc-hoop-5: #a77843;   /* khung thêu gỗ */
   --ck-accent: #34558b;
   --ck-accent-light: #c9d6ec;
   --ck-muted: #4f463b;

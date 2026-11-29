@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  chuoi-anh (Một nét) – NHIỀU ẢNH NHƯ HẠT TRÊN MỘT SỢI: nét bút leo lên theo mép trái như sợi chỉ, rồi thắt lần lượt 2–3 vòng
+  so le xuống dưới – mỗi vòng một ảnh tràn ra trong đó, nhãn chữ serif nằm ở phía trống bên cạnh; nét về mặt đất, ra mép phải.
+  Ảnh: 3 (vòng ~470 × 360, ảnh ngang hay vuông). Biến: kicker, title, items (a|b|c – 2 hoặc 3 nhãn)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"items","type":"string","label":"Nhãn từng ảnh (a|b|c)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ca-k { left: 96px; top: 196px; }
+      .ca-t { left: 90px; top: 246px; width: 900px; font-size: 92px; }
+      .ca-l { width: 380px; font-size: 60px; }
+    </style>
+    <div class="ck-stage mt-paper">
+      <div class="mt-cam">
+        <div class="mt-ph ca-p0"><div class="ck-photo" data-slot="0"></div></div>
+        <div class="mt-ph ca-p1"><div class="ck-photo" data-slot="1"></div></div>
+        <div class="mt-ph ca-p2"><div class="ck-photo" data-slot="2"></div></div>
+        <div class="mt-label ca-l ca-l0"></div><div class="mt-label ca-l ca-l1"></div><div class="mt-label ca-l ca-l2"></div>
+        <div class="mt-kicker ca-k" data-t="kicker"></div>
+        <div class="mt-title ca-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MT.build(s0, function (s) {
+        const v = s.v, t = s.$(".ca-t"), B = MT.base(s), J = MT.J;
+        if (!v.kicker) t.style.top = "202px";
+        MT.write(s, t, v.title, { w: 900, h: 210, min: 64, start: 92, t: s.at(-0.35) });
+        if (v.kicker) MT.show(s, s.$(".ca-k"), s.at(-0.4));
+        const items = CK.list(v.items || ""), n = items.length >= 3 ? 3 : 2;
+        const top = Math.max(430, t.offsetTop + t.offsetHeight + 40), bot = 1330, rx = n === 3 ? 238 : 262, ry = n === 3 ? 172 : 205;
+        const gap = (bot - top - 2 * ry) / (n - 1), C = [];
+        for (let i = 0; i < n; i++) C.push([i % 2 ? 1080 - 90 - rx : 90 + rx, top + ry + gap * i]);
+        if (n === 2) s.$(".ca-p2").style.display = "none";
+        const L = new MT.Line(-40, J, { seed: 51 });
+        L.L(10, J).C(40, J, 48, J - 40, 48, J - 120).L(46, C[0][1] + 20, 0.5).seg();
+        const loops = [];
+        for (let i = 0; i < n; i++) {
+          const left = i % 2 === 0; let pts = MT.blob(53 + i * 7, C[i][0], C[i][1], rx, ry, { n: 16, wob: 0.045, a0: left && i === 0 ? 180 : 270, sq: 0.25 });
+          if (left) pts = [pts[0]].concat(pts.slice(1).reverse());          /* vòng trái: ngược chiều kim đồng hồ, ra ở góc dưới phải */
+          if (i > 0) { const p = pts[0]; L.C(L.cx + (left ? -60 : 90), L.cy + (left ? 30 : 70), p[0] + (left ? 150 : -150), p[1] - 10, p[0], p[1]); }
+          L.seg().smooth(pts, { i0: 0, over: left ? (i === 0 ? 0.375 : 0.625) : (i === n - 1 ? 0.5 : 0.625), noLead: i > 0 }); loops.push({ pts, part: L.parts.length - 1 }); L.seg();
+          const ph = s.$(".ca-p" + i), b = MT.frame(ph, pts, 4); loops[i].b = b; loops[i].ph = ph;
+          const lab = s.$(".ca-l" + i);
+          if (items[i]) { CK.rich(lab, items[i]); lab.style.left = (left ? C[i][0] + rx + 34 : 90) + "px"; CK.fitLine(lab, 1080 - 90 - rx * 2 - 34 - 90, 40, 60);
+            lab.style.top = Math.round(C[i][1] - lab.offsetHeight / 2) + "px"; if (!left) lab.style.textAlign = "right"; }
+          else lab.style.display = "none";
+        }
+        for (let i = n; i < 3; i++) s.$(".ca-l" + i).style.display = "none";
+        const last = C[n - 1]; L.C(L.cx + 40, L.cy + 160, 700, J, 860, J).seg().L(1120, J);
+        /* hẹn giờ: sợi chỉ → từng vòng (ảnh tràn ra) → về đất → đuôi */
+        const t0 = s.at(-0.3), lead = Math.min(0.5, s.d * 0.1), per = Math.max(0.5, Math.min(1.0, (s.d * 0.62) / n)), plan = [[t0, lead, "power1.in"]];
+        let tt = t0 + lead;
+        for (let i = 0; i < n; i++) {
+          if (i > 0) { plan.push([tt, 0.32, "sine.inOut"]); tt += 0.32; }
+          plan.push([tt, per, "sine.inOut"]); MT.flood(s, loops[i].ph, loops[i].b, loops[i].pts[0], tt, per * 0.95);
+          const lab = s.$(".ca-l" + i); if (items[i]) MT.show(s, lab, tt + per * 0.6, { dur: 0.5 });
+          tt += per;
+        }
+        plan.push([tt, 0.5, "sine.inOut"]); plan.push(MT.tail(s, tt + 0.5));
+        MT.ink(s, B.svg, L, plan, { pen: B.pen });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

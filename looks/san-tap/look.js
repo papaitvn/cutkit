@@ -226,7 +226,7 @@
     const lanes = [];
     for (let i = 0; i < n; i++) {
       const ln = div(s.root, "position:absolute;left:0;top:" + (i * h) + "px;width:" + W + "px;height:" + (h + 1) + "px;background:var(--ck-accent);z-index:40;pointer-events:none");
-      if (i) div(ln, "position:absolute;left:0;top:0;width:100%;height:10px;background:#f5f5f0");
+      if (i) div(ln, "position:absolute;left:0;top:0;width:100%;height:10px;background:var(--ck-white)");
       lanes.push(ln);
     }
     const cover = a + lag * (n - 1);

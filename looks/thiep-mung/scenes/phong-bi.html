@@ -23,8 +23,8 @@
       .pb-cam { position: absolute; inset: 0; transform-origin: 50% 40%; }
       .pb-env { position: absolute; left: -60px; top: 120px; width: 1200px; height: 1900px; perspective: 2300px; perspective-origin: 600px -560px; }
       .pb-in { position: absolute; left: 0; top: 0; width: 1200px; height: 1900px;
-        background: linear-gradient(to bottom, #7d1636 0%, #a8264c 30%, #c93159 100%); box-shadow: inset 0 40px 80px rgba(40, 0, 15, .45); }
-      .pb-card { position: absolute; left: 110px; top: 1320px; width: 980px; height: 1440px; filter: drop-shadow(0 22px 26px rgba(50, 0, 20, .45)); }
+        background: linear-gradient(to bottom, var(--tm-env-in-1) 0%, var(--tm-env-in-2) 30%, var(--tm-env-in-3) 100%); box-shadow: inset 0 40px 80px rgba(var(--tm-env-deep-rgb), .45); }
+      .pb-card { position: absolute; left: 110px; top: 1320px; width: 980px; height: 1440px; filter: drop-shadow(0 22px 26px rgba(var(--tm-env-deep-rgb2), .45)); }
       .pb-cin { position: absolute; left: 0; top: 0; width: 980px; height: 1440px; }
       .pb-frame { left: 44px; top: 44px; right: 44px; bottom: 44px; }
       .pb-k { position: absolute; left: 50px; right: 50px; top: 96px; text-align: center; }
@@ -32,28 +32,28 @@
       .pb-sub { position: absolute; left: 70px; right: 70px; text-align: center; font-size: 50px; font-style: italic; color: var(--ck-muted); }
       .pb-pocket { position: absolute; left: 0; top: 150px; width: 1200px; height: 1900px; pointer-events: none; }
       .pb-pocket > div { position: absolute; inset: 0; }
-      .pb-p0 { background: linear-gradient(to bottom, #f0567a, #ec5177); clip-path: polygon(0 1300px, 1200px 1300px, 1200px 1900px, 0 1900px); }
-      .pb-pl { background: linear-gradient(100deg, rgba(120, 10, 45, .16), rgba(120, 10, 45, .02)); clip-path: polygon(0 1300px, 600px 1640px, 0 1900px); }
-      .pb-pr { background: linear-gradient(260deg, rgba(120, 10, 45, .16), rgba(120, 10, 45, .02)); clip-path: polygon(1200px 1300px, 600px 1640px, 1200px 1900px); }
-      .pb-pbs { background: rgba(110, 10, 40, .2); clip-path: polygon(0 1900px, 600px 1592px, 1200px 1900px); }
-      .pb-pb { background: linear-gradient(to bottom, #f4678a, #f0567a 40%); clip-path: polygon(0 1900px, 600px 1612px, 1200px 1900px); }
-      .pb-lip { background: linear-gradient(to bottom, rgba(110, 10, 40, .28), rgba(110, 10, 40, 0)); clip-path: polygon(0 1300px, 1200px 1300px, 1200px 1330px, 0 1330px); }
-      .pb-flap-sh { position: absolute; left: 0; top: 0; width: 1200px; height: 1710px; background: linear-gradient(to bottom, rgba(90, 0, 30, 0) 80%, rgba(90, 0, 30, .38));
+      .pb-p0 { background: linear-gradient(to bottom, var(--tm-env), var(--tm-env-2)); clip-path: polygon(0 1300px, 1200px 1300px, 1200px 1900px, 0 1900px); }
+      .pb-pl { background: linear-gradient(100deg, rgba(var(--tm-env-shade-rgb), .16), rgba(var(--tm-env-shade-rgb), .02)); clip-path: polygon(0 1300px, 600px 1640px, 0 1900px); }
+      .pb-pr { background: linear-gradient(260deg, rgba(var(--tm-env-shade-rgb), .16), rgba(var(--tm-env-shade-rgb), .02)); clip-path: polygon(1200px 1300px, 600px 1640px, 1200px 1900px); }
+      .pb-pbs { background: rgba(var(--tm-env-shade2-rgb), .2); clip-path: polygon(0 1900px, 600px 1592px, 1200px 1900px); }
+      .pb-pb { background: linear-gradient(to bottom, var(--tm-env-hi), var(--tm-env) 40%); clip-path: polygon(0 1900px, 600px 1612px, 1200px 1900px); }
+      .pb-lip { background: linear-gradient(to bottom, rgba(var(--tm-env-shade2-rgb), .28), rgba(var(--tm-env-shade2-rgb), 0)); clip-path: polygon(0 1300px, 1200px 1300px, 1200px 1330px, 0 1330px); }
+      .pb-flap-sh { position: absolute; left: 0; top: 0; width: 1200px; height: 1710px; background: linear-gradient(to bottom, rgba(var(--tm-env-flap-rgb), 0) 80%, rgba(var(--tm-env-flap-rgb), .38));
         clip-path: polygon(0 0, 1200px 0, 1200px 1480px, 600px 1684px, 0 1480px); }
       .pb-flap { position: absolute; left: 0; top: 0; width: 1200px; height: 1650px; transform-style: preserve-3d; transform-origin: 50% 0%; }
       .pb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
       .pb-front { clip-path: polygon(0 0, 1200px 0, 1200px 1460px, 600px 1650px, 0 1460px);
         background: radial-gradient(70% 50% at 50% 35%, rgba(255, 255, 255, .17), rgba(255, 255, 255, 0) 70%),
           repeating-radial-gradient(circle at 40% 30%, rgba(255, 255, 255, .035) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
-          linear-gradient(to bottom, #f25e81, #f0567a 50%, #e84d75); }
+          linear-gradient(to bottom, var(--tm-env-front-1), var(--tm-env) 50%, var(--tm-env-front-3)); }
       .pb-back { transform: rotateX(180deg); clip-path: polygon(0 1650px, 1200px 1650px, 1200px 190px, 600px 0, 0 190px);
         background: radial-gradient(80% 50% at 50% 70%, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 70%),
-          radial-gradient(circle at 50% 50%, rgba(240, 86, 122, .9) 0 7px, rgba(0, 0, 0, 0) 8px) 0 0 / 64px 64px,
-          radial-gradient(circle at 50% 50%, rgba(196, 148, 56, .8) 0 3px, rgba(0, 0, 0, 0) 4px) 32px 32px / 64px 64px,
-          repeating-linear-gradient(45deg, rgba(196, 148, 56, .35) 0 1px, rgba(0, 0, 0, 0) 1px 45px),
-          repeating-linear-gradient(-45deg, rgba(196, 148, 56, .35) 0 1px, rgba(0, 0, 0, 0) 1px 45px), #fbefe9; }
+          radial-gradient(circle at 50% 50%, rgba(var(--tm-liner-dot-rgb), .9) 0 7px, rgba(0, 0, 0, 0) 8px) 0 0 / 64px 64px,
+          radial-gradient(circle at 50% 50%, rgba(var(--tm-liner-gold-rgb), .8) 0 3px, rgba(0, 0, 0, 0) 4px) 32px 32px / 64px 64px,
+          repeating-linear-gradient(45deg, rgba(var(--tm-liner-gold-rgb), .35) 0 1px, rgba(0, 0, 0, 0) 1px 45px),
+          repeating-linear-gradient(-45deg, rgba(var(--tm-liner-gold-rgb), .35) 0 1px, rgba(0, 0, 0, 0) 1px 45px), var(--tm-liner); }
       .pb-to { position: absolute; left: 200px; width: 800px; top: 1080px; text-align: center; font-family: "TM Serif", serif; font-style: italic; font-weight: 400; font-size: 64px; letter-spacing: .3em; text-transform: uppercase;
-        color: #c9395f; text-shadow: -2px -2px 1px rgba(120, 10, 40, .45), 2px 2px 1px rgba(255, 190, 205, .55); }
+        color: var(--tm-env-text); text-shadow: -2px -2px 1px rgba(var(--tm-env-shade-rgb2), .45), 2px 2px 1px rgba(var(--tm-env-light-rgb), .55); }
       .pb-pocket .pb-seal { inset: auto; left: 515px; top: 1340px; }
       .pb-fx { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
     </style>

@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  ket (Bút sáp) – KHUNG KẾT: tờ giấy vẽ; logo trong khung sáp vẽ tay, tiêu đề viết sáp, dòng phụ; lời mời viết tay với gạch chân sáp
+  hồng (không phải nút bo tròn); liên hệ chỉ lấy từ thương hiệu. Nửa dưới: cầu vồng sáp lớn tự vẽ từng dải, mấy cây bút sáp nằm dưới chân.
+  Ảnh: 0. Biến: kicker, title, sub, cta, logo
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"sub","type":"string","label":"Dòng phụ","default":""},
+  {"id":"cta","type":"string","label":"Lời mời","default":""},
+  {"id":"logo","type":"string","label":"Logo (tự điền từ thương hiệu)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .kt-box { position: absolute; z-index: 3; left: 90px; width: 900px; top: 200px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .kt-logo { height: 120px; max-width: 420px; object-fit: contain; margin-bottom: 40px; }
+      .kt-k { position: static; margin-bottom: 14px; }
+      .kt-t { position: relative; width: 900px; font-size: 140px; text-align: center; }
+      .kt-s { position: static; margin-top: 22px; width: 820px; }
+      .kt-c { position: relative; margin-top: 44px; font-family: var(--ck-font-display); font-weight: 700; font-size: 70px; line-height: 1.2;
+        color: var(--bs-accent-text); white-space: nowrap; }
+      .kt-ct { position: static; margin-top: 30px; font-family: var(--ck-font-body); font-size: 36px; letter-spacing: 0.02em; color: var(--bs-on-ground-2); }
+    </style>
+    <div class="ck-stage bs-paper">
+      <div class="kt-box">
+        <img class="kt-logo" alt="" src="" />
+        <div class="bs-kicker bs-wax kt-k" data-t="kicker"></div>
+        <div class="bs-title bs-wax kt-t"></div>
+        <div class="bs-body kt-s" data-t="sub"></div>
+        <div class="kt-c bs-wax" data-t="cta"></div>
+        <div class="kt-ct"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { BS.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, B = window.CK_BRAND || {}, box = s.$(".kt-box"), logo = s.$(".kt-logo");
+        if (v.logo) logo.src = v.logo; else logo.style.display = "none";
+        const ct = s.$(".kt-ct"), c = B.contact || {}, line = [c.phone || c.hotline, c.website || c.web].filter(Boolean).join("   ·   ");
+        if (line) ct.textContent = line; else ct.style.display = "none";
+        const t = s.$(".kt-t");
+        BS.title(s, t, v.title, { w: 900, h: 520, min: 80, start: 140, pref: 120, t: s.at(0.2),
+          layout: () => { box.style.top = Math.max(190, Math.round(680 - box.offsetHeight / 2)) + "px"; } });
+        const bot = box.offsetTop + box.offsetHeight;
+        const P = BS.pad(s, st, 0, 0, 1080, 1920, { res: 0.7, first: true });
+        /* khung logo vẽ tay */
+        if (v.logo) { const [lx, ly] = BS.off(logo, st); P.line(BS.box(lx - 30, ly - 24, logo.offsetWidth + 60, logo.offsetHeight + 48, 241), "c6", 10, { seed: 242 }, s.at(0.1), 0.5); }
+        /* gạch chân lời mời */
+        const cta = s.$(".kt-c");
+        if (v.cta) { const [cx, cy] = BS.off(cta, st), w = cta.offsetWidth, h = cta.offsetHeight;
+          P.line([[cx - 20, cy + h + 2], [cx + w * 0.5, cy + h + 12], [cx + w + 20, cy + h - 4]], "accent", 14, { seed: 243 }, s.at(1.1), 0.45);
+          BS.ink(s, cta, s.at(0.9)); }
+        /* cầu vồng + bút sáp ở nửa dưới */
+        const top = Math.max(1180, bot + 90), sz = Math.min(1080, (1840 - top) * 1.9);
+        BS.ve(P, "cau-vong", 540, top + sz * 0.22, sz, s.at(0.3), 1.4, { seed: 245 });
+        const cy0 = Math.min(1860, top + sz * 0.45);
+        BS.crayon(P, 330, cy0, 380, -0.12, "c1", s.at(1.0), 246); BS.crayon(P, 720, cy0 + 20, 420, 0.1, "c6", s.at(1.15), 247);
+        P.run();
+        if (v.logo) BS.ink(s, logo, s.at(0.05));
+        if (v.kicker) BS.ink(s, s.$(".kt-k"), s.at(0.1));
+        if (v.sub) BS.ink(s, s.$(".kt-s"), s.at(0.7));
+        if (line) BS.ink(s, ct, s.at(1.3));
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

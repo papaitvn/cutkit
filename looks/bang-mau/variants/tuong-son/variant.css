@@ -1,0 +1,30 @@
+/* Biến thể «Tường sơn» của «Bảng mẫu» – CHỈ ghi đè (nạp sau look.css). Cả bức tường đã lăn sơn ô liu (vân con lăn của bản gốc
+   nhân lên màu tường) – màu tường là token riêng --bm-wall (màu thương hiệu khách chỉ đổi màu nhấn, không đổi cả khung).
+   Chữ thẳng trên tường: kem; thẻ / nhãn / tờ giấy vẫn ngà, chữ than. Mẫu nhung đổi sang đất nung nhạt để không chìm vào tường.
+   Cảnh vốn trên gỗ óc chó (cau, danh-sach) cũng đặt lên tường sơn. */
+:root {
+  --bm-wall: #5a6a3f;
+  --bm-olive: #5a6a3f;          /* thẻ màu / lượt sơn lấy đúng màu tường */
+  --bm-olive-deep: #4e5a34;     /* chỉ dùng trên thẻ ngà */
+  --bm-olive-light: #e4ecc8;
+  --bm-on-ground: #f8f5ef;
+  --bm-on-ground2: #e4ecc8;
+  --bm-on-dark2: #e4ecc8;
+  --bm-cta: #f8f5ef;
+  --bm-on-cta: #23241e;
+}
+.bm-plaster, .ck-stage.bm-walnut { background:
+    linear-gradient(150deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 42%, rgba(0, 0, 0, .16)),
+    url("../assets/look/roll.jpg") 0 0 / 640px 640px,
+    url("../assets/look/plaster.jpg") 0 0 / 900px 900px, #5a6a3f;
+  background-blend-mode: normal, multiply, multiply, normal; color: var(--bm-on-ground); }
+/* nhung gân: đất nung nhạt */
+.bm-cord { background: linear-gradient(150deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, .22)), url("../assets/look/cord.jpg") 0 0 / 640px 640px, #c99a74;
+  background-blend-mode: normal, luminosity, normal; }
+/* chữ nhấn của tiêu đề trên tường: gạch dưới màu kem nhạt; trong thẻ ngà giữ gạch ô liu */
+.ck-stage.bm-plaster .bm-t .ck-em, .ck-stage.bm-walnut .bm-t .ck-em {
+  background: linear-gradient(to top, transparent .06em, var(--bm-olive-light) .06em, var(--bm-olive-light) .2em, transparent .2em) no-repeat 0 100% / 100% 100%; }
+.ck-stage .bm-sheet .bm-t .ck-em, .ck-stage .bm-tag .bm-t .ck-em {
+  background: linear-gradient(to top, transparent .06em, var(--bm-olive) .06em, var(--bm-olive) .2em, transparent .2em) no-repeat 0 100% / 100% 100%; }
+/* (luật của cảnh có tiền tố [data-composition-id]) nhãn tên màu trên mảng sơn thử: giấy ngà, chữ than */
+[data-composition-id] .bs-lab { --bm-ink: var(--bm-card-ink); --bm-ink2: var(--bm-card-ink2); }

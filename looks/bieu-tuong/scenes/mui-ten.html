@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  mui-ten (Biểu tượng) – VÌ THẾ NÀY → NÊN THẾ KIA: hình biểu tượng A, một mũi tên lớn tự vẽ cong xuống, hình biểu tượng B to hơn;
+  nhãn đặt cạnh từng hình. Giải thích nguyên nhân – kết quả, một quá trình, một sự biến đổi. Ảnh: 0.
+  Biến: kicker, title, a, b, bien_a, bien_b (biển:hình), mau (hàng ô dưới chân), at
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Nhãn đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Nhãn hình A (| xuống dòng)","default":""},
+  {"id":"b","type":"string","label":"Nhãn hình B (| xuống dòng)","default":""},
+  {"id":"bien_a","type":"string","label":"Hình A (biển:hình)","default":"dia:nguoi"},
+  {"id":"bien_b","type":"string","label":"Hình B (biển:hình)","default":"tron:nguoi"},
+  {"id":"mau","type":"string","label":"Màu hàng ô: ot | troi | la | nang","default":"ot"},
+  {"id":"at","type":"string","label":"Mốc hiện A; B (giây)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .mt-top { position: absolute; left: 90px; top: 176px; width: 900px; z-index: 10; }
+      .mt-title { font-size: 100px; margin-top: 18px; }
+      .mt-l { position: absolute; font-family: var(--ck-font-display); font-weight: 800; font-size: 68px; line-height: 1.04; z-index: 10; color: var(--bt-on-ground); }
+      .mt-arrow { position: absolute; inset: 0; z-index: 5; overflow: visible; }
+      .mt-signs { position: absolute; inset: 0; z-index: 7; }
+      .mt-disc { position: absolute; border-radius: 50%; z-index: 6; }
+    </style>
+    <div class="ck-stage bt-cream">
+      <div class="mt-top">
+        <div class="bt-k mt-k" data-t="kicker"></div>
+        <div class="bt-t mt-title"></div>
+      </div>
+      <svg class="mt-arrow" viewBox="0 0 1080 1920"><path class="mt-p" d="" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--bt-line);stroke-width:40"/><path class="mt-h" d="" style="fill:var(--bt-line)"/></svg>
+      <div class="mt-signs"></div>
+      <div class="mt-l mt-la"></div>
+      <div class="mt-l mt-lb"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), t0 = s.at(-0.3), title = s.$(".mt-title"), top = s.$(".mt-top");
+        if (!s.v.kicker) title.style.marginTop = "0";
+        const lines = BT.text(s, title, s.v.title, { w: 900, h: 230, min: 60, start: 104 });
+        const hue = BT.hue(s.v.mau === "dem" ? "ot" : s.v.mau, "ot");
+        BT.pattern(s, st, { hue: hue, seed: 61, y0: 1560, y1: 1920, mid: true, drift: 60 });
+        const ts = CK.times(s.v.at, 2, 0.15, 0.9);
+        const tb = Math.max(420, 176 + top.offsetHeight + 40);
+        const A = { x: 290, y: tb + 230, r: 210 }, B = { x: 720, y: Math.max(A.y + 640, 1330), r: 270 };
+        const host = s.$(".mt-signs"), sa = BT.specs(s.v.bien_a || "dia:nguoi")[0], sb = BT.specs(s.v.bien_b || "tron:nguoi")[0];
+        /* đĩa màu chương sau mỗi hình (biển «dia» kem cần nền) */
+        const d1 = CK.el(st, "left:" + (A.x - A.r - 24) + "px;top:" + (A.y - A.r - 24) + "px;width:" + (2 * A.r + 48) + "px;height:" + (2 * A.r + 48) + "px;background:var(--bt-" + hue + ")", "mt-disc");
+        const ea = BT.sign(host, sa.kind, sa.icon, { x: A.x, y: A.y, size: 2 * A.r });
+        const eb = BT.sign(host, sb.kind, sb.icon, { x: B.x, y: B.y, size: 2 * B.r });
+        /* mũi tên cong từ A xuống B */
+        const x0 = A.x, y0 = A.y + A.r + 50, x1 = B.x - B.r - 30, y1 = B.y;
+        s.$(".mt-p").setAttribute("d", "M" + x0 + " " + y0 + " C" + x0 + " " + (y1 - 60) + " " + (x0 + 60) + " " + y1 + " " + (x1 - 30) + " " + y1);
+        const hx = x1 + 6, hy = y1, hd = "M" + (hx + 34) + " " + hy + " L" + (hx - 56) + " " + (hy - 52) + " L" + (hx - 56) + " " + (hy + 52) + " Z";
+        s.$(".mt-h").setAttribute("d", hd);
+        const lab = (el, txt, x, y, w, align) => { if (!txt) { el.style.display = "none"; return []; } Object.assign(el.style, { left: x + "px", top: y + "px", width: w + "px", textAlign: align });
+          CK.text(el, txt, "line"); CK.fitBox(el, { w: w, h: 230, min: 48, start: 68 }); return BT.lines(el); };
+        const la = lab(s.$(".mt-la"), s.v.a, A.x + A.r + 50, A.y - 110, 990 - (A.x + A.r + 50), "left");
+        const lb = lab(s.$(".mt-lb"), s.v.b, 500, Math.min(B.y - B.r - 210, 1330 - 230), 490, "left");
+        const ta = s.at(ts[0]), tB = s.at(ts[1]);
+        s.tl.fromTo(d1, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "expo.out" }, Math.min(ta, t0 + 0.3));
+        BT.pop(s, ea, Math.min(ta, t0 + 0.3) + 0.1);
+        CK.rise(s.tl, la, ta + 0.2, { dur: 0.6, stagger: 0.08 });
+        CK.draw(s.tl, s.$(".mt-p"), ta + 0.35, { dur: Math.max(0.4, tB - ta - 0.35) });
+        s.tl.fromTo(s.$(".mt-h"), { opacity: 0 }, { opacity: 1, duration: 0.12 }, tB - 0.05);
+        BT.pop(s, eb, tB);
+        CK.rise(s.tl, lb, tB + 0.2, { dur: 0.6, stagger: 0.08 });
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".mt-k"), t0 + 0.1, { dir: "right", dur: 0.4 });
+        CK.rise(s.tl, lines, t0 + 0.2, { dur: 0.7, stagger: 0.1 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

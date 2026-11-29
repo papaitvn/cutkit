@@ -1,0 +1,33 @@
+/* «Bút sáp – Tranh cào»: giấy phủ sáp đen, nét viền thành nét cào cầu vồng, sáp tô sáng rực, chữ sáp trắng ngà. Chỉ ghi đè token + ảnh nền. */
+:root {
+  --bs-accent-text: #ff7fb0;
+  --bs-on-ground: #f4efe6;
+  --bs-on-ground-2: #cfc6e0;
+  --bs-on-fill: #f4efe6;
+  --bs-on-card: #f4efe6;
+  --bs-on-photo: #ffffff;
+  --bs-em: #ff7fb0;
+  --bs-card: #221d2b;
+  --bs-line: #efe8ff;
+  --bs-shade: #120f18;
+  --bs-white: #ffffff;
+  --bs-c1: #ff5a4a;
+  --bs-c2: #ffa133;
+  --bs-c3: #ffe14a;
+  --bs-c4: #5fd36a;
+  --bs-c5: #5cc4ff;
+  --bs-c6: #6b8cff;
+  --bs-c7: #b07cff;
+  --bs-c8: #ff8cc6;
+  --bs-c9: #c88850;
+  --bs-page-fill: #3a2f6b;
+  --bs-sky: #2a4f8a;
+  --bs-mint: #2c5e45;
+  --bs-peach: #6b2f50;
+  --bs-tooth: 0.35;
+  --bs-press: 1.25;
+  --bs-rainbow: 1;
+  --ck-cap-on-photo: #ffffff;
+  --ck-cap-key: #ffd23f;
+}
+.bs-paper, .bs-card, .ck-kw-t { background-image: url("img/wax.jpg"); }

@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  chu-lon (Biểu tượng) – CHỮ CHIẾM KHUNG: câu bước ngoặt / câu chốt bằng chữ Prompt đen đặc cỡ lớn trên nền ô hoạ tiết tối
+  (hoặc màu chương), từ nhấn vàng; một biển nhỏ tuỳ chọn đứng đầu câu. Ảnh: 0.
+  Biến: kicker, text, bien (biển:hình, để trống = không có), mau (dem | troi | ot | la | nang)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Nhãn đề","default":""},
+  {"id":"text","type":"string","label":"Câu (| xuống dòng, *nhấn*)","default":""},
+  {"id":"bien","type":"string","label":"Biển nhỏ (biển:hình)","default":""},
+  {"id":"mau","type":"string","label":"Màu nền: dem | troi | ot | la | nang","default":"dem"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cl-box { position: absolute; left: 90px; top: 200px; width: 900px; height: 1130px; z-index: 10; display: flex; flex-direction: column; justify-content: center; }
+      .cl-k { align-self: flex-start; margin-bottom: 30px; }
+      .cl-t { font-size: 190px; line-height: 1.0; }
+      .cl-sg { position: absolute; inset: 0; z-index: 11; }
+      .cl-veil { position: absolute; inset: 0; z-index: 2; }
+    </style>
+    <div class="ck-stage">
+      <div class="cl-veil"></div>
+      <div class="cl-box">
+        <div class="bt-k cl-k" data-t="kicker"></div>
+        <div class="bt-t cl-t"></div>
+      </div>
+      <div class="cl-sg"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), hue = BT.hue(s.v.mau, "dem"), t0 = s.at(-0.3);
+        st.classList.add("bt-hue-" + hue); if (hue === "dem") st.classList.add("bt-on-dark");
+        const pat = BT.pattern(s, st, { hue: hue, seed: 71, y0: 0, y1: 1920, slam: t0, drift: 50, light: hue !== "dem", density: 0.45 });
+        if (hue === "dem") pat.style.opacity = ".7";
+        const sp = BT.specs(s.v.bien)[0], t = s.$(".cl-t");
+        const units = BT.text(s, t, s.v.text, { w: 900, h: sp ? 860 : 1000, min: 110, start: 240, pref: 185 });
+        if (sp) { s.$(".cl-box").style.top = "460px"; s.$(".cl-box").style.height = "870px"; }
+        if (sp) BT.pop(s, BT.sign(s.$(".cl-sg"), sp.kind, sp.icon, { x: 90 + 130, y: 330, size: 260 }), t0 + 0.4);
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".cl-k"), t0 + 0.3, { dir: "right", dur: 0.4 });
+        CK.rise(s.tl, units, t0 + 0.45, { dur: 0.8, stagger: 0.12 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

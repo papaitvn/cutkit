@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  hai-ben (Một nét) – SO SÁNH: tiêu đề ở trên; nét bút đi lên theo mép trái, kẻ một đường dưới hai nhãn, dựng một đường chia
+  lượn ở giữa, rồi thắt hai vòng cao – trái và phải – mỗi vòng một ảnh tràn ra; xuống theo mép phải, ra mép phải.
+  Ảnh: 2 (vòng dọc ~430 × 600). Biến: kicker, title, a, b
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"a","type":"string","label":"Nhãn bên trái","default":"Trước"},
+  {"id":"b","type":"string","label":"Nhãn bên phải","default":"Sau"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":5},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .hb-k { left: 96px; top: 196px; }
+      .hb-t { left: 90px; top: 246px; width: 900px; font-size: 92px; }
+      .hb-l { width: 400px; text-align: center; font-size: 62px; }
+      .hb-la { left: 96px; } .hb-lb { left: 584px; }
+    </style>
+    <div class="ck-stage mt-paper">
+      <div class="mt-cam">
+        <div class="mt-ph hb-pa"><div class="ck-photo" data-slot="0"></div></div>
+        <div class="mt-ph hb-pb"><div class="ck-photo" data-slot="1"></div></div>
+        <div class="mt-label hb-l hb-la" data-t="a"></div>
+        <div class="mt-label hb-l hb-lb" data-t="b"></div>
+        <div class="mt-kicker hb-k" data-t="kicker"></div>
+        <div class="mt-title hb-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MT.build(s0, function (s) {
+        const v = s.v, t = s.$(".hb-t"), B = MT.base(s), J = MT.J, la = s.$(".hb-la"), lb = s.$(".hb-lb");
+        if (!v.kicker) t.style.top = "202px";
+        MT.write(s, t, v.title, { w: 900, h: 210, min: 64, start: 92, t: s.at(-0.35) });
+        if (v.kicker) MT.show(s, s.$(".hb-k"), s.at(-0.4));
+        [la, lb].forEach((l) => { if (l.classList.contains("ck-empty")) return; CK.fitLine(l, 400, 40, 62); });
+        const base = 1166, lh = Math.max(la.offsetHeight, lb.offsetHeight, 70);
+        la.style.top = (base - 14 - lh) + "px"; lb.style.top = (base - 14 - lh) + "px";
+        const top = Math.max(450, t.offsetTop + t.offsetHeight + 50), bot = base - lh - 40, cy = (top + bot) / 2, ry = (bot - top) / 2, rx = 218;
+        let A = MT.blob(111, 300, cy, rx, ry, { n: 16, wob: 0.04, a0: 270, sq: 0.45 }); A = [A[0]].concat(A.slice(1).reverse());
+        const Bp = MT.blob(113, 780, cy, rx, ry, { n: 16, wob: 0.04, a0: 270, sq: 0.45 });
+        const ba = MT.frame(s.$(".hb-pa"), A, 4), bb = MT.frame(s.$(".hb-pb"), Bp, 4);
+        const L = new MT.Line(-40, J, { seed: 121 });
+        L.L(10, J).C(40, J, 46, J - 50, 46, J - 140).L(48, base + 40, 0.5).C(48, base, 70, base, 110, base).L(540, base + 4).seg();
+        L.C(530, base - 120, 552, cy + 140, 540, cy).C(530, cy - 120, 548, top - 30, 540, top - 50).C(530, top - 70, 330, top - 30, A[0][0], A[0][1]).seg();
+        L.smooth(A, { i0: 0, over: 0, noLead: true }).seg();
+        L.C(420, top - 40, 660, top - 40, Bp[0][0], Bp[0][1]).seg();
+        L.smooth(Bp, { i0: 0, over: 0.25, noLead: true }).seg();
+        L.C(L.cx + 40, L.cy, 1034, cy - 60, 1034, cy + 40).L(1034, J - 130, 0.5).C(1034, J - 30, 1060, J, 1090, J).seg().L(1120, J);
+        const t0 = s.at(-0.3), k = Math.max(0.55, Math.min(1.2, s.d / 4.4));
+        const P = [[t0, 0.7 * k, "power1.in"], [0, 0.6 * k, "sine.inOut"], [0, 0.8 * k, "sine.inOut"], [0, 0.25 * k, "sine.inOut"], [0, 0.8 * k, "sine.inOut"], [0, 0.5 * k, "sine.inOut"]];
+        for (let i = 1; i < P.length; i++) P[i][0] = P[i - 1][0] + P[i - 1][1];
+        P.push(MT.tail(s, P[5][0] + P[5][1]));
+        MT.ink(s, B.svg, L, P, { pen: B.pen });
+        MT.flood(s, s.$(".hb-pa"), ba, A[0], P[2][0], P[2][1]);
+        MT.flood(s, s.$(".hb-pb"), bb, Bp[0], P[4][0], P[4][1]);
+        MT.show(s, la, P[0][0] + P[0][1] * 0.7, { dur: 0.5 }); MT.show(s, lb, P[0][0] + P[0][1] * 0.9, { dur: 0.5 });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

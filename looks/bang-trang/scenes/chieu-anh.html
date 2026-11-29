@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+  chieu-anh (Bảng trắng) – ẢNH CHIẾU KÍN KHUNG: ảnh chiếu phủ cả tấm bảng (vân bảng + vệt bóng phủ lên), một băng nam châm trắng được dán lên
+  phía trên, bàn tay viết nhãn lên băng rồi kéo mũi tên cam xuống khoanh chi tiết. Phụ đề chữ sáng trên dải tối ở chân ảnh.
+  Ảnh: 1 (1080×1920 dọc, phủ khung). Biến: title, ringX, ringY (% khung; để trống = không khoanh)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Nhãn (| xuống dòng, *nhấn*)","default":""},
+  {"id":"ringX","type":"string","label":"Vòng khoanh – x (% khung)","default":"55"},
+  {"id":"ringY","type":"string","label":"Vòng khoanh – y (% khung)","default":"48"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ca-p { left: 0; top: 0; width: 1080px; height: 1920px; }
+      .ca-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; pointer-events: none; background: linear-gradient(to top, var(--bt-shade) 0%, var(--bt-shade) 42%, rgba(0, 0, 0, 0) 100%); z-index: 3; }
+      .ca-strip { left: 80px; top: 196px; max-width: 920px; padding: 30px 46px 34px; z-index: 6; }
+      .ca-t { position: relative; width: max-content; max-width: 828px; }
+    </style>
+    <div class="ck-stage">
+      <div class="bt-proj ca-p"><div class="ck-photo" data-slot="0"></div><div class="bt-proj-tex"></div></div>
+      <div class="ca-shade" data-layout-ignore></div>
+      <div class="bt-strip ca-strip"><div class="bt-hand bt-label ca-t"></div></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = BT.setup(s), t = s.$(".ca-t"), strip = s.$(".ca-strip");
+        B.over.classList.add("bt-onphoto");
+        const refit = BT.fitText(t, s.v.title, { w: 828, h: 300, min: 64, start: 110 });
+        if (!s.v.title) strip.style.display = "none";
+        const hasRing = s.v.ringX !== "" && s.v.ringY !== "" && s.v.ringX != null;
+        const cx = Math.max(220, Math.min(860, 1080 * (Number(s.v.ringX) || 55) / 100)), cy = Math.max(760, Math.min(1120, 1920 * (Number(s.v.ringY) || 48) / 100));
+        const ring = hasRing ? BT.p(B.over, "", "o", 14) : null, sh = BT.p(B.over, "", "o", 12), hd = BT.p(B.over, "", "o", 12);
+        const layout = function () {
+          refit(); const r = CK.rng(64), b = BT.box(s, strip);
+          const x0 = b.x + Math.min(b.w - 60, Math.max(80, cx - b.x - 120)), y0 = b.y + b.h + 18;
+          const a = BT.R.arrow([[x0, y0], [x0 + (cx - x0) * 0.3 - 40, (y0 + cy - 160) / 2], [cx - 30, cy - 170]], r, { head: 42 });
+          sh.setAttribute("d", a[0]); hd.setAttribute("d", a[1]);
+          if (ring) ring.setAttribute("d", BT.R.ring(cx, cy, 180, 150, r));
+        };
+        BT.ready(s, layout);
+        let at = s.at(-0.25);
+        if (s.v.title) { CK.wipe(s.tl, strip, at, { dir: "right", dur: 0.28, ease: "power2.out" }); at = B.pen.write(t, at + 0.22, 1.0) + 0.05; }
+        if (hasRing) { at = B.pen.stroke([sh, hd], at, 0.45) + 0.04; B.pen.stroke(ring, at, 0.55); }
+        B.pen.done();
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

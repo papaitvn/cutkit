@@ -19,25 +19,25 @@
       #root { position: absolute; inset: 0; overflow: hidden; }
       .cd-glow { left: -160px; top: 380px; width: 1400px; height: 1400px; }
       .cd-hang { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 400px; }
-      .cd-hook { position: absolute; left: 538px; top: 392px; width: 4px; height: 34px; background: #c9a35a; }
-      .cd-cap { position: absolute; left: 360px; width: 360px; height: 58px; background: linear-gradient(#ffa54a, #d9661a); border: 4px solid #fbe7a6; }
+      .cd-hook { position: absolute; left: 538px; top: 392px; width: 4px; height: 34px; background: var(--tt-gold); }
+      .cd-cap { position: absolute; left: 360px; width: 360px; height: 58px; background: linear-gradient(var(--tt-lantern-cap), var(--tt-lantern-lo)); border: 4px solid var(--tt-lantern-trim); }
       .cd-cap1 { top: 424px; } .cd-cap2 { top: 1408px; }
-      .cd-body { position: absolute; left: 140px; top: 460px; width: 800px; height: 970px; border-radius: 50%; overflow: hidden; background: #d9661a; }
+      .cd-body { position: absolute; left: 140px; top: 460px; width: 800px; height: 970px; border-radius: 50%; overflow: hidden; background: var(--tt-lantern-lo); }
       .cd-body .ck-photo { inset: 0; }
       .cd-lit { position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
-        box-shadow: inset 0 0 0 6px rgba(255, 210, 140, .9), inset 0 0 110px 30px rgba(242, 140, 40, .75); }
+        box-shadow: inset 0 0 0 6px rgba(var(--tt-lantern-warm-rgb), .9), inset 0 0 110px 30px rgba(var(--tt-lantern-rgb), .75); }
       .cd-ribs { position: absolute; inset: 0; pointer-events: none; }
-      .cd-ribs ellipse { fill: none; stroke: rgba(255, 214, 150, .42); stroke-width: 4; }
-      .cd-shade { position: absolute; left: 0; right: 0; top: 52%; bottom: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(17, 20, 58, 0), rgba(17, 20, 58, .62) 50%, rgba(17, 20, 58, .7)); }
+      .cd-ribs ellipse { fill: none; stroke: rgba(var(--tt-lantern-rib-rgb), .42); stroke-width: 4; }
+      .cd-shade { position: absolute; left: 0; right: 0; top: 52%; bottom: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(var(--tt-shade-rgb), 0), rgba(var(--tt-shade-rgb), .62) 50%, rgba(var(--tt-shade-rgb), .7)); }
       .cd-tas { position: absolute; left: 490px; top: 1466px; width: 100px; height: 300px;
-        background: repeating-linear-gradient(90deg, #f28c28 0 7px, #ffb25c 7px 10px, rgba(0,0,0,0) 10px 14px);
+        background: repeating-linear-gradient(90deg, var(--tt-lantern) 0 7px, var(--tt-lantern-rim) 7px 10px, rgba(0,0,0,0) 10px 14px);
         clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
-      .cd-knot { position: absolute; left: 512px; top: 1456px; width: 56px; height: 56px; border-radius: 50%; background: #fbe7a6; }
+      .cd-knot { position: absolute; left: 512px; top: 1456px; width: 56px; height: 56px; border-radius: 50%; background: var(--tt-lantern-trim); }
       .cd-box { position: absolute; left: 96px; top: 190px; width: 888px; text-align: center; }
       .cd-k { margin-bottom: 14px; }
       .cd-title { font-size: 104px; }
       .cd-pool { position: absolute; left: 90px; top: 1690px; width: 900px; height: 300px; border-radius: 50%; pointer-events: none;
-        background: radial-gradient(closest-side, rgba(255, 178, 92, .42), rgba(242, 140, 40, .16) 60%, rgba(242, 140, 40, 0) 100%); }
+        background: radial-gradient(closest-side, rgba(var(--tt-lantern-glow-rgb), .42), rgba(var(--tt-lantern-rgb), .16) 60%, rgba(var(--tt-lantern-rgb), 0) 100%); }
     </style>
     <div class="ck-stage tt-sky">
       <div class="tt-glow cd-glow" data-layout-ignore></div>

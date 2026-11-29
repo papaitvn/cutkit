@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  toan-anh (Biểu tượng) – ẢNH PHỦ KHUNG GHÉP Ô: ảnh / clip phủ cả khung, chia theo lưới ô 180 px; các ô ở mép thành ô hoạ tiết
+  màu chương (lật vào từng ô), tiêu đề trên một biển chỉ dẫn xanh có mũi tên. Ảnh: 1.
+  Biến: kicker, title, hinh (hình trên biển chỉ dẫn – để trống = mũi tên), mau
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Nhãn đề","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"hinh","type":"string","label":"Hình trên biển (mui-ten, giot, cay…)","default":"mui-ten"},
+  {"id":"mau","type":"string","label":"Màu ô: troi | ot | la | nang | dem","default":"la"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ta-tiles { position: absolute; inset: 0; z-index: 6; }
+      .ta-sign { position: absolute; left: 70px; top: 190px; width: 940px; padding: 44px 50px 50px 200px; z-index: 12; min-height: 250px; }
+      .ta-k { margin-bottom: 20px; background: var(--bt-sign-face); color: var(--bt-ink); }
+      .ta-title { font-size: 110px; color: var(--bt-on-blue); }
+      .ta-ic { position: absolute; z-index: 13; }
+      .ta-shade { z-index: 5; height: 40%; }
+    </style>
+    <div class="ck-stage bt-night">
+      <div class="ck-photo ck-full" data-slot="0"></div>
+      <div class="ck-shade-b ta-shade"></div>
+      <div class="ta-tiles"></div>
+      <div class="bt-blue ta-sign">
+        <div class="bt-k ta-k" data-t="kicker"></div>
+        <div class="bt-t ta-title"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const st = s.$(".ck-stage"), sign = s.$(".ta-sign"), title = s.$(".ta-title"), t0 = s.at(-0.3);
+        const lines = BT.text(s, title, s.v.title, { w: 700, h: 360, min: 64, start: 118 });
+        if (!s.v.title && !s.v.kicker) sign.style.display = "none";
+        const sb = () => 190 + sign.offsetHeight;
+        /* ô hoạ tiết: mép khung, tránh tấm biển và vùng phụ đề */
+        const tiles = BT.mosaic(s, s.$(".ta-tiles"), { hue: BT.hue(s.v.mau, "la"), seed: 31, pEdge: 0.78, pIn: 0.22,
+          keep: (x, y) => !(y + 180 > 150 && y < sb() + 30 && x + 180 > 70 && x < 1010) && !(y + 180 > 1130 && y < 1350) });
+        tiles.forEach((t) => s.tl.fromTo(t.el, { scaleY: 0, transformOrigin: "50% 50%" }, { scaleY: 1, duration: 0.32, ease: "power3.out" }, t0 + 0.05 + (t.i + t.j) * 0.035));
+        /* hai ô lật lại giữa cảnh – nền «sống» */
+        tiles.filter((t, k) => k % 5 === 2).slice(0, 3).forEach((t, k) => s.tl.fromTo(t.el, { scaleX: 1 }, { scaleX: -1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, s.at(1.2 + k * 0.7)));
+        if (sign.style.display !== "none") {
+          const icon = BT.iconName(s.v.hinh, "mui-ten");
+          const ic = BT.icon(st, icon, { x: 70 + 105, y: 190 + 125, size: 130, cls: "bt-ic-light ta-ic" });
+          CK.wipe(s.tl, sign, t0 + 0.1, { dir: "right", dur: 0.5, ease: "expo.out" });
+          BT.pop(s, ic, t0 + 0.45);
+          if (icon === "mui-ten") s.tl.fromTo(ic, { x: 0 }, { x: 14, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor((s.D - 1.2) / 0.6)), immediateRender: false }, t0 + 1.0);
+        }
+        if (s.v.kicker) CK.wipe(s.tl, s.$(".ta-k"), t0 + 0.35, { dir: "right", dur: 0.4 });
+        CK.rise(s.tl, lines, t0 + 0.4, { dur: 0.75, stagger: 0.1 });
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

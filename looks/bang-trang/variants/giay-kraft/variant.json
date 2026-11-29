@@ -1,0 +1,44 @@
+{
+ "id": "giay-kraft",
+ "name_vi": "Giấy kraft",
+ "tagline_vi": "Cuộn giấy kraft nâu dán tường: bút lông đen, bút sơn trắng vẽ mũi tên, bút đỏ sẫm khoanh từ khoá; mảng tô bằng sơn trắng – mộc, ấm, như buổi thảo luận nhóm.",
+ "axis": "chat-lieu",
+ "palette": {
+  "bg": "#c9a26f",
+  "paper": "#c9a26f",
+  "ink": "#1f1a14",
+  "accent": "#6b1708",
+  "accent-light": "#ffb07a",
+  "muted": "#3b2a1a",
+  "kw-bg": "#f7f1e3",
+  "kw-ink": "#1f1a14",
+  "cap-on-paper": "#1f1a14",
+  "cap-key-dark": "#6b1708"
+ },
+ "energy": 2,
+ "keywords": [
+  "giấy kraft",
+  "giấy nâu",
+  "phong cách mộc",
+  "kraft paper",
+  "thảo luận nhóm"
+ ],
+ "avoid_for_vi": [
+  "công nghệ hiện đại",
+  "vũ trụ"
+ ],
+ "fx": {},
+ "transitions": {
+  "default": "bt-truot"
+ },
+ "prefer": {
+  "open": "ve-tua",
+  "roles": {
+   "list": [
+    "so-do",
+    "vong-lap"
+   ]
+  }
+ },
+ "scenes": []
+}

@@ -1,0 +1,34 @@
+/* Biến thể «Biểu tượng – Bảng đêm» – CHỈ ghi đè (nạp sau look.css).
+   Sáng ↔ tối: nền kem thành mực đêm, tấm chữ thành mảng đêm sáng hơn một bậc, chữ kem; năm sắc độ của mỗi màu chương trầm xuống
+   (chữ kem trên sắc nhạt nhất vẫn ≥ 4,5:1); biển, cột, người biểu tượng giữ mặt kem như biển phản quang. Hình mực trên nền
+   tối đổi sang kem. */
+:root {
+  --bt-cream: #161c33;
+  --bt-plate: #262f52;
+  --bt-on-ground: #f3eee2;
+  --bt-on-plate: #f3eee2;
+  --bt-on-hue: #f3eee2;
+  --bt-night: #0e1324;
+  --bt-k-bg: #f7c548;
+  --bt-k-ink: #1a1f36;
+  --bt-line: #f3eee2;
+  --bt-pole: #8d97bd;
+  --bt-troi: #1f4580;
+  --bt-troi-0: #10264f; --bt-troi-1: #173566; --bt-troi-2: #1f4580; --bt-troi-3: #2a5799; --bt-troi-4: #34609f;
+  --bt-ot: #872f22;
+  --bt-ot-0: #4f1712; --bt-ot-1: #6b2219; --bt-ot-2: #872f22; --bt-ot-3: #9a3829; --bt-ot-4: #a5402f;
+  --bt-la: #15543b;
+  --bt-la-0: #0b3324; --bt-la-1: #10432f; --bt-la-2: #15543b; --bt-la-3: #1a6146; --bt-la-4: #1f6e4d;
+  /* «nắng» về đêm thành tím than – vàng đục trên nền tối trông bẩn */
+  --bt-nang: #3b2966;
+  --bt-nang-0: #24183f; --bt-nang-1: #2f2052; --bt-nang-2: #3b2966; --bt-nang-3: #47327a; --bt-nang-4: #523a88;
+  --bt-col-troi: #62a0ec; --bt-col-ot: #f06d5b; --bt-col-la: #4dc395; --bt-col-nang: #f7c548;
+  --bt-dem: #0e1324;
+  --bt-dem-0: #080b16; --bt-dem-1: #0e1324; --bt-dem-2: #161c33; --bt-dem-3: #1f2744; --bt-dem-4: #2a3356;
+  --ck-cap-on-paper: #f3eee2;
+  --ck-cap-key-dark: #f7c548;
+}
+/* hình mực đặt thẳng trên nền tối → kem */
+html:not(#v) .dn-grid .bt-ic, html:not(#v) .bc2-ic { color: var(--bt-sign-face); }
+html:not(#v) .bc2-ic .i2 { fill: var(--bt-plate); }
+html:not(#v) .bt-ic .i2 { fill: var(--bt-plate); }

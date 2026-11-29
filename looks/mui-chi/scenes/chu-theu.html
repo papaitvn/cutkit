@@ -59,9 +59,9 @@
         MC.ready(s, function () { if (s.v.lines) { MC.fit(t, 888, 110, mh, 170); fill(); } if (s.v.note) MC.shrink(s.$(".ct-n"), 888, 44); if (ul) { const w = sizeUl(); ul.update("M0 12 L" + w + " 12", 888, 24); } });
         if (s.v.lines) { tU = MC.wrap(t, tU, 888, 110, mh, 170); fill(); }
         /* gấu vải: đường viền khâu quanh mép khung (chỉ denim nhạt, nhanh, không kim) */
-        MC.sew(s, s.$(".ct-hem"), MC.rect(40, 40, 1000, 1840, 0), s.at(-0.3), { dur: 1.6, dash: [26, 15], width: 5, color: "#9fb3d4", hi: "rgba(255,255,255,.3)", needle: false });
+        MC.sew(s, s.$(".ct-hem"), MC.rect(40, 40, 1000, 1840, 0), s.at(-0.3), { dur: 1.6, dash: [26, 15], width: 5, color: MC.col("--mc-hem"), hi: "rgba(255,255,255,.3)", needle: false });
         /* đường may kép quanh miệng túi + đường cong trang trí (chỉ kem mộc) */
-        const pf = s.$(".ct-pfx"), sc = "#e9dcc0";
+        const pf = s.$(".ct-pfx"), sc = MC.col("--mc-thread-sand");
         [[22, 26], [36, 40]].forEach(function (p, i) {
           const x = p[0], y = p[1], ys = Math.round(436 - x * 0.35), yp = Math.round(560 - x * 1.15);
           MC.sew(s, pf, "M" + x + " " + y + " L" + x + " " + ys + " L310 " + yp + " L" + (620 - x) + " " + ys + " L" + (620 - x) + " " + y + " Z", s.at(-0.3), { w: 620, h: 560, dur: 1.6, dash: [18, 10], width: 4.5, color: sc, hi: "rgba(255,255,255,.4)", needle: false });
@@ -71,7 +71,7 @@
         /* thêu từng dòng từ trái sang phải */
         let tt = s.at(0.05);
         if (tU.length) { CK.wipe(s.tl, tU.map((u) => u.parentNode), tt, { dir: "right", dur: 0.8, stagger: 0.3, ease: "power1.inOut" }); tt += 0.8 + (tU.length - 1) * 0.3; }
-        if (tU.length) ul = MC.sew(s, s.$(".ct-ul"), "M0 12 L" + sizeUl() + " 12", tt - 0.3, { w: 888, h: 24, dur: 1.1, dash: [26, 15], width: 7, color: "#efe6d2", thread: "#efe6d2", hi: "rgba(255,255,255,.5)" });
+        if (tU.length) ul = MC.sew(s, s.$(".ct-ul"), "M0 12 L" + sizeUl() + " 12", tt - 0.3, { w: 888, h: 24, dur: 1.1, dash: [26, 15], width: 7, color: MC.col("--mc-thread-cream"), thread: MC.col("--mc-thread-cream"), hi: "rgba(255,255,255,.5)" });
         if (s.v.note) CK.wipe(s.tl, s.$(".ct-n"), tt + 0.3, { dir: "right", dur: 0.9, ease: "power1.inOut" });
       });
       window.__timelines["{{ID}}"] = tl;

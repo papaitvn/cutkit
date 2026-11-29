@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  mo-anh (Bảng trắng) – CÂU MỞ BẰNG ẢNH: ảnh được CHIẾU lên nửa dưới tấm bảng (mép trên hoà vào mặt bảng, vân bảng và vệt bóng phủ lên ảnh);
+  bàn tay viết câu hỏi ở trên, kéo mũi tên xanh xuống và khoanh cam vào chi tiết đáng chú ý trong ảnh.
+  Ảnh: 1 (1080×1280, dọc – tâm khung theo chi tiết). Biến: title, ringX, ringY (vị trí vòng khoanh, % của ô ảnh; để trống = không khoanh)
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"title","type":"string","label":"Câu hỏi (| xuống dòng, *nhấn*)","default":""},
+  {"id":"ringX","type":"string","label":"Vòng khoanh – x (% ô ảnh)","default":"50"},
+  {"id":"ringY","type":"string","label":"Vòng khoanh – y (% ô ảnh)","default":"45"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":3.6},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ma-p { left: 0; top: 690px; width: 1080px; height: 1230px; -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, black 190px); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, black 190px); }
+      .ma-t { position: absolute; left: 90px; top: 200px; width: 900px; z-index: 5; }
+    </style>
+    <div class="ck-stage">
+      <div class="bt-proj ma-p"><div class="ck-photo" data-slot="0"></div><div class="bt-proj-tex"></div></div>
+      <div class="bt-hand bt-title ma-t"></div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s) {
+        const B = BT.setup(s), t = s.$(".ma-t");
+        B.over.classList.add("bt-onphoto");
+        const refit = BT.fitText(t, s.v.title, { w: 900, h: 470, min: 90, start: 176, pref: 130 });
+        const hasRing = s.v.ringX !== "" && s.v.ringY !== "" && s.v.ringX != null;
+        const rx = 1080 * (Number(s.v.ringX) || 50) / 100, ry = 690 + 1230 * (Number(s.v.ringY) || 45) / 100;
+        const cy = Math.max(960, Math.min(1700, ry)), cx = Math.max(220, Math.min(860, rx));
+        const ring = hasRing ? BT.p(B.over, "", "o", 13) : null, sh = BT.p(B.over, "", "b", 11), hd = BT.p(B.over, "", "b", 11);
+        const layout = function () {
+          refit(); const r = CK.rng(52), L = BT.lines(s, t), last = L[L.length - 1];
+          const x0 = Math.min(940, last.x + last.w * 0.5), y0 = last.y + last.h + 10, ty = hasRing ? cy - 175 : 900;
+          const a = BT.R.arrow([[x0, y0], [x0 + (cx - x0) * 0.4 + 60, (y0 + ty) / 2], [cx + 10, ty]], r, { head: 40 });
+          sh.setAttribute("d", a[0]); hd.setAttribute("d", a[1]);
+          if (ring) ring.setAttribute("d", BT.R.ring(cx, cy, 170, 145, r));
+        };
+        BT.ready(s, layout);
+        let at = s.at(-0.2);
+        at = B.pen.write(t, at, 1.15) + 0.05;
+        at = B.pen.stroke([sh, hd], at, 0.5) + 0.05;
+        if (ring) B.pen.stroke(ring, at, 0.55);
+        B.pen.done();
+      });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

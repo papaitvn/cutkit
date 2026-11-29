@@ -1,0 +1,24 @@
+{
+  "id": "nhu-vang",
+  "name_vi": "Nhũ vàng",
+  "tagline_vi": "Thiệp in trên giấy nhũ vàng sâm panh: viền ép kim, phong bì vàng, dấu sáp hồng; hợp ngày khai trương và kỷ niệm.",
+  "axis": "chat-lieu",
+  "palette": {
+    "bg": "#e9d8ad",
+    "paper": "#e9d8ad",
+    "ink": "#2a1520",
+    "muted": "#5f4a34",
+    "cap-on-paper": "#2a1520",
+    "cap-key-dark": "#9c1c40"
+  },
+  "energy": 2,
+  "keywords": ["kỷ niệm thành lập", "tri ân khách VIP", "khai trương sang trọng", "lễ trao giải"],
+  "avoid_for_vi": ["tết", "trẻ em", "giản dị"],
+  "fx": {"text": "gian", "accent": "but-da", "photo": "che-mo", "land": "dong-dau"},
+  "transitions": {"default": "tm-nap"},
+  "prefer": {
+    "open": "phong-bi",
+    "roles": {"hook": ["phong-bi", "mo-thiep"], "stat": ["so"], "proof": ["uu-dai", "ba-thiep"], "cta": ["ket"]}
+  },
+  "scenes": []
+}

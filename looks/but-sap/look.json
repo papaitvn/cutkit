@@ -1,0 +1,448 @@
+{
+ "id": "but-sap",
+ "name_vi": "Bút sáp",
+ "group": "ve",
+ "tagline_vi": "Một tờ giấy vẽ của bé: nét sáp dày lộ hạt giấy, tô kín bằng nét qua lại tràn khỏi viền, chữ viết tay bằng sáp, ảnh của bạn được bé vẽ khung và tô màu quanh mép, bóng bay chở ảnh, trang tô kín màu cho câu chốt.",
+ "industries": [
+  "education/early-childhood-and-preschool-education",
+  "education/primary-and-secondary-education-and-k-12",
+  "news-and-entertainment/culture-and-art"
+ ],
+ "keywords": [
+  "bút sáp",
+  "bút màu sáp",
+  "tranh bút sáp",
+  "tranh bé vẽ",
+  "bé vẽ",
+  "nét vẽ trẻ con",
+  "như tranh trẻ con vẽ",
+  "vẽ như trẻ con",
+  "tranh thiếu nhi",
+  "tô màu",
+  "bài học cho bé",
+  "dạy bé",
+  "bé học",
+  "thói quen tốt cho bé",
+  "kỹ năng sống cho bé",
+  "an toàn cho bé",
+  "đánh răng",
+  "rửa tay",
+  "giờ đi ngủ",
+  "chuyện của bé",
+  "nhật ký của bé",
+  "ước mơ của bé",
+  "gia đình của bé",
+  "lớp mẫu giáo",
+  "mẫu giáo",
+  "thiếu nhi",
+  "ngày quốc tế thiếu nhi",
+  "1/6",
+  "crayon",
+  "crayon drawing",
+  "kids drawing",
+  "child's drawing",
+  "kindergarten",
+  "good habits for kids"
+ ],
+ "energy": 2,
+ "feel_vi": [
+  "hồn nhiên",
+  "vui",
+  "ấm áp",
+  "ngộ nghĩnh",
+  "thủ công",
+  "gần gũi"
+ ],
+ "avoid_for_vi": [
+  "khuyến mãi lớn",
+  "giảm giá",
+  "bất động sản",
+  "tài chính",
+  "công nghệ",
+  "tin nóng",
+  "chủ đề buồn, nghiêm trọng",
+  "thương hiệu cao cấp"
+ ],
+ "fonts": {
+  "display": "Fuzzy Bubbles 700 / 400 (OFL) – chữ viết tay bằng sáp: tiêu đề, câu chiếm khung, con số, nhãn, chữ đề",
+  "body": "Varela Round 400 (OFL) – đoạn dẫn, định nghĩa, liên hệ, phụ đề",
+  "note_vi": "Fuzzy Bubbles giống chữ bé viết bằng bút to, tròn, hơi lệch – đủ dấu chồng (Ẫ Ộ Ữ). Chữ tiêu đề mang mặt nạ hạt giấy nên lộ giấy như nét sáp. Varela Round tròn, dễ đọc ở cỡ nhỏ. Đã thử Borel (nối nét, khó đọc), Grechen Fuemen (bút lông, không giống trẻ con), Yomogi (nét bút chì mảnh)."
+ },
+ "palette": {
+  "paper": "#fbfaf5",
+  "ink": "#2e2656",
+  "muted": "#5a4f7a",
+  "accent": "#d42f6e",
+  "accent-light": "#ff9cc2",
+  "do": "#e5432f",
+  "cam": "#f58d22",
+  "vang": "#f8c823",
+  "la": "#47a84a",
+  "troi": "#4aa3e3",
+  "duong": "#2f5fcf",
+  "tim": "#7d52b8",
+  "hong": "#f281ad",
+  "nau": "#9b5b30"
+ },
+ "palette_note_vi": "Giấy vẽ trắng có hạt; nét viền và chữ bằng sáp tím than #2e2656 (không bao giờ đen). Màu nhấn DUY NHẤT là sáp hồng cánh sen #d42f6e: gạch chân từ nhấn, khoanh số, mũi tên, chữ đề, «Bước 1» (dạng chữ #c0255f cho đủ 4,5 : 1). Đỏ, cam, vàng, lá, trời, dương, tím, hồng, nâu là SÁP TRONG HỘP – để vẽ và tô tranh, quầng tô quanh ảnh, trang tô kín – không làm màu chữ.",
+ "motion_vi": "Như bé đang vẽ: nét viền chạy ra theo chiều tay (0,1–0,3 s mỗi nét), mảng tô hiện theo từng hàng nét qua lại, chữ hiện từng chữ cái như đang viết. Mọi nét vẽ và chữ «rung» nhẹ 12 hình/giây như hoạt hình vẽ tay (3 tư thế lặp). Bóng bay đung đưa chậm. Không nảy, không chớp, không lấp lánh.",
+ "pace": {
+  "shot_len_s": [
+   2.5,
+   5.0
+  ],
+  "note_vi": "Nhịp vừa (2,5–5 s mỗi cảnh). Mở bằng trang-ve (chữ dẫn) hoặc mo-anh (ảnh dẫn); bong-bay khi có 2–3 ảnh / 3 điều (một lần mỗi phim – chữ ký); chu-to cho câu đáng nhớ; con-duong cho các bước; the-tu khi giới thiệu một từ / sự vật; loi-be khi một nhân vật nói; xen ảnh (tranh-anh, khung-ngang, so-sanh) giữa các trang vẽ; kết bằng ket. Không dùng một kiểu cảnh hai lần liền; đan giấy trắng – ảnh phủ khung – trang tô màu."
+ },
+ "transitions": {
+  "default": "cut",
+  "kinds": {
+   "cut": {
+    "pre": 0
+   },
+   "bs-to": {
+    "pre": 0.8,
+    "name_vi": "Tô sáp – cảnh mới hiện dưới những nét sáp qua lại quét kín khung"
+   },
+   "bs-xe": {
+    "pre": 0.6,
+    "name_vi": "Xé trang – tờ mới lộ ra dưới mép giấy xé răng cưa"
+   }
+  },
+  "note_vi": "Mặc định cắt thẳng – mỗi cảnh tự vẽ ra trong nửa giây đầu. «bs-to» trước cảnh chữ chiếm khung, con số hoặc khung kết (2–3 lần mỗi phim); «bs-xe» khi mở một phần mới hoặc chuyển từ ảnh sang trang vẽ."
+ },
+ "captions": {
+  "mode": "phrase",
+  "anim": "none",
+  "note_vi": "Varela Round 54 px, đổi cụm tức thì. Trên giấy: chữ tím than, từ khoá hồng. Trên ảnh: chữ trắng trên mảng sáp tím sẫm (có sẵn trong cảnh), từ khoá vàng. 3–5 từ khoá cả phim."
+ },
+ "fx": {
+  "text": [
+   "trang-ve",
+   "mo-anh",
+   "tranh-anh",
+   "khung-ngang",
+   "bong-bay",
+   "chu-to",
+   "con-duong",
+   "so-sanh",
+   "the-tu",
+   "loi-be",
+   "ket"
+  ],
+  "accent": [
+   "trang-ve",
+   "mo-anh",
+   "tranh-anh",
+   "khung-ngang",
+   "bong-bay",
+   "chu-to",
+   "con-duong",
+   "so-sanh",
+   "the-tu",
+   "loi-be",
+   "ket"
+  ]
+ },
+ "music_vi": [
+  "ukulele gảy, xylophone, kèn huýt sáo 90–110 bpm",
+  "piano đồ chơi, chuông nhỏ cho phim thiếu nhi",
+  "tiếng sáp miết giấy, tiếng tô sột soạt làm sfx ở chỗ tô màu"
+ ],
+ "signatures": [
+  {
+   "id": "to-sap",
+   "name_vi": "Tranh bé vẽ tự tô",
+   "desc_vi": "Hình bé vẽ (mặt trời, ngôi nhà, bông hoa, cái cây, cầu vồng, con cá, ngôi sao, trái tim, đám mây, em bé) tự vẽ nét viền rồi tô kín bằng nét sáp qua lại tràn khỏi viền, lộ hạt giấy.",
+   "scenes": [
+    "trang-ve",
+    "the-tu",
+    "loi-be",
+    "con-duong",
+    "ket"
+   ]
+  },
+  {
+   "id": "khung-be-ve",
+   "name_vi": "Ảnh trong khung bé vẽ",
+   "desc_vi": "Ảnh của bạn được cắt mép vẽ tay, vân giấy in lên ảnh, mép ảnh bị tô sáp tràn vào và một nét viền sáp vẽ quanh; hình vẽ sáp trắng, vàng vẽ thẳng lên ảnh.",
+   "scenes": [
+    "mo-anh",
+    "tranh-anh",
+    "khung-ngang",
+    "so-sanh"
+   ]
+  },
+  {
+   "id": "bong-bay",
+   "name_vi": "Bóng bay chở ảnh",
+   "desc_vi": "Hai, ba ảnh nằm trong những quả bóng bay vẽ sáp trên nền trời tô xanh, dây bóng chụm về tay một em bé vẽ tay, bóng đung đưa chậm.",
+   "scenes": [
+    "bong-bay"
+   ]
+  },
+  {
+   "id": "trang-to-kin",
+   "name_vi": "Trang tô kín",
+   "desc_vi": "Cả trang được tô kín bằng sáp vàng theo từng hàng nét qua lại, câu chốt viết tay thật lớn lên trên.",
+   "scenes": [
+    "chu-to"
+   ]
+  }
+ ],
+ "voice": {
+  "delivery": "storytelling",
+  "name_vi": "Kể cho bé",
+  "write": "Kể hoặc giải thích như đang ngồi vẽ cùng bé: câu ngắn, tươi, hình ảnh cụ thể, xưng «bé» / «các bạn nhỏ» hoặc «mình»; có thể cho nhân vật nói một câu. Không giảng giải dài.",
+  "genre": "ke-chuyen"
+ },
+ "scenes": [
+  {
+   "id": "trang-ve",
+   "name_vi": "Mở – tờ giấy bé vẽ",
+   "roles": [
+    "hook",
+    "chapter"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu mở bằng chữ: tiêu đề viết tay bằng sáp thật lớn, gạch chân sáp hồng dưới *từ nhấn*; dưới chữ là một tranh bé vẽ (ve: mat-troi, nha, hoa, cay, cau-vong, ca, sao, tim, may, be) tự vẽ viền rồi tô kín, chiếm gần hết nửa dưới. Cũng dùng để mở một phần mới.",
+   "vars": {
+    "kicker": "Chuyện của Gấu Con",
+    "title": "Mỗi sáng|*ông mặt trời*|dậy sớm",
+    "ve": "mat-troi"
+   }
+  },
+  {
+   "id": "mo-anh",
+   "name_vi": "Mở – ảnh trong khung bé vẽ",
+   "roles": [
+    "hook",
+    "label"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "slots": [
+    "988×~1300 (dọc / vuông) – mép vẽ tay, tràn đáy khung; chủ thể ở nửa trên ô"
+   ],
+   "use_vi": "Câu mở bằng ảnh: tiêu đề viết sáp ở trên, ảnh lớn tràn xuống đáy với mép tô sáp xanh trời và nét viền sáp; ông mặt trời sáp vẽ đè lên góc ảnh, mũi tên sáp hồng chỉ từ chữ xuống ảnh; mảng sáp tím sẫm đỡ phụ đề.",
+   "vars": {
+    "kicker": "Khu vườn nhỏ của bé",
+    "title": "Bé tưới|*cây cà chua*"
+   },
+   "sample": [
+    2
+   ]
+  },
+  {
+   "id": "tranh-anh",
+   "name_vi": "Ảnh phủ khung, bé tô viền",
+   "roles": [
+    "label",
+    "locate",
+    "proof"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "light",
+   "slots": [
+    "cả khung 1080×1920 (dọc) – bốn mép bị tô sáp, nửa dưới có mảng sáp tối"
+   ],
+   "use_vi": "Một nơi chốn / khoảnh khắc cần thấy rộng: ảnh tràn khung, bốn mép tô sáp bốn màu, sao và tim sáp trắng vẽ lên ảnh; mảnh giấy vẽ dán góc trên mang chữ đề + tiêu đề.",
+   "vars": {
+    "kicker": "Ở công viên",
+    "title": "Chạy thật nhanh|*đuổi theo gió*"
+   },
+   "sample": [
+    1
+   ]
+  },
+  {
+   "id": "khung-ngang",
+   "name_vi": "Ảnh ngang thấy trọn, khung sáp",
+   "roles": [
+    "proof",
+    "locate",
+    "label"
+   ],
+   "media": 1,
+   "cap": "low",
+   "capTone": "dark",
+   "slots": [
+    "940×627 (ngang 3:2 – thấy trọn)"
+   ],
+   "use_vi": "Ảnh ngang cần thấy trọn (phong cảnh, cả nhà, cả lớp): ảnh 3:2 nguyên khung giữa trang, mép tô sáp vàng, khung sáp xanh hai lượt, ghi chú tay ở góc; nửa dưới hai tranh bé vẽ (ve, ve2) tự tô.",
+   "vars": {
+    "kicker": "Chuyến đi đầu tiên",
+    "title": "Biển *xanh thật xanh*",
+    "note": "hè năm nay",
+    "ve": "may",
+    "ve2": "ca"
+   },
+   "sample": [
+    3
+   ]
+  },
+  {
+   "id": "bong-bay",
+   "name_vi": "Ba ảnh trong bóng bay",
+   "roles": [
+    "list",
+    "proof"
+   ],
+   "media": 3,
+   "cap": "low",
+   "capTone": "dark",
+   "slots": [
+    "420×480 (oval – bóng bay)",
+    "400×450 (oval – bóng bay)",
+    "440×490 (oval – bóng bay)"
+   ],
+   "use_vi": "Ba thứ / ba điều / ba khoảnh khắc (chữ ký – một lần mỗi phim): ba ảnh trong ba quả bóng bay vẽ sáp trên trời tô xanh, dây chụm về tay em bé vẽ tay, nhãn viết tay cạnh mỗi bóng.",
+   "vars": {
+    "title": "Ba điều *bé thích*",
+    "a": "Bạn cún",
+    "b": "Hoa nắng",
+    "c": "Xe đạp"
+   },
+   "sample": [
+    4,
+    7,
+    6
+   ]
+  },
+  {
+   "id": "chu-to",
+   "name_vi": "Câu chốt trên trang tô kín",
+   "roles": [
+    "turn",
+    "quote",
+    "payoff"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Câu đáng nhớ / bước ngoặt / câu chốt: cả trang được tô kín sáp vàng theo từng hàng nét, câu viết tay cỡ chiếm khung, gạch chân sáp hồng dưới *từ nhấn*, sao và tim sáp ở góc.",
+   "vars": {
+    "kicker": "Bé nhớ nhé",
+    "title": "Răng sạch|thì *cười tươi*",
+    "by": "Bài học số 3 của Gấu Con"
+   }
+  },
+  {
+   "id": "dem-so",
+   "name_vi": "Con số khoanh sáp",
+   "roles": [
+    "stat"
+   ],
+   "media": 0,
+   "cap": "low",
+   "capTone": "dark",
+   "use_vi": "Một con số thật (từ đề bài): số viết tay thật lớn đếm lên, vòng sáp hồng khoanh quanh, tia sáp vàng cam toả ra; đơn vị, nhãn bên dưới; mấy cây bút sáp lăn ở nửa dưới trang.",
+   "vars": {
+    "kicker": "Mỗi ngày đánh răng",
+    "num": "2",
+    "unit": "lần",
+    "label": "buổi sáng và|trước khi đi ngủ"
+   }
+  },
+  {
+   "id": "con-duong",
+   "name_vi": "Các bước trên con đường sáp",
+   "roles": [
+    "list"
+   ],
+   "media": 0,
+   "cap": "low",
+   "capTone": "dark",
+   "use_vi": "Các bước / các ý (2–6): con đường sáp vàng uốn xuống, mỗi bước một viên đá được tô màu đúng lúc hiện, «Bước 1» màu hồng + chữ viết tay; cuối đường một tranh bé vẽ (ve) to tới đáy. Đổi «word» thành «Lý do», «Mẹo»… khi cần.",
+   "vars": {
+    "title": "Đánh răng|*đúng cách*",
+    "items": "Lấy một chút kem;Chải mặt ngoài;Chải mặt trong;Súc miệng thật sạch",
+    "word": "Bước",
+    "ve": "nha",
+    "at": ""
+   }
+  },
+  {
+   "id": "so-sanh",
+   "name_vi": "Hai ảnh trước – sau, mũi tên sáp",
+   "roles": [
+    "compare"
+   ],
+   "media": 2,
+   "cap": "low",
+   "capTone": "light",
+   "slots": [
+    "900×640 (ngang)",
+    "920×900 (vuông / ngang, tràn đáy)"
+   ],
+   "use_vi": "So sánh / trước – sau / hai lựa chọn: hai ảnh dán lệch trên giấy vẽ, mép tô sáp cam / xanh lá, nhãn viết tay ở góc mỗi ảnh, mũi tên sáp hồng uốn từ ảnh trên xuống ảnh dưới.",
+   "vars": {
+    "title": "Chì màu hay *bút sáp*?",
+    "a": "Bút chì màu",
+    "b": "Bút sáp"
+   },
+   "sample": [
+    8,
+    0
+   ]
+  },
+  {
+   "id": "the-tu",
+   "name_vi": "Thẻ từ mới của bé",
+   "roles": [
+    "term",
+    "label"
+   ],
+   "media": 0,
+   "cap": 720,
+   "capTone": "dark",
+   "use_vi": "Giới thiệu một từ / sự vật / khái niệm: tấm thẻ giấy vẽ trên trang tô xanh nhạt, từ viết tay thật lớn + một hai dòng giải thích ở trên, phụ đề ở giữa thẻ, tranh bé vẽ (ve) tự tô to tới đáy thẻ.",
+   "vars": {
+    "kicker": "Từ mới hôm nay",
+    "word": "Quang hợp",
+    "def": "Lá cây dùng ánh nắng|để tự làm ra thức ăn.",
+    "ve": "cay"
+   }
+  },
+  {
+   "id": "loi-be",
+   "name_vi": "Bong bóng lời nói",
+   "roles": [
+    "quote",
+    "person",
+    "turn"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Một nhân vật nói một câu (lời bé, lời cô giáo, lời nhân vật trong truyện): bong bóng lời nói bằng giấy vẽ to gần nửa trang, câu viết tay bên trong, đuôi chỉ xuống nhân vật bé vẽ (ve) ở nửa dưới, tên người nói bên cạnh. Chỉ ghi tên khi đề bài cho.",
+   "vars": {
+    "quote": "Răng con|*sạch bong* rồi!",
+    "by": "Gấu Con",
+    "role": "5 tuổi, lớp Chồi",
+    "ve": "be"
+   }
+  },
+  {
+   "id": "ket",
+   "name_vi": "Khung kết – cầu vồng sáp",
+   "roles": [
+    "cta"
+   ],
+   "media": 0,
+   "cap": "off",
+   "capTone": "dark",
+   "use_vi": "Khung kết: logo trong khung sáp vẽ tay, tiêu đề viết sáp, dòng phụ, lời mời với gạch chân sáp hồng; liên hệ tự lấy từ thương hiệu; nửa dưới cầu vồng sáp tự vẽ từng dải và hai cây bút sáp.",
+   "vars": {
+    "kicker": "Hẹn gặp lại",
+    "title": "Tối nay|*cùng đánh răng* nhé!",
+    "sub": "Mỗi tuần một câu chuyện nhỏ cho bé",
+    "cta": "Theo dõi kênh",
+    "logo": ""
+   }
+  }
+ ]
+}

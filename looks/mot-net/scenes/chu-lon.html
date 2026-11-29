@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  chu-lon (Một nét) – CHỮ CHIẾM KHUNG: câu bước ngoặt / câu chốt bằng serif rất lớn chiếm cả khung; nét bút từ mặt đất leo lên
+  khoanh một vòng vàng thóc quanh *từ nhấn* (khi từ nhấn nằm ở dòng cuối) hoặc kẻ một nét lượn dưới cả câu, rồi về đất, ra mép phải.
+  Ảnh: 0. Biến: lines
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"lines","type":"string","label":"Câu (| xuống dòng, *nhấn* – để từ nhấn ở dòng cuối thì được khoanh)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .cl-t { left: 90px; top: 300px; width: 900px; font-size: 150px; }
+    </style>
+    <div class="ck-stage mt-paper">
+      <div class="mt-cam">
+        <div class="mt-big cl-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MT.build(s0, function (s) {
+        const v = s.v, t = s.$(".cl-t"), B = MT.base(s), J = MT.J, st = B.st;
+        MT.write(s, t, v.lines, { w: 900, h: 940, min: 84, start: 150, pref: 112, t: s.at(-0.35), stagger: 0.3, dur: 0.9 });
+        const h = t.offsetHeight; t.style.top = Math.round(Math.max(210, 760 - h / 2)) + "px";
+        const bottom = t.offsetTop + h, rows = MT.emRows(t, st), last = rows[rows.length - 1];
+        const L = new MT.Line(-40, J, { seed: 81 }), t0 = s.at(-0.2), k = Math.max(0.6, Math.min(1.2, s.d / 4));
+        const plan = [];
+        if (last && last.y + last.h > bottom - last.h * 0.7) {
+          /* khoanh từ nhấn ở dòng cuối: nét leo thẳng lên từ mặt đất tới đáy vòng */
+          const cx = (last.x0 + last.x1) / 2, cy = last.y + last.h * 0.56, rx = Math.min(500, (last.x1 - last.x0) / 2 + 46), ry = last.h * 0.5 + 18;
+          L.L(cx - 260, J).C(cx - 40, J, cx - 6, J - 80, cx - 4, J - 200).L(cx, cy + ry + 30, 0.5).L(cx, cy + ry, 0.2).seg("mt-gold");
+          L.ell(cx, cy, rx, ry, 90, 470).ell(cx, cy, rx, ry, 470, 500).seg();
+          L.C(L.cx + 40, L.cy + 80, cx + 60, cy + ry + 120, cx + 70, J - 220).L(cx + 76, J - 60, 0.4).C(cx + 80, J, cx + 140, J, cx + 260, J).seg().L(1120, J);
+          plan.push([t0 + 0.2, 0.75 * k, "power1.in"], [t0 + 0.2 + 0.75 * k, 1.0 * k, "sine.inOut"], [t0 + 0.2 + 1.75 * k, 0.55 * k, "sine.out"]);
+        } else {
+          /* nét lượn dưới cả câu: lên theo mép trái, lượn qua, xuống theo mép phải */
+          const y = Math.min(bottom + 50, 1360);
+          L.L(20, J).C(48, J, 52, J - 50, 52, J - 140).L(56, y + 40, 0.5).C(56, y, 80, y, 110, y).seg("mt-gold");
+          L.C(330, y + 30, 640, y - 30, 900, y + 8).C(960, y + 12, 980, y - 40, 950, y - 46).C(916, y - 50, 920, y + 4, 980, y + 6).seg();
+          L.C(1010, y + 8, 1028, y + 40, 1028, y + 140).L(1028, J - 120, 0.5).C(1028, J - 30, 1060, J, 1090, J).seg().L(1120, J);
+          plan.push([t0 + 0.2, 0.8 * k, "power1.in"], [t0 + 0.2 + 0.8 * k, 1.0 * k, "sine.inOut"], [t0 + 0.2 + 1.8 * k, 0.5 * k, "sine.out"]);
+        }
+        const p = plan[plan.length - 1]; plan.push(MT.tail(s, p[0] + p[1]));
+        MT.ink(s, B.svg, L, plan, { pen: B.pen });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

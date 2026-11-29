@@ -1,0 +1,62 @@
+{
+  "id": "xam-than",
+  "name_vi": "Xám than",
+  "tagline_vi": "Bảng mẫu đặt trên bức tường vữa xám than: thẻ giấy than chữ kem, mẫu gỗ, đá, vải sáng lên dưới một vệt đèn ấm.",
+  "axis": "sang-toi",
+  "palette": {
+    "bg": "#2a2b26",
+    "ink": "#f1ede4",
+    "muted": "#c3c1b4",
+    "accent": "#93a86a",
+    "accent-light": "#d6e0b8",
+    "cap-on-paper": "#f1ede4",
+    "cap-key": "#d6e0b8",
+    "cap-key-dark": "#b9c98f",
+    "kw-bg": "#36372f",
+    "kw-ink": "#f1ede4"
+  },
+  "energy": 1,
+  "keywords": [
+    "sang trọng",
+    "tông tối",
+    "cao cấp",
+    "buổi tối",
+    "showroom tối"
+  ],
+  "avoid_for_vi": [
+    "trẻ em",
+    "nhà trọ",
+    "giá rẻ"
+  ],
+  "fx": {
+    "text": "gian",
+    "accent": "gach-chan",
+    "photo": "sang-len",
+    "land": "truot-vao"
+  },
+  "transitions": {
+    "default": "bm-dat"
+  },
+  "prefer": {
+    "open": "toan-canh",
+    "roles": {
+      "label": [
+        "vat-lieu",
+        "ba-mau"
+      ],
+      "proof": [
+        "vat-lieu",
+        "ba-mau",
+        "toan-canh"
+      ],
+      "list": [
+        "danh-sach",
+        "ba-mau"
+      ],
+      "cta": [
+        "ket"
+      ]
+    }
+  },
+  "scenes": []
+}

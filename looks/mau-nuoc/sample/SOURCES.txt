@@ -1,0 +1,12 @@
+Ảnh mẫu của phong cách «Màu nước» – tất cả CC0 (bản sao Unsplash trên Wikimedia Commons), thu về cạnh dài ≤ 1920 px.
+media/01-buom-hoa.jpg — Monarch butterfly on flowers (Unsplash) — Antonina Bukowska — CC0 — https://commons.wikimedia.org/wiki/File:Monarch_butterfly_on_flowers_(Unsplash).jpg
+media/02-sau-non.jpg — Caterpillar (Oruga), Jairo Alzate, 2015-11-08 (Unsplash) — Jairo Alzate — CC0 — https://commons.wikimedia.org/wiki/File:Caterpillar_(Oruga),_Jairo_Alzate,_2015-11-08_(Unsplash).jpg
+media/03-ruong-bac-thang.jpg — Vietnam rice terrace (Unsplash) — Daniel Burka — CC0 — https://commons.wikimedia.org/wiki/File:Vietnam_rice_terrace_(Unsplash).jpg
+media/04-sa-pa.jpg — Sa Pa, Vietnam (Unsplash BTv0K50c 4M) — siamak djamei — CC0 — https://commons.wikimedia.org/wiki/File:Sa_Pa,_Vietnam_(Unsplash_BTv0K50c_4M).jpg
+media/05-sen.jpg — Lotus (Unsplash) — bady qb — CC0 — https://commons.wikimedia.org/wiki/File:Lotus_(Unsplash).jpg
+media/06-cay-non.jpg — Little Leafy Plant (Unsplash) — Austin D — CC0 — https://commons.wikimedia.org/wiki/File:Little_Leafy_Plant_(Unsplash).jpg
+media/07-suong-la.jpg — Dew on a dark green leaf (Unsplash) — dan carlson — CC0 — https://commons.wikimedia.org/wiki/File:Dew_on_a_dark_green_leaf_(Unsplash).jpg
+media/08-ong-hoa.jpg — Bee on a sunflower (Unsplash) — Jenni Peterson — CC0 — https://commons.wikimedia.org/wiki/File:Bee_on_a_sunflower_(Unsplash).jpg
+media/09-suoi-rung.jpg — Sunlit stream at the edge of a forest (Unsplash) — Phil Houston — CC0 — https://commons.wikimedia.org/wiki/File:Sunlit_stream_at_the_edge_of_a_forest_(Unsplash).jpg
+media/10-bo-rua.jpg — Ladybug On The Move (Unsplash) — Timo Vijn — CC0 — https://commons.wikimedia.org/wiki/File:Ladybug_On_The_Move_(Unsplash).jpg
+Hình vẽ (bướm, lá, hoa, giọt nước, mặt trời, đồi, cây, cá), vân giấy img/paper.jpg: vẽ bằng mã trong look.js / sinh bằng Python – tự làm.

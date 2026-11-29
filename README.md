@@ -5,7 +5,7 @@
 **English** · [Tiếng Việt](README.vi.md)
 
 <!-- gen:badges -->
-<img src="https://img.shields.io/badge/styles-53+%20%C2%B7%2015%20free-c8411b?style=for-the-badge" alt="styles: 53+ · 15 free"> <img src="https://img.shields.io/badge/named%20effects-59-2b6cb0?style=for-the-badge" alt="named effects: 59"> <img src="https://img.shields.io/badge/rules-75-1f7a4d?style=for-the-badge" alt="rules: 75"> <img src="https://img.shields.io/badge/python-3.10+-3776ab?style=for-the-badge" alt="python: 3.10+"> <img src="https://img.shields.io/badge/node-22+-3c873a?style=for-the-badge" alt="node: 22+">
+<img src="https://img.shields.io/badge/styles-86+%20%C2%B7%2020%20free-c8411b?style=for-the-badge" alt="styles: 86+ · 20 free"> <img src="https://img.shields.io/badge/named%20effects-59-2b6cb0?style=for-the-badge" alt="named effects: 59"> <img src="https://img.shields.io/badge/rules-75-1f7a4d?style=for-the-badge" alt="rules: 75"> <img src="https://img.shields.io/badge/python-3.10+-3776ab?style=for-the-badge" alt="python: 3.10+"> <img src="https://img.shields.io/badge/node-22+-3c873a?style=for-the-badge" alt="node: 22+">
 <img src="https://img.shields.io/badge/licence-Apache%202.0-555?style=for-the-badge" alt="licence: Apache 2.0">
 <!-- /gen:badges -->
 
@@ -16,8 +16,8 @@ designed in a style made for your industry.
 <a href="https://cutkit.papait.net"><img src="docs/readme/hero-en.jpg" alt="Cutkit" width="860"></a>
 
 <!-- gen:stats -->
-| <b>53+</b><br><sub>styles and counting</sub> | <b>628</b><br><sub>designed scenes</sub> | <b>59</b><br><sub>named effects</sub> | <b>167</b><br><sub>signature effects</sub> | <b>75</b><br><sub>rules</sub> | <b>16</b><br><sub>knowledge files</sub> |
-|---|---|---|---|---|---|
+| <b>86+</b><br><sub>styles and counting</sub> | <b>174</b><br><sub>variants</sub> | <b>1030</b><br><sub>designed scenes</sub> | <b>59</b><br><sub>named effects</sub> | <b>339</b><br><sub>signature effects</sub> | <b>75</b><br><sub>rules</sub> | <b>16</b><br><sub>knowledge files</sub> |
+|---|---|---|---|---|---|---|
 <!-- /gen:stats -->
 
 [**Website**](https://cutkit.papait.net) · [Styles](#styles) · [Effects](#effects) · [Free vs Studio](#free-vs-studio) ·
@@ -44,9 +44,9 @@ designed in a style made for your industry.
 <!-- gen:compare -->
 | | **Free** | **Studio** |
 |---|:---:|:---:|
-| Styles | 15 | 53, and growing |
-| Designed scenes | 175 | 628 |
-| Signature effects (inside each style) | 51 | 167 |
+| Styles | 20 | 86, and growing |
+| Designed scenes | 237 | 1030 |
+| Signature effects (inside each style) | 74 | 339 |
 | Named effects for every style | 59 | 59 |
 | Building blocks (charts, logo lock-up…) | 9 | 9 |
 | Built-in helpers | ✅ | ✅ |
@@ -142,7 +142,7 @@ A style is a complete art direction – palette, fonts, motion, transitions, cap
 scenes. Each style also has its own signature effects (the moves that make it recognisable).
 
 <!-- gen:looks -->
-53 styles and counting – 15 in Cutkit Free, the rest in Cutkit Studio. New styles are added regularly.
+86 styles and counting – 20 in Cutkit Free, the rest in Cutkit Studio. Every style also comes in 2–3 variants (174 in all). New styles are added regularly.
 
 <table>
 <tr>
@@ -157,9 +157,9 @@ scenes. Each style also has its own signature effects (the moves that make it re
 </tr>
 </table>
 
-<p align="center"><a href="https://cutkit.papait.net/en/looks"><b>See all 53 styles →</b></a></p>
+<p align="center"><a href="https://cutkit.papait.net/en/looks"><b>See all 86 styles →</b></a></p>
 
-<details><summary><b>All styles</b> – 53</summary>
+<details><summary><b>All styles</b> – 86</summary>
 
 **Any topic**
 
@@ -241,6 +241,44 @@ scenes. Each style also has its own signature effects (the moves that make it re
 | Factory Floor | `nha-xuong` | factories, manufacturing, OEM, warehouses, logistics, industrial B2B | Studio |
 | Showroom | `dien-may` | phones, electronics, home appliances | Studio |
 | Motor | `xe-may` | cars, motorbikes, garages, parts | Studio |
+
+**Illustrated**
+
+| Style | id | For | Edition |
+|---|---|---|---|
+| Watercolour | `mau-nuoc` | nature and science for kids, gentle storytelling | **Free** |
+| Crayon | `but-sap` | good habits and stories for children | **Free** |
+| One Line | `mot-net` | life lessons, proverbs, journeys | **Free** |
+| Whiteboard | `bang-trang` | explainers, lessons, process diagrams | **Free** |
+| Pictograms | `bieu-tuong` | picture explainers, safety, environment, simple numbers | **Free** |
+| Lacquer | `son-mai` | history, heritage and craft stories | Studio |
+| Dong Ho Print | `dong-ho` | folk tales, proverbs and customs | Studio |
+| Water Puppets | `roi-nuoc` | fun stories for kids, village festivals, cultural tourism | Studio |
+| Urban Sketch | `ky-hoa` | street walks, architecture, travel diaries | Studio |
+| Microscope | `hien-vi` | biology, cells, science for students | Studio |
+| Pop-up Book | `sach-noi` | children's stories, discovery, new words | Studio |
+| Isometric Picture Book | `sach-nghieng` | safety, life skills, stories for kids | Studio |
+| Paper Lightbox | `den-giay` | nature, oceans, ecosystems | Studio |
+| Red Paper-cut | `cat-giay-do` | customs, legends, craft villages | Studio |
+| Paper Collage | `cat-dan` | hometown stories, recycling, milestones | Studio |
+| Clay | `dat-nan` | fun science, fables, stories for kids | Studio |
+| Silkscreen | `in-lua` | pop art, pop culture, object histories | Studio |
+| Riso Print | `riso` | did-you-know, clubs, zines, explainers | Studio |
+| Flat Pop | `pop` | fun explainers for students, new concepts | Studio |
+| 1950s Cartoon | `hoat-hinh-50` | history of inventions, playful stories, retro science | Studio |
+| Quiz Show | `do-vui` | quizzes, riddles, multiple choice | Studio |
+| Doodle | `net-run` | study notes, exam tips, fun facts | Studio |
+| Tiny Town | `pho-nho` | a day in the city, street life, time-lapse | Studio |
+| One Take | `mot-mach` | geography, natural phenomena, places | Studio |
+| Archive Light Box | `ban-den` | documentaries, history, old photos | Studio |
+| Isometric Infographic | `nhin-nghieng` | production processes, energy, data | Studio |
+| White Model | `mo-hinh-trang` | plans, design ideas, processes | Studio |
+| Diorama | `sa-ban` | geography, historical events, maps, simulations | Studio |
+| Route Map | `tuyen-duong` | itineraries, step-by-step processes, milestones | Studio |
+| 3D Desk | `ban-lam-viec` | work tips, app guides, planning | Studio |
+| Swiss Type | `chu-lon` | terms, milestones, clear information | Studio |
+| Big Type News | `tin-nhanh` | event recaps, breaking items, quick news | Studio |
+| Dark Keynote | `trinh-chieu-toi` | talks, founder stories, announcements | Studio |
 
 **Events & fun**
 

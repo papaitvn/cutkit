@@ -18,7 +18,12 @@
 (function () {
   const CK = window.CK; if (!CK) return;
   const W = 1080, H = 1920;
-  const HS = { W: W, H: H, PEN: "#1b3fa0", PEN_LIGHT: "#bfcdfa", FORM: "#4a4f57" };
+  const HS = { W: W, H: H };
+  /* màu đọc từ token của look.css (biến thể đổi token trong variant.css) – không ghi mã màu ở đây */
+  HS.tok = function (name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); };
+  Object.defineProperty(HS, "PEN", { get: function () { return HS.tok("--hs-pen"); } });
+  Object.defineProperty(HS, "PEN_LIGHT", { get: function () { return HS.tok("--hs-pen-light"); } });
+  Object.defineProperty(HS, "FORM", { get: function () { return HS.tok("--hs-form"); } });
   const arr = (x) => (x == null ? [] : (x.length != null && !x.nodeType ? Array.from(x) : [x]));
   const div = function (host, css, cls) { const e = document.createElement("div"); e.setAttribute("data-layout-ignore", ""); if (cls) e.className = cls; e.style.cssText = css || ""; host.appendChild(e); return e; };
   HS.div = div;
@@ -264,9 +269,9 @@
   };
   CK.enters["hs-ngan"] = function (s, st) {
     const band = div(s.root, "position:absolute;top:-40px;bottom:-40px;width:96px;z-index:42;pointer-events:none;" +
-      "background:linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,0) 22px, #e2c894 22px, #d9bd84 70px, #c8a96d 96px);" +
+      "background:linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,0) 22px, var(--hs-tab-hi) 22px, var(--hs-tab-mid) 70px, var(--hs-tab-lo) 96px);" +
       "box-shadow:-18px 0 30px rgba(20,10,0,.35)");
-    const tab = div(band, "position:absolute;left:-60px;top:300px;width:84px;height:260px;border-radius:14px 0 0 14px;background:linear-gradient(to right,#e8d2a2,#dcc08c);box-shadow:-6px 4px 12px rgba(20,10,0,.3)");
+    const tab = div(band, "position:absolute;left:-60px;top:300px;width:84px;height:260px;border-radius:14px 0 0 14px;background:linear-gradient(to right,var(--hs-tab-flap),var(--hs-manila));box-shadow:-6px 4px 12px rgba(20,10,0,.3)");
     void tab;
     const pr = { p: 0 };
     const paint = function () {

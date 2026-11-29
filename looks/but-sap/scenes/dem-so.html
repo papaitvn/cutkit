@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  dem-so (Bút sáp) – SỐ LIỆU: con số viết tay thật lớn đếm lên giữa trang, một vòng sáp hồng khoanh quanh, tia sáp vàng – cam toả ra
+  như mặt trời bé vẽ; đơn vị và nhãn bên dưới; nửa dưới trang là mấy cây bút sáp nằm lăn trên giấy (đồ vật của thế giới bé), tự vẽ.
+  Ảnh: 0. Biến: kicker, num, unit, label
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"num","type":"string","label":"Con số (vd 1.250, 4,8, 28)","default":""},
+  {"id":"unit","type":"string","label":"Đơn vị","default":""},
+  {"id":"label","type":"string","label":"Nhãn (| xuống dòng)","default":""},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .ds-b { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 3; }
+      .ds-k { left: 0; width: 1080px; top: 196px; text-align: center; }
+      .ds-n { position: absolute; left: 90px; width: 900px; top: 420px; text-align: center; font-family: var(--ck-font-display); font-weight: 700;
+        font-size: 420px; line-height: 1.1; color: var(--bs-on-ground); white-space: nowrap; }
+      .ds-u { position: absolute; left: 90px; width: 900px; text-align: center; font-family: var(--ck-font-display); font-weight: 700; font-size: 88px;
+        line-height: 1.15; color: var(--bs-accent-text); }
+      .ds-l { left: 140px; width: 800px; text-align: center; font-size: 44px; color: var(--bs-on-ground); }
+    </style>
+    <div class="ck-stage bs-paper">
+      <div class="ds-b">
+        <div class="bs-kicker bs-wax ds-k" data-t="kicker"></div>
+        <div class="ds-n bs-wax"></div>
+        <div class="ds-u bs-wax" data-t="unit"></div>
+        <div class="bs-body ds-l" data-t="label"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { BS.build(s0, function (s) {
+        const st = s.$(".ck-stage"), v = s.v, n = s.$(".ds-n"), u = s.$(".ds-u"), l = s.$(".ds-l");
+        if (v.num) { n.textContent = String(v.num); CK.fitLine(n, 760, 120, 420); CK.countTo(s.tl, n, v.num, s.at(0.05), { dur: 1.0 });
+          s.tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "steps(3)" }, s.at(-0.1)); }
+        else n.style.display = "none";
+        const nb = n.offsetTop + n.offsetHeight, cy = n.offsetTop + n.offsetHeight * 0.52, rw = Math.max(250, Math.min(430, textW(n) * 0.6 + 110)), ry = Math.max(rw * 0.6, n.offsetHeight * 0.5);
+        u.style.top = (nb + 10) + "px";
+        const ub = v.unit ? u.offsetTop + u.offsetHeight : nb;
+        l.style.top = (ub + 24) + "px";
+        const P = BS.pad(s, st, 0, 0, 1080, 1920, { res: 0.7, first: true });
+        /* tia sáp toả ra quanh con số */
+        for (let i = 0; i < 14; i++) { const a = (i / 14) * 6.283 + 0.2, k0 = 1.12, k1 = i % 2 ? 1.32 : 1.48;
+          P.line([[540 + Math.cos(a) * rw * k0, cy + Math.sin(a) * ry * k0], [540 + Math.cos(a) * rw * k1, cy + Math.sin(a) * ry * k1]], i % 2 ? "c2" : "c3", 16, { seed: 100 + i }, s.at(0.5 + i * 0.03), 0.18); }
+        /* vòng khoanh sáp hồng (hai vòng lệch) */
+        P.line(BS.loop(540, cy, rw, ry, 103, 0.22, -0.05), "accent", 15, { seed: 104 }, s.at(0.2), 0.55);
+        /* bút sáp lăn ở nửa dưới */
+        const by = Math.max(1450, (v.label ? l.offsetTop + l.offsetHeight : ub) + 260);
+        const C = BS.pad(s, st, 0, by - 300, 1080, 2220 - by, { res: 0.7 });
+        [["c1", 300, by, 560, -0.32], ["c4", 690, by + 130, 600, 0.22], ["c6", 330, by + 300, 640, 0.06], ["c3", 820, by + 360, 420, -0.5]].forEach(([c, x, y, L, a], i) =>
+          BS.crayon(C, x, y, L, a, c, s.at(0.6 + i * 0.18), 110 + i * 9));
+        P.run(); C.run();
+        if (v.kicker) BS.ink(s, s.$(".ds-k"), s.at(0));
+        if (v.unit) BS.ink(s, u, s.at(0.7));
+        if (v.label) BS.ink(s, l, s.at(0.9));
+        BS.boil(s, s.$(".ds-b"), 0.8);
+      }); });
+      function textW(el) { const w0 = el.style.width, d0 = el.style.display; el.style.width = "auto"; el.style.display = "inline-block"; const w = el.offsetWidth; el.style.width = w0; el.style.display = d0; return w; }
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

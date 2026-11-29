@@ -1,0 +1,56 @@
+{
+  "id": "go-toi",
+  "name_vi": "Gỗ tối",
+  "tagline_vi": "Bàn gỗ óc chó sẫm thay mặt đá, ánh nến và nghệ ấm hơn – cho quán rượu vang, nhà hàng nướng, góc ăn tối ấm cúng.",
+  "axis": "chat-lieu",
+  "palette": {
+    "bg": "#2a1f19",
+    "slate": "#2a1f19",
+    "slate-deep": "#1c1410",
+    "kw-bg": "#21180f"
+  },
+  "energy": 1,
+  "keywords": [
+    "rượu vang",
+    "nướng",
+    "bbq",
+    "quán rượu",
+    "ấm cúng"
+  ],
+  "avoid_for_vi": [
+    "chay",
+    "trẻ em"
+  ],
+  "fx": {
+    "text": "hien",
+    "accent": "gach-chan",
+    "photo": "sang-len",
+    "land": "truot-vao"
+  },
+  "transitions": {
+    "default": "bt-nen"
+  },
+  "prefer": {
+    "open": "mo-dia",
+    "roles": {
+      "hook": [
+        "mo-dia",
+        "the-ban"
+      ],
+      "stat": [
+        "so"
+      ],
+      "payoff": [
+        "loi-moi"
+      ],
+      "cta": [
+        "dat-ban"
+      ]
+    }
+  },
+  "scenes": [],
+  "contrast_runtime": [
+    "--ck-cap-on-paper/--ck-bg"
+  ],
+  "_contrast_note": "Phụ đề tông tối luôn nằm trên dải giấy sáng riêng của nó (.ck-cap[data-tone=dark] .ck-cap-in nền rgba(244,236,220,.94)), không nằm thẳng trên mặt gỗ – cặp cap-on-paper / bg không phải cặp đọc thật."
+}

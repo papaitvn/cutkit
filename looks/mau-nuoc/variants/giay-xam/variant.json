@@ -1,0 +1,52 @@
+{
+ "id": "giay-xam",
+ "name_vi": "Giấy xám",
+ "tagline_vi": "Cùng sổ vẽ, nhưng trên giấy xám than: màu bột pha nước sáng lên trên nền tối như vẽ dưới đèn bàn, nét chi tiết màu kem, chữ trắng ngà – hợp truyện kể buổi tối, trước giờ đi ngủ.",
+ "axis": "sang-toi",
+ "palette": {
+  "bg": "#31353d",
+  "paper": "#31353d",
+  "ink": "#f4efe5",
+  "muted": "#cfc8bb",
+  "accent": "#e8775c",
+  "accent-light": "#f4ab95",
+  "kw-bg": "#31353d",
+  "kw-ink": "#f4efe5",
+  "cap-on-paper": "#f4efe5",
+  "cap-key-dark": "#f4ab95"
+ },
+ "energy": 1,
+ "keywords": [
+  "giấy xám",
+  "truyện trước giờ ngủ",
+  "kể chuyện trước khi ngủ",
+  "chuyện kể ban đêm",
+  "truyện đêm khuya",
+  "bầu trời đêm",
+  "bedtime story"
+ ],
+ "avoid_for_vi": [
+  "buổi sáng",
+  "khuyến mãi",
+  "công nghệ"
+ ],
+ "fx": {
+  "text": "hien"
+ },
+ "transitions": {
+  "default": "dissolve"
+ },
+ "prefer": {
+  "open": "trang-mo",
+  "roles": {
+   "hook": [
+    "trang-mo",
+    "anh-loang"
+   ],
+   "payoff": [
+    "chu-lon"
+   ]
+  }
+ },
+ "scenes": []
+}

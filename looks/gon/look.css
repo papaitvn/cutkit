@@ -19,6 +19,7 @@
   --gn-acc-paper: #cb330e;       /* chữ nhấn trên giấy (GN.tones tính lại) */
   --gn-acc-dark: #de5030;        /* chữ nhấn trên trang mực / ảnh tối (GN.tones tính lại) */
   --gn-bar: 44px;                /* bề dày thanh màu nhấn */
+  --gn-on-photo: #ffffff;        /* chữ trắng đặt trên ảnh tối */
   --ck-font-display: "GN Sans", sans-serif;
   --ck-font-body: "GN Sans", sans-serif;
   /* phụ đề */
@@ -59,7 +60,7 @@
 .gn-k { font-family: var(--ck-font-body); font-weight: 600; font-size: 30px; line-height: 1.3; letter-spacing: .15em; text-transform: uppercase; white-space: nowrap;
   color: var(--ck-muted); padding: .34em .2em .1em 0; margin: -.34em -.2em -.1em 0; }
 .gn-ink .gn-k, .gn-on-dark.gn-k, .gn-on-dark .gn-k { color: var(--ck-muted-dark); }
-.gn-on-photo.gn-k { color: #ffffff; }
+.gn-on-photo.gn-k { color: var(--gn-on-photo); }
 /* chữ thường: dòng phụ, chú thích */
 .gn-b { font-family: var(--ck-font-body); font-weight: 500; font-size: 40px; line-height: 1.3; letter-spacing: -.012em; }
 /* con số: rất đậm, khít, chữ số đều bề rộng */

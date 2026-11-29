@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  mo-ve (Một nét) – CÂU MỞ BẰNG CHỮ + HÌNH VẼ MỘT NÉT: tiêu đề serif lớn hiện theo chiều viết ở trên; nét bút đi vào từ mép trái
+  trên mặt đất rồi vẽ một hình thật to (ve) chiếm nửa dưới khung, trở về mặt đất và đi ra mép phải. Cũng dùng để mở phần mới.
+  Ảnh: 0. Biến: kicker, title, ve
+-->
+<html lang="vi" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Chữ đề nhỏ","default":""},
+  {"id":"title","type":"string","label":"Tiêu đề (| xuống dòng, *nhấn*)","default":""},
+  {"id":"ve","type":"string","label":"Hình vẽ một nét (hat | mam | lua | cay | hoa | la | bong-den | sach | nha | tim | mat-troi | chim | ca | bat-com | dong-ho | nui | ngoi-sao | cau-hoi | coc | nguoi | mat)","default":"bong-den"},
+  {"id":"dur","type":"number","label":"Thời lượng","default":4},
+  {"id":"pre","type":"number","label":"Giây chuyển cảnh","default":0},
+  {"id":"in","type":"string","label":"Cách vào","default":"cut"}
+]'>
+<body>
+<template>
+  <div id="root" data-composition-id="{{ID}}" data-duration="30">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .mv-k { left: 96px; top: 206px; }
+      .mv-t { left: 90px; top: 262px; width: 900px; font-size: 176px; }
+    </style>
+    <div class="ck-stage mt-paper">
+      <div class="mt-cam">
+        <div class="mt-kicker mv-k" data-t="kicker"></div>
+        <div class="mt-title mv-t"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+      const tl = gsap.timeline({ paused: true });
+      CK.scene(document.getElementById("root"), window.__hyperframes.getVariables(), tl, function (s0) { MT.build(s0, function (s) {
+        const v = s.v, t = s.$(".mv-t"), B = MT.base(s), J = MT.J;
+        if (!v.kicker) t.style.top = "214px";
+        MT.write(s, t, v.title, { w: 900, h: 560, min: 76, start: 176, pref: 120, t: s.at(-0.35) });
+        if (v.kicker) MT.show(s, s.$(".mv-k"), s.at(-0.4));
+        const name = MT.motif(v.ve) || "bong-den", L = new MT.Line(-40, J, { seed: 11 });
+        const top = t.offsetTop + t.offsetHeight + 70;                 /* hình to tới sát dưới tiêu đề */
+        let size = Math.min(940, (J - top) / 1.1, 900 * 100 / (MT.MOTIFS[name].w || 100));
+        const w = L.width(name, size), x0 = Math.round((1080 - w) / 2);
+        L.L(x0 * 0.5, J + 4).L(x0, J).motif(name, size).seg().L(1120, J);
+        const span = MT.span(s, 2.6), t0 = s.at(-0.25);
+        MT.ink(s, B.svg, L, [[t0, span, "power1.inOut"], MT.tail(s, t0 + span)], { pen: B.pen });
+      }); });
+      window.__timelines["{{ID}}"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+</body>
+</html>

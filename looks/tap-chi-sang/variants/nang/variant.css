@@ -1,0 +1,40 @@
+/* Biến thể «Nắng» của «Tạp chí sang» – CHỈ ghi đè (nạp sau look.css). Màu chính trong variant.json › palette.
+   Số tạp chí ban ngày: trang đêm của bản gốc thành trang đá nhạt (--ck-night #e7dfd0), trang giấy ngà giữ; chữ than; đồng thau
+   #846029 cho CHỮ (--ck-accent), #b38b4d cho NÉT (--ck-accent-light); ánh nắng xiên rất nhẹ trên giấy; ảnh không phủ lớp tối
+   (chỉ còn lớp đỡ ngay sau chữ trên ảnh). bia: trang bìa giấy ngà (scenes/bia.html).
+   Lớp riêng của cảnh được HyperFrames bọc theo id cảnh – ghi đè chúng bằng tiền tố html:not(#v). */
+:root {
+  --tc-on-photo: #fbf7ef;        /* chữ trên ảnh: giữ sáng */
+  --tc-on-photo-2: #f1e9db;
+  --tc-on-ground: #1d1b18;
+  --tc-on-ground-2: #4a4338;
+  --tc-cta-on: #fbf7ef;
+}
+.tc-night { background:
+    linear-gradient(118deg, rgba(255, 250, 238, 0) 28%, rgba(255, 250, 238, .4) 44%, rgba(255, 250, 238, 0) 60%),
+    radial-gradient(90% 60% at 50% 100%, rgba(120, 96, 58, .12), rgba(120, 96, 58, 0) 70%),
+    var(--ck-night); color: var(--ck-ink); }
+.tc-paper { background:
+    linear-gradient(118deg, rgba(255, 250, 238, 0) 28%, rgba(255, 250, 238, .45) 44%, rgba(255, 250, 238, 0) 60%),
+    radial-gradient(90% 60% at 50% 100%, rgba(120, 96, 58, .12), rgba(120, 96, 58, 0) 70%),
+    var(--ck-paper); }
+/* chữ đồng thau trên trang sáng: màu đậm (nét vẫn #b38b4d) */
+.tc-kicker { color: var(--ck-accent); }
+.tc-title .ck-em, .tc-quote .ck-em { color: var(--ck-accent); }
+/* trên ảnh: đồng thau sáng, có lớp đỡ */
+.tc-shadow.tc-kicker, .tc-shadow .ck-em, .tc-shadow.tc-title .ck-em { color: #efd29c; }
+.tc-night .tc-plate { box-shadow: 0 30px 70px rgba(60, 44, 20, .26); }
+
+/* bóng / lớp đỡ ảnh: mềm, ấm */
+html:not(#v) .bc-col .bc-sh { background: linear-gradient(to bottom, rgba(20, 16, 10, 0), rgba(20, 16, 10, .55) 46%, rgba(20, 16, 10, .55) 58%, rgba(20, 16, 10, 0)); }
+html:not(#v) .dn-refl .dn-refl-fade { background: linear-gradient(to bottom, rgba(231, 223, 208, .7), rgba(231, 223, 208, .92) 45%, rgba(231, 223, 208, 1) 82%); }
+html:not(#v) .cau-glow { background: radial-gradient(closest-side, rgba(255, 250, 238, .7), rgba(255, 250, 238, 0)); }
+/* khung kết: giấy ngà mờ trên ảnh, chữ than, nút đồng chữ ngà */
+html:not(#v) .ket-dim { background: linear-gradient(to bottom, rgba(243, 237, 226, .9), rgba(243, 237, 226, .82) 45%, rgba(243, 237, 226, .92)); }
+html:not(#v) .ket-box .ket-fill { background: var(--ck-accent); }
+html:not(#v) .ket-box .ket-cta { border-color: var(--ck-accent); }
+html:not(#v) .ket-box .tc-kicker { color: var(--ck-accent); }
+.tc-frame rect { stroke: var(--ck-accent-light); }
+
+/* phụ đề trên ảnh: bóng mềm hơn */
+.ck-cap[data-tone="light"] { text-shadow: 0 2px 18px rgba(20, 14, 6, .8), 0 0 4px rgba(20, 14, 6, .55); }

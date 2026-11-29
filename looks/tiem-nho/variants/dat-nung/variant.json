@@ -1,0 +1,30 @@
+{
+  "id": "dat-nung",
+  "name_vi": "Đất nung",
+  "tagline_vi": "Bức tường gạch đất nung của tiệm làm nền: thực đơn ngà, hoá đơn trắng nổi lên, chữ kem viết tay.",
+  "axis": "mau-dac",
+  "palette": {
+    "bg": "#9a4730",
+    "paper": "#9a4730",
+    "ink": "#fbf3ea",
+    "accent": "#9a4730",
+    "accent-light": "#f8d6c2",
+    "card": "#f3ede3",
+    "muted": "#f1dccf",
+    "cap-on-paper": "#fbf3ea",
+    "cap-key": "#f8d6c2",
+    "cap-key-dark": "#9a4730",
+    "kw-bg": "#2b1d16",
+    "kw-ink": "#fbf8f2"
+  },
+  "energy": 2,
+  "keywords": ["ấm cúng", "quán mới", "trẻ trung", "nổi bật"],
+  "avoid_for_vi": ["sang trọng tĩnh lặng", "tối giản lạnh"],
+  "fx": {"text": "viet-tay", "accent": "khoanh", "photo": "che-mo", "land": "nem-anh"},
+  "transitions": {"default": "tn-trang"},
+  "prefer": {
+    "open": "mo-anh",
+    "roles": {"hook": ["mo-anh", "hoa-don"], "proof": ["ba-anh", "thuc-don"], "label": ["ba-anh", "khung-anh"], "quote": ["cau"]}
+  },
+  "scenes": []
+}
